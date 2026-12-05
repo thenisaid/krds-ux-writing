@@ -1,0 +1,217 @@
+{
+  "total": 13,
+  "passed": 6,
+  "differences": [
+    {
+      "id": "unreadable-local",
+      "different": [
+        "stderr"
+      ],
+      "expected": {
+        "stderr": "grep: /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/reference/runs/process-switch-env/unreadable-local/.env: Permission denied\ncp: /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/reference/runs/process-switch-env/unreadable-local/.env: Permission denied\n"
+      },
+      "actual": {
+        "stderr": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/reference/runs/process-switch-env/unreadable-local/.env: Permission denied (os error 13)\n"
+      }
+    },
+    {
+      "id": "unreadable-cloud",
+      "different": [
+        "stderr",
+        "status"
+      ],
+      "expected": {
+        "stderr": "awk: can't open file /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/reference/runs/process-switch-env/unreadable-cloud/.env\n source line number 2\n",
+        "status": 2
+      },
+      "actual": {
+        "stderr": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/reference/runs/process-switch-env/unreadable-cloud/.env: Permission denied (os error 13)\n",
+        "status": 1
+      }
+    },
+    {
+      "id": "unreadable-backup-cloud",
+      "different": [
+        "stderr"
+      ],
+      "expected": {
+        "stderr": "cp: /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/reference/runs/process-switch-env/unreadable-backup-cloud/.env.cloud-backup: Permission denied\n"
+      },
+      "actual": {
+        "stderr": "cp: /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/reference/runs/process-switch-env/unreadable-backup-cloud/.env: Permission denied\n"
+      }
+    },
+    {
+      "id": "writeonly-env-cloud",
+      "different": [
+        "stdout",
+        "stderr",
+        "status",
+        "files"
+      ],
+      "expected": {
+        "stdout": "Restored KRDS cloud settings from /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/reference/runs/process-switch-env/writeonly-env-cloud/.env.cloud-backup\n\nCurrent KRDS AI settings:\n",
+        "stderr": "grep: /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/reference/runs/process-switch-env/writeonly-env-cloud/.env: Permission denied\n",
+        "status": 0,
+        "files": {
+          ".env": {
+            "type": "file",
+            "mode": 128,
+            "base64": "QU5USFJPUElDX0FQSV9LRVk9ZHVtbXktYmFja3VwCg=="
+          },
+          ".env.cloud-backup": {
+            "type": "file",
+            "mode": 384,
+            "base64": "QU5USFJPUElDX0FQSV9LRVk9ZHVtbXktYmFja3VwCg=="
+          }
+        }
+      },
+      "actual": {
+        "stdout": "",
+        "stderr": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/reference/runs/process-switch-env/writeonly-env-cloud/.env: Permission denied (os error 13)\n",
+        "status": 1,
+        "files": {
+          ".env": {
+            "type": "file",
+            "mode": 128,
+            "base64": "IyDtlZzquIDwn5iACkFOVEhST1BJQ19BUElfS0VZPWR1bW15LWN1cnJlbnQK"
+          },
+          ".env.cloud-backup": {
+            "type": "file",
+            "mode": 384,
+            "base64": "QU5USFJPUElDX0FQSV9LRVk9ZHVtbXktYmFja3VwCg=="
+          }
+        }
+      }
+    },
+    {
+      "id": "tmpdir-missing",
+      "different": [
+        "stdout",
+        "stderr",
+        "status",
+        "files"
+      ],
+      "expected": {
+        "stdout": "Switched KRDS to LOCAL LLM\nStart LLangs from ~/Desktop/LLangs with:\n  ollama serve\n  ./start.sh\nIndex once with:\n  curl -X POST http://localhost:8200/v1/index/krds\n\nCurrent KRDS AI settings:\nANTHROPIC_API_KEY=local-llm\nANTHROPIC_BASE_URL=http://localhost:8200/krds\n",
+        "stderr": "",
+        "status": 0,
+        "files": {
+          ".env": {
+            "type": "file",
+            "mode": 384,
+            "base64": "IyDtlZzquIDwn5iACkFOVEhST1BJQ19BUElfS0VZPWxvY2FsLWxsbQpBTlRIUk9QSUNfQkFTRV9VUkw9aHR0cDovL2xvY2FsaG9zdDo4MjAwL2tyZHMK"
+          },
+          ".env.cloud-backup": {
+            "type": "file",
+            "mode": 384,
+            "base64": "IyDtlZzquIDwn5iACkFOVEhST1BJQ19BUElfS0VZPWR1bW15LWN1cnJlbnQK"
+          }
+        }
+      },
+      "actual": {
+        "stdout": "",
+        "stderr": "No such file or directory (os error 2) at path \"/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/reference/runs/process-switch-env/tmpdir-missing/missing/.tmpbuHlYc\"\n",
+        "status": 1,
+        "files": {
+          ".env": {
+            "type": "file",
+            "mode": 384,
+            "base64": "IyDtlZzquIDwn5iACkFOVEhST1BJQ19BUElfS0VZPWR1bW15LWN1cnJlbnQK"
+          },
+          ".env.cloud-backup": {
+            "type": "file",
+            "mode": 384,
+            "base64": "IyDtlZzquIDwn5iACkFOVEhST1BJQ19BUElfS0VZPWR1bW15LWN1cnJlbnQK"
+          }
+        }
+      }
+    },
+    {
+      "id": "tmpdir-file",
+      "different": [
+        "stdout",
+        "stderr",
+        "status",
+        "files"
+      ],
+      "expected": {
+        "stdout": "Switched KRDS to LOCAL LLM\nStart LLangs from ~/Desktop/LLangs with:\n  ollama serve\n  ./start.sh\nIndex once with:\n  curl -X POST http://localhost:8200/v1/index/krds\n\nCurrent KRDS AI settings:\nANTHROPIC_API_KEY=local-llm\nANTHROPIC_BASE_URL=http://localhost:8200/krds\n",
+        "stderr": "",
+        "status": 0,
+        "files": {
+          ".env": {
+            "type": "file",
+            "mode": 384,
+            "base64": "IyDtlZzquIDwn5iACkFOVEhST1BJQ19BUElfS0VZPWxvY2FsLWxsbQpBTlRIUk9QSUNfQkFTRV9VUkw9aHR0cDovL2xvY2FsaG9zdDo4MjAwL2tyZHMK"
+          },
+          ".env.cloud-backup": {
+            "type": "file",
+            "mode": 384,
+            "base64": "IyDtlZzquIDwn5iACkFOVEhST1BJQ19BUElfS0VZPWR1bW15LWN1cnJlbnQK"
+          }
+        }
+      },
+      "actual": {
+        "stdout": "",
+        "stderr": "Not a directory (os error 20) at path \"/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/reference/runs/process-switch-env/tmpdir-file/temp-file/.tmpsC40tL\"\n",
+        "status": 1,
+        "files": {
+          ".env": {
+            "type": "file",
+            "mode": 384,
+            "base64": "IyDtlZzquIDwn5iACkFOVEhST1BJQ19BUElfS0VZPWR1bW15LWN1cnJlbnQK"
+          },
+          ".env.cloud-backup": {
+            "type": "file",
+            "mode": 384,
+            "base64": "IyDtlZzquIDwn5iACkFOVEhST1BJQ19BUElfS0VZPWR1bW15LWN1cnJlbnQK"
+          }
+        }
+      }
+    },
+    {
+      "id": "tmpdir-denied",
+      "different": [
+        "stdout",
+        "stderr",
+        "status",
+        "files"
+      ],
+      "expected": {
+        "stdout": "Switched KRDS to LOCAL LLM\nStart LLangs from ~/Desktop/LLangs with:\n  ollama serve\n  ./start.sh\nIndex once with:\n  curl -X POST http://localhost:8200/v1/index/krds\n\nCurrent KRDS AI settings:\nANTHROPIC_API_KEY=local-llm\nANTHROPIC_BASE_URL=http://localhost:8200/krds\n",
+        "stderr": "",
+        "status": 0,
+        "files": {
+          ".env": {
+            "type": "file",
+            "mode": 384,
+            "base64": "IyDtlZzquIDwn5iACkFOVEhST1BJQ19BUElfS0VZPWxvY2FsLWxsbQpBTlRIUk9QSUNfQkFTRV9VUkw9aHR0cDovL2xvY2FsaG9zdDo4MjAwL2tyZHMK"
+          },
+          ".env.cloud-backup": {
+            "type": "file",
+            "mode": 384,
+            "base64": "IyDtlZzquIDwn5iACkFOVEhST1BJQ19BUElfS0VZPWR1bW15LWN1cnJlbnQK"
+          }
+        }
+      },
+      "actual": {
+        "stdout": "",
+        "stderr": "Permission denied (os error 13) at path \"/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/reference/runs/process-switch-env/tmpdir-denied/temp-dir/.tmpVx7wrV\"\n",
+        "status": 1,
+        "files": {
+          ".env": {
+            "type": "file",
+            "mode": 384,
+            "base64": "IyDtlZzquIDwn5iACkFOVEhST1BJQ19BUElfS0VZPWR1bW15LWN1cnJlbnQK"
+          },
+          ".env.cloud-backup": {
+            "type": "file",
+            "mode": 384,
+            "base64": "IyDtlZzquIDwn5iACkFOVEhST1BJQ19BUElfS0VZPWR1bW15LWN1cnJlbnQK"
+          }
+        }
+      }
+    }
+  ]
+}

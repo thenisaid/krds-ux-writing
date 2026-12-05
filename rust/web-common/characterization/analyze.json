@@ -1,0 +1,266 @@
+[
+  {
+    "id": "archive.js",
+    "package": "krds-lint",
+    "files": [
+      "archive.js"
+    ],
+    "loc": 307,
+    "wave": 0,
+    "readiness": 75,
+    "status": "ready",
+    "bridge": "napi-rs",
+    "platforms": [
+      "browser"
+    ],
+    "risks": [
+      {
+        "risk": "dynamic-regex",
+        "severity": "high",
+        "count": 3,
+        "samples": [
+          "archive.js:58",
+          "archive.js:61",
+          "archive.js:80"
+        ]
+      },
+      {
+        "risk": "regex-syntax",
+        "severity": "high",
+        "count": 2,
+        "samples": [
+          "archive.js:96",
+          "archive.js:101"
+        ]
+      },
+      {
+        "risk": "string-offsets",
+        "severity": "high",
+        "count": 1,
+        "samples": [
+          "archive.js:303"
+        ]
+      },
+      {
+        "risk": "exceptions",
+        "severity": "low",
+        "count": 2,
+        "samples": [
+          "archive.js:5",
+          "archive.js:260"
+        ]
+      },
+      {
+        "risk": "number-semantics",
+        "severity": "low",
+        "count": 1,
+        "samples": [
+          "archive.js:100"
+        ]
+      }
+    ],
+    "internal_deps": [],
+    "workspace_deps": [],
+    "external_deps": [],
+    "direct_tests": 0,
+    "fan_in": 0,
+    "density": 1,
+    "priority": 57,
+    "exports": 0,
+    "bridgeable": 0,
+    "notes": [
+      "Leaf: imports no other unit."
+    ]
+  },
+  {
+    "id": "dictionary/",
+    "package": "krds-lint",
+    "files": [
+      "dictionary/dict.js",
+      "dictionary/full.js"
+    ],
+    "loc": 240,
+    "wave": 0,
+    "readiness": 92,
+    "status": "ready",
+    "bridge": "napi-rs",
+    "platforms": [
+      "browser"
+    ],
+    "risks": [
+      {
+        "risk": "string-offsets",
+        "severity": "high",
+        "count": 1,
+        "samples": [
+          "dictionary/full.js:151"
+        ]
+      },
+      {
+        "risk": "ordered-collections",
+        "severity": "medium",
+        "count": 1,
+        "samples": [
+          "dictionary/full.js:165"
+        ]
+      }
+    ],
+    "internal_deps": [],
+    "workspace_deps": [],
+    "external_deps": [],
+    "direct_tests": 0,
+    "fan_in": 0,
+    "density": 0.4,
+    "priority": 64,
+    "exports": 0,
+    "bridgeable": 0,
+    "notes": [
+      "Leaf: imports no other unit."
+    ]
+  },
+  {
+    "id": "script.js",
+    "package": "krds-lint",
+    "files": [
+      "script.js"
+    ],
+    "loc": 238,
+    "wave": 0,
+    "readiness": 84,
+    "status": "ready",
+    "bridge": "napi-rs",
+    "platforms": [
+      "browser"
+    ],
+    "risks": [
+      {
+        "risk": "string-offsets",
+        "severity": "high",
+        "count": 4,
+        "samples": [
+          "script.js:110",
+          "script.js:125",
+          "script.js:225"
+        ]
+      },
+      {
+        "risk": "web-apis",
+        "severity": "medium",
+        "count": 2,
+        "samples": [
+          "script.js:115",
+          "script.js:116"
+        ]
+      },
+      {
+        "risk": "exceptions",
+        "severity": "low",
+        "count": 3,
+        "samples": [
+          "script.js:2",
+          "script.js:10",
+          "script.js:114"
+        ]
+      }
+    ],
+    "internal_deps": [],
+    "workspace_deps": [],
+    "external_deps": [],
+    "direct_tests": 0,
+    "fan_in": 0,
+    "density": 1.7,
+    "priority": 63,
+    "exports": 0,
+    "bridgeable": 0,
+    "notes": [
+      "Leaf: imports no other unit."
+    ]
+  },
+  {
+    "id": "shared/",
+    "package": "krds-lint",
+    "files": [
+      "shared/base-path.js",
+      "shared/drawer.js",
+      "shared/nav-definition.js",
+      "shared/nav.js",
+      "shared/prompt-copy.js"
+    ],
+    "loc": 1041,
+    "wave": 0,
+    "readiness": 49,
+    "status": "caution",
+    "bridge": "napi-rs",
+    "platforms": [
+      "browser"
+    ],
+    "risks": [
+      {
+        "risk": "string-offsets",
+        "severity": "high",
+        "count": 55,
+        "samples": [
+          "shared/base-path.js:13",
+          "shared/base-path.js:23",
+          "shared/base-path.js:24"
+        ]
+      },
+      {
+        "risk": "ordered-collections",
+        "severity": "medium",
+        "count": 1,
+        "samples": [
+          "shared/nav-definition.js:260"
+        ]
+      },
+      {
+        "risk": "reflection",
+        "severity": "medium",
+        "count": 1,
+        "samples": [
+          "shared/nav-definition.js:272"
+        ]
+      },
+      {
+        "risk": "web-apis",
+        "severity": "medium",
+        "count": 1,
+        "samples": [
+          "shared/base-path.js:48"
+        ]
+      },
+      {
+        "risk": "exceptions",
+        "severity": "low",
+        "count": 6,
+        "samples": [
+          "shared/base-path.js:47",
+          "shared/nav.js:57",
+          "shared/nav.js:65"
+        ]
+      },
+      {
+        "risk": "json",
+        "severity": "low",
+        "count": 2,
+        "samples": [
+          "shared/nav.js:525",
+          "shared/nav.js:529"
+        ]
+      }
+    ],
+    "internal_deps": [],
+    "workspace_deps": [],
+    "external_deps": [],
+    "direct_tests": 7,
+    "fan_in": 1,
+    "density": 5.5,
+    "priority": 56,
+    "exports": 0,
+    "bridgeable": 0,
+    "notes": [
+      "Leaf: imports no other unit.",
+      "7 test files import it directly."
+    ]
+  }
+]

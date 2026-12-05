@@ -1,0 +1,16 @@
+[package]
+name = "common-dom-characterization"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+krds-web-common = { path = "../.." }
+domain = { path = "../../../domain" }
+wasm-bindgen = "=0.2.130"
+js-sys = "0.3"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[workspace]

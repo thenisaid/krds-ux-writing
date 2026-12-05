@@ -1,115 +1,32 @@
-# KRDS 배포 스킬
+# KRDS Rust 배포 준비
 
-KRDS UX Writing 가이드를 GitHub Pages에 안전하게 배포합니다.
+기존 URL과 콘텐츠를 사용하는 Rust 제품의 PR과 배포 산출물을 준비합니다.
+main 병합, 운영 배포, Pages source 변경과 트래픽 전환은 운영 담당자의 마지막 단계입니다.
 
-## 실행 순서
+## 검증 순서
 
-### 1. 변경 파일 확인
-```bash
-git status --short
-git diff --stat
+1. 현재 전용 작업장의 변경과 base SHA를 확인합니다. 원본 미커밋 작업장과 운영 데이터를 변경하지 않습니다.
+2. principles.md가 바뀌면 네이티브 검사로 기존 품질 규칙을 확인합니다.
+
+```sh
+cargo +1.99.1 run --locked --release --manifest-path rust/tools/Cargo.toml -- --root . principles-lint --deploy
 ```
 
-### 2. principles.md 품질 검사 (principles.md 변경 시 필수)
-principles.md가 변경된 경우에만 실행. 이중 구분선 / 중복 헤더 / 테이블 컬럼 불일치 검사.
-```bash
-git diff --cached --name-only | grep -q "^principles.md$" && python3 << 'PYEOF'
-import sys, re
-target = "principles.md"
-content = open(target).read()
-errors = 0
-lines = content.splitlines()
-for i in range(len(lines) - 1):
-    if lines[i].strip() == "---" and lines[i+1].strip() == "---":
-        print(f"❌ [이중구분선] {i+1}번째 줄"); errors += 1
-headers = {}
-for i, line in enumerate(lines):
-    m = re.match(r'^(#{1,4})\s+(.+)', line)
-    if m:
-        key = (m.group(1), m.group(2).strip())
-        if key in headers:
-            print(f"❌ [중복헤더] '{m.group(2).strip()}' — {headers[key]+1}줄 + {i+1}줄"); errors += 1
-        else: headers[key] = i
-in_table = False; header_cols = 0
-for i, line in enumerate(lines):
-    s = line.strip()
-    if s.startswith("|") and s.endswith("|"):
-        parts = s.split("|"); cols = len(parts) - 2
-        if not in_table: in_table = True; header_cols = cols
-        elif all(c.strip().replace("-","").replace(":","") == "" for c in parts[1:-1]): pass
-        elif cols != header_cols:
-            print(f"❌ [테이블불일치] {i+1}줄: 헤더({header_cols}열) vs 데이터({cols}열)"); errors += 1
-    else: in_table = False; header_cols = 0
-if errors == 0: print(f"✅ principles.md OK"); sys.exit(0)
-else: print(f"❌ {errors}개 오류"); sys.exit(1)
-PYEOF
-```
+3. [Rust 제품 안내](../../rust/%52%45%41%44%4D%45.md)의 reference-tests, checks와 gates를 실행합니다. 모든 불변 기록을 유지하고 실패를 수정합니다.
+4. 새 출력 경로에 실제 제품을 빌드하고, 빌드 결과의 manifest SHA-256으로 감사와 원본 동작 재생을 실행합니다.
+5. 프로젝트 /browse 도구에서 빌드된 사이트의 GNB, 드로어, 포커스, 테마, 검색, 린팅, 생성과 오류 흐름을 확인합니다. 원본 JS를 불러오는 경로가 없어야 합니다.
+6. 공식 Vercel Linux ELF, Cloudflare workerd, Linux의 인터프리터 없는 제품과 Windows/macOS 실제 GUI 결과를 rust-validation.yml에서 확인합니다.
+7. 검증된 변경을 전용 브랜치에 커밋하고 draft PR을 엽니다. 검사와 리뷰를 끝까지 확인하고 실패·요청을 수정합니다.
 
-오류 발생 시 — 원인 파악 후 수정. 배포 중단.
+## 운영 담당자의 전환
 
-### 3. JS 문법 검사 (필수)
-script.js SyntaxError는 전체 화면을 망가뜨립니다.
-```bash
-node --check /Users/7457948/KRDS/script.js && echo "✅ script.js OK"
-```
+Pages는 pages-rust.yml의 공개 `WASM` 산출물을 사용합니다. 기존 Pages source를 GitHub Actions로 바꾸고, main의 수동 실행에서 publish=true를 지정합니다.
+Vercel은 deploy-vercel.yml이 검증한 공식 Rust Build Output API 디렉터리를 배포합니다.
+Cloudflare는 platform-report.md에 기록된 공식 Rust/Wrangler 업로드를 사용합니다.
 
-오류 발생 시 — 원인 파악 후 수정. 배포 중단.
+전환 전에 이전 정상 배포 ID·URL·소스 SHA와 Pages source 설정을 복구 기준으로 보관합니다.
+기존 Origin·환경변수·비밀 설정·계정·지역·할당량을 확인하고 기존 URL에서 실제 성공·오류·SSE를 비교합니다.
+문제가 발생하면 이전 정상 배포를 다시 지정하고 Pages source를 이전 설정으로 되돌립니다.
+전체 절차는 [Rust 안내](../../rust/%52%45%41%44%4D%45.md), [플랫폼 결과](../../rust/platform-report.md)와 cutover.sh에서 확인합니다.
 
-### 4. nav ↔ anchor 일관성 검사
-```bash
-node << 'JSEOF'
-const html = require('fs').readFileSync('/Users/7457948/KRDS/index.html', 'utf8');
-const navLinks = [...html.matchAll(/href="(#[^"]+)"[^>]*class="[^"]*gnb/g)].map(m=>m[1]);
-const sections = [...html.matchAll(/id="([^"]+)"/g)].map(m=>'#'+m[1]);
-const broken = navLinks.filter(h => !sections.includes(h));
-if (broken.length) { console.error('❌ 깨진 GNB 링크:', broken.join(', ')); process.exit(1); }
-else console.log('✅ GNB 앵커 모두 정상');
-JSEOF
-```
-
-### 5. CSP 인라인 스크립트 체크
-```bash
-node -e "
-const h = require('fs').readFileSync('/Users/7457948/KRDS/index.html', 'utf8');
-const inline = h.match(/<script(?!\s+src)[^>]*>[\s\S]*?<\/script>/g) || [];
-const external = inline.filter(s => !s.includes('sha256-') && s.replace(/<[^>]+>/g,'').trim().length > 5);
-if (external.length) { console.error('❌ CSP 위반 인라인 스크립트', external.length, '개'); process.exit(1); }
-else console.log('✅ CSP OK');
-"
-```
-
-### 6. Git add & commit
-```bash
-cd /Users/7457948/KRDS
-git add index.html script.js principles.md
-# 변경된 다른 파일이 있으면 추가
-git status --short
-```
-
-커밋 메시지를 작성해 사용자에게 확인 후:
-```bash
-git commit -m "<type>: <변경 요약>"
-```
-
-### 7. 배포 (push)
-```bash
-git push origin main
-echo "✅ 배포 완료 — https://thenisaid.github.io/krds-ux-writing/"
-echo "⏱ GitHub Pages 반영: 약 1-2분 소요"
-```
-
-### 8. 확인 (선택)
-Playwright로 배포된 사이트를 빠르게 확인하려면:
-```bash
-# 1-2분 후 실행
-# /qa-only 스킬 또는 /browse 스킬로 https://thenisaid.github.io/krds-ux-writing/ 접속
-```
-
-## 에러 대응
-
-| 에러 | 원인 | 해결 |
-|------|------|------|
-| `SyntaxError` in node --check | JS 문법 오류 | script.js 해당 줄 수정 |
-| 깨진 GNB 링크 | anchor id 변경 | href 또는 id 일치화 |
-| CSP 위반 | 인라인 스크립트 추가됨 | SHA256 해시 등록 또는 외부 파일로 이동 |
-| push rejected | main 브랜치 강제 보호 | `git pull --rebase origin main` 후 재시도 |
+원본 문서의 Python 검사 코드는 quality-reference/에 보존돼 있으며 운영 명령은 Rust만 호출합니다.

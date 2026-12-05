@@ -1,0 +1,16 @@
+pass  fmt         formatted
+pass  clippy      no warnings
+pass  cargo test  passed
+pass  unsafe      0 unsafe uses, each with a `// SAFETY:` comment
+pass  lockfile    Cargo.lock matches Cargo.toml
+pass  ported      nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`
+pass  size        1618 lines of Rust for 796 lines of TypeScript/JavaScript (2.0x)
+pass  literals    2 recorded values written into the port that the original never spells out: "recording-only" (src/port.rs:348), "endpoint" (src/port.rs:717); compute them unless the original takes them from a library (then mark the line `// recorded-literal: <reason>`)
+pass  tests       4 tests, 17 assertions, none removed since the last passing gate
+pass  error cases the 1 function that fails in the original has a recorded failing case
+pass  panics      no unwrap, expect or panic where the original returns an error
+pass  build       built /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/server-rs/server_rs.node
+pass  coverage    the recorded cases ran 876 of the original's 937 lines (93%); never ran: rust/reference-native/source.mjs: 41-45, 75, 103, 105-106, 129-130, 499-501, 556, 907-908, 910-915, 917-921, 923-932, 936-941, 943-959 (add inputs that reach them, e.g. `record --from-tests`)
+pass  api         exports nativeScenario
+pass  behavior    308/308 recorded cases match
+Gate passed.

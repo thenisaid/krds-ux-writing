@@ -1,0 +1,95 @@
+{
+  "version": 3,
+  "routes": [
+    {
+      "src": "^/(.*)$",
+      "headers": {
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "geolocation=(), microphone=(), camera=()"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?api/generate(?:\\.rs)?$",
+      "dest": "/api/generate",
+      "transforms": [
+        {
+          "type": "request.path",
+          "op": "set",
+          "args": "/api/generate"
+        }
+      ]
+    },
+    {
+      "src": "^/(?:krds-ux-writing/?)?$",
+      "dest": "/public/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?case-studies/?$",
+      "dest": "/public/case-studies/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?corpus/?$",
+      "dest": "/public/corpus/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?dictionary/?$",
+      "dest": "/public/dictionary/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?generator/?$",
+      "dest": "/public/generator/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?principles/components/?$",
+      "dest": "/public/principles/components/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?principles/core-info/?$",
+      "dest": "/public/principles/core-info/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?principles/derivative/?$",
+      "dest": "/public/principles/derivative/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?principles/foundation/?$",
+      "dest": "/public/principles/foundation/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?principles/governance/?$",
+      "dest": "/public/principles/governance/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?principles/?$",
+      "dest": "/public/principles/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?principles/no-translation/?$",
+      "dest": "/public/principles/no-translation/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?principles/notation/?$",
+      "dest": "/public/principles/notation/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?principles/safety-net/?$",
+      "dest": "/public/principles/safety-net/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?principles/structure/?$",
+      "dest": "/public/principles/structure/index.html"
+    },
+    {
+      "src": "^/(?:krds-ux-writing/)?(.*)$",
+      "dest": "/public/$1"
+    }
+  ],
+  "overrides": {
+    "public/wasm/krds_web_bg.wasm": {
+      "contentType": "application/wasm"
+    }
+  }
+}

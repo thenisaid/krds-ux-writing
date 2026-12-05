@@ -1,0 +1,186 @@
+{
+  "checks": [
+    {
+      "name": "cargo",
+      "status": "ok",
+      "required": true,
+      "detail": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "fix": null
+    },
+    {
+      "name": "node",
+      "status": "ok",
+      "required": false,
+      "detail": "v22.23.5; works, but `profile` through `npx` or `npm run` may need Node 24",
+      "fix": null
+    },
+    {
+      "name": "python3",
+      "status": "ok",
+      "required": false,
+      "detail": "Python 3.15.2",
+      "fix": null
+    },
+    {
+      "name": "cc",
+      "status": "ok",
+      "required": false,
+      "detail": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "fix": null
+    },
+    {
+      "name": "go",
+      "status": "ok",
+      "required": false,
+      "detail": "go version go1.27.2 darwin/arm64",
+      "fix": null
+    },
+    {
+      "name": "ruby",
+      "status": "outdated",
+      "required": false,
+      "detail": "ruby 2.6.10p210 (2022-04-12 revision 67958) [universal.arm64e-darwin25]; rust-anything needs 3.0+; magnus/rb-sys extensions do not build on Ruby 2 (this is macOS's system Ruby)",
+      "fix": "brew install ruby && export PATH=\"$(brew --prefix ruby)/bin:$PATH\""
+    },
+    {
+      "name": "java",
+      "status": "ok",
+      "required": false,
+      "detail": "openjdk version \"25.0.1\" 2025-10-21 LTS",
+      "fix": null
+    },
+    {
+      "name": "javac",
+      "status": "ok",
+      "required": false,
+      "detail": "javac 25.0.1",
+      "fix": null
+    },
+    {
+      "name": "kotlinc",
+      "status": "missing",
+      "required": false,
+      "detail": "`kotlinc` not found or did not run",
+      "fix": "brew install kotlin"
+    },
+    {
+      "name": "php",
+      "status": "missing",
+      "required": false,
+      "detail": "`php` not found or did not run",
+      "fix": "brew install php"
+    },
+    {
+      "name": "dotnet",
+      "status": "missing",
+      "required": false,
+      "detail": "`dotnet` not found or did not run",
+      "fix": "brew install --cask dotnet-sdk"
+    },
+    {
+      "name": "pwsh",
+      "status": "missing",
+      "required": false,
+      "detail": "`pwsh` not found or did not run",
+      "fix": "brew install powershell"
+    },
+    {
+      "name": "wasm-bindgen",
+      "status": "ok",
+      "required": false,
+      "detail": "wasm-bindgen 0.2.130",
+      "fix": null
+    },
+    {
+      "name": "wasm32-unknown-unknown",
+      "status": "ok",
+      "required": false,
+      "detail": "wasm32-unknown-unknown installed",
+      "fix": null
+    },
+    {
+      "name": "Android NDK",
+      "status": "missing",
+      "required": false,
+      "detail": "Android NDK not found: set ANDROID_NDK_HOME, pass `--ndk <path>`, or install one with `sdkmanager \"ndk;28.0.13004108\"`",
+      "fix": "sdkmanager \"ndk;28.0.13004108\"  (or set ANDROID_NDK_HOME to an installed NDK)"
+    },
+    {
+      "name": "Android Rust targets",
+      "status": "missing",
+      "required": false,
+      "detail": "not installed: aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android",
+      "fix": "rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android"
+    },
+    {
+      "name": "Android adb",
+      "status": "missing",
+      "required": false,
+      "detail": "`adb` not found or did not run; recording and diffing on a device needs it",
+      "fix": "sdkmanager \"platform-tools\"  (or install Android Studio's SDK tools), then put its platform-tools folder on PATH"
+    },
+    {
+      "name": "mcp server",
+      "status": "ok",
+      "required": true,
+      "detail": "`/opt/homebrew/lib/node_modules/rust-anything/binaries/darwin-arm64/rust-anything mcp` answered with 24 tools",
+      "fix": null
+    },
+    {
+      "name": "Claude Code mcp",
+      "status": "ok",
+      "required": true,
+      "detail": "/Users/7457948/.claude.json runs `/opt/homebrew/lib/node_modules/rust-anything/binaries/darwin-arm64/rust-anything`",
+      "fix": null
+    },
+    {
+      "name": "Claude Code skill",
+      "status": "ok",
+      "required": true,
+      "detail": "/Users/7457948/.claude/skills/rust-anything/SKILL.md matches this version",
+      "fix": null
+    },
+    {
+      "name": "Codex mcp",
+      "status": "ok",
+      "required": true,
+      "detail": "/Users/7457948/.codex/config.toml runs `/opt/homebrew/lib/node_modules/rust-anything/binaries/darwin-arm64/rust-anything`",
+      "fix": null
+    },
+    {
+      "name": "Codex skill",
+      "status": "ok",
+      "required": true,
+      "detail": "/Users/7457948/.codex/skills/rust-anything/SKILL.md matches this version",
+      "fix": null
+    },
+    {
+      "name": "Cursor mcp",
+      "status": "ok",
+      "required": true,
+      "detail": "/Users/7457948/.cursor/mcp.json runs `/opt/homebrew/lib/node_modules/rust-anything/binaries/darwin-arm64/rust-anything`",
+      "fix": null
+    },
+    {
+      "name": "Gemini CLI mcp",
+      "status": "ok",
+      "required": true,
+      "detail": "/Users/7457948/.gemini/settings.json runs `/opt/homebrew/lib/node_modules/rust-anything/binaries/darwin-arm64/rust-anything`",
+      "fix": null
+    },
+    {
+      "name": "OpenCode mcp",
+      "status": "ok",
+      "required": true,
+      "detail": "/Users/7457948/.config/opencode/opencode.json runs `/opt/homebrew/lib/node_modules/rust-anything/binaries/darwin-arm64/rust-anything`",
+      "fix": null
+    },
+    {
+      "name": "OpenCode skill",
+      "status": "ok",
+      "required": true,
+      "detail": "/Users/7457948/.config/opencode/skills/rust-anything/SKILL.md matches this version",
+      "fix": null
+    }
+  ]
+}

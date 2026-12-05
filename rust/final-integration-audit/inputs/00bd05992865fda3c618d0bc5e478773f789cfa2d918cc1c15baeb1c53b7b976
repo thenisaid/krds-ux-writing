@@ -1,0 +1,601 @@
+use crate::{ORIGINAL_WORKSPACE, Result, files, runner::Runner};
+use serde_json::{Value, json};
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::{Path, PathBuf};
+
+fn ignored(relative: &Path, directory: bool) -> bool {
+    // The integrated products build http-host/web directly. The primary's
+    // separate app-lift scaffold is not an input to this validation unit.
+    if relative.starts_with("rust/app") && !relative.starts_with("rust/app-cases") {
+        return true;
+    }
+    // Official tool downloads and final-audit payload captures are evidence,
+    // not source inputs. Zig is supplied explicitly to the platform command.
+    if relative.starts_with("rust/final-audit")
+        || relative.starts_with("rust/final-integration-audit")
+        || relative
+            .strip_prefix("rust/research")
+            .ok()
+            .and_then(|p| p.components().next())
+            .is_some_and(|c| c.as_os_str().to_string_lossy().starts_with("zig-"))
+    {
+        return true;
+    }
+    if relative.starts_with("rust/web-common/characterization/browser") {
+        return ![
+            "rust/web-common/characterization/browser",
+            "rust/web-common/characterization/browser/original",
+            "rust/web-common/characterization/browser/original/radar-color-cases.json",
+        ]
+        .iter()
+        .any(|p| relative == Path::new(p));
+    }
+    if relative.starts_with("rust/browser-state") {
+        return true;
+    }
+    if relative
+        .components()
+        .any(|c| c.as_os_str() == "characterization")
+        && !directory
+    {
+        let name = relative.file_name().and_then(|v| v.to_str()).unwrap_or("");
+        if matches!(
+            relative.extension().and_then(|e| e.to_str()),
+            Some("stderr" | "stdout" | "log")
+        ) || name.contains("-gate-")
+            || name.ends_with("gate.json")
+            || name.contains("-diff-")
+        {
+            return true;
+        }
+    }
+    // Live evidence is output. These two characterization assets are actual
+    // shared Rust build/test inputs and remain byte-exact.
+    if relative.starts_with("rust/characterization") && !directory {
+        let name = relative.file_name().and_then(|v| v.to_str()).unwrap_or("");
+        if ![
+            "generation-data.json",
+            "source-root.txt",
+            "body-order-original.json",
+        ]
+        .contains(&name)
+            && !matches!(
+                relative.extension().and_then(|e| e.to_str()),
+                Some("py" | "mjs" | "js" | "ts")
+            )
+        {
+            return true;
+        }
+    }
+    if relative
+        .components()
+        .next()
+        .is_some_and(|c| c.as_os_str() == "rust")
+        && relative.components().any(|c| c.as_os_str() == "evidence")
+    {
+        return true;
+    }
+    if relative.parent() == Some(Path::new("rust"))
+        && relative.extension().is_some_and(|e| e == "md")
+    {
+        return true;
+    }
+    if [
+        "rust/native-support/reference/runs",
+        "rust/native-support/reference/browser-session",
+        "rust/native-support/reference/playwright-env",
+        "rust/native-support/reference/wheels",
+        "rust/native-support/reference/clock/__pycache__",
+        "rust/native-support/rust",
+        "rust/integration/browser",
+        "rust/extension/evidence/browser",
+        "rust/web-product/evidence/browser",
+    ]
+    .iter()
+    .any(|p| relative.starts_with(p))
+    {
+        return true;
+    }
+    // This tree includes intentionally broken and cyclic symlink fixtures. The
+    // unchanged seed.json reconstructs it for the process tests; it is never a
+    // build input or a source runtime.
+    if relative.starts_with("rust/cli/fixtures/input") {
+        return true;
+    }
+    let name = relative.file_name().and_then(|s| s.to_str()).unwrap_or("");
+    if name == ".git"
+        || name == "node_modules"
+        || name == "graft"
+        || name == ".gstack"
+        || name == ".env"
+        || name.starts_with(".env.")
+        || [".npmrc", ".netrc", ".pypirc", ".curlrc", ".git-credentials"].contains(&name)
+        || name.starts_with(".venv")
+        || name.starts_with(".playwright")
+    {
+        return true;
+    }
+    let in_rust = relative
+        .components()
+        .next()
+        .is_some_and(|c| c.as_os_str() == "rust");
+    in_rust
+        && directory
+        && [
+            "target",
+            "build",
+            "dist",
+            ".tools",
+            ".windows-tools",
+            ".cache",
+            "pkg",
+            "playwright-browsers",
+            "verification-target",
+            "__pycache__",
+        ]
+        .contains(&name)
+}
+
+pub fn inputs(source: &Path) -> Result<BTreeMap<String, Value>> {
+    let mut rows = BTreeMap::new();
+    walk(source, source, &mut rows)?;
+    Ok(rows)
+}
+
+fn walk(source: &Path, current: &Path, rows: &mut BTreeMap<String, Value>) -> Result<()> {
+    let mut entries = fs::read_dir(current)
+        .map_err(|e| e.to_string())?
+        .collect::<std::result::Result<Vec<_>, _>>()
+        .map_err(|e| e.to_string())?;
+    entries.sort_by_key(|e| e.file_name());
+    for entry in entries {
+        let path = entry.path();
+        let relative = path.strip_prefix(source).map_err(|e| e.to_string())?;
+        let metadata = fs::symlink_metadata(&path).map_err(|e| e.to_string())?;
+        if ignored(relative, metadata.is_dir()) {
+            continue;
+        }
+        if metadata.file_type().is_symlink() {
+            let fixture = relative.components().any(|c| {
+                ["fixtures", "file-cases", "read-fixtures"]
+                    .iter()
+                    .any(|name| c.as_os_str() == *name)
+            });
+            if fixture {
+                let target = fs::read_link(&path).map_err(|e| e.to_string())?;
+                if target.is_absolute() {
+                    return Err("absolute reference fixture link refused".into());
+                }
+                let target = files::p(&target)?;
+                rows.insert(files::p(relative)?.replace('\\',"/"),json!({"kind":"reference-fixture-symlink","target":target,"sha256":files::hash(target.as_bytes())}));
+                continue;
+            }
+            return Err(format!(
+                "source symlink is outside the staging contract: {}",
+                path.display()
+            ));
+        }
+        if metadata.is_dir() {
+            rows.insert(
+                files::p(relative)?.replace('\\', "/"),
+                json!({"kind":"directory","mode":files::mode(&path)?}),
+            );
+            walk(source, &path, rows)?;
+        } else if metadata.is_file() {
+            let extension = path.extension().and_then(|e| e.to_str()).unwrap_or("");
+            if ["node", "so", "dylib", "dll", "exe", "wasm"].contains(&extension)
+                && !relative.components().any(|c| c.as_os_str() == "fixtures")
+            {
+                continue;
+            }
+            let bytes = files::read(&path)?;
+            rows.insert(
+                files::p(relative)?.replace('\\', "/"),
+                json!({
+                    "bytes":bytes.len(), "sha256":files::hash(&bytes), "mode":files::mode(&path)?
+                }),
+            );
+        } else {
+            return Err(format!("special source file refused: {}", path.display()));
+        }
+    }
+    Ok(())
+}
+
+pub fn copy_inputs(source: &Path, output: &Path) -> Result<Value> {
+    let before = inputs(source)?;
+    let mut relocations = Vec::new();
+    for relative in before.keys() {
+        let from = source.join(relative);
+        let to = output.join(relative);
+        if before[relative]["kind"] == "directory" {
+            fs::create_dir_all(&to).map_err(|e| e.to_string())?;
+            continue;
+        }
+        if before[relative]["kind"] == "reference-fixture-symlink" {
+            let target = before[relative]["target"]
+                .as_str()
+                .ok_or("fixture link target missing")?;
+            fs::create_dir_all(to.parent().ok_or("fixture link parent missing")?)
+                .map_err(|e| e.to_string())?;
+            #[cfg(unix)]
+            std::os::unix::fs::symlink(target, &to).map_err(|e| e.to_string())?;
+            #[cfg(windows)]
+            std::os::windows::fs::symlink_file(target, &to).map_err(|e| e.to_string())?;
+            continue;
+        }
+        if relative.ends_with("/rust-anything.json") {
+            let bytes = files::read(&from)?;
+            let mut config: Value = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
+            if config["schema"] == "rust-anything/bridge@1" {
+                let old = config["root"].as_str().ok_or("proof root is missing")?;
+                let suffix = Path::new(old)
+                    .strip_prefix(source)
+                    .or_else(|_| Path::new(old).strip_prefix(ORIGINAL_WORKSPACE))
+                    .map_err(|_| {
+                        format!("proof source root is outside the recorded workspace: {old}")
+                    })?;
+                let new = files::p(&output.join(suffix))?;
+                let old = old.to_owned();
+                config["root"] = json!(new);
+                files::json(&to, &config)?;
+                fs::set_permissions(
+                    &to,
+                    fs::metadata(&from)
+                        .map_err(|e| e.to_string())?
+                        .permissions(),
+                )
+                .map_err(|e| e.to_string())?;
+                relocations.push(json!({
+                    "path":relative, "old_root":old, "new_root":new,
+                    "input_sha256":files::hash(&bytes),
+                    "output_sha256":files::hash(&files::read(&to)?),
+                    "change":"source-location metadata only; cases, exports, assertions and original bytes untouched"
+                }));
+                continue;
+            }
+        }
+        files::copy(&from, &to)?;
+    }
+    // Apply directory permissions after its contents have been copied. An
+    // empty read fixture remains a directory, and read-only source modes do
+    // not prevent staging its children.
+    for (relative, entry) in before.iter().rev() {
+        if entry["kind"] == "directory" {
+            fs::set_permissions(
+                output.join(relative),
+                fs::metadata(source.join(relative))
+                    .map_err(|e| e.to_string())?
+                    .permissions(),
+            )
+            .map_err(|e| e.to_string())?;
+        }
+    }
+    let after = inputs(source)?;
+    if before != after {
+        let changed: std::collections::BTreeSet<_> = before
+            .keys()
+            .chain(after.keys())
+            .filter(|p| before.get(*p) != after.get(*p))
+            .cloned()
+            .collect();
+        return Err(format!(
+            "source inputs changed while staging; retained private output is not qualified: {changed:?}"
+        ));
+    }
+    Ok(json!({
+        "schema":"krds/pipeline-staging@1", "source":source, "output":output,
+        "source_files":before.iter().filter(|(_,v)|v["kind"]!="directory").collect::<BTreeMap<_,_>>(),
+        "source_directories":before.iter().filter(|(_,v)|v["kind"]=="directory").collect::<BTreeMap<_,_>>(),
+        "source_unchanged":true, "proof_root_relocations":relocations,
+        "excluded":"Git state, actual env files, node_modules, downloaded runtimes, compiled caches and generated Rust outputs"
+    }))
+}
+
+pub fn run(source: &Path, runner: &mut Runner) -> Result<PathBuf> {
+    let source = fs::canonicalize(source).map_err(|e| e.to_string())?;
+    let output = runner.out.join("workspace");
+    copy_repository(&source, &output, runner)?;
+    Ok(output)
+}
+
+fn copy_repository(source: &Path, output: &Path, runner: &mut Runner) -> Result<()> {
+    let before = runner.run(
+        "source HEAD",
+        "git",
+        &["rev-parse".into(), "HEAD".into()],
+        source,
+    )?;
+    let head = before
+        .stdout
+        .utf8
+        .as_deref()
+        .ok_or("Git HEAD was not UTF-8")?
+        .trim()
+        .to_owned();
+    runner.run(
+        "private Git object copy without checkout or shared index",
+        "git",
+        &[
+            "clone".into(),
+            "--local".into(),
+            "--no-hardlinks".into(),
+            "--no-checkout".into(),
+            files::p(source)?,
+            files::p(output)?,
+        ],
+        source,
+    )?;
+    let copied_head = runner.run(
+        "private HEAD",
+        "git",
+        &["rev-parse".into(), "HEAD".into()],
+        output,
+    )?;
+    if copied_head.stdout.utf8.as_deref().map(str::trim) != Some(&head) {
+        return Err("Git HEAD changed while creating private verification copy".into());
+    }
+    let mut report = copy_inputs(source, output)?;
+    report["fixture_assets"] = materialize_fixtures(output, runner)?;
+    report["git_head"] = json!(head);
+    files::json(&runner.out.join("staging.json"), &report)?;
+    Ok(())
+}
+
+fn materialize_fixtures(workspace: &Path, runner: &mut Runner) -> Result<Value> {
+    let manifest = workspace.join("rust/fixture-assets/Cargo.toml");
+    if !manifest.exists() {
+        return Ok(json!({"present_in_source_snapshot":false}));
+    }
+    let lock = manifest.with_file_name("Cargo.lock");
+    let lock_bytes = files::read(&lock)?;
+    runner.cargo(
+        "locked native lossless fixture materializer",
+        &manifest,
+        &["build", "--locked", "--release", "--bin", "krds-fixture-assets"],
+        workspace,
+    )?;
+    let binary = crate::products::binary(&runner.out.join("cargo-target"), "krds-fixture-assets");
+    let mut effects = Vec::new();
+    for command in ["materialize", "verify"] {
+        let output = runner.run(
+            &format!("native lossless fixture {command} in private source view"),
+            &files::p(&binary)?,
+            &[command.into(), "--root".into(), files::p(workspace)?],
+            workspace,
+        )?;
+        effects.push(json!({
+            "command":command,"exit_code":output.exit_code,
+            "stdout":output.stdout,"stderr":output.stderr,
+        }));
+    }
+    if files::read(&lock)? != lock_bytes {
+        return Err("fixture staging changed its committed lockfile".into());
+    }
+    Ok(json!({"present_in_source_snapshot":true,"native_binary_sha256":files::hash(&files::read(&binary)?),
+        "cargo_lock_sha256":files::hash(&lock_bytes),"processes":effects,
+        "policy":"actual lossless materialization and strict native verification before compilation; complete physical-mode diagnostics retained"}))
+}
+
+/// An exclusively created source view can use the original absolute path on
+/// an ephemeral runner. Cargo's manifest directory then agrees with unchanged
+/// path-bound fixture guards. Move only that newly owned view into the report
+/// directory when finished; never replace or remove an existing workspace.
+pub struct SourceView {
+    pub root: PathBuf,
+    retained: Option<PathBuf>,
+}
+
+impl SourceView {
+    pub fn retain(mut self) -> Result<PathBuf> {
+        self.retain_inner()
+    }
+
+    fn retain_inner(&mut self) -> Result<PathBuf> {
+        let Some(destination) = self.retained.as_ref() else {
+            return Ok(self.root.clone());
+        };
+        if fs::symlink_metadata(destination).is_ok() {
+            return Err("refusing retained source view collision".into());
+        }
+        let metadata = fs::symlink_metadata(&self.root).map_err(|e| e.to_string())?;
+        if !metadata.is_dir() || metadata.file_type().is_symlink() {
+            return Err("owned source view changed its directory identity".into());
+        }
+        match fs::rename(&self.root, destination) {
+            Ok(()) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::CrossesDevices => {
+                copy_owned_view(&self.root, destination)?;
+                fs::remove_dir_all(&self.root).map_err(|e| {
+                    format!(
+                        "verified owned view copied to {}; source cleanup failed: {e}",
+                        destination.display()
+                    )
+                })?;
+            }
+            Err(error) => {
+                return Err(format!(
+                    "owned view retained at {}; could not move to {}: {error}",
+                    self.root.display(),
+                    destination.display()
+                ));
+            }
+        }
+        let destination = destination.to_owned();
+        self.root = destination.clone();
+        self.retained = None;
+        Ok(destination)
+    }
+}
+
+// Retention includes generated Cargo/npm output as evidence, so it preserves
+// links as links instead of applying the runtime package's no-symlink policy.
+// It is only called for the SourceView directory created exclusively above.
+fn copy_owned_view(source: &Path, destination: &Path) -> Result<()> {
+    fs::create_dir(destination).map_err(|e| format!("owned retention collision: {e}"))?;
+    let entries = |at: &Path| -> Result<Vec<std::ffi::OsString>> {
+        let mut names = fs::read_dir(at)
+            .map_err(|e| e.to_string())?
+            .map(|entry| entry.map(|e| e.file_name()))
+            .collect::<std::result::Result<Vec<_>, _>>()
+            .map_err(|e| e.to_string())?;
+        names.sort();
+        Ok(names)
+    };
+    let names = entries(source)?;
+    for name in &names {
+        let from = source.join(name);
+        let to = destination.join(name);
+        let metadata = fs::symlink_metadata(&from).map_err(|e| e.to_string())?;
+        if metadata.file_type().is_symlink() {
+            let target = fs::read_link(&from).map_err(|e| e.to_string())?;
+            #[cfg(unix)]
+            std::os::unix::fs::symlink(&target, &to).map_err(|e| e.to_string())?;
+            #[cfg(windows)]
+            if from.is_dir() {
+                std::os::windows::fs::symlink_dir(&target, &to).map_err(|e| e.to_string())?;
+            } else {
+                std::os::windows::fs::symlink_file(&target, &to).map_err(|e| e.to_string())?;
+            }
+            if fs::read_link(&to).map_err(|e| e.to_string())? != target {
+                return Err("retained link target differs".into());
+            }
+        } else if metadata.is_dir() {
+            copy_owned_view(&from, &to)?;
+        } else if metadata.is_file() {
+            files::copy(&from, &to)?;
+            if files::read(&from)? != files::read(&to)? || files::mode(&from)? != files::mode(&to)?
+            {
+                return Err("retained file bytes or mode differ".into());
+            }
+        } else {
+            return Err("special file in exclusively owned view refused".into());
+        }
+    }
+    fs::set_permissions(
+        destination,
+        fs::metadata(source)
+            .map_err(|e| e.to_string())?
+            .permissions(),
+    )
+    .map_err(|e| e.to_string())?;
+    if entries(source)? != names
+        || entries(destination)? != names
+        || files::mode(source)? != files::mode(destination)?
+    {
+        return Err("owned view changed during cross-filesystem retention".into());
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod retention_tests {
+    use super::*;
+
+    #[test]
+    fn cross_filesystem_copy_preserves_empty_directories_modes_and_links_without_following() {
+        let tmp = tempfile::tempdir().unwrap();
+        let source = tmp.path().join("source");
+        fs::create_dir_all(source.join("empty")).unwrap();
+        fs::write(source.join("tool"), "서울😀").unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(source.join("tool"), fs::Permissions::from_mode(0o751)).unwrap();
+            fs::set_permissions(source.join("empty"), fs::Permissions::from_mode(0o750)).unwrap();
+            std::os::unix::fs::symlink("missing", source.join("broken")).unwrap();
+            std::os::unix::fs::symlink(".", source.join("cycle")).unwrap();
+        }
+        let copied = tmp.path().join("copy");
+        copy_owned_view(&source, &copied).unwrap();
+        assert!(copied.join("empty").is_dir());
+        assert_eq!(
+            files::mode(&source.join("empty")).unwrap(),
+            files::mode(&copied.join("empty")).unwrap()
+        );
+        assert_eq!(
+            files::mode(&source.join("tool")).unwrap(),
+            files::mode(&copied.join("tool")).unwrap()
+        );
+        assert_eq!(
+            files::read(&copied.join("tool")).unwrap(),
+            "서울😀".as_bytes()
+        );
+        #[cfg(unix)]
+        assert_eq!(fs::read_link(copied.join("cycle")).unwrap(), Path::new("."));
+        assert!(copy_owned_view(&source, &copied).is_err());
+        assert!(source.join("tool").is_file());
+    }
+}
+
+impl Drop for SourceView {
+    fn drop(&mut self) {
+        if self.retained.is_some()
+            && let Err(error) = self.retain_inner()
+        {
+            eprintln!("Source-view retention failed: {error}");
+        }
+    }
+}
+
+pub fn prepare(source: &Path, runner: &mut Runner, view: Option<&Path>) -> Result<SourceView> {
+    let Some(view) = view else {
+        return Ok(SourceView {
+            root: run(source, runner)?,
+            retained: None,
+        });
+    };
+    let source = fs::canonicalize(source).map_err(|e| e.to_string())?;
+    let name = view
+        .file_name()
+        .ok_or("source view requires a directory name")?;
+    if !files::safe_relative(Path::new(name)) {
+        return Err("unsafe source view name".into());
+    }
+    let parent = view
+        .parent()
+        .ok_or("source view requires an existing parent")?;
+    let parent = fs::canonicalize(parent).map_err(|e| e.to_string())?;
+    let root = parent.join(name);
+    if root.starts_with(&source) || source.starts_with(&root) {
+        return Err("external source view must be disjoint from its inputs".into());
+    }
+    let destination = runner.out.join("workspace");
+    if fs::symlink_metadata(&destination).is_ok() {
+        return Err("refusing retained source view collision".into());
+    }
+    fs::create_dir(&root)
+        .map_err(|e| format!("refusing source view collision at {}: {e}", root.display()))?;
+    let prepared = SourceView {
+        root,
+        retained: Some(destination.clone()),
+    };
+    files::json(
+        &runner.out.join("source-view.json"),
+        &json!({"execution_path":prepared.root,"retained_as":destination,
+            "ownership":"exclusively created new directory; existing paths refused; retained on success or failure"}),
+    )?;
+    copy_repository(&source, &prepared.root, runner)?;
+    Ok(prepared)
+}
+
+pub fn guarded(source: &Path) -> Result<BTreeMap<String, Value>> {
+    Ok(inputs(source)?
+        .into_iter()
+        .filter(|(path, _)| {
+            path.ends_with("cases.jsonl")
+                || path.ends_with("Cargo.lock")
+                || path.ends_with(".rs")
+                || path.contains(".test.")
+                || path.starts_with("tests/")
+                || ((path.contains("/reference/")
+                    || path.contains("/fixtures/")
+                    || path.contains("/characterization/"))
+                    && !path.contains("/.rust-anything/")
+                    && !path.contains("/file-cases/")
+                    && !path.contains("/read-fixtures/")
+                    && path.ends_with(".json"))
+        })
+        .collect())
+}

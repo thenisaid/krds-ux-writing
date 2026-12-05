@@ -1,0 +1,28 @@
+use std::{io::Write, path::PathBuf};
+
+fn main() {
+    let mut args = std::env::args().skip(1).collect::<Vec<_>>();
+    let mut root = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+    if args.first().map(String::as_str) == Some("--root") && args.len() >= 2 {
+        root = PathBuf::from(args.remove(1));
+        args.remove(0);
+    }
+    if args.is_empty() {
+        eprintln!(
+            "Usage: krds-native-support [--root ROOT] <export-owl|switch-ai-mode|verify-real-chrome> [args]"
+        );
+        std::process::exit(1);
+    }
+    let name = args.remove(0);
+    match native_support::port::run_tool(&name, &args, &root) {
+        Ok((stdout, stderr, status)) => {
+            let _ = std::io::stdout().write_all(stdout.as_bytes());
+            let _ = std::io::stderr().write_all(stderr.as_bytes());
+            std::process::exit(status);
+        }
+        Err(error) => {
+            eprintln!("{error}");
+            std::process::exit(1);
+        }
+    }
+}

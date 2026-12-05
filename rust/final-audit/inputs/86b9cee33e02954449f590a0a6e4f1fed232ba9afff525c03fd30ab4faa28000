@@ -1,0 +1,17 @@
+[package]
+name = "krds-web-common"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+web-sys = { version = "0.3", features = ["Window", "Document", "HtmlDocument", "DocumentFragment", "Element", "HtmlElement", "HtmlInputElement", "HtmlTextAreaElement", "HtmlButtonElement", "HtmlSelectElement", "HtmlCanvasElement", "CanvasRenderingContext2d", "TextMetrics", "Node", "NodeList", "HtmlCollection", "Event", "EventTarget", "KeyboardEvent", "MouseEvent", "PointerEvent", "DomTokenList", "CssStyleDeclaration", "Storage", "Location", "History", "Navigator", "Clipboard", "MediaQueryList", "MediaQueryListEvent", "DomRect", "DomRectReadOnly", "IntersectionObserver", "IntersectionObserverEntry", "IntersectionObserverInit", "Request", "RequestInit", "Headers", "Response", "AbortController", "AbortSignal", "ReadableStream", "ReadableStreamDefaultReader", "TextDecoder", "TextDecodeOptions", "FocusOptions", "ScrollToOptions", "ScrollBehavior", "ScrollIntoViewOptions", "ScrollLogicalPosition", "console"] }
+
+[workspace]

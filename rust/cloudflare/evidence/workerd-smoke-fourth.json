@@ -1,0 +1,99 @@
+{
+  "runtime": "workerd via Miniflare (real WASM module and official ASSETS binding)",
+  "nodeVersion": "v22.23.5",
+  "compatibilityDate": "2026-12-05",
+  "records": {
+    "path": "rust/functions-rs/cases.jsonl",
+    "sha256": "467b5d2ea116f30c361644e240793f6c4a00221710bb9b5dbbf127c56bd08a8a",
+    "total": 257
+  },
+  "wasm": {
+    "bytes": 842124,
+    "sha256": "3ffb3a3b226c4ae6f30bc281c5b882b6ea5f75a3e4374f511b5b0329d09fe89e"
+  },
+  "reference": {
+    "sourceSha256": "eeda082f1131b6b583037a2263f49dbee1b816b04491fbe85e5631359734033c",
+    "bundleSha256": "b8297c6bebd2a2f9615975c7be2c2b57f8cffee74c3181a2dc61705143e91c5e",
+    "productionIncluded": false
+  },
+  "cases": [
+    {
+      "id": "prefix-api-korean-emoji",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 200,
+          "bytes": 68,
+          "sha256": "9d303acb32b839f84d2ab2e948f583e9cf8a81f76e5a161bca63c9d37a20b25d",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "cache-control": "no-cache",
+            "content-type": "text/event-stream",
+            "permissions-policy": "geolocation=(), microphone=(), camera=()",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "transfer-encoding": "chunked",
+            "vary": "Origin",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY"
+          }
+        }
+      ],
+      "outboundRequests": 1
+    },
+    {
+      "id": "one-json-bom",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 200,
+          "bytes": 68,
+          "sha256": "9d303acb32b839f84d2ab2e948f583e9cf8a81f76e5a161bca63c9d37a20b25d",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "cache-control": "no-cache",
+            "content-type": "text/event-stream",
+            "permissions-policy": "geolocation=(), microphone=(), camera=()",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "transfer-encoding": "chunked",
+            "vary": "Origin",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY"
+          }
+        }
+      ],
+      "outboundRequests": 1
+    },
+    {
+      "id": "two-json-boms",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 400,
+          "bytes": 55,
+          "sha256": "ae488271387a81792e89e1647695574496c4d4f8d884a0b1680af9df2f4c7ea0",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "content-length": "55",
+            "content-type": "application/json",
+            "permissions-policy": "geolocation=(), microphone=(), camera=()",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "vary": "Origin",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "DENY"
+          }
+        }
+      ],
+      "outboundRequests": 0
+    }
+  ],
+  "skipped": [],
+  "routes": [],
+  "failures": [
+    {
+      "id": "static-routing",
+      "error": "AssertionError [ERR_ASSERTION]: /\n\n500 !== 200\n\n    at file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/verify-cloudflare.mjs:118:14\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+    }
+  ],
+  "elapsedMs": 2205,
+  "passed": false
+}

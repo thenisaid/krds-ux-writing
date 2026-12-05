@@ -1,0 +1,733 @@
+[
+  {
+    "label": "initial",
+    "theme": null,
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [],
+    "elements": {
+      ".vtab": [
+        {
+          "attrs": {
+            "aria-selected": "true",
+            "class": "vtab active",
+            "data-tab": "node",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "노드 정보",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "agency",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "기관 통계",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "behavior",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "언어 행태",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#tab-node": [
+        {
+          "attrs": {
+            "id": "tab-node"
+          },
+          "text": "\n    노드를 클릭하면 상세 정보를 볼 수 있습니다.\n    \n      \n        카테고리\n        \n      \n      \n        금지 표현\n        \n      \n      \n        권장 대체어\n        \n      \n      \n        기관별 사용 빈도\n        \n      \n      \n        연결 노드\n        \n      \n    \n  "
+        }
+      ],
+      "#tab-agency": [
+        {
+          "attrs": {
+            "id": "tab-agency",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    \n      기관별 이슈 수\n      \n        정부24: 294건\n        홈택스: 267건\n        전가등록: 259건\n      \n    \n    \n      원칙별 위반 (전체)\n      \n        무번역: 279건\n        정보핵심화: 541건\n        심리적안전망: 266건\n      \n    \n    \n      교차 기관 용어 (11개)\n      \n        이의신청 (3기관) · 귀하 (2기관) · 연말정산 (2기관) · 분납 (3기관) · 상세증명서 (2기관)\n        · 원천징수 (2기관) · 연말정산 간소화 (2기관) · 증명서 (2기관)\n      \n    \n    \n      가장 많이 등장하는 용어\n      \n        가산세 (홈택스 24건) · 급여 (정부24 10건) · 이의신청 (3기관 10건)\n        · 원천징수 (홈택스 9건) · 분납 (3기관 7건)\n      \n    \n  "
+        }
+      ],
+      "#tab-behavior": [
+        {
+          "attrs": {
+            "id": "tab-behavior",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    5개 축: 무번역·정보핵심화·심리적안전망 위반 비율, 고심각도 비율, 전문용어 밀도\n    \n    \n  "
+        }
+      ],
+      "#detail": [
+        {
+          "attrs": {
+            "id": "detail",
+            "style": "display:none;flex-direction:column;gap:8px"
+          },
+          "text": "\n      \n        카테고리\n        \n      \n      \n        금지 표현\n        \n      \n      \n        권장 대체어\n        \n      \n      \n        기관별 사용 빈도\n        \n      \n      \n        연결 노드\n        \n      \n    "
+        }
+      ],
+      ".empty-msg": [
+        {
+          "attrs": {
+            "class": "empty-msg"
+          },
+          "text": "노드를 클릭하면 상세 정보를 볼 수 있습니다."
+        }
+      ],
+      "#dCat": [
+        {
+          "attrs": {
+            "class": "tag",
+            "id": "dCat"
+          },
+          "text": ""
+        }
+      ],
+      "#dBanned": [
+        {
+          "attrs": {
+            "class": "info-value",
+            "id": "dBanned"
+          },
+          "text": ""
+        }
+      ],
+      "#dAlt": [
+        {
+          "attrs": {
+            "class": "alt-box",
+            "id": "dAlt"
+          },
+          "text": ""
+        }
+      ],
+      "#dAgencyBar": [
+        {
+          "attrs": {
+            "class": "agency-bar",
+            "id": "dAgencyBar"
+          },
+          "text": "",
+          "html": ""
+        }
+      ],
+      "#dNeighbors": [
+        {
+          "attrs": {
+            "class": "neighbors",
+            "id": "dNeighbors"
+          },
+          "text": "",
+          "html": ""
+        }
+      ],
+      "#behaviorCards": [
+        {
+          "attrs": {
+            "id": "behaviorCards",
+            "style": "display:flex;flex-direction:column;gap:8px;margin-top:4px"
+          },
+          "text": "",
+          "html": ""
+        }
+      ],
+      "#sTerms": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sTerms"
+          },
+          "text": "283"
+        }
+      ],
+      "#sIssues": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sIssues"
+          },
+          "text": "820"
+        }
+      ],
+      "#sCross": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sCross"
+          },
+          "text": "11"
+        }
+      ],
+      "[data-view]": [
+        {
+          "attrs": {
+            "class": "btn btn-all",
+            "data-view": "all",
+            "id": "btn-all"
+          },
+          "text": "전체",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-j",
+            "data-view": "jeongbu24"
+          },
+          "text": "정부24",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-h",
+            "data-view": "hometax"
+          },
+          "text": "홈택스",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-e",
+            "data-view": "efamily"
+          },
+          "text": "전가등록",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#btn-cross": [
+        {
+          "attrs": {
+            "class": "btn",
+            "id": "btn-cross"
+          },
+          "text": "교차용어만",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#search": [
+        {
+          "attrs": {
+            "class": "search",
+            "id": "search",
+            "placeholder": "용어 검색...",
+            "type": "search"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ]
+    }
+  },
+  {
+    "label": "0",
+    "theme": null,
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [],
+    "elements": {
+      ".vtab": [
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "node",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "노드 정보",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "agency",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "기관 통계",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "true",
+            "class": "vtab active",
+            "data-tab": "behavior",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "언어 행태",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#tab-node": [
+        {
+          "attrs": {
+            "id": "tab-node",
+            "style": "display: none;"
+          },
+          "text": "\n    노드를 클릭하면 상세 정보를 볼 수 있습니다.\n    \n      \n        카테고리\n        \n      \n      \n        금지 표현\n        \n      \n      \n        권장 대체어\n        \n      \n      \n        기관별 사용 빈도\n        \n      \n      \n        연결 노드\n        \n      \n    \n  "
+        }
+      ],
+      "#tab-agency": [
+        {
+          "attrs": {
+            "id": "tab-agency",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    \n      기관별 이슈 수\n      \n        정부24: 294건\n        홈택스: 267건\n        전가등록: 259건\n      \n    \n    \n      원칙별 위반 (전체)\n      \n        무번역: 279건\n        정보핵심화: 541건\n        심리적안전망: 266건\n      \n    \n    \n      교차 기관 용어 (11개)\n      \n        이의신청 (3기관) · 귀하 (2기관) · 연말정산 (2기관) · 분납 (3기관) · 상세증명서 (2기관)\n        · 원천징수 (2기관) · 연말정산 간소화 (2기관) · 증명서 (2기관)\n      \n    \n    \n      가장 많이 등장하는 용어\n      \n        가산세 (홈택스 24건) · 급여 (정부24 10건) · 이의신청 (3기관 10건)\n        · 원천징수 (홈택스 9건) · 분납 (3기관 7건)\n      \n    \n  "
+        }
+      ],
+      "#tab-behavior": [
+        {
+          "attrs": {
+            "id": "tab-behavior",
+            "style": "display: flex; flex-direction: column; gap: 10px;"
+          },
+          "text": "\n    5개 축: 무번역·정보핵심화·심리적안전망 위반 비율, 고심각도 비율, 전문용어 밀도\n    \n    \n  "
+        }
+      ],
+      "#detail": [
+        {
+          "attrs": {
+            "id": "detail",
+            "style": "display:none;flex-direction:column;gap:8px"
+          },
+          "text": "\n      \n        카테고리\n        \n      \n      \n        금지 표현\n        \n      \n      \n        권장 대체어\n        \n      \n      \n        기관별 사용 빈도\n        \n      \n      \n        연결 노드\n        \n      \n    "
+        }
+      ],
+      ".empty-msg": [
+        {
+          "attrs": {
+            "class": "empty-msg"
+          },
+          "text": "노드를 클릭하면 상세 정보를 볼 수 있습니다."
+        }
+      ],
+      "#dCat": [
+        {
+          "attrs": {
+            "class": "tag",
+            "id": "dCat"
+          },
+          "text": ""
+        }
+      ],
+      "#dBanned": [
+        {
+          "attrs": {
+            "class": "info-value",
+            "id": "dBanned"
+          },
+          "text": ""
+        }
+      ],
+      "#dAlt": [
+        {
+          "attrs": {
+            "class": "alt-box",
+            "id": "dAlt"
+          },
+          "text": ""
+        }
+      ],
+      "#dAgencyBar": [
+        {
+          "attrs": {
+            "class": "agency-bar",
+            "id": "dAgencyBar"
+          },
+          "text": "",
+          "html": ""
+        }
+      ],
+      "#dNeighbors": [
+        {
+          "attrs": {
+            "class": "neighbors",
+            "id": "dNeighbors"
+          },
+          "text": "",
+          "html": ""
+        }
+      ],
+      "#behaviorCards": [
+        {
+          "attrs": {
+            "id": "behaviorCards",
+            "style": "display:flex;flex-direction:column;gap:8px;margin-top:4px"
+          },
+          "text": "",
+          "html": ""
+        }
+      ],
+      "#sTerms": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sTerms"
+          },
+          "text": "283"
+        }
+      ],
+      "#sIssues": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sIssues"
+          },
+          "text": "820"
+        }
+      ],
+      "#sCross": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sCross"
+          },
+          "text": "11"
+        }
+      ],
+      "[data-view]": [
+        {
+          "attrs": {
+            "class": "btn btn-all",
+            "data-view": "all",
+            "id": "btn-all"
+          },
+          "text": "전체",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-j",
+            "data-view": "jeongbu24"
+          },
+          "text": "정부24",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-h",
+            "data-view": "hometax"
+          },
+          "text": "홈택스",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-e",
+            "data-view": "efamily"
+          },
+          "text": "전가등록",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#btn-cross": [
+        {
+          "attrs": {
+            "class": "btn",
+            "id": "btn-cross"
+          },
+          "text": "교차용어만",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#search": [
+        {
+          "attrs": {
+            "class": "search",
+            "id": "search",
+            "placeholder": "용어 검색...",
+            "type": "search"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ]
+    }
+  },
+  {
+    "label": "1",
+    "theme": null,
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [],
+    "elements": {
+      ".vtab": [
+        {
+          "attrs": {
+            "aria-selected": "true",
+            "class": "vtab active",
+            "data-tab": "node",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "노드 정보",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "agency",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "기관 통계",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "behavior",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "언어 행태",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#tab-node": [
+        {
+          "attrs": {
+            "id": "tab-node",
+            "style": "display: flex; flex-direction: column; gap: 8px;"
+          },
+          "text": "\n    노드를 클릭하면 상세 정보를 볼 수 있습니다.\n    \n      \n        카테고리\n        \n      \n      \n        금지 표현\n        \n      \n      \n        권장 대체어\n        \n      \n      \n        기관별 사용 빈도\n        \n      \n      \n        연결 노드\n        \n      \n    \n  "
+        }
+      ],
+      "#tab-agency": [
+        {
+          "attrs": {
+            "id": "tab-agency",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    \n      기관별 이슈 수\n      \n        정부24: 294건\n        홈택스: 267건\n        전가등록: 259건\n      \n    \n    \n      원칙별 위반 (전체)\n      \n        무번역: 279건\n        정보핵심화: 541건\n        심리적안전망: 266건\n      \n    \n    \n      교차 기관 용어 (11개)\n      \n        이의신청 (3기관) · 귀하 (2기관) · 연말정산 (2기관) · 분납 (3기관) · 상세증명서 (2기관)\n        · 원천징수 (2기관) · 연말정산 간소화 (2기관) · 증명서 (2기관)\n      \n    \n    \n      가장 많이 등장하는 용어\n      \n        가산세 (홈택스 24건) · 급여 (정부24 10건) · 이의신청 (3기관 10건)\n        · 원천징수 (홈택스 9건) · 분납 (3기관 7건)\n      \n    \n  "
+        }
+      ],
+      "#tab-behavior": [
+        {
+          "attrs": {
+            "id": "tab-behavior",
+            "style": "display: none; flex-direction: column; gap: 10px;"
+          },
+          "text": "\n    5개 축: 무번역·정보핵심화·심리적안전망 위반 비율, 고심각도 비율, 전문용어 밀도\n    \n    \n  "
+        }
+      ],
+      "#detail": [
+        {
+          "attrs": {
+            "id": "detail",
+            "style": "display:none;flex-direction:column;gap:8px"
+          },
+          "text": "\n      \n        카테고리\n        \n      \n      \n        금지 표현\n        \n      \n      \n        권장 대체어\n        \n      \n      \n        기관별 사용 빈도\n        \n      \n      \n        연결 노드\n        \n      \n    "
+        }
+      ],
+      ".empty-msg": [
+        {
+          "attrs": {
+            "class": "empty-msg"
+          },
+          "text": "노드를 클릭하면 상세 정보를 볼 수 있습니다."
+        }
+      ],
+      "#dCat": [
+        {
+          "attrs": {
+            "class": "tag",
+            "id": "dCat"
+          },
+          "text": ""
+        }
+      ],
+      "#dBanned": [
+        {
+          "attrs": {
+            "class": "info-value",
+            "id": "dBanned"
+          },
+          "text": ""
+        }
+      ],
+      "#dAlt": [
+        {
+          "attrs": {
+            "class": "alt-box",
+            "id": "dAlt"
+          },
+          "text": ""
+        }
+      ],
+      "#dAgencyBar": [
+        {
+          "attrs": {
+            "class": "agency-bar",
+            "id": "dAgencyBar"
+          },
+          "text": "",
+          "html": ""
+        }
+      ],
+      "#dNeighbors": [
+        {
+          "attrs": {
+            "class": "neighbors",
+            "id": "dNeighbors"
+          },
+          "text": "",
+          "html": ""
+        }
+      ],
+      "#behaviorCards": [
+        {
+          "attrs": {
+            "id": "behaviorCards",
+            "style": "display:flex;flex-direction:column;gap:8px;margin-top:4px"
+          },
+          "text": "",
+          "html": ""
+        }
+      ],
+      "#sTerms": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sTerms"
+          },
+          "text": "283"
+        }
+      ],
+      "#sIssues": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sIssues"
+          },
+          "text": "820"
+        }
+      ],
+      "#sCross": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sCross"
+          },
+          "text": "11"
+        }
+      ],
+      "[data-view]": [
+        {
+          "attrs": {
+            "class": "btn btn-all",
+            "data-view": "all",
+            "id": "btn-all"
+          },
+          "text": "전체",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-j",
+            "data-view": "jeongbu24"
+          },
+          "text": "정부24",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-h",
+            "data-view": "hometax"
+          },
+          "text": "홈택스",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-e",
+            "data-view": "efamily"
+          },
+          "text": "전가등록",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#btn-cross": [
+        {
+          "attrs": {
+            "class": "btn",
+            "id": "btn-cross"
+          },
+          "text": "교차용어만",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#search": [
+        {
+          "attrs": {
+            "class": "search",
+            "id": "search",
+            "placeholder": "용어 검색...",
+            "type": "search"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ]
+    }
+  }
+]

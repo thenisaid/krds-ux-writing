@@ -1,0 +1,23 @@
+   Compiling krds-fixture-assets v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/fixture-assets)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.37s
+     Running tests/materializer.rs (rust/fixture-assets/target/native-check/debug/deps/materializer-ba9376952b0378c1)
+
+running 1 test
+test an_archive_cannot_add_comparison_inputs_to_another_closed_fixture_tree ... FAILED
+
+failures:
+
+---- an_archive_cannot_add_comparison_inputs_to_another_closed_fixture_tree stdout ----
+
+thread 'an_archive_cannot_add_comparison_inputs_to_another_closed_fixture_tree' (119524526) panicked at tests/materializer.rs:253:13:
+assertion failed: original.combine(overlay).and_then(|archive|
+            archive.materialize(root.path())).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    an_archive_cannot_add_comparison_inputs_to_another_closed_fixture_tree
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--test materializer`

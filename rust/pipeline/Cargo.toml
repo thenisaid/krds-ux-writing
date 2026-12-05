@@ -1,0 +1,29 @@
+[package]
+name = "krds-pipeline"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.1"
+publish = false
+description = "Native orchestration of actual KRDS validation products and immutable proofs"
+
+[dependencies]
+krds-release = { path = "../release" }
+krds-product-tooling = { path = "../web-product/tooling" }
+krds-platform-assembly = { path = "../research/platform-runner" }
+krds-package = { path = "../package" }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "=0.10.9"
+sha1 = "0.10"
+tar = "0.4"
+flate2 = "1"
+tempfile = "3"
+base64 = "0.22"
+
+[workspace]
+exclude = ["target", "target/**", ".tools", ".tools/**"]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+strip = "debuginfo"

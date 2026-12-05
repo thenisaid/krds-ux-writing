@@ -1,0 +1,359 @@
+{
+  "schema": "krds/product-final-results@1",
+  "status": "DONE_WITH_CONCERNS",
+  "package": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/final-coercion-internal",
+  "manifestSha256": "44e1d2ea56d4de2cc6721acd8b5178cc25a4007ece2b68aaeb75f1ac61586010",
+  "correctedSources": [
+    {
+      "path": "rust/web-product/src/text.rs",
+      "currentSha256": "10d7f711d830d4687870b984f4c3360fe85b78d1b5369dd935d728d313907287",
+      "packageBuildSha256": "10d7f711d830d4687870b984f4c3360fe85b78d1b5369dd935d728d313907287",
+      "sourceReadySha256": "10d7f711d830d4687870b984f4c3360fe85b78d1b5369dd935d728d313907287",
+      "matches": true
+    },
+    {
+      "path": "rust/web-product/src/generator.rs",
+      "currentSha256": "c66d6f810f443fb25f1005ee52de479318e0cc2e91978b2f9e008a032af8c5bd",
+      "packageBuildSha256": "c66d6f810f443fb25f1005ee52de479318e0cc2e91978b2f9e008a032af8c5bd",
+      "sourceReadySha256": "c66d6f810f443fb25f1005ee52de479318e0cc2e91978b2f9e008a032af8c5bd",
+      "matches": true
+    },
+    {
+      "path": "rust/web-product/src/lint.rs",
+      "currentSha256": "abf9f352a9b467b57945443eac7967b043ea1829a0fb6c66c4db8fe84efe75c9",
+      "packageBuildSha256": "abf9f352a9b467b57945443eac7967b043ea1829a0fb6c66c4db8fe84efe75c9",
+      "sourceReadySha256": "abf9f352a9b467b57945443eac7967b043ea1829a0fb6c66c4db8fe84efe75c9",
+      "matches": true
+    }
+  ],
+  "targetedSse": {
+    "scenarios": 2,
+    "passingScenarios": 2,
+    "pairedCheckpoints": 19,
+    "rawDifferences": []
+  },
+  "fullProduct": {
+    "scenarios": 98,
+    "strictlyPassingScenarios": 95,
+    "pairedCheckpoints": 308,
+    "matchingCheckpoints": 307,
+    "configuredValuesReadBack": 506,
+    "keyOrderDifferences": [],
+    "rustPageErrors": [],
+    "unexpectedRustScripts": [],
+    "failedScenarios": [
+      {
+        "name": "generator-http-error-coercion-400",
+        "differences": [],
+        "failures": [
+          {
+            "variant": "original",
+            "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '입력값을 확인해 주세요.'\n- '네트워크 오류가 발생했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.'\n\n    at file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:579:12\n    at async run (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:157:13)\n    at async file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:576:41"
+          },
+          {
+            "variant": "rust",
+            "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '입력값을 확인해 주세요.'\n- '네트워크 오류가 발생했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.'\n\n    at file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:579:12\n    at async run (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:157:13)\n    at async file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:576:41"
+          }
+        ],
+        "path": "browser-pairs-final-coercion-all/generator-http-error-coercion-400.json"
+      },
+      {
+        "name": "generator-http-error-coercion-500",
+        "differences": [],
+        "failures": [
+          {
+            "variant": "original",
+            "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '서버 오류가 발생했습니다. (500)'\n- '네트워크 오류가 발생했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.'\n\n    at file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:579:12\n    at async run (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:157:13)\n    at async file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:576:41"
+          },
+          {
+            "variant": "rust",
+            "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '서버 오류가 발생했습니다. (500)'\n- '네트워크 오류가 발생했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.'\n\n    at file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:579:12\n    at async run (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:157:13)\n    at async file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:576:41"
+          }
+        ],
+        "path": "browser-pairs-final-coercion-all/generator-http-error-coercion-500.json"
+      },
+      {
+        "name": "lint-ai-clear-stale-focus",
+        "differences": [
+          {
+            "path": "/0/value/extra",
+            "original": "aiSuggestBtn",
+            "rust": "",
+            "firstUtf16Difference": 0
+          }
+        ],
+        "failures": [],
+        "path": "browser-pairs-final-coercion-all/lint-ai-clear-stale-focus.json"
+      }
+    ]
+  },
+  "mv3": {
+    "schema": "krds/product-final-mv3@1",
+    "driverSha256": "220664551079d5d55f83d98b34ac46361d0f8690d6edfa5f95dfec27c3fae339",
+    "virtualOrigin": "http://127.0.0.1:8300",
+    "fixtureOrigin": "http://127.0.0.1:62198",
+    "routingBoundary": "Only Web platform network routing maps the manifest-authorized8300 URL to the private native fixture listener; no request reaches an existing8300 service and no manifest is changed.",
+    "originalPassed": true,
+    "rustPassed": true,
+    "originalCheckpoints": 28,
+    "rustCheckpoints": 28,
+    "differences": [],
+    "passed": true
+  },
+  "nativeListener": {
+    "schema": "krds/product-final-native-listener@1",
+    "checks": 11,
+    "passed": true,
+    "results": [
+      {
+        "name": "health",
+        "status": 200,
+        "bodyBytes": 30,
+        "wireBytes": 151,
+        "exactBodyMatch": true,
+        "mime": "text/plain",
+        "chunkCount": 0,
+        "chunkMin": 0,
+        "chunkMax": 0
+      },
+      {
+        "name": "api-denied",
+        "status": 503,
+        "bodyBytes": 59,
+        "wireBytes": 180,
+        "exactBodyMatch": true,
+        "mime": "text/plain",
+        "chunkCount": 0,
+        "chunkMin": 0,
+        "chunkMax": 0
+      },
+      {
+        "name": "traversal-denied",
+        "status": 404,
+        "bodyBytes": 9,
+        "wireBytes": 129,
+        "exactBodyMatch": true,
+        "mime": "text/plain",
+        "chunkCount": 0,
+        "chunkMin": 0,
+        "chunkMax": 0
+      },
+      {
+        "name": "rust-reference-denied",
+        "status": 404,
+        "bodyBytes": 9,
+        "wireBytes": 129,
+        "exactBodyMatch": true,
+        "mime": "text/plain",
+        "chunkCount": 0,
+        "chunkMin": 0,
+        "chunkMax": 0
+      },
+      {
+        "name": "compiled-loader",
+        "status": 200,
+        "bodyBytes": 125,
+        "wireBytes": 320,
+        "exactBodyMatch": true,
+        "mime": "text/javascript",
+        "chunkCount": 0,
+        "chunkMin": 0,
+        "chunkMax": 0
+      },
+      {
+        "name": "compiled-generator",
+        "status": 200,
+        "bodyBytes": 41730,
+        "wireBytes": 41921,
+        "exactBodyMatch": true,
+        "mime": "text/html",
+        "chunkCount": 0,
+        "chunkMin": 0,
+        "chunkMax": 0
+      },
+      {
+        "name": "original-generator",
+        "status": 200,
+        "bodyBytes": 42565,
+        "wireBytes": 42703,
+        "exactBodyMatch": true,
+        "mime": "text/html; charset=utf-8",
+        "chunkCount": 0,
+        "chunkMin": 0,
+        "chunkMax": 0
+      },
+      {
+        "name": "packaged-offline",
+        "status": 200,
+        "bodyBytes": 6862,
+        "wireBytes": 6999,
+        "exactBodyMatch": true,
+        "mime": "text/html; charset=utf-8",
+        "chunkCount": 0,
+        "chunkMin": 0,
+        "chunkMax": 0
+      },
+      {
+        "name": "generator-native-sse-onebyte",
+        "status": 200,
+        "bodyBytes": 110,
+        "wireBytes": 796,
+        "exactBodyMatch": true,
+        "mime": "text/event-stream",
+        "chunkCount": 110,
+        "chunkMin": 1,
+        "chunkMax": 1
+      },
+      {
+        "name": "generator-native-sse-final-buffer",
+        "status": 200,
+        "bodyBytes": 49,
+        "wireBytes": 205,
+        "exactBodyMatch": true,
+        "mime": "text/event-stream",
+        "chunkCount": 4,
+        "chunkMin": 10,
+        "chunkMax": 13
+      },
+      {
+        "name": "lint-native-sse-onebyte",
+        "status": 200,
+        "bodyBytes": 79,
+        "wireBytes": 610,
+        "exactBodyMatch": true,
+        "mime": "text/event-stream",
+        "chunkCount": 79,
+        "chunkMin": 1,
+        "chunkMax": 1
+      }
+    ]
+  },
+  "httpJsonBytes": {
+    "scenarios": 3,
+    "passingScenarios": 3,
+    "records": [
+      {
+        "status": 400,
+        "rawStatesMatch": true,
+        "originalError": "네트워크 오류가 발생했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+        "rustError": "네트워크 오류가 발생했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요."
+      },
+      {
+        "status": 429,
+        "rawStatesMatch": true,
+        "originalError": "요청이 너무 많습니다. 1시간 후 다시 시도해 주세요.",
+        "rustError": "요청이 너무 많습니다. 1시간 후 다시 시도해 주세요."
+      },
+      {
+        "status": 500,
+        "rawStatesMatch": true,
+        "originalError": "네트워크 오류가 발생했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+        "rustError": "네트워크 오류가 발생했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요."
+      }
+    ]
+  },
+  "identity": {
+    "artifactAndCorrectedSourceIdentityPasses": true,
+    "payloadFiles": 103,
+    "consumedResources": 588,
+    "immutableChecks": 49,
+    "frozenReferenceSources": 17,
+    "retainedStrictAudits": {
+      "beforePassed": false,
+      "afterPassed": false,
+      "changedEvidenceSources": [
+        {
+          "path": "rust/RULES.md",
+          "bytes": 3499,
+          "sha256": "9be9a618b3bd96daf087d20aa0a03bacdcaecdfa85ba099fe739ce5d42081704",
+          "unchanged": false
+        }
+      ]
+    }
+  },
+  "nativeReportLint": {
+    "totalFiles": 3,
+    "filesWithIssues": 0,
+    "totalIssues": 0,
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0
+  },
+  "screenshots": [
+    {
+      "path": "screens-final-coercion/original-generator.png",
+      "bytes": 173435,
+      "sha256": "6c41394317b21b945c46142e71e272c91369ea2b878dc4b57cb2c315d92a006a",
+      "visuallyInspected": true
+    },
+    {
+      "path": "screens-final-coercion/original-lint.png",
+      "bytes": 262075,
+      "sha256": "900ebac3efb34b79b990af9c4d1e19de1f7a632121521075a767f23c1f9aa90b",
+      "visuallyInspected": true
+    },
+    {
+      "path": "screens-final-coercion/original-offline.png",
+      "bytes": 72144,
+      "sha256": "cf5a8660bd834feebc7af886956125da0f110b50e07d40835a6e1ab4d47fb2ff",
+      "visuallyInspected": true
+    },
+    {
+      "path": "screens-final-coercion/rust-generator.png",
+      "bytes": 173435,
+      "sha256": "6c41394317b21b945c46142e71e272c91369ea2b878dc4b57cb2c315d92a006a",
+      "visuallyInspected": true
+    },
+    {
+      "path": "screens-final-coercion/rust-lint.png",
+      "bytes": 262075,
+      "sha256": "900ebac3efb34b79b990af9c4d1e19de1f7a632121521075a767f23c1f9aa90b",
+      "visuallyInspected": true
+    },
+    {
+      "path": "screens-final-coercion/rust-offline.png",
+      "bytes": 72144,
+      "sha256": "cf5a8660bd834feebc7af886956125da0f110b50e07d40835a6e1ab4d47fb2ff",
+      "visuallyInspected": true
+    },
+    {
+      "path": "mv3-final-coercion/original-content.png",
+      "bytes": 154149,
+      "sha256": "e7557d2414ff1b43fa4a2ddddbd25b3422021d86c41d23568046ee6bf5fe9b3b",
+      "visuallyInspected": true
+    },
+    {
+      "path": "mv3-final-coercion/original-popup.png",
+      "bytes": 45849,
+      "sha256": "3e926b5ec54d051fece9bd32497c38dac3171bae33e59b6fb2aff91f00a92d2c",
+      "visuallyInspected": true
+    },
+    {
+      "path": "mv3-final-coercion/rust-content.png",
+      "bytes": 154149,
+      "sha256": "e7557d2414ff1b43fa4a2ddddbd25b3422021d86c41d23568046ee6bf5fe9b3b",
+      "visuallyInspected": true
+    },
+    {
+      "path": "mv3-final-coercion/rust-popup.png",
+      "bytes": 45850,
+      "sha256": "4cc0f011b87ccc50822840233f4ef7af76d54217daf558710bf5c2b1a0e95d92",
+      "visuallyInspected": true
+    },
+    {
+      "path": "gstack-final-coercion-generator.png",
+      "bytes": 118517,
+      "sha256": "66bb6d7f48e248e76af0c45bb7df6fa9719716756c656d56bf46b2ee8735c102",
+      "visuallyInspected": true
+    }
+  ],
+  "ownership": [
+    "rust/verification/product-final/**",
+    "rust/product-final-report.md",
+    "rust/web-product/src/text.rs",
+    "rust/web-product/src/generator.rs",
+    "rust/web-product/src/lint.rs",
+    "rust/web-product/tests/json_coercion.rs"
+  ],
+  "note": "Historical captures, immutable expectations, source fingerprints, the full driver and both false audit predicates remain unchanged; no failed full-driver scenario is replaced by a disjoint successful diagnostic."
+}

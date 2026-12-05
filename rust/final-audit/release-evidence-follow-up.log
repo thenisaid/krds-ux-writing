@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-05T17:11:09.714591+00:00",
+  "release_root": "rust/release/target/local-release-final",
+  "manifest_sha256": "eb939582302dafff3d1ea2bb67c4a41cdd3594396d530ece3100622e12b6a16b",
+  "target": "aarch64-apple-darwin",
+  "files_checked": 101,
+  "released_manifest_matches": true,
+  "file_discrepancies": [],
+  "actual_file_count": 102,
+  "unexpected_files": [],
+  "missing_files": [],
+  "recorded_audit_passed": true,
+  "build_source_count": 412,
+  "build_changed_inputs": [],
+  "current_source_drift": [],
+  "missing_build_source_paths": [],
+  "internal_site": false,
+  "recorded_validation_counts": {
+    "http": {
+      "cases": 41,
+      "passed": 41,
+      "reported_differences": 0
+    },
+    "fresh_validation": {
+      "cases": 75,
+      "passed": 75,
+      "reported_differences": 0
+    },
+    "live": {
+      "cases": 12,
+      "passed": 12,
+      "reported_differences": 0
+    },
+    "maintenance": {
+      "cases": 1,
+      "passed": 1,
+      "reported_differences": 0
+    },
+    "lint": {
+      "cases": 42,
+      "passed": 42,
+      "reported_differences": 0
+    }
+  },
+  "fixtures_checked": 127,
+  "fixture_hashes_all_match": true,
+  "limitations": [
+    "HTTP recorder omits unselected response headers and process stdout/stderr/exit. Every saved header/body/status is compared exactly; complete native headers and server process streams are additionally captured without invented original expectations.",
+    "The source recorder names its local upstream http://sink and selects only content-type. Native requests retain actual loopback URLs and all headers beside an exact original-tool projection; recorded effect files are never changed.",
+    "Native processes have PATH empty, dummy API credentials, owned HOME/TMPDIR, explicit local upstreams, no production .env beside binaries, and no KV/account/SMTP settings. Verification observes these local sinks; it is not a system-wide network syscall trace."
+  ],
+  "qualification": "Active-worker macOS release snapshot only. All bytes and file modes were checked; saved runs were counted without launching any services. Recorded build input hashes were compared with current files. These finite saved runs do not qualify a final common browser, Linux, Windows or hosted artifact; any drift is listed explicitly."
+}

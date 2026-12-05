@@ -1,0 +1,112 @@
+//! HTTP front door delegates every product request to the shared Rust engine.
+use axum::body::Body;
+use axum::extract::{ConnectInfo, Request};
+use axum::http::{HeaderName, HeaderValue, StatusCode};
+use axum::response::{IntoResponse, Response};
+use serde_json::json;
+use server_rs::port::{Config, HttpOutput, Platform, Runtime};
+use std::collections::HashMap;
+use std::net::SocketAddr;
+use std::sync::OnceLock;
+
+static RUNTIME: OnceLock<Result<Runtime, String>> = OnceLock::new();
+
+fn runtime() -> &'static Result<Runtime, String> {
+    RUNTIME.get_or_init(|| {
+        let values = crate::settings::load();
+        let mut config = Config::from_env(Platform::Native);
+        config.api_base = crate::settings::value(
+            &values,
+            "ANTHROPIC_BASE_URL",
+            "https://api.anthropic.com/v1",
+        );
+        config.api_key = values.get("ANTHROPIC_API_KEY").cloned().unwrap_or_default();
+        config.endpoint = server_rs::port::shared::build_api_endpoint(json!(config.api_base))?
+            .as_str()
+            .unwrap_or("")
+            .to_owned();
+        config.ollama_url = values
+            .get("OLLAMA_URL")
+            .cloned()
+            .unwrap_or_default()
+            .trim()
+            .to_owned();
+        config.ollama_model = crate::settings::value(&values, "OLLAMA_MODEL", "exaone3.5:32b");
+        config.insecure_tls = values
+            .get("ALLOW_INSECURE_TLS")
+            .is_some_and(|v| v == "true");
+        config.lan_origin = crate::settings::lan_ip().map(|ip| {
+            format!(
+                "http://{ip}:{}",
+                crate::settings::value(&values, "PORT", "3000")
+            )
+        });
+        if let Some(root) = values.get("KRDS_ASSET_ROOT") {
+            config.assets = root.into();
+        }
+        Runtime::new(config)
+    })
+}
+
+pub async fn handle(_route: &str, _params: HashMap<String, String>, req: Request) -> Response {
+    let runtime = match runtime() {
+        Ok(runtime) => runtime,
+        Err(_) => return StatusCode::SERVICE_UNAVAILABLE.into_response(),
+    };
+    let (parts, body) = req.into_parts();
+    let ip = parts
+        .extensions
+        .get::<ConnectInfo<SocketAddr>>()
+        .map(|peer| peer.0.ip().to_string())
+        .unwrap_or_else(|| "127.0.0.1".into());
+    let mut headers = serde_json::Map::new();
+    for name in parts.headers.keys() {
+        let values: Vec<_> = parts
+            .headers
+            .get_all(name)
+            .iter()
+            .filter_map(|value| value.to_str().ok())
+            .map(str::to_owned)
+            .collect();
+        headers.insert(name.to_string(), json!(values.join(", ")));
+    }
+    let Ok(bytes) = axum::body::to_bytes(body, usize::MAX).await else {
+        return StatusCode::BAD_REQUEST.into_response();
+    };
+    let text = String::from_utf8_lossy(&bytes);
+    let output = runtime
+        .handle(json!({
+            "method": parts.method.as_str(),
+            "path": parts.uri.path_and_query().map_or("/", |path| path.as_str()),
+            "headers": headers, "body": text, "ip": ip,
+        }))
+        .await;
+    let (status, headers, body) = match output {
+        HttpOutput::Answer(answer) => (answer.status, answer.headers, Body::from(answer.body)),
+        HttpOutput::Static {
+            status,
+            headers,
+            bytes,
+        } => (status, headers, Body::from(bytes)),
+        HttpOutput::Stream { answer, receiver } => (
+            answer.status,
+            answer.headers,
+            Body::from_stream(tokio_stream::wrappers::UnboundedReceiverStream::new(
+                receiver,
+            )),
+        ),
+    };
+    let mut response = Response::new(body);
+    *response.status_mut() =
+        StatusCode::from_u16(status).unwrap_or(StatusCode::INTERNAL_SERVER_ERROR);
+    if let Some(headers) = headers.as_object() {
+        for (name, value) in headers {
+            if let (Ok(name), Some(value)) = (HeaderName::try_from(name), value.as_str())
+                && let Ok(value) = HeaderValue::from_str(value)
+            {
+                response.headers_mut().insert(name, value);
+            }
+        }
+    }
+    response
+}

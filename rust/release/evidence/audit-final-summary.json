@@ -1,0 +1,472 @@
+{
+  "schema": "krds/native-release-audit@1",
+  "passed": true,
+  "manifest_sha256": "eb939582302dafff3d1ea2bb67c4a41cdd3594396d530ece3100622e12b6a16b",
+  "target": "aarch64-apple-darwin",
+  "files": 102,
+  "total_bytes": 67318200,
+  "executable_files": [
+    {
+      "path": "extension/content-loader.js",
+      "role": "host-adapter",
+      "bytes": 304,
+      "sha256": "bbbf78fbc70b7788715112b6873b1e15e6dd39dd7ff8dcccd1372ca35341429d",
+      "reason": "Byte-exact reviewed WebAssembly bootstrap or browser value-setter adapter"
+    },
+    {
+      "path": "extension/page-hook.js",
+      "role": "host-adapter",
+      "bytes": 792,
+      "sha256": "9a201acfbe2daacd7e9d067c27c755c91a42d7411b4932ec7e30316514e1dd94",
+      "reason": "Byte-exact reviewed WebAssembly bootstrap or browser value-setter adapter"
+    },
+    {
+      "path": "extension/pkg/krds_extension.js",
+      "role": "generated-binding",
+      "bytes": 51377,
+      "sha256": "79ee024be98bd91642ed3994e056952e5f2959070c0587c57b1377cf9473c3ff",
+      "reason": "wasm-bindgen 0.2.130 output reproduced byte-for-byte from the raw Rust WASM"
+    },
+    {
+      "path": "extension/popup-loader.js",
+      "role": "host-adapter",
+      "bytes": 183,
+      "sha256": "49f91e6a0673d87f4933f8abc6385234f679d910066b62300099931338adee11",
+      "reason": "Byte-exact reviewed WebAssembly bootstrap or browser value-setter adapter"
+    },
+    {
+      "path": "krds-lint",
+      "role": "native-executable",
+      "bytes": 3400352,
+      "sha256": "a314ee72e34d705e7788b7c0fd518ea9cef0411b68c72d8f3a6c6b2f8a5d8939",
+      "reason": "Locked Cargo build of the actual shared Rust service or tool"
+    },
+    {
+      "path": "krds-preview",
+      "role": "native-executable",
+      "bytes": 2070128,
+      "sha256": "ee2605a1082b30519166f49d6ba2dee49ae53bb3e1dc75cefdb7b717cb76018c",
+      "reason": "Locked Cargo build of the actual shared Rust service or tool"
+    },
+    {
+      "path": "krds-release",
+      "role": "native-executable",
+      "bytes": 10005680,
+      "sha256": "a6608385d1045e42f62a132789c3281ae163bbb5f32044e21c44a769db053dd1",
+      "reason": "Locked Cargo build of the actual shared Rust service or tool"
+    },
+    {
+      "path": "krds-server",
+      "role": "native-executable",
+      "bytes": 5866144,
+      "sha256": "58991e6ec45e2f15c68d722060fb7de8cbc6258c9ff43a1a46c5d0edb5c5f450",
+      "reason": "Locked Cargo build of the actual shared Rust service or tool"
+    },
+    {
+      "path": "krds-tools",
+      "role": "native-executable",
+      "bytes": 11414288,
+      "sha256": "5c96dabb4a61db94075e50b571250e3e7bc64b7da0cbe72a5bc4544ad51b3c98",
+      "reason": "Locked Cargo build of the actual shared Rust service or tool"
+    },
+    {
+      "path": "offline/dist/krds_web_product.js",
+      "role": "generated-binding",
+      "bytes": 49182,
+      "sha256": "cdb838a1751cd448bee51b3ebf4ab2146ec82beed41fad26f6bd5bf586d6f904",
+      "reason": "wasm-bindgen 0.2.130 output reproduced byte-for-byte from the raw Rust WASM"
+    },
+    {
+      "path": "offline/dist/offline-loader.js",
+      "role": "host-adapter",
+      "bytes": 345,
+      "sha256": "4ffd261cc033b8afd62047981fa904becc81a00cfd96ce433eb154c9b4d367b5",
+      "reason": "Byte-exact reviewed WebAssembly bootstrap or browser value-setter adapter"
+    },
+    {
+      "path": "offline/dist/offline-wasm-bytes.js",
+      "role": "static-wasm-bytes",
+      "bytes": 4449664,
+      "sha256": "a30c3461cfc35d063909773299db1403630fb84a077254e66dd05aa2fc580195",
+      "reason": "One constant of base64 WASM data, decoded and compared to the offline module"
+    },
+    {
+      "path": "site/wasm/boot.js",
+      "role": "host-adapter",
+      "bytes": 125,
+      "sha256": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2",
+      "reason": "Byte-exact reviewed WebAssembly bootstrap or browser value-setter adapter"
+    },
+    {
+      "path": "site/wasm/krds_web.js",
+      "role": "generated-binding",
+      "bytes": 77194,
+      "sha256": "b6c99228cbd2d8b678bcb88afacab28d0c72af1dd36520ebfb244a9e9f660475",
+      "reason": "wasm-bindgen 0.2.130 output reproduced byte-for-byte from the raw Rust WASM"
+    }
+  ],
+  "bindings": [
+    {
+      "raw_path": "audit-inputs/web.wasm",
+      "javascript": "site/wasm/krds_web.js",
+      "wasm": "site/wasm/krds_web_bg.wasm",
+      "mode": "web",
+      "generator": "wasm-bindgen-cli-support =0.2.130 (native Rust)",
+      "reproduced_js_sha256": "b6c99228cbd2d8b678bcb88afacab28d0c72af1dd36520ebfb244a9e9f660475",
+      "reproduced_wasm_sha256": "bc93da1a274450f72f95e841063d256f3f4d36cba9fbb8f160c07b42f140539a",
+      "emitted_files": [
+        "krds_web.js",
+        "krds_web_bg.wasm"
+      ],
+      "declared_snippet_groups": 6
+    },
+    {
+      "raw_path": "audit-inputs/offline.wasm",
+      "javascript": "offline/dist/krds_web_product.js",
+      "wasm": "offline/dist/krds_web_product_bg.wasm",
+      "mode": "no-modules; global krdsOfflineWasm",
+      "generator": "wasm-bindgen-cli-support =0.2.130 (native Rust)",
+      "reproduced_js_sha256": "cdb838a1751cd448bee51b3ebf4ab2146ec82beed41fad26f6bd5bf586d6f904",
+      "reproduced_wasm_sha256": "bb8b328be3d4e1f4989345d90252c4da05fb5ad7111da0c42b2f0331ae8bc22b",
+      "emitted_files": [
+        "krds_web_product.js",
+        "krds_web_product_bg.wasm"
+      ],
+      "declared_snippet_groups": 4
+    },
+    {
+      "raw_path": "audit-inputs/extension.wasm",
+      "javascript": "extension/pkg/krds_extension.js",
+      "wasm": "extension/pkg/krds_extension_bg.wasm",
+      "mode": "web",
+      "generator": "wasm-bindgen-cli-support =0.2.130 (native Rust)",
+      "reproduced_js_sha256": "79ee024be98bd91642ed3994e056952e5f2959070c0587c57b1377cf9473c3ff",
+      "reproduced_wasm_sha256": "93d8252c28f7f1e3927467d722e2822b664efcfdd3f1ff8cc5637496623c95aa",
+      "emitted_files": [
+        "krds_extension.js",
+        "krds_extension_bg.wasm"
+      ],
+      "declared_snippet_groups": 5
+    }
+  ],
+  "wasm": [
+    {
+      "path": "audit-inputs/web.wasm",
+      "code_functions": 7852,
+      "bytes": 4831876,
+      "sha256": "ae530a9aa0fc82e6978149638adb15a9ec905db003454a4d118c0352641d0b2e",
+      "export_count": 3953
+    },
+    {
+      "path": "site/wasm/krds_web_bg.wasm",
+      "code_functions": 6158,
+      "bytes": 3816807,
+      "sha256": "bc93da1a274450f72f95e841063d256f3f4d36cba9fbb8f160c07b42f140539a",
+      "export_count": 30
+    },
+    {
+      "path": "audit-inputs/offline.wasm",
+      "code_functions": 5419,
+      "bytes": 4442447,
+      "sha256": "c9789d2ac8926a0a239ebced13dd6f8b37cae762b899a645c6997ba90f177bbf",
+      "export_count": 3647
+    },
+    {
+      "path": "offline/dist/krds_web_product_bg.wasm",
+      "code_functions": 3829,
+      "bytes": 3337172,
+      "sha256": "bb8b328be3d4e1f4989345d90252c4da05fb5ad7111da0c42b2f0331ae8bc22b",
+      "export_count": 17
+    },
+    {
+      "path": "audit-inputs/extension.wasm",
+      "code_functions": 5637,
+      "bytes": 4595202,
+      "sha256": "95eb6bf100a98d6a0503527c11a2f5d0b09671e011ffeded95b2a66646760553",
+      "export_count": 3653
+    },
+    {
+      "path": "extension/pkg/krds_extension_bg.wasm",
+      "code_functions": 4074,
+      "bytes": 3486531,
+      "sha256": "93d8252c28f7f1e3927467d722e2822b664efcfdd3f1ff8cc5637496623c95aa",
+      "export_count": 21
+    }
+  ],
+  "html": [
+    {
+      "path": "extension/popup.html",
+      "executable_scripts": [
+        "popup-loader.js"
+      ],
+      "inert_scripts": 0,
+      "csp": []
+    },
+    {
+      "path": "offline/index.html",
+      "executable_scripts": [
+        "dist/krds_web_product.js",
+        "dist/offline-wasm-bytes.js",
+        "dist/offline-loader.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';"
+      ]
+    },
+    {
+      "path": "site/archive.html",
+      "executable_scripts": [
+        "wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'none'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net; script-src https://cdn.jsdelivr.net 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:;"
+      ]
+    },
+    {
+      "path": "site/before-after.html",
+      "executable_scripts": [
+        "wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/case-studies/index.html",
+      "executable_scripts": [
+        "../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/corpus/index.html",
+      "executable_scripts": [
+        "../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/demo-slides.html",
+      "executable_scripts": [
+        "wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": []
+    },
+    {
+      "path": "site/dictionary/full.html",
+      "executable_scripts": [
+        "../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/dictionary/index.html",
+      "executable_scripts": [
+        "../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/favicon.svg",
+      "executable_scripts": [],
+      "inert_scripts": 0,
+      "csp": []
+    },
+    {
+      "path": "site/generator/index.html",
+      "executable_scripts": [
+        "../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'none'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net; script-src https://cdn.jsdelivr.net 'self' 'sha256-nVj/NnPbJL5e5wJ+7LC+cqhLvjQRyCIQRCka3ELZVak=' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:;"
+      ]
+    },
+    {
+      "path": "site/index.html",
+      "executable_scripts": [
+        "wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'sha256-/WGcFxaHaUaoelBDNfGA8QWSV4j8JyQyTqZhCa0Kx8k=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/krds-guide-intro.html",
+      "executable_scripts": [
+        "wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": []
+    },
+    {
+      "path": "site/lint.html",
+      "executable_scripts": [
+        "wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'none'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net; script-src https://cdn.jsdelivr.net 'self' 'sha256-nVj/NnPbJL5e5wJ+7LC+cqhLvjQRyCIQRCka3ELZVak=' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:;"
+      ]
+    },
+    {
+      "path": "site/principles/components/index.html",
+      "executable_scripts": [
+        "../../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/principles/core-info/index.html",
+      "executable_scripts": [
+        "../../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/principles/derivative/index.html",
+      "executable_scripts": [
+        "../../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/principles/foundation/index.html",
+      "executable_scripts": [
+        "../../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/principles/governance/index.html",
+      "executable_scripts": [
+        "../../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/principles/index.html",
+      "executable_scripts": [
+        "../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/principles/no-translation/index.html",
+      "executable_scripts": [
+        "../../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/principles/notation/index.html",
+      "executable_scripts": [
+        "../../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": []
+    },
+    {
+      "path": "site/principles/safety-net/index.html",
+      "executable_scripts": [
+        "../../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/principles/structure/index.html",
+      "executable_scripts": [
+        "../../wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/prompt-library.html",
+      "executable_scripts": [
+        "wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": [
+        "default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'sha256-nPF8POT6+ZpAMM9WVPTgrW5dcahsoFI0h1MMYRkOfvo=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';"
+      ]
+    },
+    {
+      "path": "site/sema_p1.html",
+      "executable_scripts": [
+        "wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": []
+    },
+    {
+      "path": "site/sema_p2.html",
+      "executable_scripts": [
+        "wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": []
+    },
+    {
+      "path": "site/sema_p3.html",
+      "executable_scripts": [
+        "wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": []
+    },
+    {
+      "path": "site/sema_p4.html",
+      "executable_scripts": [
+        "wasm/boot.js"
+      ],
+      "inert_scripts": 0,
+      "csp": []
+    }
+  ],
+  "offline_static_bytes_sha256": "bb8b328be3d4e1f4989345d90252c4da05fb5ad7111da0c42b2f0331ae8bc22b",
+  "violations": []
+}

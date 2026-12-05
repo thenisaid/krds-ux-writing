@@ -1,0 +1,1811 @@
+{
+  "schema": "rust-anything/analyze@1",
+  "language": "ts",
+  "summary": {
+    "packages": 2,
+    "source_files": 40,
+    "test_files": 65,
+    "ui_files": 0,
+    "loc": 13277,
+    "units": 20,
+    "ready": 14,
+    "caution": 4,
+    "blocked": 2,
+    "keep": 0,
+    "parse_errors": 0
+  },
+  "packages": [
+    {
+      "name": "krds-lint",
+      "dir": "",
+      "order": 1,
+      "runtime": "node",
+      "workspace_deps": [],
+      "test_files": 65,
+      "units": [
+        "api/",
+        "api/shared/",
+        "archive.js",
+        "dictionary/",
+        "functions/api/",
+        "generator/",
+        "jargon-dictionary.js",
+        "krds-extension/",
+        "krds-extension/lib/",
+        "krds-lint.js",
+        "lint-ui.js",
+        "offline-app/",
+        "rulepack-schema.js",
+        "rulepack-validator.js",
+        "script.js",
+        "scripts/",
+        "server.js",
+        "shared/"
+      ]
+    },
+    {
+      "name": "krds-ux-writing-offline-electron",
+      "dir": "offline-app/electron",
+      "order": 2,
+      "runtime": "node",
+      "workspace_deps": [],
+      "test_files": 0,
+      "units": [
+        "offline-app/electron/main.js",
+        "offline-app/electron/preload.js"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "api/",
+      "package": "krds-lint",
+      "files": [
+        "api/generate.js"
+      ],
+      "loc": 358,
+      "wave": 1,
+      "readiness": 75,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "api/generate.js:361",
+            "api/generate.js:362"
+          ]
+        },
+        {
+          "risk": "async",
+          "severity": "medium",
+          "count": 15,
+          "samples": [
+            "api/generate.js:102",
+            "api/generate.js:112",
+            "api/generate.js:113"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "api/generate.js:18",
+            "api/generate.js:27"
+          ]
+        },
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "api/generate.js:308",
+            "api/generate.js:349"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 6,
+          "samples": [
+            "api/generate.js:111",
+            "api/generate.js:184",
+            "api/generate.js:317"
+          ]
+        },
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 4,
+          "samples": [
+            "api/generate.js:42",
+            "api/generate.js:311",
+            "api/generate.js:327"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "api/generate.js:73"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "api/shared/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 2,
+      "fan_in": 0,
+      "density": 1.7,
+      "priority": 66,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Imports `api/shared/`: port it first, or port them together.",
+        "2 test files import it directly."
+      ]
+    },
+    {
+      "id": "api/shared/",
+      "package": "krds-lint",
+      "files": [
+        "api/shared/anthropic-edge.js",
+        "api/shared/generate-shared.js"
+      ],
+      "loc": 205,
+      "wave": 0,
+      "readiness": 93,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "regex-syntax",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "api/shared/anthropic-edge.js:21"
+          ]
+        },
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "api/shared/anthropic-edge.js:12",
+            "api/shared/anthropic-edge.js:39"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "api/shared/anthropic-edge.js:11",
+            "api/shared/anthropic-edge.js:38"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 1,
+      "fan_in": 2,
+      "density": 0,
+      "priority": 72,
+      "exports": 5,
+      "bridgeable": 5,
+      "notes": [
+        "Leaf: imports no other unit.",
+        "1 test file imports it directly."
+      ]
+    },
+    {
+      "id": "archive.js",
+      "package": "krds-lint",
+      "files": [
+        "archive.js"
+      ],
+      "loc": 307,
+      "wave": 0,
+      "readiness": 75,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "browser"
+      ],
+      "risks": [
+        {
+          "risk": "dynamic-regex",
+          "severity": "high",
+          "count": 3,
+          "samples": [
+            "archive.js:58",
+            "archive.js:61",
+            "archive.js:80"
+          ]
+        },
+        {
+          "risk": "regex-syntax",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "archive.js:96",
+            "archive.js:101"
+          ]
+        },
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "archive.js:303"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "archive.js:5",
+            "archive.js:260"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "archive.js:100"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 1,
+      "priority": 57,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "dictionary/",
+      "package": "krds-lint",
+      "files": [
+        "dictionary/dict.js",
+        "dictionary/full.js"
+      ],
+      "loc": 240,
+      "wave": 0,
+      "readiness": 92,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "browser"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "dictionary/full.js:151"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "dictionary/full.js:165"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0.4,
+      "priority": 64,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "functions/api/",
+      "package": "krds-lint",
+      "files": [
+        "functions/api/generate.js"
+      ],
+      "loc": 341,
+      "wave": 1,
+      "readiness": 77,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "functions/api/generate.js:317",
+            "functions/api/generate.js:318"
+          ]
+        },
+        {
+          "risk": "async",
+          "severity": "medium",
+          "count": 11,
+          "samples": [
+            "functions/api/generate.js:104",
+            "functions/api/generate.js:116",
+            "functions/api/generate.js:141"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "functions/api/generate.js:16",
+            "functions/api/generate.js:23"
+          ]
+        },
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "functions/api/generate.js:264",
+            "functions/api/generate.js:305"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 5,
+          "samples": [
+            "functions/api/generate.js:140",
+            "functions/api/generate.js:273",
+            "functions/api/generate.js:310"
+          ]
+        },
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 4,
+          "samples": [
+            "functions/api/generate.js:34",
+            "functions/api/generate.js:267",
+            "functions/api/generate.js:283"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "functions/api/generate.js:76"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "api/shared/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 1,
+      "fan_in": 0,
+      "density": 1.8,
+      "priority": 67,
+      "exports": 2,
+      "bridgeable": 2,
+      "notes": [
+        "Imports `api/shared/`: port it first, or port them together.",
+        "1 test file imports it directly."
+      ]
+    },
+    {
+      "id": "generator/",
+      "package": "krds-lint",
+      "files": [
+        "generator/app.js",
+        "generator/theme-toggle.js"
+      ],
+      "loc": 1101,
+      "wave": 0,
+      "readiness": 47,
+      "status": "caution",
+      "bridge": "napi-rs",
+      "platforms": [
+        "browser"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 8,
+          "samples": [
+            "generator/app.js:542",
+            "generator/app.js:544",
+            "generator/app.js:570"
+          ]
+        },
+        {
+          "risk": "intl",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "generator/app.js:762"
+          ]
+        },
+        {
+          "risk": "async",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "generator/app.js:885",
+            "generator/app.js:914",
+            "generator/app.js:925"
+          ]
+        },
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "generator/app.js:946",
+            "generator/app.js:1202"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 10,
+          "samples": [
+            "generator/app.js:455",
+            "generator/app.js:662",
+            "generator/app.js:869"
+          ]
+        },
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "generator/app.js:870",
+            "generator/app.js:917"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "generator/app.js:762"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0.9,
+      "priority": 38,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "jargon-dictionary.js",
+      "package": "krds-lint",
+      "files": [
+        "jargon-dictionary.js"
+      ],
+      "loc": 1656,
+      "wave": 0,
+      "readiness": 63,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [],
+      "risks": [],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0,
+      "priority": 44,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "krds-extension/",
+      "package": "krds-lint",
+      "files": [
+        "krds-extension/content.js",
+        "krds-extension/generate-icons.js",
+        "krds-extension/page-hook.js",
+        "krds-extension/popup.js"
+      ],
+      "loc": 610,
+      "wave": 0,
+      "readiness": 66,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node",
+        "browser"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 7,
+          "samples": [
+            "krds-extension/content.js:187",
+            "krds-extension/content.js:192",
+            "krds-extension/content.js:196"
+          ]
+        },
+        {
+          "risk": "dynamic-regex",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "krds-extension/popup.js:138"
+          ]
+        },
+        {
+          "risk": "reflection",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "krds-extension/page-hook.js:25"
+          ]
+        },
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "krds-extension/popup.js:157"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 10,
+          "samples": [
+            "krds-extension/generate-icons.js:15",
+            "krds-extension/generate-icons.js:23",
+            "krds-extension/generate-icons.js:24"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 2.3,
+      "priority": 50,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "krds-extension/lib/",
+      "package": "krds-lint",
+      "files": [
+        "krds-extension/lib/jargon-dictionary.js",
+        "krds-extension/lib/krds-lint.js"
+      ],
+      "loc": 2424,
+      "wave": 0,
+      "readiness": 0,
+      "status": "blocked",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 55,
+          "samples": [
+            "krds-extension/lib/krds-lint.js:84",
+            "krds-extension/lib/krds-lint.js:90",
+            "krds-extension/lib/krds-lint.js:91"
+          ]
+        },
+        {
+          "risk": "regex-syntax",
+          "severity": "high",
+          "count": 10,
+          "samples": [
+            "krds-extension/lib/krds-lint.js:251",
+            "krds-extension/lib/krds-lint.js:308",
+            "krds-extension/lib/krds-lint.js:383"
+          ]
+        },
+        {
+          "risk": "dynamic-regex",
+          "severity": "high",
+          "count": 5,
+          "samples": [
+            "krds-extension/lib/krds-lint.js:98",
+            "krds-extension/lib/krds-lint.js:777",
+            "krds-extension/lib/krds-lint.js:879"
+          ]
+        },
+        {
+          "risk": "dynamic-code",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "krds-extension/lib/krds-lint.js:15"
+          ]
+        },
+        {
+          "risk": "reflection",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "krds-extension/lib/krds-lint.js:803",
+            "krds-extension/lib/krds-lint.js:804",
+            "krds-extension/lib/krds-lint.js:810"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "krds-extension/lib/krds-lint.js:102",
+            "krds-extension/lib/krds-lint.js:996"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "krds-extension/lib/krds-lint.js:13"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "krds-extension/lib/krds-lint.js:1054"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 3.1,
+      "priority": 19,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Uses dynamic code (eval, new Function or computed imports).",
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "krds-lint.js",
+      "package": "krds-lint",
+      "files": [
+        "krds-lint.js"
+      ],
+      "loc": 768,
+      "wave": 0,
+      "readiness": 29,
+      "status": "blocked",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 55,
+          "samples": [
+            "krds-lint.js:84",
+            "krds-lint.js:90",
+            "krds-lint.js:91"
+          ]
+        },
+        {
+          "risk": "regex-syntax",
+          "severity": "high",
+          "count": 10,
+          "samples": [
+            "krds-lint.js:251",
+            "krds-lint.js:308",
+            "krds-lint.js:383"
+          ]
+        },
+        {
+          "risk": "dynamic-regex",
+          "severity": "high",
+          "count": 5,
+          "samples": [
+            "krds-lint.js:98",
+            "krds-lint.js:777",
+            "krds-lint.js:879"
+          ]
+        },
+        {
+          "risk": "dynamic-code",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "krds-lint.js:15"
+          ]
+        },
+        {
+          "risk": "reflection",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "krds-lint.js:803",
+            "krds-lint.js:804",
+            "krds-lint.js:810"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "krds-lint.js:102",
+            "krds-lint.js:996"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "krds-lint.js:13"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "krds-lint.js:1054"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 3,
+      "fan_in": 0,
+      "density": 9.6,
+      "priority": 53,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Uses dynamic code (eval, new Function or computed imports).",
+        "Leaf: imports no other unit.",
+        "3 test files import it directly."
+      ]
+    },
+    {
+      "id": "lint-ui.js",
+      "package": "krds-lint",
+      "files": [
+        "lint-ui.js"
+      ],
+      "loc": 1019,
+      "wave": 0,
+      "readiness": 42,
+      "status": "caution",
+      "bridge": "napi-rs",
+      "platforms": [
+        "browser"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 17,
+          "samples": [
+            "lint-ui.js:285",
+            "lint-ui.js:288",
+            "lint-ui.js:291"
+          ]
+        },
+        {
+          "risk": "intl",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "lint-ui.js:822"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "lint-ui.js:735",
+            "lint-ui.js:896",
+            "lint-ui.js:934"
+          ]
+        },
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "lint-ui.js:584",
+            "lint-ui.js:1111",
+            "lint-ui.js:1171"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 21,
+          "samples": [
+            "lint-ui.js:75",
+            "lint-ui.js:85",
+            "lint-ui.js:213"
+          ]
+        },
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 5,
+          "samples": [
+            "lint-ui.js:775",
+            "lint-ui.js:811",
+            "lint-ui.js:824"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 3,
+          "samples": [
+            "lint-ui.js:777",
+            "lint-ui.js:822"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "lint-ui.js:853"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 2.1,
+      "priority": 38,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "offline-app/",
+      "package": "krds-lint",
+      "files": [
+        "offline-app/app.js"
+      ],
+      "loc": 193,
+      "wave": 0,
+      "readiness": 96,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "browser"
+      ],
+      "risks": [
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "offline-app/app.js:23",
+            "offline-app/app.js:163"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0.5,
+      "priority": 66,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "offline-app/electron/main.js",
+      "package": "krds-ux-writing-offline-electron",
+      "files": [
+        "offline-app/electron/main.js"
+      ],
+      "loc": 51,
+      "wave": 0,
+      "readiness": 92,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "offline-app/electron/main.js:10"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "offline-app/electron/main.js:9"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "electron"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0,
+      "priority": 52,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "1 npm dependency not in the crate table: check it by hand.",
+        "Leaf: imports no other unit.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    },
+    {
+      "id": "offline-app/electron/preload.js",
+      "package": "krds-ux-writing-offline-electron",
+      "files": [
+        "offline-app/electron/preload.js"
+      ],
+      "loc": 1,
+      "wave": 0,
+      "readiness": 100,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [],
+      "risks": [],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0,
+      "priority": 50,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    },
+    {
+      "id": "rulepack-schema.js",
+      "package": "krds-lint",
+      "files": [
+        "rulepack-schema.js"
+      ],
+      "loc": 34,
+      "wave": 0,
+      "readiness": 100,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [],
+      "risks": [],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 1,
+      "fan_in": 1,
+      "density": 0,
+      "priority": 69,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit.",
+        "1 test file imports it directly."
+      ]
+    },
+    {
+      "id": "rulepack-validator.js",
+      "package": "krds-lint",
+      "files": [
+        "rulepack-validator.js"
+      ],
+      "loc": 127,
+      "wave": 1,
+      "readiness": 92,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "date-parsing",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "rulepack-validator.js:33"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "rulepack-validator.js:38",
+            "rulepack-validator.js:65",
+            "rulepack-validator.js:113"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "rulepack-validator.js:136"
+          ]
+        },
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "rulepack-validator.js:22"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "rulepack-validator.js:101"
+          ]
+        },
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "rulepack-validator.js:102"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "rulepack-schema.js"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 2,
+      "fan_in": 0,
+      "density": 0,
+      "priority": 71,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Imports `rulepack-schema.js`: port it first, or port them together.",
+        "2 test files import it directly."
+      ]
+    },
+    {
+      "id": "script.js",
+      "package": "krds-lint",
+      "files": [
+        "script.js"
+      ],
+      "loc": 238,
+      "wave": 0,
+      "readiness": 84,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "browser"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 4,
+          "samples": [
+            "script.js:110",
+            "script.js:125",
+            "script.js:225"
+          ]
+        },
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "script.js:115",
+            "script.js:116"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 3,
+          "samples": [
+            "script.js:2",
+            "script.js:10",
+            "script.js:114"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 1.7,
+      "priority": 63,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "scripts/",
+      "package": "krds-lint",
+      "files": [
+        "scripts/apply-mcst-approved.js",
+        "scripts/build-offline-app.js",
+        "scripts/extract-jargon.js",
+        "scripts/fetch-mcst-terms.js",
+        "scripts/lint-delta.js",
+        "scripts/score-mcst-candidates.js",
+        "scripts/sync-prompts.js",
+        "scripts/sync-site-nav.js",
+        "scripts/verify-offline-app-bundle.js",
+        "scripts/verify-release-manifest.js"
+      ],
+      "loc": 1767,
+      "wave": 1,
+      "readiness": 0,
+      "status": "caution",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 43,
+          "samples": [
+            "scripts/apply-mcst-approved.js:112",
+            "scripts/extract-jargon.js:202",
+            "scripts/extract-jargon.js:237"
+          ]
+        },
+        {
+          "risk": "regex-syntax",
+          "severity": "high",
+          "count": 8,
+          "samples": [
+            "scripts/score-mcst-candidates.js:57",
+            "scripts/score-mcst-candidates.js:58",
+            "scripts/sync-site-nav.js:305"
+          ]
+        },
+        {
+          "risk": "dynamic-regex",
+          "severity": "high",
+          "count": 5,
+          "samples": [
+            "scripts/score-mcst-candidates.js:62",
+            "scripts/sync-prompts.js:34",
+            "scripts/sync-prompts.js:59"
+          ]
+        },
+        {
+          "risk": "intl",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "scripts/fetch-mcst-terms.js:134"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 25,
+          "samples": [
+            "scripts/apply-mcst-approved.js:34",
+            "scripts/apply-mcst-approved.js:89",
+            "scripts/apply-mcst-approved.js:113"
+          ]
+        },
+        {
+          "risk": "async",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "scripts/fetch-mcst-terms.js:44",
+            "scripts/fetch-mcst-terms.js:126",
+            "scripts/fetch-mcst-terms.js:133"
+          ]
+        },
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 17,
+          "samples": [
+            "scripts/apply-mcst-approved.js:33",
+            "scripts/extract-jargon.js:118",
+            "scripts/extract-jargon.js:136"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 9,
+          "samples": [
+            "scripts/apply-mcst-approved.js:52",
+            "scripts/apply-mcst-approved.js:62",
+            "scripts/extract-jargon.js:117"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 7,
+          "samples": [
+            "scripts/apply-mcst-approved.js:112",
+            "scripts/extract-jargon.js:202",
+            "scripts/extract-jargon.js:237"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "shared/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 11,
+      "fan_in": 0,
+      "density": 3.5,
+      "priority": 27,
+      "exports": 50,
+      "bridgeable": 50,
+      "notes": [
+        "Imports `shared/`: port it first, or port them together.",
+        "11 test files import it directly."
+      ]
+    },
+    {
+      "id": "server.js",
+      "package": "krds-lint",
+      "files": [
+        "server.js"
+      ],
+      "loc": 796,
+      "wave": 0,
+      "readiness": 62,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 4,
+          "samples": [
+            "server.js:22",
+            "server.js:169",
+            "server.js:517"
+          ]
+        },
+        {
+          "risk": "regex-syntax",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "server.js:93"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "server.js:57",
+            "server.js:185",
+            "server.js:257"
+          ]
+        },
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "server.js:511",
+            "server.js:644",
+            "server.js:746"
+          ]
+        },
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 22,
+          "samples": [
+            "server.js:492",
+            "server.js:527",
+            "server.js:622"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 8,
+          "samples": [
+            "server.js:27",
+            "server.js:83",
+            "server.js:114"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "server.js:263"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 1,
+      "fan_in": 0,
+      "density": 1.3,
+      "priority": 54,
+      "exports": 12,
+      "bridgeable": 12,
+      "notes": [
+        "Leaf: imports no other unit.",
+        "1 test file imports it directly."
+      ]
+    },
+    {
+      "id": "shared/",
+      "package": "krds-lint",
+      "files": [
+        "shared/base-path.js",
+        "shared/drawer.js",
+        "shared/nav-definition.js",
+        "shared/nav.js",
+        "shared/prompt-copy.js"
+      ],
+      "loc": 1041,
+      "wave": 0,
+      "readiness": 49,
+      "status": "caution",
+      "bridge": "napi-rs",
+      "platforms": [
+        "browser"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 55,
+          "samples": [
+            "shared/base-path.js:13",
+            "shared/base-path.js:23",
+            "shared/base-path.js:24"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "shared/nav-definition.js:260"
+          ]
+        },
+        {
+          "risk": "reflection",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "shared/nav-definition.js:272"
+          ]
+        },
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "shared/base-path.js:48"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 6,
+          "samples": [
+            "shared/base-path.js:47",
+            "shared/nav.js:57",
+            "shared/nav.js:65"
+          ]
+        },
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "shared/nav.js:525",
+            "shared/nav.js:529"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 7,
+      "fan_in": 1,
+      "density": 5.5,
+      "priority": 56,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit.",
+        "7 test files import it directly."
+      ]
+    }
+  ],
+  "start_here": [
+    "api/shared/",
+    "functions/api/",
+    "server.js"
+  ],
+  "dependencies": [
+    {
+      "name": "electron",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    }
+  ],
+  "whole_app": {
+    "shape": "server",
+    "entry_points": [
+      {
+        "kind": "cli",
+        "path": "bin/krds-lint",
+        "name": "krds-lint",
+        "evidence": "package.json `bin`"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/apply-mcst-approved.js",
+        "evidence": "`#!/usr/bin/env node` at scripts/apply-mcst-approved.js:1"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/build-offline-app.js",
+        "evidence": "`#!/usr/bin/env node` at scripts/build-offline-app.js:1"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/extract-jargon.js",
+        "evidence": "`#!/usr/bin/env node` at scripts/extract-jargon.js:1"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/fetch-mcst-terms.js",
+        "evidence": "`#!/usr/bin/env node` at scripts/fetch-mcst-terms.js:1"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/lint-delta.js",
+        "evidence": "`#!/usr/bin/env node` at scripts/lint-delta.js:1"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/score-mcst-candidates.js",
+        "evidence": "`#!/usr/bin/env node` at scripts/score-mcst-candidates.js:1"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/sync-prompts.js",
+        "evidence": "`#!/usr/bin/env node` at scripts/sync-prompts.js:1"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/sync-site-nav.js",
+        "evidence": "`#!/usr/bin/env node` at scripts/sync-site-nav.js:1"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify-offline-app-bundle.js",
+        "evidence": "`#!/usr/bin/env node` at scripts/verify-offline-app-bundle.js:1"
+      },
+      {
+        "kind": "cli",
+        "path": "scripts/verify-release-manifest.js",
+        "evidence": "`#!/usr/bin/env node` at scripts/verify-release-manifest.js:1"
+      },
+      {
+        "kind": "server",
+        "path": "server.js",
+        "evidence": "`createServer(` at server.js:703"
+      }
+    ],
+    "dependencies": [
+      {
+        "name": "electron",
+        "names": [
+          "electron"
+        ],
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      }
+    ],
+    "pieces": [
+      {
+        "wave": 0,
+        "units": [
+          "api/shared/"
+        ],
+        "loc": 205,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "archive.js"
+        ],
+        "loc": 307,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "dictionary/"
+        ],
+        "loc": 240,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "generator/"
+        ],
+        "loc": 1101,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "jargon-dictionary.js"
+        ],
+        "loc": 1656,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "krds-extension/"
+        ],
+        "loc": 610,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "krds-extension/lib/"
+        ],
+        "loc": 2424,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "krds-lint.js"
+        ],
+        "loc": 768,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "lint-ui.js"
+        ],
+        "loc": 1019,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "offline-app/"
+        ],
+        "loc": 193,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "offline-app/electron/main.js"
+        ],
+        "loc": 51,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "offline-app/electron/preload.js"
+        ],
+        "loc": 1,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "rulepack-schema.js"
+        ],
+        "loc": 34,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "script.js"
+        ],
+        "loc": 238,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "server.js"
+        ],
+        "loc": 796,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "shared/"
+        ],
+        "loc": 1041,
+        "tangled": false
+      },
+      {
+        "wave": 1,
+        "units": [
+          "api/"
+        ],
+        "loc": 358,
+        "tangled": false
+      },
+      {
+        "wave": 1,
+        "units": [
+          "functions/api/"
+        ],
+        "loc": 341,
+        "tangled": false
+      },
+      {
+        "wave": 1,
+        "units": [
+          "rulepack-validator.js"
+        ],
+        "loc": 127,
+        "tangled": false
+      },
+      {
+        "wave": 1,
+        "units": [
+          "scripts/"
+        ],
+        "loc": 1767,
+        "tangled": false
+      }
+    ],
+    "decisions": [
+      {
+        "id": "D1",
+        "topic": "shape",
+        "question": "The app is a server, entered through krds-lint (bin/krds-lint), scripts/apply-mcst-approved.js, scripts/build-offline-app.js, scripts/extract-jargon.js, scripts/fetch-mcst-terms.js, scripts/lint-delta.js, scripts/score-mcst-candidates.js, scripts/sync-prompts.js, scripts/sync-site-nav.js, scripts/verify-offline-app-bundle.js, scripts/verify-release-manifest.js, server.js. Port every entry point, in that shape?",
+        "recommendation": "Yes: an axum front door (`app front-door`) takes the server over first"
+      },
+      {
+        "id": "D2",
+        "topic": "blocked krds-extension/lib/",
+        "question": "krds-extension/lib/ is blocked: Uses dynamic code (eval, new Function or computed imports). Rework that part in Rust, or keep the unit outside?",
+        "recommendation": "Research the blocker first; then port it with the piece that uses it"
+      },
+      {
+        "id": "D3",
+        "topic": "blocked krds-lint.js",
+        "question": "krds-lint.js is blocked: Uses dynamic code (eval, new Function or computed imports). Rework that part in Rust, or keep the unit outside?",
+        "recommendation": "Research the blocker first; then port it with the piece that uses it"
+      },
+      {
+        "id": "D4",
+        "topic": "dependency electron",
+        "question": "Which crate replaces electron (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/electron.md before porting what uses it"
+      }
+    ]
+  }
+}
+

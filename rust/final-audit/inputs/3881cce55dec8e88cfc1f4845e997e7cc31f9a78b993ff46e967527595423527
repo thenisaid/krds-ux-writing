@@ -1,0 +1,1021 @@
+{
+  "total": 114,
+  "passed": 107,
+  "failed": 7,
+  "missing": [],
+  "mismatches": [
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "tool": "lint-delta",
+          "fn": "diffErrors",
+          "args": [
+            [],
+            []
+          ]
+        }
+      ],
+      "expected": {
+        "ok": {
+          "newIssues": [],
+          "newErrors": 0,
+          "existingErrors": 0,
+          "fixedErrors": 0
+        }
+      },
+      "actual": {
+        "ok": {
+          "newErrors": 0,
+          "existingErrors": 0,
+          "fixedErrors": 0,
+          "newIssues": []
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value"
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "tool": "lint-delta",
+          "fn": "diffErrors",
+          "args": [
+            [],
+            [
+              {
+                "severity": "error",
+                "category": "A",
+                "match": "귀하",
+                "line": 1,
+                "col": 1,
+                "suggestion": "→ 대체 😀"
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "ok": {
+          "newIssues": [
+            {
+              "severity": "error",
+              "category": "A",
+              "match": "귀하",
+              "line": 1,
+              "col": 1,
+              "suggestion": "→ 대체 😀"
+            }
+          ],
+          "newErrors": 1,
+          "existingErrors": 0,
+          "fixedErrors": 0
+        }
+      },
+      "actual": {
+        "ok": {
+          "newErrors": 1,
+          "existingErrors": 0,
+          "fixedErrors": 0,
+          "newIssues": [
+            {
+              "severity": "error",
+              "category": "A",
+              "match": "귀하",
+              "line": 1,
+              "col": 1,
+              "suggestion": "→ 대체 😀"
+            }
+          ]
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value"
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "tool": "lint-delta",
+          "fn": "diffErrors",
+          "args": [
+            [
+              {
+                "severity": "error",
+                "category": "A",
+                "match": "귀하",
+                "line": 1,
+                "col": 1,
+                "suggestion": "→ 대체 😀"
+              }
+            ],
+            [
+              {
+                "severity": "error",
+                "category": "A",
+                "match": "귀하",
+                "line": 5,
+                "col": 1,
+                "suggestion": "→ 대체 😀"
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "ok": {
+          "newIssues": [],
+          "newErrors": 0,
+          "existingErrors": 1,
+          "fixedErrors": 0
+        }
+      },
+      "actual": {
+        "ok": {
+          "newErrors": 0,
+          "existingErrors": 1,
+          "fixedErrors": 0,
+          "newIssues": []
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value"
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "tool": "lint-delta",
+          "fn": "diffErrors",
+          "args": [
+            [
+              {
+                "severity": "error",
+                "category": "A",
+                "match": "귀하",
+                "line": 1,
+                "col": 1,
+                "suggestion": "→ 대체 😀"
+              },
+              {
+                "severity": "error",
+                "category": "A",
+                "match": "귀하",
+                "line": 1,
+                "col": 1,
+                "suggestion": "→ 대체 😀"
+              }
+            ],
+            [
+              {
+                "severity": "error",
+                "category": "A",
+                "match": "귀하",
+                "line": 1,
+                "col": 1,
+                "suggestion": "→ 대체 😀"
+              },
+              {
+                "severity": "error",
+                "category": "B",
+                "match": "금일",
+                "line": 1,
+                "col": 1,
+                "suggestion": "→ 대체 😀"
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "ok": {
+          "newIssues": [
+            {
+              "severity": "error",
+              "category": "B",
+              "match": "금일",
+              "line": 1,
+              "col": 1,
+              "suggestion": "→ 대체 😀"
+            }
+          ],
+          "newErrors": 1,
+          "existingErrors": 1,
+          "fixedErrors": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "newErrors": 1,
+          "existingErrors": 1,
+          "fixedErrors": 1,
+          "newIssues": [
+            {
+              "severity": "error",
+              "category": "B",
+              "match": "금일",
+              "line": 1,
+              "col": 1,
+              "suggestion": "→ 대체 😀"
+            }
+          ]
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value"
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "tool": "lint-delta",
+          "fn": "diffErrors",
+          "args": [
+            [
+              {
+                "severity": "error",
+                "category": "A",
+                "match": "귀하",
+                "line": 1,
+                "col": 1,
+                "suggestion": "→ 대체 😀"
+              }
+            ],
+            []
+          ]
+        }
+      ],
+      "expected": {
+        "ok": {
+          "newIssues": [],
+          "newErrors": 0,
+          "existingErrors": 0,
+          "fixedErrors": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "newErrors": 0,
+          "existingErrors": 0,
+          "fixedErrors": 1,
+          "newIssues": []
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value"
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "tool": "lint-delta",
+          "fn": "diffErrors",
+          "args": [
+            [
+              {
+                "severity": "error",
+                "category": "A",
+                "match": "귀하",
+                "line": 1,
+                "col": 1,
+                "suggestion": "→ 대체 😀"
+              }
+            ],
+            [
+              {
+                "severity": "error",
+                "category": "A",
+                "match": "귀하",
+                "line": 1,
+                "col": 1,
+                "suggestion": "→ 대체 😀"
+              },
+              {
+                "severity": "error",
+                "category": "A",
+                "match": "귀하",
+                "line": 7,
+                "col": 2,
+                "suggestion": "→ 대체 😀"
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "ok": {
+          "newIssues": [
+            {
+              "severity": "error",
+              "category": "A",
+              "match": "귀하",
+              "line": 7,
+              "col": 2,
+              "suggestion": "→ 대체 😀"
+            }
+          ],
+          "newErrors": 1,
+          "existingErrors": 1,
+          "fixedErrors": 0
+        }
+      },
+      "actual": {
+        "ok": {
+          "newErrors": 1,
+          "existingErrors": 1,
+          "fixedErrors": 0,
+          "newIssues": [
+            {
+              "severity": "error",
+              "category": "A",
+              "match": "귀하",
+              "line": 7,
+              "col": 2,
+              "suggestion": "→ 대체 😀"
+            }
+          ]
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value"
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "tool": "fetch-mcst-terms",
+          "argv": [
+            "--refresh"
+          ],
+          "download": {
+            "body": "단어_용어,이표기_오표기,대안어(안)\n귀하,,당신\n금일,,오늘\n금일,,오늘\n세무신고,신고,세금 신고\n소비자,,사용자\n비자,,체류허가\n"
+          },
+          "files": {
+            "jargon-dictionary.json": "{\"entries\":[{\"banned\":\"귀하\"},{\"banned\":\"신고\"},{\"banned\":\"\"}]}"
+          }
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "국립국어원 데이터 다운로드 중... (https://www.data.go.kr/data/15130006/fileData.do)\n다운로드 완료: 170 bytes → research/raw/mcst-easy-terms.csv\n총 6개 용어 파싱 완료\n이미 등재됨: 2개 / 신규 후보: 3개\n출력: research/mcst-terms-candidates.md\n출력: research/mcst-terms-candidates.json\n",
+          "stderr": "",
+          "code": 0,
+          "writes": {
+            "research/raw/mcst-easy-terms.csv": {
+              "$object": {
+                "$bytes": "64uo7Ja0X+yaqeyWtCzsnbTtkZzquLBf7Jik7ZGc6riwLOuMgOyViOyWtCjslYgpCuq3gO2VmCws64u57IugCuq4iOydvCws7Jik64qYCuq4iOydvCws7Jik64qYCuyEuOustOyLoOqzoCzsi6Dqs6As7IS46riIIOyLoOqzoArshozruYTsnpAsLOyCrOyaqeyekArruYTsnpAsLOyytOulmO2XiOqwgAo="
+              }
+            },
+            "research/mcst-terms-candidates.json": "{\n  \"source\": \"문화체육관광부 국립국어원_쉽고 바른 공공언어 쓰기 평가용 용어 목록\",\n  \"sourceUrl\": \"https://www.data.go.kr/data/15130006/fileData.do\",\n  \"fetchedAt\": \"2026-12-05\",\n  \"totalTerms\": 6,\n  \"alreadyCovered\": 2,\n  \"newCandidates\": 3,\n  \"candidates\": [\n    {\n      \"banned\": \"금일\",\n      \"altSpelling\": null,\n      \"alt\": \"오늘\",\n      \"context\": \"공통\"\n    },\n    {\n      \"banned\": \"소비자\",\n      \"altSpelling\": null,\n      \"alt\": \"사용자\",\n      \"context\": \"공통\"\n    },\n    {\n      \"banned\": \"비자\",\n      \"altSpelling\": null,\n      \"alt\": \"체류허가\",\n      \"context\": \"공통\"\n    }\n  ]\n}\n",
+            "research/mcst-terms-candidates.md": "# 국립국어원 공공언어 용어 목록 — 신규 후보 (자동 수집)\n\n- 출처: [문화체육관광부 국립국어원_쉽고 바른 공공언어 쓰기 평가용 용어 목록](https://www.data.go.kr/data/15130006/fileData.do)\n- 수집일: 2026-12-05\n- 원본 6개 중 기존 jargon-dictionary.json 미등재 3개 (등재됨 2개)\n\n> ⚠️ 자동 대조 결과이며 그대로 반영하면 안 됩니다. \"맥락\" 열은 기본값(공통)입니다.\n> principles.md § 2.1에 옮기기 전에 다음을 사람이 확인하세요:\n> 1) 공공기관 행정 서비스 맥락에서 실제로 쓰이는 용어인지 (이 목록은 일반 외래어 순화어라 무관한 항목이 섞여 있음)\n> 2) \"맥락\" 열을 실제 서비스/기관명으로 구체화\n> 3) 반영 후 `node scripts/extract-jargon.js` 재실행 필요\n\n| 쓰지 마세요 | 대신 쓰세요 | 맥락 |\n|------------|------------|------|\n| 금일 | 오늘 | 공통 |\n| 소비자 | 사용자 | 공통 |\n| 비자 | 체류허가 | 공통 |\n"
+          },
+          "effects": [
+            {
+              "method": "GET",
+              "url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003033340&fileDetailSn=1&insertDataPrcus=N",
+              "headers": {
+                "User-Agent": "Mozilla/5.0 (krds-ux-writing fetch-mcst-terms.js)"
+              }
+            }
+          ]
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "국립국어원 데이터 다운로드 중... (https://www.data.go.kr/data/15130006/fileData.do)\n다운로드 완료: 170 bytes → research/raw/mcst-easy-terms.csv\n총 6개 용어 파싱 완료\n이미 등재됨: 2개 / 신규 후보: 3개\n출력: research/mcst-terms-candidates.md\n출력: research/mcst-terms-candidates.json\n",
+          "stderr": "",
+          "code": 0,
+          "writes": {
+            "research/raw/mcst-easy-terms.csv": {
+              "$bytes": [
+                6,
+                4,
+                0,
+                0,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                7,
+                0,
+                0,
+                0,
+                7,
+                0,
+                0,
+                0,
+                6,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6,
+                4,
+                0,
+                5,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                7,
+                0,
+                0,
+                0,
+                6,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                7,
+                0,
+                0,
+                0,
+                6,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                6,
+                0,
+                0,
+                0,
+                6,
+                0,
+                0,
+                7,
+                0,
+                0,
+                4,
+                6,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "research/mcst-terms-candidates.json": "{\n  \"source\": \"문화체육관광부 국립국어원_쉽고 바른 공공언어 쓰기 평가용 용어 목록\",\n  \"sourceUrl\": \"https://www.data.go.kr/data/15130006/fileData.do\",\n  \"fetchedAt\": \"2026-12-05\",\n  \"totalTerms\": 6,\n  \"alreadyCovered\": 2,\n  \"newCandidates\": 3,\n  \"candidates\": [\n    {\n      \"banned\": \"금일\",\n      \"altSpelling\": null,\n      \"alt\": \"오늘\",\n      \"context\": \"공통\"\n    },\n    {\n      \"banned\": \"소비자\",\n      \"altSpelling\": null,\n      \"alt\": \"사용자\",\n      \"context\": \"공통\"\n    },\n    {\n      \"banned\": \"비자\",\n      \"altSpelling\": null,\n      \"alt\": \"체류허가\",\n      \"context\": \"공통\"\n    }\n  ]\n}\n",
+            "research/mcst-terms-candidates.md": "# 국립국어원 공공언어 용어 목록 — 신규 후보 (자동 수집)\n\n- 출처: [문화체육관광부 국립국어원_쉽고 바른 공공언어 쓰기 평가용 용어 목록](https://www.data.go.kr/data/15130006/fileData.do)\n- 수집일: 2026-12-05\n- 원본 6개 중 기존 jargon-dictionary.json 미등재 3개 (등재됨 2개)\n\n> ⚠️ 자동 대조 결과이며 그대로 반영하면 안 됩니다. \"맥락\" 열은 기본값(공통)입니다.\n> principles.md § 2.1에 옮기기 전에 다음을 사람이 확인하세요:\n> 1) 공공기관 행정 서비스 맥락에서 실제로 쓰이는 용어인지 (이 목록은 일반 외래어 순화어라 무관한 항목이 섞여 있음)\n> 2) \"맥락\" 열을 실제 서비스/기관명으로 구체화\n> 3) 반영 후 `node scripts/extract-jargon.js` 재실행 필요\n\n| 쓰지 마세요 | 대신 쓰세요 | 맥락 |\n|------------|------------|------|\n| 금일 | 오늘 | 공통 |\n| 소비자 | 사용자 | 공통 |\n| 비자 | 체류허가 | 공통 |\n"
+          },
+          "effects": [
+            {
+              "method": "GET",
+              "url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003033340&fileDetailSn=1&insertDataPrcus=N",
+              "headers": {
+                "User-Agent": "Mozilla/5.0 (krds-ux-writing fetch-mcst-terms.js)"
+              }
+            }
+          ]
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.writes[\"research/raw/mcst-easy-terms.csv\"].$object",
+        "kind": "missing key",
+        "expected_type": "object"
+      }
+    }
+  ],
+  "trend": {
+    "passed": [
+      107
+    ],
+    "total": 114,
+    "stalled": false
+  },
+  "groups": [
+    {
+      "id": "1c8ae069",
+      "fn": "scenario",
+      "channel": "return",
+      "path": "$",
+      "kind": "value",
+      "cases": 6,
+      "example": {
+        "fn": "scenario",
+        "args": [
+          {
+            "tool": "lint-delta",
+            "fn": "diffErrors",
+            "args": [
+              [],
+              []
+            ]
+          }
+        ],
+        "expected": {
+          "ok": {
+            "newIssues": [],
+            "newErrors": 0,
+            "existingErrors": 0,
+            "fixedErrors": 0
+          }
+        },
+        "actual": {
+          "ok": {
+            "newErrors": 0,
+            "existingErrors": 0,
+            "fixedErrors": 0,
+            "newIssues": []
+          }
+        },
+        "at": {
+          "channel": "return",
+          "path": "$",
+          "kind": "value"
+        }
+      }
+    },
+    {
+      "id": "be8ec4fe",
+      "fn": "scenario",
+      "channel": "return",
+      "path": "$.writes[\"research/raw/mcst-easy-terms.csv\"].$object",
+      "kind": "missing key",
+      "cases": 1,
+      "example": {
+        "fn": "scenario",
+        "args": [
+          {
+            "tool": "fetch-mcst-terms",
+            "argv": [
+              "--refresh"
+            ],
+            "download": {
+              "body": "단어_용어,이표기_오표기,대안어(안)\n귀하,,당신\n금일,,오늘\n금일,,오늘\n세무신고,신고,세금 신고\n소비자,,사용자\n비자,,체류허가\n"
+            },
+            "files": {
+              "jargon-dictionary.json": "{\"entries\":[{\"banned\":\"귀하\"},{\"banned\":\"신고\"},{\"banned\":\"\"}]}"
+            }
+          }
+        ],
+        "expected": {
+          "ok": {
+            "stdout": "국립국어원 데이터 다운로드 중... (https://www.data.go.kr/data/15130006/fileData.do)\n다운로드 완료: 170 bytes → research/raw/mcst-easy-terms.csv\n총 6개 용어 파싱 완료\n이미 등재됨: 2개 / 신규 후보: 3개\n출력: research/mcst-terms-candidates.md\n출력: research/mcst-terms-candidates.json\n",
+            "stderr": "",
+            "code": 0,
+            "writes": {
+              "research/raw/mcst-easy-terms.csv": {
+                "$object": {
+                  "$bytes": "64uo7Ja0X+yaqeyWtCzsnbTtkZzquLBf7Jik7ZGc6riwLOuMgOyViOyWtCjslYgpCuq3gO2VmCws64u57IugCuq4iOydvCws7Jik64qYCuq4iOydvCws7Jik64qYCuyEuOustOyLoOqzoCzsi6Dqs6As7IS46riIIOyLoOqzoArshozruYTsnpAsLOyCrOyaqeyekArruYTsnpAsLOyytOulmO2XiOqwgAo="
+                }
+              },
+              "research/mcst-terms-candidates.json": "{\n  \"source\": \"문화체육관광부 국립국어원_쉽고 바른 공공언어 쓰기 평가용 용어 목록\",\n  \"sourceUrl\": \"https://www.data.go.kr/data/15130006/fileData.do\",\n  \"fetchedAt\": \"2026-12-05\",\n  \"totalTerms\": 6,\n  \"alreadyCovered\": 2,\n  \"newCandidates\": 3,\n  \"candidates\": [\n    {\n      \"banned\": \"금일\",\n      \"altSpelling\": null,\n      \"alt\": \"오늘\",\n      \"context\": \"공통\"\n    },\n    {\n      \"banned\": \"소비자\",\n      \"altSpelling\": null,\n      \"alt\": \"사용자\",\n      \"context\": \"공통\"\n    },\n    {\n      \"banned\": \"비자\",\n      \"altSpelling\": null,\n      \"alt\": \"체류허가\",\n      \"context\": \"공통\"\n    }\n  ]\n}\n",
+              "research/mcst-terms-candidates.md": "# 국립국어원 공공언어 용어 목록 — 신규 후보 (자동 수집)\n\n- 출처: [문화체육관광부 국립국어원_쉽고 바른 공공언어 쓰기 평가용 용어 목록](https://www.data.go.kr/data/15130006/fileData.do)\n- 수집일: 2026-12-05\n- 원본 6개 중 기존 jargon-dictionary.json 미등재 3개 (등재됨 2개)\n\n> ⚠️ 자동 대조 결과이며 그대로 반영하면 안 됩니다. \"맥락\" 열은 기본값(공통)입니다.\n> principles.md § 2.1에 옮기기 전에 다음을 사람이 확인하세요:\n> 1) 공공기관 행정 서비스 맥락에서 실제로 쓰이는 용어인지 (이 목록은 일반 외래어 순화어라 무관한 항목이 섞여 있음)\n> 2) \"맥락\" 열을 실제 서비스/기관명으로 구체화\n> 3) 반영 후 `node scripts/extract-jargon.js` 재실행 필요\n\n| 쓰지 마세요 | 대신 쓰세요 | 맥락 |\n|------------|------------|------|\n| 금일 | 오늘 | 공통 |\n| 소비자 | 사용자 | 공통 |\n| 비자 | 체류허가 | 공통 |\n"
+            },
+            "effects": [
+              {
+                "method": "GET",
+                "url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003033340&fileDetailSn=1&insertDataPrcus=N",
+                "headers": {
+                  "User-Agent": "Mozilla/5.0 (krds-ux-writing fetch-mcst-terms.js)"
+                }
+              }
+            ]
+          }
+        },
+        "actual": {
+          "ok": {
+            "stdout": "국립국어원 데이터 다운로드 중... (https://www.data.go.kr/data/15130006/fileData.do)\n다운로드 완료: 170 bytes → research/raw/mcst-easy-terms.csv\n총 6개 용어 파싱 완료\n이미 등재됨: 2개 / 신규 후보: 3개\n출력: research/mcst-terms-candidates.md\n출력: research/mcst-terms-candidates.json\n",
+            "stderr": "",
+            "code": 0,
+            "writes": {
+              "research/raw/mcst-easy-terms.csv": {
+                "$bytes": [
+                  6,
+                  4,
+                  0,
+                  0,
+                  7,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  7,
+                  0,
+                  0,
+                  0,
+                  7,
+                  0,
+                  0,
+                  0,
+                  6,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  3,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  6,
+                  4,
+                  0,
+                  5,
+                  7,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  7,
+                  0,
+                  0,
+                  0,
+                  6,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  7,
+                  0,
+                  0,
+                  0,
+                  6,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  6,
+                  0,
+                  0,
+                  0,
+                  6,
+                  0,
+                  0,
+                  7,
+                  0,
+                  0,
+                  4,
+                  6,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "research/mcst-terms-candidates.json": "{\n  \"source\": \"문화체육관광부 국립국어원_쉽고 바른 공공언어 쓰기 평가용 용어 목록\",\n  \"sourceUrl\": \"https://www.data.go.kr/data/15130006/fileData.do\",\n  \"fetchedAt\": \"2026-12-05\",\n  \"totalTerms\": 6,\n  \"alreadyCovered\": 2,\n  \"newCandidates\": 3,\n  \"candidates\": [\n    {\n      \"banned\": \"금일\",\n      \"altSpelling\": null,\n      \"alt\": \"오늘\",\n      \"context\": \"공통\"\n    },\n    {\n      \"banned\": \"소비자\",\n      \"altSpelling\": null,\n      \"alt\": \"사용자\",\n      \"context\": \"공통\"\n    },\n    {\n      \"banned\": \"비자\",\n      \"altSpelling\": null,\n      \"alt\": \"체류허가\",\n      \"context\": \"공통\"\n    }\n  ]\n}\n",
+              "research/mcst-terms-candidates.md": "# 국립국어원 공공언어 용어 목록 — 신규 후보 (자동 수집)\n\n- 출처: [문화체육관광부 국립국어원_쉽고 바른 공공언어 쓰기 평가용 용어 목록](https://www.data.go.kr/data/15130006/fileData.do)\n- 수집일: 2026-12-05\n- 원본 6개 중 기존 jargon-dictionary.json 미등재 3개 (등재됨 2개)\n\n> ⚠️ 자동 대조 결과이며 그대로 반영하면 안 됩니다. \"맥락\" 열은 기본값(공통)입니다.\n> principles.md § 2.1에 옮기기 전에 다음을 사람이 확인하세요:\n> 1) 공공기관 행정 서비스 맥락에서 실제로 쓰이는 용어인지 (이 목록은 일반 외래어 순화어라 무관한 항목이 섞여 있음)\n> 2) \"맥락\" 열을 실제 서비스/기관명으로 구체화\n> 3) 반영 후 `node scripts/extract-jargon.js` 재실행 필요\n\n| 쓰지 마세요 | 대신 쓰세요 | 맥락 |\n|------------|------------|------|\n| 금일 | 오늘 | 공통 |\n| 소비자 | 사용자 | 공통 |\n| 비자 | 체류허가 | 공통 |\n"
+            },
+            "effects": [
+              {
+                "method": "GET",
+                "url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003033340&fileDetailSn=1&insertDataPrcus=N",
+                "headers": {
+                  "User-Agent": "Mozilla/5.0 (krds-ux-writing fetch-mcst-terms.js)"
+                }
+              }
+            ]
+          }
+        },
+        "at": {
+          "channel": "return",
+          "path": "$.writes[\"research/raw/mcst-easy-terms.csv\"].$object",
+          "kind": "missing key",
+          "expected_type": "object"
+        }
+      }
+    }
+  ]
+}

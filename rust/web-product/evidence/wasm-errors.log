@@ -1,0 +1,223 @@
+--- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:18765/) ---
+[2026-12-05T11:07:43.954Z] [warning] using deprecated parameters for the initialization function; pass a single object instead
+[2026-12-05T11:07:44.199Z] [error] panicked at tests/browser.rs:267:5:
+assertion `left == right` failed
+  left: "<p class=\"error\">Rule Pack 적용 실패:</p><ul class=\"\"><li class=\"\">entries[0] 'approvedDate' 필드가 없습니다.</li></ul>"
+ right: String("<p class=\"error\">Rule Pack 적용 실패:</p><ul><li>entries[0] 'approvedDate' 필드가 없습니다.</li></ul>")
+
+Stack:
+
+Error
+    at http://127.0.0.1:18765/wasm-bindgen-test:1138:25
+    at logError (http://127.0.0.1:18765/wasm-bindgen-test:1774:18)
+    at __wbg_new_63f74d2c970f42cb (http://127.0.0.1:18765/wasm-bindgen-test:1137:57)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new::__wbg_new_63f74d2c970f42cb externref shim (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[22698]:0x4613fc)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13293]:0x3ff63a)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[4647]:0x308899)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::{closure#0}::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13963]:0x409a1b)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_with_hook (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[3821]:0x2da950)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_handler::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[7881]:0x3871fc)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::sys::backtrace::__rust_end_short_backtrace::<std[d775520e4a0009e6]::panicking::panic_handler::{closure#0}, !> (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[23115]:0x46288c)
+
+
+[2026-12-05T11:07:44.251Z] [error] panicked at tests/browser.rs:101:9:
+assertion `left == right` failed: markdown case: "    <b>코드😀</b>\n\n&nbsp;\u{a0}\u{feff}\n"
+  left: "<pre><code>&lt;b&gt;코드😀&lt;/b&gt;\n</code></pre>\n<p>&nbsp;&nbsp;\u{feff}</p>\n"
+ right: "<pre><code>&lt;b&gt;코드😀&lt;/b&gt;\n</code></pre>\n<p>&nbsp;</p>\n"
+
+Stack:
+
+Error
+    at http://127.0.0.1:18765/wasm-bindgen-test:1138:25
+    at logError (http://127.0.0.1:18765/wasm-bindgen-test:1774:18)
+    at __wbg_new_63f74d2c970f42cb (http://127.0.0.1:18765/wasm-bindgen-test:1137:57)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new::__wbg_new_63f74d2c970f42cb externref shim (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[22698]:0x4613fc)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13293]:0x3ff63a)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[4647]:0x308899)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::{closure#0}::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13963]:0x409a1b)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_with_hook (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[3821]:0x2da950)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_handler::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[7881]:0x3871fc)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::sys::backtrace::__rust_end_short_backtrace::<std[d775520e4a0009e6]::panicking::panic_handler::{closure#0}, !> (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[23115]:0x46288c)
+
+
+[2026-12-05T11:07:44.361Z] [error] panicked at tests/browser.rs:202:5:
+assertion failed: state()["downloads"][0]["text"].as_str().unwrap().starts_with('\u{feff}')
+
+Stack:
+
+Error
+    at http://127.0.0.1:18765/wasm-bindgen-test:1138:25
+    at logError (http://127.0.0.1:18765/wasm-bindgen-test:1774:18)
+    at __wbg_new_63f74d2c970f42cb (http://127.0.0.1:18765/wasm-bindgen-test:1137:57)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new::__wbg_new_63f74d2c970f42cb externref shim (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[22698]:0x4613fc)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13293]:0x3ff63a)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[4647]:0x308899)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::{closure#0}::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13963]:0x409a1b)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_with_hook (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[3821]:0x2da950)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_handler::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[7881]:0x3871ce)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::sys::backtrace::__rust_end_short_backtrace::<std[d775520e4a0009e6]::panicking::panic_handler::{closure#0}, !> (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[23115]:0x46288c)
+
+
+[2026-12-05T11:07:44.665Z] [error] panicked at tests/browser.rs:145:39:
+assertion failed: !visible("dl-menu", "open")
+
+Stack:
+
+Error
+    at http://127.0.0.1:18765/wasm-bindgen-test:1138:25
+    at logError (http://127.0.0.1:18765/wasm-bindgen-test:1774:18)
+    at __wbg_new_63f74d2c970f42cb (http://127.0.0.1:18765/wasm-bindgen-test:1137:57)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new::__wbg_new_63f74d2c970f42cb externref shim (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[22698]:0x4613fc)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13293]:0x3ff63a)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[4647]:0x308899)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::{closure#0}::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13963]:0x409a1b)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_with_hook (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[3821]:0x2da950)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_handler::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[7881]:0x3871ce)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::sys::backtrace::__rust_end_short_backtrace::<std[d775520e4a0009e6]::panicking::panic_handler::{closure#0}, !> (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[23115]:0x46288c)
+
+
+[2026-12-05T11:07:44.666Z] [error] panicked at tests/browser.rs:116:86:
+called `Result::unwrap()` on an `Err` value: Element { obj: Node { obj: EventTarget { obj: Object { obj: JsValue(SVGSVGElement), generics: PhantomData<(wasm_bindgen::JsValue,)> } } } }
+
+Stack:
+
+Error
+    at http://127.0.0.1:18765/wasm-bindgen-test:1138:25
+    at logError (http://127.0.0.1:18765/wasm-bindgen-test:1774:18)
+    at __wbg_new_63f74d2c970f42cb (http://127.0.0.1:18765/wasm-bindgen-test:1137:57)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new::__wbg_new_63f74d2c970f42cb externref shim (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[22698]:0x4613fc)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13293]:0x3ff63a)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[4647]:0x308899)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::{closure#0}::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13963]:0x409a1b)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_with_hook (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[3821]:0x2da950)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_handler::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[7881]:0x3871fc)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::sys::backtrace::__rust_end_short_backtrace::<std[d775520e4a0009e6]::panicking::panic_handler::{closure#0}, !> (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[23115]:0x46288c)
+
+
+[2026-12-05T11:12:12.715Z] [warning] using deprecated parameters for the initialization function; pass a single object instead
+[2026-12-05T11:12:13.340Z] [warning] using deprecated parameters for the initialization function; pass a single object instead
+[2026-12-05T11:12:13.564Z] [error] panicked at tests/browser.rs:76:87:
+called `Option::unwrap()` on a `None` value
+
+Stack:
+
+Error
+    at http://127.0.0.1:18766/wasm-bindgen-test:1196:25
+    at logError (http://127.0.0.1:18766/wasm-bindgen-test:1908:18)
+    at __wbg_new_63f74d2c970f42cb (http://127.0.0.1:18766/wasm-bindgen-test:1195:57)
+    at browser-16b5816f71a5cf88.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new::__wbg_new_63f74d2c970f42cb externref shim (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[23319]:0x475fe7)
+    at browser-16b5816f71a5cf88.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[13648]:0x4114a2)
+    at browser-16b5816f71a5cf88.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[4799]:0x314cc7)
+    at browser-16b5816f71a5cf88.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::{closure#0}::{closure#0} (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[14350]:0x41c024)
+    at browser-16b5816f71a5cf88.wasm.std[d775520e4a0009e6]::panicking::panic_with_hook (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[3947]:0x2e5550)
+    at browser-16b5816f71a5cf88.wasm.std[d775520e4a0009e6]::panicking::panic_handler::{closure#0} (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[8101]:0x395fe6)
+    at browser-16b5816f71a5cf88.wasm.std[d775520e4a0009e6]::sys::backtrace::__rust_end_short_backtrace::<std[d775520e4a0009e6]::panicking::panic_handler::{closure#0}, !> (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[23743]:0x4774ca)
+
+
+[2026-12-05T11:12:13.583Z] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[2026-12-05T11:12:14.148Z] [error] panicked at tests/browser.rs:180:28:
+assertion failed: text("output-title").contains("마이크로카피")
+
+Stack:
+
+Error
+    at http://127.0.0.1:18765/wasm-bindgen-test:1142:25
+    at logError (http://127.0.0.1:18765/wasm-bindgen-test:1785:18)
+    at __wbg_new_63f74d2c970f42cb (http://127.0.0.1:18765/wasm-bindgen-test:1141:57)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new::__wbg_new_63f74d2c970f42cb externref shim (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[22734]:0x4629db)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13311]:0x4008bc)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[4650]:0x309472)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::{closure#0}::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13986]:0x40adde)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_with_hook (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[3825]:0x2db61f)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_handler::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[7889]:0x388096)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::sys::backtrace::__rust_end_short_backtrace::<std[d775520e4a0009e6]::panicking::panic_handler::{closure#0}, !> (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[23151]:0x463e67)
+
+
+[2026-12-05T11:17:36.402Z] [warning] using deprecated parameters for the initialization function; pass a single object instead
+[2026-12-05T11:17:36.796Z] [warning] using deprecated parameters for the initialization function; pass a single object instead
+[2026-12-05T11:17:37.900Z] [error] panicked at tests/browser.rs:184:5:
+assertion `left != right` failed
+  left: Some("output-title")
+ right: Some("output-title")
+
+Stack:
+
+Error
+    at http://127.0.0.1:18765/wasm-bindgen-test:1142:25
+    at logError (http://127.0.0.1:18765/wasm-bindgen-test:1785:18)
+    at __wbg_new_63f74d2c970f42cb (http://127.0.0.1:18765/wasm-bindgen-test:1141:57)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new::__wbg_new_63f74d2c970f42cb externref shim (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[22734]:0x4629df)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13311]:0x4008c0)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[4650]:0x309476)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::{closure#0}::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13986]:0x40ade2)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_with_hook (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[3825]:0x2db623)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_handler::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[7889]:0x3880c8)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::sys::backtrace::__rust_end_short_backtrace::<std[d775520e4a0009e6]::panicking::panic_handler::{closure#0}, !> (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[23151]:0x463e6b)
+
+
+[2026-12-05T11:17:38.832Z] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[2026-12-05T11:33:02.276Z] [warning] using deprecated parameters for the initialization function; pass a single object instead
+[2026-12-05T11:33:02.553Z] [error] panicked at tests/browser.rs:275:66:
+assertion `left == right` failed
+  left: "not json😀"
+ right: "{\"agencyName\":\"서울😀시\",\"version\":\"1.0\",\"entries\":[{\"term\":\"귀하\",\"rationale\":\"공식 서식에서 사용\",\"agencyName\":\"서울😀시\",\"approver\":\"김검토\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2027-12-31\"}]}"
+
+Stack:
+
+Error
+    at http://127.0.0.1:18765/wasm-bindgen-test:1142:25
+    at logError (http://127.0.0.1:18765/wasm-bindgen-test:1785:18)
+    at __wbg_new_63f74d2c970f42cb (http://127.0.0.1:18765/wasm-bindgen-test:1141:57)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new::__wbg_new_63f74d2c970f42cb externref shim (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[22735]:0x462bcb)
+    at browser-c24a269b9796f429.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13311]:0x400a6c)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[4650]:0x3095c1)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::{closure#0}::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[13987]:0x40afce)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_with_hook (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[3825]:0x2db76e)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::panicking::panic_handler::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[7890]:0x3882b2)
+    at browser-c24a269b9796f429.wasm.std[d775520e4a0009e6]::sys::backtrace::__rust_end_short_backtrace::<std[d775520e4a0009e6]::panicking::panic_handler::{closure#0}, !> (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[23152]:0x464057)
+
+
+[2026-12-05T11:48:31.911Z] [warning] using deprecated parameters for the initialization function; pass a single object instead
+[2026-12-05T11:59:42.413Z] [warning] using deprecated parameters for the initialization function; pass a single object instead
+[2026-12-05T11:59:44.515Z] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[2026-12-05T12:27:04.444Z] [warning] using deprecated parameters for the initialization function; pass a single object instead
+[2026-12-05T12:27:05.112Z] [warning] using deprecated parameters for the initialization function; pass a single object instead
+[2026-12-05T12:27:05.233Z] [error] wasm-bindgen: imported JS function that was not marked as `catch` threw an error: Cannot read properties of undefined (reading 'length')
+
+Stack:
+TypeError: Cannot read properties of undefined (reading 'length')
+    at http://127.0.0.1:18765/wasm-bindgen-test:1080:30
+    at logError (http://127.0.0.1:18765/wasm-bindgen-test:1839:18)
+    at __wbg_length_e83e819f48c774e4 (http://127.0.0.1:18765/wasm-bindgen-test:1079:60)
+    at browser-c24a269b9796f429.wasm.<js_sys[a32beb55b2aae5af]::JsString>::length::__wbg_length_e83e819f48c774e4 externref shim (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[23591]:0x476902)
+    at browser-c24a269b9796f429.wasm.<js_sys[a32beb55b2aae5af]::JsString>::length (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[9837]:0x3c923d)
+    at browser-c24a269b9796f429.wasm.browser[7d306a80b91eb76a]::lint_dom_utf16_rulepack_history_export_consent_and_ai_errors::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[225]:0x439e1)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::execute_async::<browser[7d306a80b91eb76a]::lint_dom_utf16_rulepack_history_export_consent_and_ai_errors::{closure#0}, browser[7d306a80b91eb76a]::lint_dom_utf16_rulepack_history_export_consent_and_ai_errors>::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[3103]:0x2b3038)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::TestFuture<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::execute_async<browser[7d306a80b91eb76a]::lint_dom_utf16_rulepack_history_export_consent_and_ai_errors::{closure#0}, browser[7d306a80b91eb76a]::lint_dom_utf16_rulepack_history_export_consent_and_ai_errors>::{closure#0}> as core[37ee0ce0c4cd57d5]::future::future::Future>::poll::{closure#1}::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[8110]:0x399f1b)
+    at browser-c24a269b9796f429.wasm.wasm_bindgen[4bc754a30aa4462d]::convert::closures::_::invoke::<(), true>::{closure#0} (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[16789]:0x43d22f)
+    at browser-c24a269b9796f429.wasm.<wasm_bindgen[4bc754a30aa4462d]::convert::closures::_::invoke<(), true>::{closure#0} as core[37ee0ce0c4cd57d5]::ops::function::FnOnce<()>>::call_once (http://127.0.0.1:18765/wasm-bindgen-test_bg.wasm:wasm-function[16249]:0x436dc7)
+[2026-12-05T12:27:07.190Z] [error] panicked at tests/browser.rs:277:10:
+called `Option::unwrap()` on a `None` value
+
+Stack:
+
+Error
+    at http://127.0.0.1:18766/wasm-bindgen-test:1208:25
+    at logError (http://127.0.0.1:18766/wasm-bindgen-test:1967:18)
+    at __wbg_new_63f74d2c970f42cb (http://127.0.0.1:18766/wasm-bindgen-test:1207:57)
+    at browser-16b5816f71a5cf88.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new::__wbg_new_63f74d2c970f42cb externref shim (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[23737]:0x4872c9)
+    at browser-16b5816f71a5cf88.wasm.<<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling::Error>::new (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[13870]:0x42071d)
+    at browser-16b5816f71a5cf88.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::panic_handling (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[4872]:0x31f8c1)
+    at browser-16b5816f71a5cf88.wasm.<wasm_bindgen_test[ff8a6a2b703b73ea]::__rt::Context>::new::{closure#0}::{closure#0} (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[14593]:0x42b7bd)
+    at browser-16b5816f71a5cf88.wasm.std[d775520e4a0009e6]::panicking::panic_with_hook (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[4014]:0x2efc32)
+    at browser-16b5816f71a5cf88.wasm.std[d775520e4a0009e6]::panicking::panic_handler::{closure#0} (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[8234]:0x3a3135)
+    at browser-16b5816f71a5cf88.wasm.std[d775520e4a0009e6]::sys::backtrace::__rust_end_short_backtrace::<std[d775520e4a0009e6]::panicking::panic_handler::{closure#0}, !> (http://127.0.0.1:18766/wasm-bindgen-test_bg.wasm:wasm-function[24175]:0x488867)
+
+
+[2026-12-05T12:27:07.192Z] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[2026-12-05T12:31:31.742Z] [warning] using deprecated parameters for the initialization function; pass a single object instead
+[2026-12-05T12:31:32.399Z] [warning] using deprecated parameters for the initialization function; pass a single object instead
+[2026-12-05T12:31:34.492Z] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[2026-12-05T12:31:34.955Z] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[2026-12-05T12:41:46.925Z] [warning] using deprecated parameters for the initialization function; pass a single object instead
+--- END UNTRUSTED EXTERNAL CONTENT ---

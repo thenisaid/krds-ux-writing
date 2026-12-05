@@ -1,0 +1,41 @@
+{
+  "observations": [
+    {
+      "binary": "krds-server",
+      "case": "explicit-original-root",
+      "binary_sha256": "302b05ab9f00d4289208155deaed395de264c9047e345123b2acbb17314ab574",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration: missing regular Rust asset manifest\n",
+      "matches_rejection": true
+    },
+    {
+      "binary": "krds-server",
+      "case": "default-unverified-root",
+      "binary_sha256": "302b05ab9f00d4289208155deaed395de264c9047e345123b2acbb17314ab574",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr": "Missing site asset: CHANGELOG.md\n",
+      "matches_rejection": true
+    },
+    {
+      "binary": "krds-preview",
+      "case": "explicit-original-root",
+      "binary_sha256": "2513b306c82337663dd521cb431d4599d638577e3c8044fe7829393e7d8cbc65",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr": "Error: \"/Users/7457948/orca/workspaces/KRDS/rust-service-migration: missing regular Rust asset manifest\"\n",
+      "matches_rejection": true
+    },
+    {
+      "binary": "krds-preview",
+      "case": "default-unverified-root",
+      "binary_sha256": "2513b306c82337663dd521cb431d4599d638577e3c8044fe7829393e7d8cbc65",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr": "Error: \"Missing site asset: CHANGELOG.md\"\n",
+      "matches_rejection": true
+    }
+  ],
+  "passed": true
+}

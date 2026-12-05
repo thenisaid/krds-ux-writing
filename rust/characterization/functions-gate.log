@@ -1,0 +1,16 @@
+pass  fmt         formatted
+pass  clippy      no warnings
+pass  cargo test  passed
+pass  unsafe      0 unsafe uses, each with a `// SAFETY:` comment
+pass  lockfile    Cargo.lock matches Cargo.toml
+pass  ported      nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`
+pass  size        11 lines of Rust for 546 lines of TypeScript/JavaScript (0.0x)
+pass  literals    no recorded values written into the port
+pass  tests       1 test, 1 assertion; saved as the baseline once gate passes
+pass  error cases the 1 function that fails in the original has a recorded failing case
+pass  panics      no unwrap, expect or panic where the original returns an error
+pass  build       built /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/functions-rs/functions_rs.node
+pass  coverage    the recorded cases ran 603 of the original's 624 lines (96%); never ran: rust/reference-cloudflare/source.mjs: 81-85, 90-91, 330-331, 358, 437-440; api/shared/anthropic-edge.js: 20, 22-23, 42-43; api/shared/generate-shared.js: 196-197 (add inputs that reach them, e.g. `record --from-tests`)
+pass  api         exports scenario
+pass  behavior    82/82 recorded cases match
+Gate passed.

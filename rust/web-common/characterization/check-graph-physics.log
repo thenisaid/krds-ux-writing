@@ -1,0 +1,16 @@
+    Checking web-sys v0.3.107
+    Checking krds-web-common v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-common)
+error: `<` is interpreted as a start of generic arguments for `f64`, not a comparison
+   --> src/graph_physics.rs:190:62
+    |
+190 |     (previous, maximum < 0.75, average / points.len() as f64 < 5.0)
+    |                                                              ^ ---- interpreted as generic arguments
+    |                                                              |
+    |                                                              not interpreted as comparison
+    |
+help: try comparing the cast value
+    |
+190 |     (previous, maximum < 0.75, average / (points.len() as f64) < 5.0)
+    |                                          +                   +
+
+error: could not compile `krds-web-common` (lib) due to 1 previous error

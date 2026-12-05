@@ -1,0 +1,391 @@
+{
+  "name": "lint-rulepack-exact-file-boundary",
+  "kind": "lint",
+  "options": {},
+  "original": {
+    "steps": [
+      {
+        "label": "exactly-102400-bytes",
+        "value": {
+          "rulepackInput": {
+            "value": "{\"agencyName\":\"서울😀시\",\"version\":\"1.0\",\"entries\":[{\"term\":\"귀하\",\"rationale\":\"공식 서식에서 사용\",\"agencyName\":\"서울😀시\",\"approver\":\"김검토\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2027-12-31\"}]}"
+          },
+          "rulepackStatus": {
+            "innerHTML": ""
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 1,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "exactly-102401-bytes",
+        "value": {
+          "rulepackStatus": {
+            "innerHTML": "<p class=\"rulepack-status-error\">Rule Pack 적용 실패:</p><ul class=\"rulepack-status-list\"><li>파일 크기가 최대 허용치(100KB)를 초과했습니다.</li></ul>"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 1,
+            "temporaryTextareas": 0
+          }
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "http://127.0.0.1:53453/lint.html",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/base-path.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/krds-lint.js?v=2",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/lint-ui.js?v=3",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.js",
+          "type": "script",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:53453/lint.html",
+          "status": 200,
+          "mime": "text/html; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "status": 200,
+          "mime": "text/css; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "status": 200,
+          "mime": "text/css; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/base-path.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/krds-lint.js?v=2",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/lint-ui.js?v=3",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        }
+      ],
+      "blocked": [],
+      "console": [],
+      "pageErrors": [],
+      "valuesReadBack": [],
+      "initializer": {
+        "href": "http://127.0.0.1:53453/lint.html",
+        "scripts": [
+          {
+            "src": "",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/shared/base-path.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/krds-lint.js?v=2",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/lint-ui.js?v=3",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/shared/drawer.js",
+            "type": ""
+          }
+        ],
+        "legacy": {
+          "linter": "object",
+          "markdown": "undefined",
+          "sanitizer": "undefined"
+        },
+        "csp": "default-src 'none'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net; script-src https://cdn.jsdelivr.net 'self' 'sha256-nVj/NnPbJL5e5wJ+7LC+cqhLvjQRyCIQRCka3ELZVak='; connect-src 'self'; img-src 'self' data:;",
+        "resources": [
+          {
+            "url": "http://127.0.0.1:53453/shared/drawer.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/base-path.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/krds-lint.js?v=2",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/lint-ui.js?v=3",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/drawer.js",
+            "type": "script"
+          }
+        ],
+        "theme": "light"
+      }
+    }
+  },
+  "rust": {
+    "steps": [
+      {
+        "label": "exactly-102400-bytes",
+        "value": {
+          "rulepackInput": {
+            "value": "{\"agencyName\":\"서울😀시\",\"version\":\"1.0\",\"entries\":[{\"term\":\"귀하\",\"rationale\":\"공식 서식에서 사용\",\"agencyName\":\"서울😀시\",\"approver\":\"김검토\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2027-12-31\"}]}"
+          },
+          "rulepackStatus": {
+            "innerHTML": ""
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 1,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "exactly-102401-bytes",
+        "value": {
+          "rulepackStatus": {
+            "innerHTML": "<p class=\"rulepack-status-error\">Rule Pack 적용 실패:</p><ul class=\"rulepack-status-list\"><li>파일 크기가 최대 허용치(100KB)를 초과했습니다.</li></ul>"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 1,
+            "temporaryTextareas": 0
+          }
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "http://127.0.0.1:53453/lint.html",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/boot.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web_bg.wasm",
+          "type": "fetch",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:53453/lint.html",
+          "status": 200,
+          "mime": "text/html"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "status": 200,
+          "mime": "text/css"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "status": 200,
+          "mime": "text/css"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/boot.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web_bg.wasm",
+          "status": 200,
+          "mime": "application/wasm"
+        }
+      ],
+      "blocked": [],
+      "console": [],
+      "pageErrors": [],
+      "valuesReadBack": [],
+      "initializer": {
+        "href": "http://127.0.0.1:53453/lint.html",
+        "scripts": [
+          {
+            "src": "http://127.0.0.1:53453/wasm/boot.js",
+            "type": "module"
+          }
+        ],
+        "legacy": {
+          "linter": "undefined",
+          "markdown": "undefined",
+          "sanitizer": "undefined"
+        },
+        "csp": "default-src 'none'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net; script-src https://cdn.jsdelivr.net 'self' 'sha256-nVj/NnPbJL5e5wJ+7LC+cqhLvjQRyCIQRCka3ELZVak=' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:;",
+        "resources": [
+          {
+            "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/drawer.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/wasm/boot.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/wasm/krds_web.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/wasm/krds_web_bg.wasm",
+            "type": "fetch"
+          }
+        ],
+        "theme": "light"
+      }
+    }
+  },
+  "differences": [],
+  "failures": [],
+  "unexpectedRustScripts": [],
+  "passed": true
+}

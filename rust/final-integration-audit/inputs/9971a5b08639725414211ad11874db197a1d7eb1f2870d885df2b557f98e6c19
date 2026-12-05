@@ -1,0 +1,133 @@
+{
+  "schema": "krds/quality-validation@1",
+  "passed": true,
+  "original": {
+    "passed": true,
+    "total": 286,
+    "repeats": 2,
+    "record_sha256": "5c350c52d3df7c275923c4673cf1e5eff1a78d11293883fd6acb58fde0a04b41",
+    "elapsed_ms": 23284.645624999997
+  },
+  "diff": {
+    "total": 286,
+    "passed": 286,
+    "failed": 0,
+    "missing": [],
+    "mismatches": [],
+    "trend": {
+      "passed": [
+        286
+      ],
+      "total": 286,
+      "stalled": false
+    }
+  },
+  "gate": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "fmt",
+        "passed": true,
+        "detail": "formatted"
+      },
+      {
+        "name": "clippy",
+        "passed": true,
+        "detail": "no warnings"
+      },
+      {
+        "name": "cargo test",
+        "passed": true,
+        "detail": "passed"
+      },
+      {
+        "name": "unsafe",
+        "passed": true,
+        "detail": "3 unsafe uses, each with a `// SAFETY:` comment"
+      },
+      {
+        "name": "lockfile",
+        "passed": true,
+        "detail": "Cargo.lock matches Cargo.toml"
+      },
+      {
+        "name": "ported",
+        "passed": true,
+        "detail": "nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`"
+      },
+      {
+        "name": "size",
+        "passed": true,
+        "detail": "18 lines of Rust for 31 lines of TypeScript/JavaScript (0.6x)"
+      },
+      {
+        "name": "literals",
+        "passed": true,
+        "detail": "no recorded values written into the port"
+      },
+      {
+        "name": "tests",
+        "passed": true,
+        "detail": "1 test, 2 assertions; saved as the baseline once gate passes"
+      },
+      {
+        "name": "error cases",
+        "passed": true,
+        "detail": "the original fails on purpose nowhere"
+      },
+      {
+        "name": "panics",
+        "passed": true,
+        "detail": "no unwrap, expect or panic where the original returns an error"
+      },
+      {
+        "name": "build",
+        "passed": true,
+        "detail": "built /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/quality-rs/quality_rs.node"
+      },
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "the recorded cases ran 33 of the original's 33 lines (100%)"
+      },
+      {
+        "name": "api",
+        "passed": true,
+        "detail": "exports scenario"
+      },
+      {
+        "name": "behavior",
+        "passed": true,
+        "detail": "286/286 recorded cases match"
+      }
+    ]
+  },
+  "shadow": {
+    "passed": true,
+    "calls": 286,
+    "mismatches": []
+  },
+  "native_processes": {
+    "passed": true,
+    "total": 288,
+    "record_sha256": "5c350c52d3df7c275923c4673cf1e5eff1a78d11293883fd6acb58fde0a04b41",
+    "binary_sha256": "ff8b0992c7026ab5d6dc87bd68a1fe28db642bd5ee400a1ba1c0370510581702",
+    "runtime_PATH": ""
+  },
+  "bench": [
+    {
+      "fn": "scenario",
+      "cases": 286,
+      "original_ns": 41993098.33916084,
+      "rust_ns": 3636.1409652524017,
+      "speedup": 11548.809229469985
+    }
+  ],
+  "inputs": {
+    "rust/quality-reference/principles-lint.py": "3fb70129a874467c8d0acf7938d7ff9d78bb7c66245dd1b8565aae7493a3e1a7",
+    "rust/quality-reference/deploy-principles.py": "355e7868dc12ddbfa3968c98d42cc65fd8c62283a0cc41ac44215d73120bab7d",
+    "rust/quality-reference/reference.cjs": "2e29373ffb9f413daa4ce6f2d1c6e2ba5570e5172b7e19946ab3e820e88eefe6",
+    "rust/quality-core/src/lib.rs": "2e3b35d9a624cbe48b1402b91277f67d7d67b3a9d25627af99b02c2cd393d706",
+    "rust/quality-rs/cases.jsonl": "5c350c52d3df7c275923c4673cf1e5eff1a78d11293883fd6acb58fde0a04b41"
+  }
+}

@@ -1,0 +1,76 @@
+# Ralph 자율 에이전트 (로컬 전용)
+.ralph/
+
+# gstack 스킬 (전역 설치로 충분, 로컬 전용)
+.claude/skills/
+
+# Playwright MCP 캐시
+.playwright-mcp/
+
+# 프로젝트 컨텍스트 메모 (세션별 임시)
+context.md
+
+# 스크린샷 / 이미지 (로컬 작업용)
+*.png
+*.jpg
+*.jpeg
+PPT/
+
+# macOS
+.DS_Store
+
+# JSON 데이터 캐시
+krds-sections-data.json
+.gstack/
+
+# 환경변수 / API 키
+.env
+.env.local
+.env*.local
+.env*.backup
+.env*.cloud-backup
+
+# 로컬 컨텍스트 캐시 (세션별)
+.context/
+
+# Cloudflare Wrangler 빌드 캐시
+.wrangler/
+
+# Node.js 의존성
+node_modules/
+
+# pnpm — 이 프로젝트는 npm(package-lock.json)을 기준으로 함, pnpm-lock.yaml 재생성 방지
+pnpm-lock.yaml
+
+# graphify 캐시 (graphify update . 로 재생성)
+graphify-out/
+
+# 디자인 시안·로고 컨셉 — 로컬 전용, Pages 노출 금지
+/design-mockups/
+/uxw-logo-concept*.svg
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# Rust product outputs and characterization build caches.
+target/
+verification-target/
+*.node
+/rust/dist/
+/rust/web/pkg/
+/rust/web-product/pkg/
+/rust/web-product/offline-dist/
+/rust/extension/pkg/
+/rust/extension/dist/
+/rust/desktop/dist/
+/rust/cloudflare/build/
+/rust/cloudflare/.wrangler/
+/rust/research/zig-*/
+/rust/research/zig-*.tar.xz
+/rust/research/platform-runner/node_modules/
+/rust/research/node-runtime/
+/rust/ci-reference/fixture-tool-record/
+/rust/ci-reference/fixture-original-self/
+/rust/**/coverage/
+/rust/browser-state/
+/rust/build/

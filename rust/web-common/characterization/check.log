@@ -1,0 +1,19 @@
+    Checking krds-web-common v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-common)
+warning: function `set_attr` is never used
+  --> src/dom.rs:42:8
+   |
+42 | pub fn set_attr(el: &Element, name: &str, value: &str) -> Result { el.set_attribute(name, value) }
+   |        ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `raw_edges` is never read
+  --> src/graph.rs:41:42
+   |
+40 | struct State {
+   |        ----- field in this struct
+41 |     model:Model, raw_nodes:Vec<JsValue>, raw_edges:Vec<JsValue>, dataset_nodes:Vec<JsValue>,dataset_edges:Vec<JsValue>,
+   |                                          ^^^^^^^^^
+
+warning: `krds-web-common` (lib) generated 2 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s

@@ -1,0 +1,26 @@
+SEND {"id":1,"method":"Page.enable","params":{}}
+RECV {"method":"Page.frameStoppedLoading","params":{"frameId":"E75F6CCEADC2EAEBD7F83BFD5B0C8D0D"}}
+RECV {"id":1,"result":{}}
+SEND {"id":2,"method":"Runtime.enable","params":{}}
+RECV {"method":"Runtime.executionContextCreated","params":{"context":{"id":1,"origin":"://","name":"","uniqueId":"-683508462050010796.6080140180281952270","auxData":{"isDefault":true,"type":"default","frameId":"E75F6CCEADC2EAEBD7F83BFD5B0C8D0D"}}}}
+RECV {"id":2,"result":{}}
+SEND {"id":3,"method":"Network.enable","params":{}}
+RECV {"id":3,"result":{}}
+SEND {"id":4,"method":"Browser.getWindowForTarget","params":{}}
+RECV {"id":4,"result":{"windowId":94059768,"bounds":{"left":22,"top":55,"width":1200,"height":829,"windowState":"normal"}}}
+SEND {"id":5,"method":"Browser.setWindowBounds","params":{"windowId":94059768,"bounds":{"width":1282,"height":846}}}
+RECV {"id":5,"result":{}}
+SEND {"id":6,"method":"Emulation.setDeviceMetricsOverride","params":{"width":1280,"height":720,"screenWidth":1280,"screenHeight":720,"deviceScaleFactor":1,"mobile":false,"screenOrientation":{"angle":0,"type":"landscapePrimary"},"dontSetVisibleSize":false}}
+RECV {"method":"Page.frameResized","params":{}}
+RECV {"method":"Page.frameResized","params":{}}
+RECV {"id":6,"result":{}}
+SEND {"id":7,"method":"Emulation.setFocusEmulationEnabled","params":{"enabled":true}}
+RECV {"id":7,"result":{}}
+SEND {"id":8,"method":"Emulation.setEmulatedMedia","params":{"media":"","features":[{"name":"prefers-color-scheme","value":"light"},{"name":"prefers-reduced-motion","value":"no-preference"},{"name":"forced-colors","value":"none"},{"name":"prefers-contrast","value":"no-preference"}]}}
+RECV {"id":8,"result":{}}
+SEND {"id":9,"method":"Page.navigate","params":{"url":"http://127.0.0.1:8300/lint.html"}}
+RECV {"method":"Page.frameStartedNavigating","params":{"frameId":"E75F6CCEADC2EAEBD7F83BFD5B0C8D0D","url":"http://127.0.0.1:8300/lint.html","loaderId":"DFC1131EB55010539E3F4A41C3AA9C76","navigationType":"differentDocument"}}
+RECV {"method":"Page.frameStartedLoading","params":{"frameId":"E75F6CCEADC2EAEBD7F83BFD5B0C8D0D"}}
+RECV {"method":"Network.requestWillBeSent","params":{"requestId":"DFC1131EB55010539E3F4A41C3AA9C76","loaderId":"DFC1131EB55010539E3F4A41C3AA9C76","documentURL":"http://127.0.0.1:8300/lint.html","request":{"url":"http://127.0.0.1:8300/lint.html","method":"GET","headers":{"Upgrade-Insecure-Requests":"1","User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36","sec-ch-ua":"\"Not.A/Brand\";v=\"24\", \"Chromium\";v=\"158\"","sec-ch-ua-mobile":"?0","sec-ch-ua-platform":"\"macOS\""},"mixedContentType":"none","initialPriority":"VeryHigh","referrerPolicy":"strict-origin-when-cross-origin","isSameSite":true},"timestamp":1090466.278938,"wallTime":1796482062.664873,"initiator":{"type":"other"},"redirectHasExtraInfo":false,"type":"Document","frameId":"E75F6CCEADC2EAEBD7F83BFD5B0C8D0D","hasUserGesture":false}}
+RECV {"method":"Network.loadingFailed","params":{"requestId":"DFC1131EB55010539E3F4A41C3AA9C76","timestamp":1090466.280391,"type":"Document","errorText":"net::ERR_CONNECTION_REFUSED","canceled":false}}
+RECV {"id":9,"result":{"frameId":"E75F6CCEADC2EAEBD7F83BFD5B0C8D0D","loaderId":"DFC1131EB55010539E3F4A41C3AA9C76","errorText":"net::ERR_CONNECTION_REFUSED","isDownload":false}}

@@ -1,0 +1,513 @@
+error[E0308]: mismatched types
+   --> src/port.rs:482:73
+    |
+482 |         let value = byte_string(domain_core::port::values::string_units(value)?)?;
+    |                                 --------------------------------------- ^^^^^ expected `serde_json::value::Value`, found `Value`
+    |                                 |
+    |                                 arguments to this function are incorrect
+    |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+   --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+    |
+116 | pub enum Value {
+    | -------------- this is the found type
+    |
+   ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+    |
+116 | pub enum Value {
+    | ^^^^^^^^^^^^^^ this is the expected type
+    = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+   --> src/port/values.rs:56:7
+
+error[E0308]: mismatched types
+   --> src/port.rs:482:73
+    |
+482 |         let value = byte_string(domain_core::port::values::string_units(value)?)?;
+    |                                 --------------------------------------- ^^^^^ expected `serde_json::value::Value`, found `serde_json::Value`
+    |                                 |
+    |                                 arguments to this function are incorrect
+    |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+   --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+    |
+116 | pub enum Value {
+    | -------------- this is the found type
+    |
+   ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+    |
+116 | pub enum Value {
+    | ^^^^^^^^^^^^^^ this is the expected type
+    = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+   --> src/port/values.rs:56:7
+
+error[E0308]: mismatched types
+    --> src/port.rs:1540:39
+     |
+1540 |     domain_core::port::json_stringify(value, false).expect("valid computed JSON transport")
+     |     --------------------------------- ^^^^^ expected `serde_json::value::Value`, found `Value`
+     |     |
+     |     arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:39:7
+
+error[E0308]: `match` arms have incompatible types
+    --> src/port.rs:1577:34
+     |
+1577 | ...                   _ => sample.into_value().ok()?,
+     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Value`, found `serde_json::value::Value`
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+
+error[E0308]: `match` arms have incompatible types
+    --> src/port.rs:1584:22
+     |
+1584 |                 _ => value.into_value().ok()?,
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^ expected `Value`, found `serde_json::value::Value`
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+
+error[E0308]: mismatched types
+    --> src/port.rs:1641:28
+     |
+1641 |             if truthy(&get(&event, "done")) {
+     |                        --- ^^^^^^ expected `Value`, found `serde_json::value::Value`
+     |                        |
+     |                        arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+error[E0308]: mismatched types
+    --> src/port.rs:1645:32
+     |
+1645 |             let response = get(&event, "response");
+     |                            --- ^^^^^^ expected `Value`, found `serde_json::value::Value`
+     |                            |
+     |                            arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+error[E0308]: mismatched types
+    --> src/port.rs:1540:39
+     |
+1540 |     domain_core::port::json_stringify(value, false).expect("valid computed JSON transport")
+     |     --------------------------------- ^^^^^ expected `serde_json::value::Value`, found `serde_json::Value`
+     |     |
+     |     arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:39:7
+
+error[E0308]: mismatched types
+    --> src/port.rs:1650:23
+     |
+1650 |         } else if get(&event, "type") == "content_block_delta"
+     |                   --- ^^^^^^ expected `Value`, found `serde_json::value::Value`
+     |                   |
+     |                   arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+error[E0308]: mismatched types
+    --> src/port.rs:1651:25
+     |
+1651 |             && get(&get(&event, "delta"), "type") == "text_delta"
+     |                     --- ^^^^^^ expected `Value`, found `serde_json::value::Value`
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+error[E0308]: `match` arms have incompatible types
+    --> src/port.rs:1577:34
+     |
+1577 | ...                   _ => sample.into_value().ok()?,
+     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `serde_json::Value`, found `serde_json::value::Value`
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+
+error[E0308]: mismatched types
+    --> src/port.rs:1655:33
+     |
+1655 |             let text = get(&get(&event, "delta"), "text");
+     |                             --- ^^^^^^ expected `Value`, found `serde_json::value::Value`
+     |                             |
+     |                             arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+error[E0308]: `match` arms have incompatible types
+    --> src/port.rs:1584:22
+     |
+1584 |                 _ => value.into_value().ok()?,
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^ expected `serde_json::Value`, found `serde_json::value::Value`
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+
+error[E0308]: mismatched types
+    --> src/port.rs:1660:23
+     |
+1660 |         } else if get(&event, "type") == "message_stop" {
+     |                   --- ^^^^^^ expected `Value`, found `serde_json::value::Value`
+     |                   |
+     |                   arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+error[E0308]: mismatched types
+    --> src/port.rs:1663:23
+     |
+1663 |         } else if get(&event, "type") == "error" {
+     |                   --- ^^^^^^ expected `Value`, found `serde_json::value::Value`
+     |                   |
+     |                   arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+error[E0308]: mismatched types
+    --> src/port.rs:1641:28
+     |
+1641 |             if truthy(&get(&event, "done")) {
+     |                        --- ^^^^^^ expected `serde_json::Value`, found `serde_json::value::Value`
+     |                        |
+     |                        arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+error[E0308]: mismatched types
+    --> src/port.rs:1645:32
+     |
+1645 |             let response = get(&event, "response");
+     |                            --- ^^^^^^ expected `serde_json::Value`, found `serde_json::value::Value`
+     |                            |
+     |                            arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+error[E0308]: mismatched types
+    --> src/port.rs:1650:23
+     |
+1650 |         } else if get(&event, "type") == "content_block_delta"
+     |                   --- ^^^^^^ expected `serde_json::Value`, found `serde_json::value::Value`
+     |                   |
+     |                   arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+error[E0308]: mismatched types
+    --> src/port.rs:1651:25
+     |
+1651 |             && get(&get(&event, "delta"), "type") == "text_delta"
+     |                     --- ^^^^^^ expected `serde_json::Value`, found `serde_json::value::Value`
+     |                     |
+     |                     arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+error[E0308]: mismatched types
+    --> src/port.rs:1655:33
+     |
+1655 |             let text = get(&get(&event, "delta"), "text");
+     |                             --- ^^^^^^ expected `serde_json::Value`, found `serde_json::value::Value`
+     |                             |
+     |                             arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+error[E0308]: mismatched types
+    --> src/port.rs:1660:23
+     |
+1660 |         } else if get(&event, "type") == "message_stop" {
+     |                   --- ^^^^^^ expected `serde_json::Value`, found `serde_json::value::Value`
+     |                   |
+     |                   arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+error[E0308]: mismatched types
+    --> src/port.rs:1663:23
+     |
+1663 |         } else if get(&event, "type") == "error" {
+     |                   --- ^^^^^^ expected `serde_json::Value`, found `serde_json::value::Value`
+     |                   |
+     |                   arguments to this function are incorrect
+     |
+note: there are multiple different versions of crate `serde_json` in the dependency graph
+    --> /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | -------------- this is the found type
+     |
+    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+     |
+ 116 | pub enum Value {
+     | ^^^^^^^^^^^^^^ this is the expected type
+     = help: you can use `cargo tree` to explore your dependency tree
+note: function defined here
+    --> src/port.rs:994:4
+     |
+ 994 | fn get(v: &Value, key: &str) -> Value {
+     |    ^^^ ---------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `server-rs` (lib) due to 11 previous errors
+error: could not compile `server-rs` (lib test) due to 11 previous errors

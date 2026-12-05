@@ -1,0 +1,647 @@
+{
+  "name": "lint-theme-empty-sample-cli-focus",
+  "kind": "lint",
+  "options": {},
+  "original": {
+    "steps": [
+      {
+        "label": "empty-focus",
+        "value": {
+          "inputText": {
+            "focus": true
+          },
+          "charCount": {
+            "textContent": "0"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "theme",
+        "value": {
+          "themeToggle": {
+            "@aria-label": "라이트모드 전환"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          },
+          "extra": {
+            "stored": "dark",
+            "theme": "dark"
+          }
+        }
+      },
+      {
+        "label": "sample-lint",
+        "value": {
+          "highlightedText": {
+            "innerHTML": "<mark class=\"hl-error\" title=\"행정어/금지어: &quot;귀하의 소득 및 재산 현황을 검토한 결과, 지원 대상에 해당되지 않음을 알려드립니다&quot;\">귀하의 소득 및 재산 현황을 검토한 결과, 지원 대상에 해당되지 않음을 알려드립니다</mark>.\n<mark class=\"hl-error\" title=\"에러 코드 &quot;ERROR 4023&quot; 단독 노출 — 1단(상황 설명)으로 대체하고 코드는 괄호 병기.\">ERROR 4023</mark>: 인증 실패. <mark class=\"hl-warning\" title=\"에러 메시지 금지 표현 — 3단 구조(상황+원인+행동)로 대체하세요.\">다시 시도해 주세요.</mark>\n더욱 <mark class=\"hl-warning\" title=\"주관적 부사 &quot;빠르게&quot; — 수치 또는 구체적 사실로 대체하세요.\">빠르게</mark>, <mark class=\"hl-warning\" title=\"주관적 부사 &quot;간편하게&quot; — 수치 또는 구체적 사실로 대체하세요.\">간편하게</mark>, <mark class=\"hl-warning\" title=\"주관적 부사 &quot;안전하게&quot; — 수치 또는 구체적 사실로 대체하세요.\">안전하게</mark> <mark class=\"hl-warning\" title=\"과잉 존칭 &quot;처리되시겠습니다&quot; — 주어를 명확히 하고 &quot;-시-&quot;를 제거하세요.\">처리되시겠습니다</mark><mark class=\"hl-error\" title=\"느낌표 2개 이상(!!) — 단일 느낌표 또는 제거하세요. 오류 메시지에는 느낌표 금지.\">!!!</mark>\n해당 파일이 업로드<mark class=\"hl-error\" title=\"이중 피동형 &quot;되어지다&quot; — &quot;되다&quot; 또는 능동형으로 교체하세요.\">되어지다</mark>. <mark class=\"hl-warning\" title=\"에러 메시지 금지 표현 — 3단 구조(상황+원인+행동)로 대체하세요.\">잠시 후 다시 시도해 주세요.</mark>\n<mark class=\"hl-error\" title=\"행정어/금지어: &quot;수급권자&quot;\">수급권자</mark>는 <mark class=\"hl-error\" title=\"행정어/금지어: &quot;소명자료&quot;\">소명자료</mark>를 첨부하여 <mark class=\"hl-error\" title=\"행정어/금지어: &quot;제출하시기 바랍니다&quot;\">제출하시기 바랍니다</mark>.\n<mark class=\"hl-error\" title=\"행정어/금지어: &quot;귀책사유&quot;\">귀책사유</mark>가 없는 경우 <mark class=\"hl-error\" title=\"행정어/금지어: &quot;변상금&quot;\">변상금</mark> <mark class=\"hl-error\" title=\"행정어/금지어: &quot;부과&quot;\">부과</mark>가 면제됩니다."
+          },
+          "issuesList": {
+            "innerHTML": "<div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">과도한 수식</span><span class=\"issue-pos\">1줄 1열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">귀하의 소득 및 재산 현황을 검토한 결과, 지원 대상에 해당되지 않음을 알려드립니다</span></div><div class=\"issue-suggest\">→ 지원 대상이 아닙니다. 소득 기준을 초과했습니다.</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">에러 코드 단독 노출</span><span class=\"issue-pos\">2줄 1열</span></div><div class=\"issue-msg\">에러 코드  단독 노출 — 1단(상황 설명)으로 대체하고 코드는 괄호 병기.<span class=\"issue-match\">ERROR 4023</span></div><div class=\"issue-suggest\">→ \"파일을 올리지 못했습니다. (오류 코드: 4023)\"</div></div><div class=\"issue-item sev-warning\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">경고</span><span class=\"issue-cat\">에러 메시지: 단독 재시도 요청</span><span class=\"issue-pos\">2줄 20열</span></div><div class=\"issue-msg\">에러 메시지 금지 표현 — 3단 구조(상황+원인+행동)로 대체하세요.<span class=\"issue-match\">다시 시도해 주세요.</span></div><div class=\"issue-suggest\">→ 1단(상황) + 2단(원인) + 3단(행동) 구조</div></div><div class=\"issue-item sev-warning\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">경고</span><span class=\"issue-cat\">주관적 부사</span><span class=\"issue-pos\">3줄 4열</span></div><div class=\"issue-msg\">주관적 부사  — 수치 또는 구체적 사실로 대체하세요.<span class=\"issue-match\">빠르게</span></div><div class=\"issue-suggest\">→ \"3초 안에\", \"2단계로\", \"99.9% 정확도\" 등 수치 기반 표현</div></div><div class=\"issue-item sev-warning\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">경고</span><span class=\"issue-cat\">주관적 부사</span><span class=\"issue-pos\">3줄 9열</span></div><div class=\"issue-msg\">주관적 부사  — 수치 또는 구체적 사실로 대체하세요.<span class=\"issue-match\">간편하게</span></div><div class=\"issue-suggest\">→ \"3초 안에\", \"2단계로\", \"99.9% 정확도\" 등 수치 기반 표현</div></div><div class=\"issue-item sev-warning\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">경고</span><span class=\"issue-cat\">주관적 부사</span><span class=\"issue-pos\">3줄 15열</span></div><div class=\"issue-msg\">주관적 부사  — 수치 또는 구체적 사실로 대체하세요.<span class=\"issue-match\">안전하게</span></div><div class=\"issue-suggest\">→ \"3초 안에\", \"2단계로\", \"99.9% 정확도\" 등 수치 기반 표현</div></div><div class=\"issue-item sev-warning\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">경고</span><span class=\"issue-cat\">과잉 존칭</span><span class=\"issue-pos\">3줄 20열</span></div><div class=\"issue-msg\">과잉 존칭  — 주어를 명확히 하고 \"-시-\"를 제거하세요.<span class=\"issue-match\">처리되시겠습니다</span></div><div class=\"issue-suggest\">→ \"처리됩니다\", \"완료됩니다\"</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">금지 문자: 느낌표 연속</span><span class=\"issue-pos\">3줄 28열</span></div><div class=\"issue-msg\">느낌표 2개 이상(!!) — 단일 느낌표 또는 제거하세요. 오류 메시지에는 느낌표 금지.<span class=\"issue-match\">!!!</span></div><div class=\"issue-suggest\">→ 느낌표 제거 또는 1개만 사용</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">이중 피동형</span><span class=\"issue-pos\">4줄 11열</span></div><div class=\"issue-msg\">이중 피동형  — \"되다\" 또는 능동형으로 교체하세요.<span class=\"issue-match\">되어지다</span></div><div class=\"issue-suggest\">→ \"처리됩니다\", \"완료됩니다\" 등 단순 피동형 사용</div></div><div class=\"issue-item sev-warning\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">경고</span><span class=\"issue-cat\">에러 메시지: 단독 재시도 요청</span><span class=\"issue-pos\">4줄 17열</span></div><div class=\"issue-msg\">에러 메시지 금지 표현 — 3단 구조(상황+원인+행동)로 대체하세요.<span class=\"issue-match\">잠시 후 다시 시도해 주세요.</span></div><div class=\"issue-suggest\">→ 1단(상황) + 2단(원인) + 3단(행동) 구조</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">행정 관습어</span><span class=\"issue-pos\">5줄 1열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">수급권자</span></div><div class=\"issue-suggest\">→ 지원 대상자</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">행정 관습어</span><span class=\"issue-pos\">5줄 7열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">소명자료</span></div><div class=\"issue-suggest\">→ 증빙 자료</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">과도한 경어</span><span class=\"issue-pos\">5줄 18열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">제출하시기 바랍니다</span></div><div class=\"issue-suggest\">→ 제출하세요</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">행정 관습어</span><span class=\"issue-pos\">6줄 1열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">귀책사유</span></div><div class=\"issue-suggest\">→ 잘못, 책임</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">행정 관습어</span><span class=\"issue-pos\">6줄 13열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">변상금</span></div><div class=\"issue-suggest\">→ 손해배상금, 보상금</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">행정 관습어</span><span class=\"issue-pos\">6줄 17열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">부과</span></div><div class=\"issue-suggest\">→ 청구, 부과금</div></div>"
+          },
+          "improvedText": {
+            "textContent": "지원 대상이 아닙니다. 소득 기준을 초과했습니다..\nERROR 4023: 인증 실패. 다시 시도해 주세요.\n더욱 빠르게, 간편하게, 안전하게 처리되시겠습니다!!!\n해당 파일이 업로드되어지다. 잠시 후 다시 시도해 주세요.\n지원 대상자는 증빙 자료를 첨부하여 제출하세요.\n잘못이 없는 경우 손해배상금 청구가 면제됩니다."
+          },
+          "issuesTitle": {
+            "textContent": "이슈 목록 (16건)"
+          },
+          "scoreSection": {
+            "innerHTML": "<div class=\"score-ring\" aria-label=\"품질 점수 0점\"><svg width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><circle class=\"track\" cx=\"50\" cy=\"50\" r=\"42\" stroke-dasharray=\"263.89378290154264\" stroke-dashoffset=\"0\"></circle><circle class=\"fill score-danger\" cx=\"50\" cy=\"50\" r=\"42\" stroke-dasharray=\"263.89378290154264\" stroke-dashoffset=\"263.89378290154264\"></circle></svg><div class=\"score-num\">0</div></div><div class=\"score-label\">/100점</div><div class=\"score-desc\" style=\"color:var(--color-danger-50)\">주의 필요</div><div class=\"stat-row\"><div class=\"stat-badge stat-error\"><div class=\"num\">10</div><div class=\"lbl\">오류</div></div><div class=\"stat-badge stat-warning\"><div class=\"num\">6</div><div class=\"lbl\">경고</div></div><div class=\"stat-badge stat-info\"><div class=\"num\">0</div><div class=\"lbl\">안내</div></div></div>"
+          },
+          "rulepackStatus": {
+            "innerHTML": ""
+          },
+          "shareLinkBtn": {
+            "disabled": false,
+            "title": ""
+          },
+          "copyBtn": {
+            "textContent": "\n        결과 복사\n      "
+          },
+          "charCount": {
+            "textContent": "198"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "cli-copy",
+        "value": {
+          "toast": {
+            "textContent": "✅ 설치 명령어가 복사되었습니다"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [
+              "npm install -g github:thenisaid/krds-ux-writing"
+            ],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "cli-banner-close",
+        "value": {
+          "cliBanner": {
+            "display": "none"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [
+              "npm install -g github:thenisaid/krds-ux-writing"
+            ],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "clear",
+        "value": {
+          "highlightedText": {
+            "innerHTML": ""
+          },
+          "issuesList": {
+            "innerHTML": ""
+          },
+          "improvedText": {
+            "textContent": ""
+          },
+          "issuesTitle": {
+            "textContent": "이슈 목록"
+          },
+          "scoreSection": {
+            "innerHTML": "<div class=\"empty-state\"><div class=\"empty-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"4\" width=\"32\" height=\"40\" rx=\"4\" stroke=\"currentColor\" stroke-width=\"2.5\"></rect><path d=\"M16 14h16M16 22h16M16 30h10\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path><circle cx=\"38\" cy=\"38\" r=\"8\" fill=\"var(--accent)\"></circle><path d=\"M35 38l2 2 4-4\" stroke=\"white\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></div><div class=\"empty-title\">텍스트를 입력하고 검사해 주세요</div><div class=\"empty-desc\">품질 점수와 이슈 목록이 여기에 표시됩니다</div></div>"
+          },
+          "rulepackStatus": {
+            "innerHTML": ""
+          },
+          "shareLinkBtn": {
+            "disabled": true,
+            "title": "먼저 검사를 실행해 주세요"
+          },
+          "copyBtn": {
+            "textContent": "\n        결과 복사\n      "
+          },
+          "charCount": {
+            "textContent": "0"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [
+              "npm install -g github:thenisaid/krds-ux-writing"
+            ],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "http://127.0.0.1:53453/lint.html",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/base-path.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/krds-lint.js?v=2",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/lint-ui.js?v=3",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.js",
+          "type": "script",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:53453/lint.html",
+          "status": 200,
+          "mime": "text/html; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "status": 200,
+          "mime": "text/css; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "status": 200,
+          "mime": "text/css; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/base-path.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/krds-lint.js?v=2",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/lint-ui.js?v=3",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        }
+      ],
+      "blocked": [],
+      "console": [],
+      "pageErrors": [],
+      "valuesReadBack": [],
+      "initializer": {
+        "href": "http://127.0.0.1:53453/lint.html",
+        "scripts": [
+          {
+            "src": "",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/shared/base-path.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/krds-lint.js?v=2",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/lint-ui.js?v=3",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/shared/drawer.js",
+            "type": ""
+          }
+        ],
+        "legacy": {
+          "linter": "object",
+          "markdown": "undefined",
+          "sanitizer": "undefined"
+        },
+        "csp": "default-src 'none'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net; script-src https://cdn.jsdelivr.net 'self' 'sha256-nVj/NnPbJL5e5wJ+7LC+cqhLvjQRyCIQRCka3ELZVak='; connect-src 'self'; img-src 'self' data:;",
+        "resources": [
+          {
+            "url": "http://127.0.0.1:53453/shared/drawer.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/base-path.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/krds-lint.js?v=2",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/lint-ui.js?v=3",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/drawer.js",
+            "type": "script"
+          }
+        ],
+        "theme": "light"
+      }
+    }
+  },
+  "rust": {
+    "steps": [
+      {
+        "label": "empty-focus",
+        "value": {
+          "inputText": {
+            "focus": true
+          },
+          "charCount": {
+            "textContent": "0"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "theme",
+        "value": {
+          "themeToggle": {
+            "@aria-label": "라이트모드 전환"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          },
+          "extra": {
+            "stored": "dark",
+            "theme": "dark"
+          }
+        }
+      },
+      {
+        "label": "sample-lint",
+        "value": {
+          "highlightedText": {
+            "innerHTML": "<mark class=\"hl-error\" title=\"행정어/금지어: &quot;귀하의 소득 및 재산 현황을 검토한 결과, 지원 대상에 해당되지 않음을 알려드립니다&quot;\">귀하의 소득 및 재산 현황을 검토한 결과, 지원 대상에 해당되지 않음을 알려드립니다</mark>.\n<mark class=\"hl-error\" title=\"에러 코드 &quot;ERROR 4023&quot; 단독 노출 — 1단(상황 설명)으로 대체하고 코드는 괄호 병기.\">ERROR 4023</mark>: 인증 실패. <mark class=\"hl-warning\" title=\"에러 메시지 금지 표현 — 3단 구조(상황+원인+행동)로 대체하세요.\">다시 시도해 주세요.</mark>\n더욱 <mark class=\"hl-warning\" title=\"주관적 부사 &quot;빠르게&quot; — 수치 또는 구체적 사실로 대체하세요.\">빠르게</mark>, <mark class=\"hl-warning\" title=\"주관적 부사 &quot;간편하게&quot; — 수치 또는 구체적 사실로 대체하세요.\">간편하게</mark>, <mark class=\"hl-warning\" title=\"주관적 부사 &quot;안전하게&quot; — 수치 또는 구체적 사실로 대체하세요.\">안전하게</mark> <mark class=\"hl-warning\" title=\"과잉 존칭 &quot;처리되시겠습니다&quot; — 주어를 명확히 하고 &quot;-시-&quot;를 제거하세요.\">처리되시겠습니다</mark><mark class=\"hl-error\" title=\"느낌표 2개 이상(!!) — 단일 느낌표 또는 제거하세요. 오류 메시지에는 느낌표 금지.\">!!!</mark>\n해당 파일이 업로드<mark class=\"hl-error\" title=\"이중 피동형 &quot;되어지다&quot; — &quot;되다&quot; 또는 능동형으로 교체하세요.\">되어지다</mark>. <mark class=\"hl-warning\" title=\"에러 메시지 금지 표현 — 3단 구조(상황+원인+행동)로 대체하세요.\">잠시 후 다시 시도해 주세요.</mark>\n<mark class=\"hl-error\" title=\"행정어/금지어: &quot;수급권자&quot;\">수급권자</mark>는 <mark class=\"hl-error\" title=\"행정어/금지어: &quot;소명자료&quot;\">소명자료</mark>를 첨부하여 <mark class=\"hl-error\" title=\"행정어/금지어: &quot;제출하시기 바랍니다&quot;\">제출하시기 바랍니다</mark>.\n<mark class=\"hl-error\" title=\"행정어/금지어: &quot;귀책사유&quot;\">귀책사유</mark>가 없는 경우 <mark class=\"hl-error\" title=\"행정어/금지어: &quot;변상금&quot;\">변상금</mark> <mark class=\"hl-error\" title=\"행정어/금지어: &quot;부과&quot;\">부과</mark>가 면제됩니다."
+          },
+          "issuesList": {
+            "innerHTML": "<div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">과도한 수식</span><span class=\"issue-pos\">1줄 1열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">귀하의 소득 및 재산 현황을 검토한 결과, 지원 대상에 해당되지 않음을 알려드립니다</span></div><div class=\"issue-suggest\">→ 지원 대상이 아닙니다. 소득 기준을 초과했습니다.</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">에러 코드 단독 노출</span><span class=\"issue-pos\">2줄 1열</span></div><div class=\"issue-msg\">에러 코드  단독 노출 — 1단(상황 설명)으로 대체하고 코드는 괄호 병기.<span class=\"issue-match\">ERROR 4023</span></div><div class=\"issue-suggest\">→ \"파일을 올리지 못했습니다. (오류 코드: 4023)\"</div></div><div class=\"issue-item sev-warning\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">경고</span><span class=\"issue-cat\">에러 메시지: 단독 재시도 요청</span><span class=\"issue-pos\">2줄 20열</span></div><div class=\"issue-msg\">에러 메시지 금지 표현 — 3단 구조(상황+원인+행동)로 대체하세요.<span class=\"issue-match\">다시 시도해 주세요.</span></div><div class=\"issue-suggest\">→ 1단(상황) + 2단(원인) + 3단(행동) 구조</div></div><div class=\"issue-item sev-warning\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">경고</span><span class=\"issue-cat\">주관적 부사</span><span class=\"issue-pos\">3줄 4열</span></div><div class=\"issue-msg\">주관적 부사  — 수치 또는 구체적 사실로 대체하세요.<span class=\"issue-match\">빠르게</span></div><div class=\"issue-suggest\">→ \"3초 안에\", \"2단계로\", \"99.9% 정확도\" 등 수치 기반 표현</div></div><div class=\"issue-item sev-warning\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">경고</span><span class=\"issue-cat\">주관적 부사</span><span class=\"issue-pos\">3줄 9열</span></div><div class=\"issue-msg\">주관적 부사  — 수치 또는 구체적 사실로 대체하세요.<span class=\"issue-match\">간편하게</span></div><div class=\"issue-suggest\">→ \"3초 안에\", \"2단계로\", \"99.9% 정확도\" 등 수치 기반 표현</div></div><div class=\"issue-item sev-warning\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">경고</span><span class=\"issue-cat\">주관적 부사</span><span class=\"issue-pos\">3줄 15열</span></div><div class=\"issue-msg\">주관적 부사  — 수치 또는 구체적 사실로 대체하세요.<span class=\"issue-match\">안전하게</span></div><div class=\"issue-suggest\">→ \"3초 안에\", \"2단계로\", \"99.9% 정확도\" 등 수치 기반 표현</div></div><div class=\"issue-item sev-warning\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">경고</span><span class=\"issue-cat\">과잉 존칭</span><span class=\"issue-pos\">3줄 20열</span></div><div class=\"issue-msg\">과잉 존칭  — 주어를 명확히 하고 \"-시-\"를 제거하세요.<span class=\"issue-match\">처리되시겠습니다</span></div><div class=\"issue-suggest\">→ \"처리됩니다\", \"완료됩니다\"</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">금지 문자: 느낌표 연속</span><span class=\"issue-pos\">3줄 28열</span></div><div class=\"issue-msg\">느낌표 2개 이상(!!) — 단일 느낌표 또는 제거하세요. 오류 메시지에는 느낌표 금지.<span class=\"issue-match\">!!!</span></div><div class=\"issue-suggest\">→ 느낌표 제거 또는 1개만 사용</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">이중 피동형</span><span class=\"issue-pos\">4줄 11열</span></div><div class=\"issue-msg\">이중 피동형  — \"되다\" 또는 능동형으로 교체하세요.<span class=\"issue-match\">되어지다</span></div><div class=\"issue-suggest\">→ \"처리됩니다\", \"완료됩니다\" 등 단순 피동형 사용</div></div><div class=\"issue-item sev-warning\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">경고</span><span class=\"issue-cat\">에러 메시지: 단독 재시도 요청</span><span class=\"issue-pos\">4줄 17열</span></div><div class=\"issue-msg\">에러 메시지 금지 표현 — 3단 구조(상황+원인+행동)로 대체하세요.<span class=\"issue-match\">잠시 후 다시 시도해 주세요.</span></div><div class=\"issue-suggest\">→ 1단(상황) + 2단(원인) + 3단(행동) 구조</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">행정 관습어</span><span class=\"issue-pos\">5줄 1열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">수급권자</span></div><div class=\"issue-suggest\">→ 지원 대상자</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">행정 관습어</span><span class=\"issue-pos\">5줄 7열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">소명자료</span></div><div class=\"issue-suggest\">→ 증빙 자료</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">과도한 경어</span><span class=\"issue-pos\">5줄 18열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">제출하시기 바랍니다</span></div><div class=\"issue-suggest\">→ 제출하세요</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">행정 관습어</span><span class=\"issue-pos\">6줄 1열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">귀책사유</span></div><div class=\"issue-suggest\">→ 잘못, 책임</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">행정 관습어</span><span class=\"issue-pos\">6줄 13열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">변상금</span></div><div class=\"issue-suggest\">→ 손해배상금, 보상금</div></div><div class=\"issue-item sev-error\" role=\"listitem\"><div class=\"issue-row1\"><span class=\"issue-sev\">오류</span><span class=\"issue-cat\">행정 관습어</span><span class=\"issue-pos\">6줄 17열</span></div><div class=\"issue-msg\">행정어/금지어: <span class=\"issue-match\">부과</span></div><div class=\"issue-suggest\">→ 청구, 부과금</div></div>"
+          },
+          "improvedText": {
+            "textContent": "지원 대상이 아닙니다. 소득 기준을 초과했습니다..\nERROR 4023: 인증 실패. 다시 시도해 주세요.\n더욱 빠르게, 간편하게, 안전하게 처리되시겠습니다!!!\n해당 파일이 업로드되어지다. 잠시 후 다시 시도해 주세요.\n지원 대상자는 증빙 자료를 첨부하여 제출하세요.\n잘못이 없는 경우 손해배상금 청구가 면제됩니다."
+          },
+          "issuesTitle": {
+            "textContent": "이슈 목록 (16건)"
+          },
+          "scoreSection": {
+            "innerHTML": "<div class=\"score-ring\" aria-label=\"품질 점수 0점\"><svg width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><circle class=\"track\" cx=\"50\" cy=\"50\" r=\"42\" stroke-dasharray=\"263.89378290154264\" stroke-dashoffset=\"0\"></circle><circle class=\"fill score-danger\" cx=\"50\" cy=\"50\" r=\"42\" stroke-dasharray=\"263.89378290154264\" stroke-dashoffset=\"263.89378290154264\"></circle></svg><div class=\"score-num\">0</div></div><div class=\"score-label\">/100점</div><div class=\"score-desc\" style=\"color:var(--color-danger-50)\">주의 필요</div><div class=\"stat-row\"><div class=\"stat-badge stat-error\"><div class=\"num\">10</div><div class=\"lbl\">오류</div></div><div class=\"stat-badge stat-warning\"><div class=\"num\">6</div><div class=\"lbl\">경고</div></div><div class=\"stat-badge stat-info\"><div class=\"num\">0</div><div class=\"lbl\">안내</div></div></div>"
+          },
+          "rulepackStatus": {
+            "innerHTML": ""
+          },
+          "shareLinkBtn": {
+            "disabled": false,
+            "title": ""
+          },
+          "copyBtn": {
+            "textContent": "\n        결과 복사\n      "
+          },
+          "charCount": {
+            "textContent": "198"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "cli-copy",
+        "value": {
+          "toast": {
+            "textContent": "✅ 설치 명령어가 복사되었습니다"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [
+              "npm install -g github:thenisaid/krds-ux-writing"
+            ],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "cli-banner-close",
+        "value": {
+          "cliBanner": {
+            "display": "none"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [
+              "npm install -g github:thenisaid/krds-ux-writing"
+            ],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "clear",
+        "value": {
+          "highlightedText": {
+            "innerHTML": ""
+          },
+          "issuesList": {
+            "innerHTML": ""
+          },
+          "improvedText": {
+            "textContent": ""
+          },
+          "issuesTitle": {
+            "textContent": "이슈 목록"
+          },
+          "scoreSection": {
+            "innerHTML": "<div class=\"empty-state\"><div class=\"empty-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"4\" width=\"32\" height=\"40\" rx=\"4\" stroke=\"currentColor\" stroke-width=\"2.5\"></rect><path d=\"M16 14h16M16 22h16M16 30h10\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"></path><circle cx=\"38\" cy=\"38\" r=\"8\" fill=\"var(--accent)\"></circle><path d=\"M35 38l2 2 4-4\" stroke=\"white\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></div><div class=\"empty-title\">텍스트를 입력하고 검사해 주세요</div><div class=\"empty-desc\">품질 점수와 이슈 목록이 여기에 표시됩니다</div></div>"
+          },
+          "rulepackStatus": {
+            "innerHTML": ""
+          },
+          "shareLinkBtn": {
+            "disabled": true,
+            "title": "먼저 검사를 실행해 주세요"
+          },
+          "copyBtn": {
+            "textContent": "\n        결과 복사\n      "
+          },
+          "charCount": {
+            "textContent": "0"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [
+              "npm install -g github:thenisaid/krds-ux-writing"
+            ],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "http://127.0.0.1:53453/lint.html",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/boot.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web_bg.wasm",
+          "type": "fetch",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:53453/lint.html",
+          "status": 200,
+          "mime": "text/html"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "status": 200,
+          "mime": "text/css"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "status": 200,
+          "mime": "text/css"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/boot.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web_bg.wasm",
+          "status": 200,
+          "mime": "application/wasm"
+        }
+      ],
+      "blocked": [],
+      "console": [],
+      "pageErrors": [],
+      "valuesReadBack": [],
+      "initializer": {
+        "href": "http://127.0.0.1:53453/lint.html",
+        "scripts": [
+          {
+            "src": "http://127.0.0.1:53453/wasm/boot.js",
+            "type": "module"
+          }
+        ],
+        "legacy": {
+          "linter": "undefined",
+          "markdown": "undefined",
+          "sanitizer": "undefined"
+        },
+        "csp": "default-src 'none'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net; script-src https://cdn.jsdelivr.net 'self' 'sha256-nVj/NnPbJL5e5wJ+7LC+cqhLvjQRyCIQRCka3ELZVak=' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:;",
+        "resources": [
+          {
+            "url": "http://127.0.0.1:53453/shared/drawer.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/wasm/boot.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/wasm/krds_web.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/wasm/krds_web_bg.wasm",
+            "type": "fetch"
+          }
+        ],
+        "theme": "light"
+      }
+    }
+  },
+  "differences": [],
+  "failures": [],
+  "unexpectedRustScripts": [],
+  "passed": true
+}

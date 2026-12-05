@@ -1,0 +1,34 @@
+# GitHub Pages(legacy build, Jekyll) 노출 제어.
+# 이 저장소의 공개 웹 데모는 GitHub Pages에서 main 브랜치 루트를 그대로
+# 빌드한다(build_type: legacy, source path: "/"). .vercelignore/.gitignore는
+# Pages 빌드에 아무 영향이 없고, Jekyll의 exclude만 실제로 빌드 산출물에서
+# 파일을 제외시킨다 (2026-08-27 codex 감사 P1 — .vercelignore만으로는
+# GitHub Pages 노출을 막지 못한다는 지적 반영).
+#
+# 주의: Jekyll의 exclude는 디렉터리 단위로 걸면 그 안을 아예 순회하지
+# 않아서 include로 개별 파일을 다시 살릴 수 없다(2026-08-27 codex 감사
+# 재지적 — "research/"를 통째로 막고 공개 코퍼스 2개를 include하려던
+# 첫 시도가 깨졌다). 그래서 research/ 디렉터리 자체는 제외 목록에 넣지
+# 않고, 그 안의 "비공개" 파일만 하나씩 나열한다.
+#
+# ⚠️ research/에 새 파일을 추가하면 기본값은 "공개"다(fail-open). 대외
+# 배포 대상이 아닌 새 문서를 추가할 때는 반드시 아래 목록에 함께 추가할 것.
+# 공개 유지 대상: research/public-service-corpus.md,
+# research/public-service-survey-expanded.md
+# (corpus/index.html, dictionary/full.html이 직접 링크함).
+exclude:
+  # Migration sources, original references and proof records are never Pages assets.
+  # The new Actions workflow publishes only the compiled public Rust site.
+  - rust/
+  - research/agency-rule-pack-template.md
+  - research/ai-vs-rules-validation-2026-08-20.md
+  - research/et3-data-governance-2026-08-20.md
+  - research/mcst-terms-candidates.json
+  - research/mcst-terms-candidates.md
+  - research/mcst-terms-review.md
+  - research/mcst-terms-scored.json
+  - research/raw/
+  - offline-app/
+  # 내부 도구 2개 — 오너 확정(2026-11-17)으로 웹 게시 제외, 저장소에는 유지
+  - ontology-query.html
+  - term-graph.html

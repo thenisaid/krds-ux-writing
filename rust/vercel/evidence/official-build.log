@@ -1,0 +1,39 @@
+error: multiple workspace roots found in the same workspace:
+  /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/vercel/dist/source
+  /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/vercel/dist/source/rust/generation-core
+  /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/vercel/dist/source/rust/http-host
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: cargo metadata --locked --format-version 1
+error: multiple workspace roots found in the same workspace:
+  /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/vercel/dist/source
+  /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/vercel/dist/source/rust/generation-core
+  /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/vercel/dist/source/rust/http-host
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at buildVercel (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/build-vercel.mjs:36:31)
+    at async file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/build-vercel.mjs:112:18 {
+  status: 101,
+  signal: null,
+  output: [
+    null,
+    '',
+    'error: multiple workspace roots found in the same workspace:\n' +
+      '  /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/vercel/dist/source\n' +
+      '  /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/vercel/dist/source/rust/generation-core\n' +
+      '  /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/vercel/dist/source/rust/http-host\n'
+  ],
+  pid: 15065,
+  stdout: '',
+  stderr: 'error: multiple workspace roots found in the same workspace:\n' +
+    '  /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/vercel/dist/source\n' +
+    '  /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/vercel/dist/source/rust/generation-core\n' +
+    '  /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/vercel/dist/source/rust/http-host\n'
+}
+
+Node.js v22.23.5

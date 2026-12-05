@@ -1,0 +1,50 @@
+[
+  {
+    "method": "OPTIONS",
+    "path": "/api/generate",
+    "body": "never finishes",
+    "status": 204,
+    "deadline_elapsed": false,
+    "body_polls": 0
+  },
+  {
+    "method": "OPTIONS",
+    "path": "/api/generate",
+    "body": "read error",
+    "status": 204,
+    "headers": "{\"vary\": \"Origin\", \"access-control-allow-methods\": \"GET, POST, OPTIONS\", \"access-control-allow-headers\": \"Content-Type\"}",
+    "response_body": ""
+  },
+  {
+    "method": "POST",
+    "path": "/api/generate",
+    "body": "never finishes",
+    "status": 403,
+    "deadline_elapsed": false,
+    "body_polls": 0
+  },
+  {
+    "method": "POST",
+    "path": "/api/generate",
+    "body": "read error",
+    "status": 403,
+    "headers": "{\"vary\": \"Origin\", \"access-control-allow-methods\": \"GET, POST, OPTIONS\", \"access-control-allow-headers\": \"Content-Type\", \"content-type\": \"application/json\"}",
+    "response_body": "{\"error\":\"허용되지 않은 출처입니다.\"}"
+  },
+  {
+    "method": "GET",
+    "path": "/.env",
+    "body": "never finishes",
+    "status": 404,
+    "deadline_elapsed": false,
+    "body_polls": 0
+  },
+  {
+    "method": "GET",
+    "path": "/.env",
+    "body": "read error",
+    "status": 404,
+    "headers": "{\"vary\": \"Origin\", \"access-control-allow-methods\": \"GET, POST, OPTIONS\", \"access-control-allow-headers\": \"Content-Type\", \"content-type\": \"text/plain; charset=utf-8\"}",
+    "response_body": "Not Found"
+  }
+]

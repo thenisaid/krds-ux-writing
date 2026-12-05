@@ -1,0 +1,44 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.js:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/krds-lint.test.js[2m > [22mdata-lint-ignore 사용처 스냅샷[2m > [22m레포 전체의 data-lint-ignore 사용처가 허용 스냅샷과 같다
+[31m[1mAssertionError[22m: expected [] to deeply equal [ Array(18) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "index.html :: 의도된 Before 예시",[39m
+[32m-   "index.html :: 의도된 Before 예시",[39m
+[32m-   "index.html :: 의도된 Before 예시",[39m
+[32m-   "index.html :: 의도된 Before 예시",[39m
+[32m-   "index.html :: 의도된 Before 예시",[39m
+[32m-   "index.html :: 의도된 Before 예시",[39m
+[32m-   "index.html :: 의도된 Before 예시",[39m
+[32m-   "index.html :: 의도된 Before 예시",[39m
+[32m-   "index.html :: 의도된 Before 예시",[39m
+[32m-   "index.html :: 의도된 Before 예시",[39m
+[32m-   "index.html :: 의도된 Before 예시",[39m
+[32m-   "index.html :: 의도된 Before 예시",[39m
+[32m-   "tests/index-before-lint-ignore-html.test.js :: ",[39m
+[32m-   "tests/index-before-lint-ignore-html.test.js :: ",[39m
+[32m-   "tests/index-before-lint-ignore-html.test.js :: ",[39m
+[32m-   "tests/index-before-lint-ignore-html.test.js :: ",[39m
+[32m-   "tests/index-before-lint-ignore-html.test.js :: 의도된 Before 예시",[39m
+[32m-   "tests/index-before-lint-ignore-html.test.js :: 의도된 Before 예시",[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m tests/krds-lint.test.js:[2m1509:26[22m[39m
+    [90m1507|[39m       }
+    [90m1508|[39m     })[33m;[39m
+    [90m1509|[39m     [34mexpect[39m(found[33m.[39m[34msort[39m())[33m.[39m[34mtoEqual[39m([33mALLOWED_USAGES[39m[33m.[39m[34mslice[39m()[33m.[39m[34msort[39m())[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m1510|[39m   })[33m;[39m
+    [90m1511|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+

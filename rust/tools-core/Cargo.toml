@@ -1,0 +1,34 @@
+[package]
+name = "krds-tools-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[[bin]]
+name = "krds-tools"
+path = "src/main.rs"
+
+[[bin]]
+name = "krds-tools-proof"
+path = "src/proof.rs"
+required-features = ["characterization"]
+
+[features]
+characterization = []
+
+[dependencies]
+domain = { path = "../domain" }
+domain-core = { path = "../domain-core", default-features = false }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+regex = "1"
+regress = "0.12"
+indexmap = "2"
+chrono = "0.4"
+base64 = "0.22"
+url = "2"
+libc = "0.2"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

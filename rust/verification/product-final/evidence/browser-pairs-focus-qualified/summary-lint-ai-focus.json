@@ -1,0 +1,45 @@
+{
+  "schema": "krds/product-final-browser-pairs@1",
+  "origin": "http://127.0.0.1:53453",
+  "driverSha256": "300ebd872926e4c2f5215ed51c2b3cefb1ff2620b9c624b703e469d2dc4c56c9",
+  "scenarios": 2,
+  "passingScenarios": 1,
+  "originalCheckpoints": 5,
+  "rustCheckpoints": 5,
+  "results": [
+    {
+      "name": "lint-ai-focus-synchronous",
+      "kind": "lint",
+      "passed": false,
+      "checkpoints": 3,
+      "rustCheckpoints": 3,
+      "differences": 1,
+      "failures": [],
+      "unexpectedRustScripts": []
+    },
+    {
+      "name": "lint-ai-focus-physical-clear",
+      "kind": "lint",
+      "passed": true,
+      "checkpoints": 2,
+      "rustCheckpoints": 2,
+      "differences": 0,
+      "failures": [],
+      "unexpectedRustScripts": []
+    }
+  ],
+  "differences": [
+    {
+      "name": "lint-ai-focus-synchronous",
+      "differences": [
+        {
+          "path": "/1/value/extra",
+          "original": "aiSuggestBtn",
+          "rust": "",
+          "firstUtf16Difference": 0
+        }
+      ],
+      "failures": []
+    }
+  ]
+}

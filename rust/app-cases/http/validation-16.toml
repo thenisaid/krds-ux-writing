@@ -1,0 +1,17 @@
+[request]
+method = "POST"
+path = "/api/generate"
+body = '{"agencyName":"서울 😀","agencyType":"공공기관","samples":["귀하의 신청서가 제출되었습니다."],"taskBrief":"가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가"}'
+
+[request.headers]
+Origin = "http://localhost:8300"
+
+[response]
+status = 429
+
+[response.headers]
+access-control-allow-headers = "Content-Type"
+access-control-allow-methods = "GET, POST, OPTIONS"
+access-control-allow-origin = "http://localhost:8300"
+content-type = "application/json"
+vary = "Origin"
