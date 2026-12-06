@@ -62,11 +62,24 @@ const executable = await readFile(join(functionRoot, runtime.handler));
 assert.equal(executable.subarray(0, 4).toString('hex'), '7f454c46');
 assert.equal(executable[4], 2);
 assert.equal(executable.readUInt16LE(18), 62);
+// The unchanged runtime verifier consumes the inner builder's metadata beside
+// .vercel/output. Reconstruct that test view with the exact production bytes;
+// the outer builder only publishes .vercel/output and does not copy this file.
+const runsRoot = join(workPath, 'rust/build/default-vercel/runs');
+const runs = await readdir(runsRoot);
+assert.equal(runs.length, 1, 'Fresh outer build must have exactly one owned inner build');
+const buildInfoPath = join(runsRoot, runs[0], 'vercel-output/build-info.json');
+const buildInfoBytes = await readFile(buildInfoPath);
+const buildInfo = JSON.parse(buildInfoBytes);
+assert.equal(buildInfo.deployable, true);
+assert.equal(buildInfo.sha256, createHash('sha256').update(executable).digest('hex'));
+await writeFile(join(workPath, 'rust/default-build/build-info.json'), buildInfoBytes, { flag: 'wx' });
 const report = {
   schema: 'krds/default-vercel-outer-build@1', passed: true,
   builder: '@vercel/static-build@2.12.8', fileReferences: '@vercel/build-utils@14.2.0',
   entrypoint, production: true, result, sourceInputs: inputs,
   executable: { bytes: executable.length, sha256: createHash('sha256').update(executable).digest('hex'), runtime },
+  buildInfo: { path: buildInfoPath, bytes: buildInfoBytes.length, sha256: createHash('sha256').update(buildInfoBytes).digest('hex'), exactInnerBuilderBytes: true },
   qualification: 'real nested outer builder plus inner production Rust builder; no project linking or deployment',
 };
 await mkdir(dirname(reportPath), { recursive: true });

@@ -38,11 +38,42 @@ const PROBE: &str = r#"(() => {
       focus:document.activeElement.id,node:typeof process,require:typeof require,
       ipc:typeof window.ipc,csp:document.querySelector('meta[http-equiv="Content-Security-Policy"]').content,
       scripts:Array.from(document.scripts).filter(s=>s.src).map(s=>s.src),
-      resources:performance.getEntriesByType('resource').map(r=>r.name)};
+      resources:performance.getEntriesByType('resource').map(r=>r.name),
+      resourceResponses:performance.getEntriesByType('resource').map(r=>({url:r.name,status:r.responseStatus}))};
   } catch(error) { return {ready:true,error:String(error)}; }
 })()"#;
 
 const CSP: &str = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';";
+
+fn resources_are_embedded_or_denied_favicon(webview: &Value, platform: ShellPlatform) -> bool {
+    let Some(resources) = webview["resources"].as_array() else {
+        return false;
+    };
+    resources.iter().enumerate().all(|(index, resource)| {
+        let Some(target) = resource.as_str() else {
+            return false;
+        };
+        if crate::is_allowed_shell_resource_for(target, platform) {
+            return true;
+        }
+        // WebView2 requests its default favicon independently of document
+        // markup. It remains outside the embedded asset allowlist, and the
+        // native transport still returns an empty 404. Require the actual
+        // same-origin response status; an attempted URL alone cannot pass.
+        platform == ShellPlatform::Windows
+            && target == "http://krds-offline.localhost/favicon.ico"
+            && webview["resourceResponses"]
+                .as_array()
+                .is_some_and(|responses| {
+                    responses.len() == resources.len()
+                        && responses
+                            .iter()
+                            .zip(resources)
+                            .all(|(response, url)| response["url"] == *url)
+                        && responses[index]["status"] == 404
+                })
+    })
+}
 
 fn validate(webview: &Value, size: LogicalSize<f64>, platform: ShellPlatform) -> bool {
     let valid_urls = |key: &str| {
@@ -97,7 +128,7 @@ fn validate(webview: &Value, size: LogicalSize<f64>, platform: ShellPlatform) ->
         && webview["csp"] == CSP
         && script_paths_match
         && valid_urls("scripts")
-        && valid_urls("resources")
+        && resources_are_embedded_or_denied_favicon(webview, platform)
 }
 
 #[cfg(target_os = "windows")]
@@ -263,5 +294,39 @@ mod tests {
                 platform
             ));
         }
+    }
+
+    #[test]
+    fn webview2_favicon_requires_exact_native_denial_without_expanding_assets() {
+        let platform = ShellPlatform::Windows;
+        let size = LogicalSize::new(crate::WIDTH, crate::HEIGHT);
+        let favicon = "http://krds-offline.localhost/favicon.ico";
+        assert!(!crate::is_allowed_shell_resource_for(favicon, platform));
+        assert!(crate::shell::asset("/favicon.ico").is_none());
+        let mut observed = observed_probe(platform);
+        observed["resources"] = json!([favicon]);
+        assert!(!validate(&observed, size, platform));
+        for status in [0, 200, 204, 403, 500] {
+            observed["resourceResponses"] = json!([{"url":favicon,"status":status}]);
+            assert!(!validate(&observed, size, platform));
+        }
+        observed["resourceResponses"] = json!([{"url":favicon,"status":404}]);
+        assert!(validate(&observed, size, platform));
+        for target in [
+            "http://krds-offline.localhost/dist/legacy.js",
+            "http://krds-offline.localhost/favicon.ico?replacement=1",
+            "http://krds-offline.localhost:8000/favicon.ico",
+            "https://example.test/favicon.ico",
+        ] {
+            observed["resources"] = json!([target]);
+            observed["resourceResponses"] = json!([{"url":target,"status":404}]);
+            assert!(!validate(&observed, size, platform));
+        }
+        observed["resources"] = json!([favicon]);
+        observed["resourceResponses"] =
+            json!([{"url":"http://krds-offline.localhost/index.html","status":404}]);
+        assert!(!validate(&observed, size, platform));
+        observed["resourceResponses"] = json!([{"url":favicon,"status":404}]);
+        assert!(!validate(&observed, size, ShellPlatform::CustomScheme));
     }
 }

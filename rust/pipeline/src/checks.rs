@@ -103,6 +103,26 @@ pub fn run_selected(
             ],
             source,
         )?;
+        if relative == "native-support" && std::env::consts::OS == "linux" {
+            runner.cargo(
+                "native binary for separate original Linux shell characterization",
+                &manifest,
+                &["build", "--locked", "--bin", "krds-native-support"],
+                source,
+            )?;
+            runner.run(
+                "unchanged original Linux shell twice and actual native process diagnostics",
+                "node",
+                &[
+                    files::p(
+                        &source.join("rust/native-support/reference/switch-platform-probe.mjs"),
+                    )?,
+                    files::p(&runner.out.join("cargo-target/debug/krds-native-support"))?,
+                    files::p(&runner.out.join("original-switch-platform.json"))?,
+                ],
+                source,
+            )?;
+        }
         let tests = runner.cargo(
             &format!("native tests {relative}"),
             &manifest,
