@@ -1,0 +1,38 @@
+{
+  "toolchain": "1.99.1",
+  "privateTarget": "rust/default-build/target/qualification",
+  "unitTests": {
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "log": "unit-tests.log"
+  },
+  "clippy": {
+    "allTargets": true,
+    "warningsDenied": true,
+    "passed": true,
+    "log": "clippy.log"
+  },
+  "formatting": {
+    "passed": true,
+    "log": "formatting.log"
+  },
+  "configurationSchemas": "configuration-schemas.json",
+  "pinnedToolReuse": [
+    "native-tools.log",
+    "vercel-tools.log",
+    "cloudflare-tools.log"
+  ],
+  "frozenInputs": "frozen-inputs.json",
+  "nativeSourceIncludes": "native-source-includes.json",
+  "qualification": "Source/configuration/unit checks only; no new default products or actual outer-builder run",
+  "evidenceHashes": {
+    "unit-tests.log": "7659b291421b549ffe43a751ecdbb9d2aecfd2c71b8cd19e1e768fb19d65b835",
+    "clippy.log": "40df8d1682365f59082ffbdc241406250551693d5fc648d1caf22c9c1a28b343",
+    "formatting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "configuration-schemas.json": "8d6c371bc2ba64d4c8268b36d8592bad520f191955bb2aed300550a24b02b834",
+    "frozen-inputs.json": "3d846d5822272e050ae4211a24356c2f743d243ddefc02dcd673fe10b2e978de",
+    "static-install-source.json": "a1fabaa1c1426349eef24d4c02bfaaa91bdccb26523268089ee5b18d4e70631e"
+  },
+  "pinnedInstallSource": "static-install-source.json"
+}

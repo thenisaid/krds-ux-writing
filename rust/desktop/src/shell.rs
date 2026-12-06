@@ -1,4 +1,12 @@
-use std::{borrow::Cow, error::Error, rc::Rc};
+use std::{
+    borrow::Cow,
+    error::Error,
+    rc::Rc,
+    sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+    },
+};
 use tao::{
     dpi::LogicalSize,
     event::{Event, WindowEvent},
@@ -6,7 +14,7 @@ use tao::{
     window::{Window, WindowBuilder},
 };
 use wry::{
-    NewWindowResponse, WebView, WebViewBuilder,
+    NewWindowResponse, PageLoadEvent, WebView, WebViewBuilder,
     http::{Response, StatusCode, header},
 };
 
@@ -55,6 +63,158 @@ pub fn asset(path: &str) -> Option<(&'static str, &'static [u8])> {
 pub struct Shell {
     pub webview: WebView,
     pub window: Rc<Window>,
+    pub page_load_finished: Arc<AtomicBool>,
+    pub(crate) geometry_diagnostics: GeometryDiagnostics,
+}
+
+#[derive(Clone, Default)]
+pub(crate) struct GeometryDiagnostics {
+    #[cfg(target_os = "macos")]
+    retained_view: Option<objc2::rc::Retained<objc2::runtime::AnyObject>>,
+}
+
+impl GeometryDiagnostics {
+    fn capture(window: &Window) -> Self {
+        #[cfg(target_os = "macos")]
+        {
+            use objc2::{rc::Retained, runtime::AnyObject};
+            use tao::platform::macos::WindowExtMacOS;
+
+            if !std::env::var_os("KRDS_DESKTOP_DIAGNOSTICS")
+                .is_some_and(|value| value == "geometry")
+            {
+                return Self::default();
+            }
+            // SAFETY: Capture the live Tao content view on its owning AppKit
+            // thread before Wry replaces it. Retaining it keeps this original
+            // view available for synchronous diagnostic reads after replacement.
+            let retained_view = unsafe { Retained::retain(window.ns_view().cast::<AnyObject>()) };
+            Self { retained_view }
+        }
+        #[cfg(not(target_os = "macos"))]
+        {
+            let _ = window;
+            Self::default()
+        }
+    }
+}
+
+#[cfg(target_os = "macos")]
+pub(crate) struct NativeWindowGeometry {
+    pub frame: objc2_foundation::NSRect,
+    pub content: objc2_foundation::NSRect,
+    pub minimum: objc2_foundation::NSSize,
+    pub content_minimum: objc2_foundation::NSSize,
+}
+
+#[cfg(target_os = "macos")]
+pub(crate) fn native_window_geometry(window: &Window) -> NativeWindowGeometry {
+    use objc2::{msg_send, runtime::AnyObject};
+    use tao::platform::macos::WindowExtMacOS;
+
+    // SAFETY: Callers run on Tao's owning AppKit event-loop thread. The live
+    // NSWindow pointer is borrowed only for these synchronous value reads.
+    unsafe {
+        let native = &*window.ns_window().cast::<AnyObject>();
+        let frame = msg_send![native, frame];
+        NativeWindowGeometry {
+            frame,
+            content: msg_send![native, contentRectForFrameRect: frame],
+            minimum: msg_send![native, minSize],
+            content_minimum: msg_send![native, contentMinSize],
+        }
+    }
+}
+
+pub(crate) fn content_size(window: &Window) -> LogicalSize<f64> {
+    #[cfg(target_os = "macos")]
+    {
+        let content = native_window_geometry(window).content.size;
+        LogicalSize::new(content.width, content.height)
+    }
+    #[cfg(not(target_os = "macos"))]
+    window.inner_size().to_logical(window.scale_factor())
+}
+
+pub(crate) fn diagnose_geometry(window: &Window, diagnostics: &GeometryDiagnostics, stage: &str) {
+    #[cfg(target_os = "macos")]
+    {
+        use objc2::{msg_send, runtime::AnyObject};
+        use objc2_foundation::NSRect;
+        use serde_json::json;
+        use tao::platform::macos::WindowExtMacOS;
+
+        if diagnostics.retained_view.is_none() {
+            return;
+        }
+        let geometry = native_window_geometry(window);
+        let rect = |value: NSRect| {
+            json!({"x":value.origin.x,"y":value.origin.y,
+                "width":value.size.width,"height":value.size.height})
+        };
+        // SAFETY: These optional AppKit objects belong to the same live window
+        // on its owning thread. No pointer is retained or included in output.
+        unsafe {
+            let native = &*window.ns_window().cast::<AnyObject>();
+            let current: *const AnyObject = msg_send![native, contentView];
+            let screen: *const AnyObject = msg_send![native, screen];
+            let current_frame: Option<NSRect> =
+                (!current.is_null()).then(|| msg_send![&*current, frame]);
+            let retained_frame: Option<NSRect> = diagnostics
+                .retained_view
+                .as_deref()
+                .map(|retained| msg_send![retained, frame]);
+            let retained_is_current = diagnostics
+                .retained_view
+                .as_deref()
+                .is_some_and(|retained| std::ptr::eq(current, retained));
+            let screen_frame: Option<NSRect> =
+                (!screen.is_null()).then(|| msg_send![&*screen, frame]);
+            let visible_frame: Option<NSRect> =
+                (!screen.is_null()).then(|| msg_send![&*screen, visibleFrame]);
+            let visible: bool = msg_send![native, isVisible];
+            eprintln!(
+                "KRDS desktop geometry: {}",
+                json!({"schema":"krds/desktop-native-geometry@1","stage":stage,
+                    "scale":window.scale_factor(),"visible":visible,
+                    "frame":rect(geometry.frame),"contentRectangle":rect(geometry.content),
+                    "minSize":{"width":geometry.minimum.width,"height":geometry.minimum.height},
+                    "contentMinSize":{"width":geometry.content_minimum.width,"height":geometry.content_minimum.height},
+                    "currentViewFrame":current_frame.map(rect),"retainedViewFrame":retained_frame.map(rect),
+                    "retainedViewIsCurrent":retained_is_current,
+                    "screenFrame":screen_frame.map(rect),"visibleFrame":visible_frame.map(rect)})
+            );
+        }
+    }
+    #[cfg(not(target_os = "macos"))]
+    let _ = (window, diagnostics, stage);
+}
+
+pub(crate) fn diagnose_event(
+    window: &Window,
+    diagnostics: &GeometryDiagnostics,
+    event: &Event<'_, ()>,
+) {
+    let stage = match event {
+        Event::NewEvents(tao::event::StartCause::Init) => "event-loop-init",
+        Event::MainEventsCleared => "event-loop-main-events-cleared",
+        Event::RedrawEventsCleared => "event-loop-redraw-events-cleared",
+        Event::LoopDestroyed => "event-loop-destroyed",
+        Event::WindowEvent {
+            event: WindowEvent::Resized(_),
+            window_id,
+            ..
+        } if *window_id == window.id() => "event-loop-resized",
+        Event::WindowEvent {
+            event: WindowEvent::Moved(_),
+            window_id,
+            ..
+        } if *window_id == window.id() => "event-loop-moved",
+        #[cfg(target_os = "macos")]
+        Event::Reopen { .. } => "event-loop-reopen",
+        _ => return,
+    };
+    diagnose_geometry(window, diagnostics, stage);
 }
 
 #[cfg(any(target_os = "windows", target_os = "macos", test))]
@@ -83,9 +243,9 @@ fn content_sizes_for_outer(
 }
 
 #[cfg(target_os = "macos")]
-fn frame_insets(window: &Window, _scale: f64) -> Result<(u32, u32), Box<dyn Error>> {
+fn frame_insets(window: &Window, scale: f64) -> Result<(u32, u32), Box<dyn Error>> {
     let outer = window.outer_size();
-    let content = window.inner_size();
+    let content = content_size(window).to_physical::<u32>(scale);
     Ok((
         outer
             .width
@@ -145,6 +305,8 @@ pub fn create_window(event_loop: &EventLoopWindowTarget<()>) -> Result<Shell, Bo
     #[cfg(any(target_os = "windows", target_os = "macos"))]
     let builder = builder.with_visible(false);
     let window = Rc::new(builder.build(event_loop)?);
+    let geometry_diagnostics = GeometryDiagnostics::capture(&window);
+    diagnose_geometry(&window, &geometry_diagnostics, "window-created");
     #[cfg(any(target_os = "windows", target_os = "macos"))]
     {
         // Electron's default useContentSize=false gives outer dimensions.
@@ -154,7 +316,12 @@ pub fn create_window(event_loop: &EventLoopWindowTarget<()>) -> Result<Shell, Bo
         window.set_min_inner_size(Some(minimum));
         window.set_inner_size(content);
     }
+    diagnose_geometry(&window, &geometry_diagnostics, "window-sized");
     let title_window = window.clone();
+    let page_load_finished = Arc::new(AtomicBool::new(false));
+    let page_load_state = page_load_finished.clone();
+    let page_load_window = window.clone();
+    let page_load_diagnostics = geometry_diagnostics.clone();
     let builder = WebViewBuilder::new()
         .with_custom_protocol("krds-offline".into(), move |_, request| {
             let allowed_method = request.method() == "GET" || request.method() == "HEAD";
@@ -178,6 +345,11 @@ pub fn create_window(event_loop: &EventLoopWindowTarget<()>) -> Result<Shell, Bo
         .with_navigation_handler(|target| crate::is_allowed_shell_navigation(&target))
         .with_new_window_req_handler(|_, _| NewWindowResponse::Deny)
         .with_document_title_changed_handler(move |title| title_window.set_title(&title))
+        .with_on_page_load_handler(move |event, _| {
+            let finished = matches!(event, PageLoadEvent::Finished);
+            page_load_state.store(finished, Ordering::Release);
+            diagnose_geometry(&page_load_window, &page_load_diagnostics, if finished { "page-load-finished" } else { "page-load-started" });
+        })
         .with_devtools(false)
         .with_url(ENTRY_URL);
 
@@ -198,9 +370,19 @@ pub fn create_window(event_loop: &EventLoopWindowTarget<()>) -> Result<Shell, Bo
         let vbox = window.default_vbox().ok_or("GTK window has no container")?;
         builder.build_gtk(vbox)?
     };
+    diagnose_geometry(&window, &geometry_diagnostics, "post-wry");
     #[cfg(any(target_os = "windows", target_os = "macos"))]
-    window.set_visible(true);
-    Ok(Shell { webview, window })
+    {
+        diagnose_geometry(&window, &geometry_diagnostics, "pre-show");
+        window.set_visible(true);
+        diagnose_geometry(&window, &geometry_diagnostics, "post-show");
+    }
+    Ok(Shell {
+        webview,
+        window,
+        page_load_finished,
+        geometry_diagnostics,
+    })
 }
 
 pub fn run() -> Result<(), Box<dyn Error>> {
@@ -208,6 +390,9 @@ pub fn run() -> Result<(), Box<dyn Error>> {
     let mut shell = Some(create_window(&event_loop)?);
     event_loop.run(move |event, _target, flow| {
         *flow = ControlFlow::Wait;
+        if let Some(shell) = &shell {
+            diagnose_event(&shell.window, &shell.geometry_diagnostics, &event);
+        }
         match event {
             #[cfg(target_os = "windows")]
             Event::WindowEvent {

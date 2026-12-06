@@ -391,46 +391,15 @@ pub fn run(source: &Path, runner: &mut Runner) -> Result<PathBuf> {
 }
 
 fn git_path_argument(path: &Path) -> std::ffi::OsString {
-    #[cfg(windows)]
-    {
-        use std::os::windows::ffi::{OsStrExt, OsStringExt};
-        let units = path.as_os_str().encode_wide().collect::<Vec<_>>();
-        std::ffi::OsString::from_wide(&windows_git_path_units(&units))
-    }
-    #[cfg(not(windows))]
-    {
-        path.as_os_str().to_owned()
-    }
+    files::external_path_argument(path)
 }
 
 // Rust retains verbatim filesystem paths after Windows canonicalization.
 // Git arguments use ordinary drive/UNC syntax; only the namespace prefix
 // changes, with native UTF-16 data retained even when it is not Unicode.
-#[cfg(any(windows, test))]
+#[cfg(test)]
 fn windows_git_path_units(path: &[u16]) -> Vec<u16> {
-    let Some(rest) = path.strip_prefix(&[0x005c, 0x005c, 0x003f, 0x005c]) else {
-        return path.to_vec();
-    };
-    if rest.len() >= 3
-        && matches!(rest[0], 0x0041..=0x005a | 0x0061..=0x007a)
-        && rest[1] == u16::from(b':')
-        && rest[2] == u16::from(b'\\')
-    {
-        return rest.to_vec();
-    }
-    if rest.len() >= 4
-        && rest[3] == u16::from(b'\\')
-        && rest[..3].iter().zip(b"unc").all(|(actual, expected)| {
-            *actual == u16::from(*expected) || *actual == u16::from(expected.to_ascii_uppercase())
-        })
-    {
-        let mut argument = vec![u16::from(b'\\'); 2];
-        argument.extend_from_slice(&rest[4..]);
-        return argument;
-    }
-    // Other namespaces have no equivalent ordinary drive/UNC spelling.
-    // Preserve them rather than redirecting a native filesystem argument.
-    path.to_vec()
+    files::windows_tool_path_units(path)
 }
 
 fn copy_repository(source: &Path, output: &Path, runner: &mut Runner) -> Result<()> {

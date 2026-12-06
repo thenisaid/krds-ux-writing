@@ -340,12 +340,11 @@ impl<'a> Archive<'a> {
                         #[cfg(not(target_os = "linux"))]
                         result.map_err(|e| format!("fixture symlink permissions: {e}"))?;
                         #[cfg(target_os = "linux")]
-                        if let Err(e) = result {
-                            if e.kind() != io::ErrorKind::Unsupported
-                                && e.raw_os_error() != Some(95)
-                            {
-                                return Err(format!("fixture symlink permissions: {e}"));
-                            }
+                        if let Err(e) = result
+                            && e.kind() != io::ErrorKind::Unsupported
+                            && e.raw_os_error() != Some(95)
+                        {
+                            return Err(format!("fixture symlink permissions: {e}"));
                         }
                     }
                 }

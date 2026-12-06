@@ -69,17 +69,16 @@ pub fn webview2(source: &Path, runner: &mut Runner) -> Result<Value> {
         ],
         source,
     )?;
-    let signature = output_json(&runner.run(
-        "Microsoft signed runtime Authenticode verification",
-        "pwsh",
-        &[
-            "-NoProfile".into(),
-            "-File".into(),
-            files::p(&source.join("rust/pipeline/infrastructure/webview2-signature.ps1"))?,
-            "-Path".into(),
-            files::p(&installer)?,
-        ],
+    let command = powershell_command(
+        runner,
         source,
+        &source.join("rust/pipeline/infrastructure/webview2-signature.ps1"),
+        &[("-Path", &installer)],
+        &[],
+    )?;
+    let signature = output_json(&runner.run_command(
+        "Microsoft signed runtime Authenticode verification",
+        command,
     )?)?;
     if signature["status"] != "Valid" || signature["microsoft"] != true {
         return Err("WebView2 installer lacks a valid Microsoft signature".into());
@@ -97,6 +96,98 @@ pub fn webview2(source: &Path, runner: &mut Runner) -> Result<Value> {
     )
 }
 
+fn powershell_command(
+    runner: &Runner,
+    source: &Path,
+    script: &Path,
+    paths: &[(&str, &Path)],
+    trailing: &[&str],
+) -> Result<std::process::Command> {
+    // Retain the machine/process execution policy. Canonical verbatim paths
+    // are converted only at PowerShell's script/parameter argument boundary.
+    let mut command = runner.command("pwsh", &["-NoProfile".into()], source)?;
+    command
+        .arg("-File")
+        .arg(files::external_path_argument(script));
+    for (option, path) in paths {
+        command.arg(option).arg(files::external_path_argument(path));
+    }
+    command.args(trailing);
+    Ok(command)
+}
+
+#[cfg(windows)]
+fn qualify_powershell_paths(source: &Path, runner: &mut Runner) -> Result<Value> {
+    let directory = runner.out.join("powershell-경로-😀");
+    fs::create_dir(&directory).map_err(|e| e.to_string())?;
+    let script = directory.join("probe-한글.ps1");
+    let input = directory.join("입력-😀.txt");
+    let payload = "한글😀 경로\n";
+    files::create(&input, payload.as_bytes())?;
+    files::create(
+        &script,
+        br#"#Requires -Version 7.0
+[CmdletBinding()]
+param([Parameter(Mandatory=$true)][string]$InputPath)
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+$bytes = [IO.File]::ReadAllBytes($InputPath)
+[ordered]@{
+    passed = $true
+    inputBytes = [Convert]::ToBase64String($bytes)
+    inputName = [IO.Path]::GetFileName($InputPath)
+    powershellVersion = $PSVersionTable.PSVersion.ToString()
+    executionPolicy = (Get-ExecutionPolicy).ToString()
+    processPolicy = (Get-ExecutionPolicy -Scope Process).ToString()
+} | ConvertTo-Json -Compress
+"#,
+    )?;
+    let script = fs::canonicalize(script).map_err(|e| e.to_string())?;
+    let input = fs::canonicalize(input).map_err(|e| e.to_string())?;
+    // Keep the original spelling as a controlled observation. Either outcome
+    // is retained; only the production argument form must execute correctly.
+    let mut original = runner.command("pwsh", &["-NoProfile".into()], source)?;
+    original
+        .arg("-File")
+        .arg(&script)
+        .arg("-InputPath")
+        .arg(&input);
+    let original = runner.observe(
+        "Windows controlled verbatim PowerShell script path",
+        &mut original,
+    )?;
+    let command = powershell_command(runner, source, &script, &[("-InputPath", &input)], &[])?;
+    let normalized = runner.run_command(
+        "Windows native PowerShell paths with Unicode input and unchanged policy",
+        command,
+    )?;
+    let observed = output_json(&normalized)?;
+    use base64::Engine;
+    let expected = base64::engine::general_purpose::STANDARD.encode(payload);
+    if observed["passed"] != true
+        || observed["inputBytes"] != expected
+        || observed["inputName"] != "입력-😀.txt"
+        || observed["powershellVersion"]
+            .as_str()
+            .is_none_or(str::is_empty)
+        || observed["executionPolicy"]
+            .as_str()
+            .is_none_or(str::is_empty)
+        || observed["processPolicy"].as_str().is_none_or(str::is_empty)
+        || files::read(&input)? != payload.as_bytes()
+    {
+        return Err("Windows PowerShell native path/payload qualification failed".into());
+    }
+    let report = json!({"schema":"krds/powershell-path-boundary@1","passed":true,
+        "verbatim":{"exit_code":original.exit_code,"timed_out":original.timed_out,
+            "stdout_sha256":original.stdout.sha256,"stderr_sha256":original.stderr.sha256},
+        "native_argument":observed,"policy_override":false,
+        "script_sha256":files::hash(&files::read(&script)?),
+        "input_sha256":files::hash(payload.as_bytes())});
+    files::json(&runner.out.join("powershell-path-boundary.json"), &report)?;
+    Ok(report)
+}
+
 pub fn run(source: &Path, platform: &str, runner: &mut Runner) -> Result<Value> {
     let target = match platform {
         "macos" if std::env::consts::OS == "macos" && std::env::consts::ARCH == "aarch64" => {
@@ -112,6 +203,10 @@ pub fn run(source: &Path, platform: &str, runner: &mut Runner) -> Result<Value> 
         }
     };
     let before = stage::guarded(source)?;
+    #[cfg(windows)]
+    let path_boundary = qualify_powershell_paths(source, runner)?;
+    #[cfg(not(windows))]
+    let path_boundary = Value::Null;
     let assets = products::offline(source, runner)?;
     let manifest = source.join("rust/desktop/Cargo.toml");
     runner.cargo("desktop fmt", &manifest, &["fmt", "--", "--check"], source)?;
@@ -163,42 +258,35 @@ pub fn run(source: &Path, platform: &str, runner: &mut Runner) -> Result<Value> 
     let (package, smoke, runtime) = if platform == "windows" {
         let runtime = webview2(source, runner)?;
         let package_dir = runner.out.join("windows-package");
-        let packaged = output_json(&runner.run(
-            "existing supported Windows EXE ZIP packager",
-            "pwsh",
-            &[
-                "-NoProfile".into(),
-                "-File".into(),
-                files::p(&source.join("rust/desktop/package-windows.ps1"))?,
-                "-AssetsDirectory".into(),
-                files::p(&assets)?,
-                "-OutputDirectory".into(),
-                files::p(&package_dir)?,
-                "-PrebuiltExecutable".into(),
-                files::p(&binary)?,
-                "-Toolchain".into(),
-                "1.99.1".into(),
-            ],
+        let command = powershell_command(
+            runner,
             source,
-        )?)?;
+            &source.join("rust/desktop/package-windows.ps1"),
+            &[
+                ("-AssetsDirectory", &assets),
+                ("-OutputDirectory", &package_dir),
+                ("-PrebuiltExecutable", &binary),
+            ],
+            &["-Toolchain", "1.99.1"],
+        )?;
+        let packaged = output_json(
+            &runner.run_command("existing supported Windows EXE ZIP packager", command)?,
+        )?;
         let executable = packaged["binary"]
             .as_str()
             .ok_or("Windows packager omitted binary")?;
         let smoke_dir = runner.out.join("windows-smoke");
-        runner.run(
-            "actual packaged Windows WebView2 GUI smoke",
-            "pwsh",
-            &[
-                "-NoProfile".into(),
-                "-File".into(),
-                files::p(&source.join("rust/desktop/smoke-windows.ps1"))?,
-                "-Executable".into(),
-                executable.into(),
-                "-OutputDirectory".into(),
-                files::p(&smoke_dir)?,
-            ],
+        let command = powershell_command(
+            runner,
             source,
+            &source.join("rust/desktop/smoke-windows.ps1"),
+            &[
+                ("-Executable", Path::new(executable)),
+                ("-OutputDirectory", &smoke_dir),
+            ],
+            &[],
         )?;
+        runner.run_command("actual packaged Windows WebView2 GUI smoke", command)?;
         let smoke: Value =
             serde_json::from_slice(&files::read(&smoke_dir.join("windows-smoke.json"))?)
                 .map_err(|e| e.to_string())?;
@@ -230,12 +318,19 @@ pub fn run(source: &Path, platform: &str, runner: &mut Runner) -> Result<Value> 
             "sw_vers":version.stdout.utf8,
             "qualification":"package captured before GUI; desktop.json is emitted only after the unchanged smoke passes"}),
         )?;
-        let output = runner.run(
-            "actual packaged ARM64 WKWebView smoke",
-            &files::p(&executable)?,
-            &["--smoke".into()],
-            source,
-        )?;
+        #[cfg(target_os = "macos")]
+        let mut display = crate::macos_display::HostedDisplay::prepare(source, runner)?;
+        let mut command = runner.command(&files::p(&executable)?, &["--smoke".into()], source)?;
+        command.env("KRDS_DESKTOP_DIAGNOSTICS", "geometry");
+        let output = runner.run_command("actual packaged ARM64 WKWebView smoke", command);
+        #[cfg(target_os = "macos")]
+        let restoration = display
+            .as_mut()
+            .map(|d| d.restore(source, runner))
+            .transpose();
+        let output = output?;
+        #[cfg(target_os = "macos")]
+        restoration?;
         let smoke = last_json(&output)?;
         (archive, smoke, json!({"sw_vers":version.stdout.utf8}))
     };
@@ -248,6 +343,7 @@ pub fn run(source: &Path, platform: &str, runner: &mut Runner) -> Result<Value> 
         return Err("desktop build changed sources/locks/records/assertions".into());
     }
     let report = json!({"schema":"krds/pipeline-desktop@1","passed":true,"platform":platform,"target":target,
+        "powershell_path_boundary":path_boundary,
         "binary_sha256":files::hash(&files::read(&binary)?),"asset_inputs":files::tree(&assets)?,
         "package":package,"runtime":runtime,"smoke":smoke,"records_sources_locks_unchanged":true});
     files::json(&runner.out.join("desktop.json"), &report)?;
@@ -257,6 +353,18 @@ pub fn run(source: &Path, platform: &str, runner: &mut Runner) -> Result<Value> 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(windows)]
+    #[test]
+    fn native_powershell_paths_read_unicode_files_with_the_runner_policy() {
+        let temporary = tempfile::tempdir().unwrap();
+        let source = fs::canonicalize(temporary.path()).unwrap();
+        let mut runner = Runner::new(&source.join("out"), None).unwrap();
+        let report = qualify_powershell_paths(&source, &mut runner).unwrap();
+        assert_eq!(report["passed"], true);
+        assert_eq!(report["policy_override"], false);
+        assert_eq!(report["native_argument"]["inputName"], "입력-😀.txt");
+    }
+
     #[test]
     fn only_a_real_nonzero_official_version_counts_as_installed() {
         assert_eq!(

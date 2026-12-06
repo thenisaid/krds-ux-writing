@@ -21,6 +21,7 @@ pub const CORE_CRATES: &[&str] = &[
     "native-support",
     "desktop/diagnostic",
     "package",
+    "default-build",
     "web-product/tooling",
     "web-common/tooling/native",
     "web-product",

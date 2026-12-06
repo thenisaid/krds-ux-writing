@@ -68,6 +68,8 @@ jobs:
         run: rust/pipeline/target/release/krds-pipeline app-lift --source . --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/app-lift
       - name: Actual public and internal site, offline, MV3 and native payloads
         run: rust/pipeline/target/release/krds-pipeline release --source . --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/release
+      - name: Root Rust build default and sealed native start and preview
+        run: rust/pipeline/target/release/krds-pipeline default-native --source . --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/default-native
       - name: Separate Linux original Bash and final native raw-byte path qualification
         # Existing immutable Mac evidence is never overwritten. The native
         # driver records 38 summary, 36 operation and 2 executable-error cases
@@ -118,6 +120,9 @@ jobs:
             rust/pipeline/target/ci/container/internal/qualification/*.json
             rust/pipeline/target/ci/container/internal/qualification/*.stdout
             rust/pipeline/target/ci/container/internal/qualification/*.stderr
+            rust/pipeline/target/ci/default-native/*.json
+            rust/pipeline/target/ci/default-native/*.stdout
+            rust/pipeline/target/ci/default-native/*.stderr
 
   official-platforms:
     name: Official Vercel Linux ELF and final Wrangler WASM in workerd
@@ -157,6 +162,8 @@ jobs:
         # The Vercel handler is the production ELF; Worker behavior is Rust WASM.
         # Only Wrangler deploy --dry-run is invoked, with a cleared environment.
         run: rust/pipeline/target/release/krds-pipeline platform --source . --tool-bin rust/pipeline/.tools/bin --zig rust/pipeline/.tools/zig-x86_64-linux-0.15.2/zig --out rust/pipeline/target/ci/platform
+      - name: Root Vercel outer builder and Wrangler default hook with complete native and workerd replay
+        run: rust/pipeline/target/release/krds-pipeline default-platforms --source . --tool-bin rust/pipeline/.tools/bin --zig rust/pipeline/.tools/zig-x86_64-linux-0.15.2/zig --out rust/pipeline/target/ci/default-platforms
       - name: Upload actual platform sources, build outputs and routing/runtime hashes
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -172,6 +179,10 @@ jobs:
             rust/pipeline/target/ci/platform/*.stdout
             rust/pipeline/target/ci/platform/*.stderr
             rust/pipeline/target/ci/platform/archives/
+            rust/pipeline/target/ci/default-platforms/*.json
+            rust/pipeline/target/ci/default-platforms/*.stdout
+            rust/pipeline/target/ci/default-platforms/*.stderr
+            rust/pipeline/target/ci/default-platforms/archives/
 
   windows:
     name: Windows x64 static MSVC EXE and actual WebView2 smoke

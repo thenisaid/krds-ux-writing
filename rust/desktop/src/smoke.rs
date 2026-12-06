@@ -131,25 +131,11 @@ fn tracking_size(shell: &Shell) -> Value {
 
 #[cfg(target_os = "macos")]
 fn tracking_size(shell: &Shell) -> Value {
-    use objc2::{msg_send, runtime::AnyObject};
-    use objc2_foundation::NSSize;
-    use tao::platform::macos::WindowExtMacOS;
-
-    // SAFETY: This is the live NSWindow owned by Tao on its AppKit event-loop
-    // thread. The pointer is borrowed only for this synchronous property read.
-    // NSWindow.contentMinSize returns the Foundation NSSize value declared by
-    // AppKit; no pointer or renderer/native API is retained or exposed.
-    let minimum: NSSize = unsafe {
-        let window = &*shell.window.ns_window().cast::<AnyObject>();
-        msg_send![window, contentMinSize]
-    };
-    let scale = shell.window.scale_factor();
-    let outer = shell.window.outer_size().to_logical::<f64>(scale);
-    let content = shell.window.inner_size().to_logical::<f64>(scale);
-    let width = minimum.width + outer.width - content.width;
-    let height = minimum.height + outer.height - content.height;
-    json!({"width":width,"height":height,"contentWidth":minimum.width,
-        "contentHeight":minimum.height,"expectedWidth":crate::MIN_WIDTH,
+    let geometry = crate::shell::native_window_geometry(&shell.window);
+    let width = geometry.minimum.width;
+    let height = geometry.minimum.height;
+    json!({"width":width,"height":height,"contentWidth":geometry.content_minimum.width,
+        "contentHeight":geometry.content_minimum.height,"expectedWidth":crate::MIN_WIDTH,
         "expectedHeight":crate::MIN_HEIGHT,"sizeKind":"outer",
         "passed":width == crate::MIN_WIDTH && height == crate::MIN_HEIGHT})
 }
@@ -169,6 +155,7 @@ pub fn run() -> Result<(), Box<dyn Error>> {
     let mut next_probe = started + Duration::from_secs(1);
     event_loop.run(move |event, _, flow| {
         *flow = ControlFlow::WaitUntil(Instant::now() + Duration::from_millis(100));
+        crate::shell::diagnose_event(&shell.window, &shell.geometry_diagnostics, &event);
         #[cfg(target_os = "windows")]
         if let Event::WindowEvent { event: tao::event::WindowEvent::ScaleFactorChanged {scale_factor, ..}, window_id, .. } = &event
             && *window_id == shell.window.id()
@@ -182,7 +169,8 @@ pub fn run() -> Result<(), Box<dyn Error>> {
         if let Some(raw) = value {
             match serde_json::from_str::<Value>(&raw) {
                 Ok(value) if value["ready"] == true => {
-                    let content = shell.window.inner_size().to_logical::<f64>(shell.window.scale_factor());
+                    crate::shell::diagnose_geometry(&shell.window, &shell.geometry_diagnostics, "smoke-probe-result");
+                    let content = crate::shell::content_size(&shell.window);
                     let size = if cfg!(any(target_os = "windows", target_os = "macos")) { shell.window.outer_size().to_logical::<f64>(shell.window.scale_factor()) } else { content };
                     let tracking = tracking_size(&shell);
                     let valid = validate(&value, size, ShellPlatform::current()) && shell.window.title() == crate::TITLE
@@ -201,10 +189,15 @@ pub fn run() -> Result<(), Box<dyn Error>> {
             }
         }
         if started.elapsed() > Duration::from_secs(20) {
+            crate::shell::diagnose_geometry(&shell.window, &shell.geometry_diagnostics, "smoke-timeout");
             eprintln!("Native desktop smoke: WASM UI did not initialize within 20 seconds");
             std::process::exit(1);
         }
-        if Instant::now() >= next_probe && !pending.swap(true, Ordering::Relaxed) {
+        // Wry queues scripts submitted before WKWebView commits without their
+        // completion callbacks. Wait for its native finished-load event.
+        if Instant::now() >= next_probe && shell.page_load_finished.load(Ordering::Acquire)
+            && !pending.swap(true, Ordering::Relaxed) {
+            crate::shell::diagnose_geometry(&shell.window, &shell.geometry_diagnostics, "smoke-probe-submit");
             next_probe = Instant::now() + Duration::from_millis(200);
             let output = result.clone(); let in_flight = pending.clone();
             if let Err(error) = shell.webview.evaluate_script_with_callback(PROBE, move |value| {

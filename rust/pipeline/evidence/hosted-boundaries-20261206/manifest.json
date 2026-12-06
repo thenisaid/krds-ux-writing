@@ -1,0 +1,2492 @@
+{
+  "schema": "krds/reviewed-boundary-evidence@1",
+  "published_head": "852d1e4eb718e670033120edc1bb075df30b9625",
+  "hosted_run": "47593345669",
+  "hosted_merge_sha": "2bdd982ba07f7cfde9f2a0a2746f7fb70dd66236",
+  "hosted_results": {
+    "linux": "failed",
+    "windows": "failed",
+    "macos": "failed",
+    "official_platforms": "passed"
+  },
+  "actionlint": {
+    "program": "rust/pipeline/target/actionlint",
+    "args": [
+      ".github/workflows/rust-validation.yml",
+      ".github/workflows/test.yml"
+    ],
+    "exit_code": 0,
+    "program_sha256": "00aba386d026da33be6e85dd5a46d7af4dd9e4d6cbdb02335f4b267162fd2d9e",
+    "initial_wrong_path_attempt": {
+      "program": "rust/pipeline/.tools/actionlint",
+      "exit_code": 127,
+      "stdout": "",
+      "stderr": "zsh:1: no such file or directory: rust/pipeline/.tools/actionlint\n"
+    }
+  },
+  "reviewed_sources": {
+    "package.json": "1391cf97753fd079563ac157b218dce34c54a5723eca4e005913a7428195a10f",
+    "vercel.json": "38531a84249e653db4d3bb6d22c90af845685995015e9f10ee666b00ee4bcec3",
+    "wrangler.toml": "fe314e1da4bd5abeab2c74857e0fedb1d61e3d51557336a1a25076ecce820759",
+    ".github/workflows/rust-validation.yml": "02dbff03e3ca0d9244c317778d65746c4bdfc38e47ceee69b2a64e56ee6239a1",
+    "rust/fixture-assets/src/staging.rs": "e809ef9b9300b2da39d5de27ffe4ed0cd30729b95e8a1b1b09784d04caab80ce",
+    "rust/desktop/src/shell.rs": "b7246f417a2de63daa01d21246dc22614113770179d22a81f434c1b2fe1b72b6",
+    "rust/desktop/src/smoke.rs": "9f91c343cf458bdb8226405b3dbb47d7a6c7c45334d5d7d3386a3e2b4658b5e6",
+    "rust/pipeline/Cargo.toml": "7287e6bacbbfc20097a311c64b5cc108715398c16004ea780afee4fd73f724cc",
+    "rust/pipeline/Cargo.lock": "564a70eba3ff919596d5454fe4a69d5c5232809bcc6508d53f84a00a06799bb1",
+    "rust/pipeline/src/checks.rs": "b435e3a8730a9f51d355c04ac0e80eb2dd1c1aabcf66a6e975afbd9454450e9d",
+    "rust/pipeline/src/cli.rs": "006b25f8e3b3755d62aab115d2f5d2add05c150808889f8a1ed074c9504dfd3f",
+    "rust/pipeline/src/desktop.rs": "6b13db73a199e8f18e1f1111d73d948c5a12fd4800f9414c0bf1c8c3ea2ddcc8",
+    "rust/pipeline/src/files.rs": "74ce28957d57741fb3228acb7b4826b368811dab9e6f85c7f5fc57c6e4f199f8",
+    "rust/pipeline/src/lib.rs": "207547cedce737a415aa2c9a6f1df1bb8afd470d98aaea7f94c0c08a94de76b6",
+    "rust/pipeline/src/stage.rs": "22ef9b198a79fa0eb42a353c976952a56244220ba2eb897e0fa261f07489dc05",
+    "rust/pipeline/src/defaults.rs": "ce4942ce358347fe46f5e832525f08edb645561588a24eebde798bb4a3e4f4b1",
+    "rust/pipeline/src/macos_display.rs": "ab1c71f78262ab44c34edc72f090aa7bf8ef0858f71050c4355ae94ee16348b9",
+    "rust/pipeline/default-tools/build-outer-vercel.mjs": "1d30abe71a2a993c633955e01143a3bf99ea6d6052fed368ba8aea03e17bf0b1",
+    "rust/pipeline/default-tools/package.json": "75aaf60c7ba2910495dbd331c31e28f90b43cfefcf058eb3a73c46d463e79be8",
+    "rust/pipeline/default-tools/package-lock.json": "875f2ef0d326445020db2541a2b34593c18b0f76b5564a163488791b52476a83",
+    "rust/default-build/evidence/source-ready-manifest.json": "c9aa37a21b1af306ddfe95b910925ab45640d611978abe975135a861ca79900a"
+  },
+  "files": [
+    {
+      "path": ".github/workflows/rust-validation.yml",
+      "bytes": 18160,
+      "sha256": "02dbff03e3ca0d9244c317778d65746c4bdfc38e47ceee69b2a64e56ee6239a1"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1753,
+      "sha256": "1391cf97753fd079563ac157b218dce34c54a5723eca4e005913a7428195a10f"
+    },
+    {
+      "path": "rust/default-build/evidence/source-ready-manifest.json",
+      "bytes": 2432,
+      "sha256": "c9aa37a21b1af306ddfe95b910925ab45640d611978abe975135a861ca79900a"
+    },
+    {
+      "path": "rust/desktop/src/shell.rs",
+      "bytes": 19730,
+      "sha256": "b7246f417a2de63daa01d21246dc22614113770179d22a81f434c1b2fe1b72b6"
+    },
+    {
+      "path": "rust/desktop/src/smoke.rs",
+      "bytes": 13546,
+      "sha256": "9f91c343cf458bdb8226405b3dbb47d7a6c7c45334d5d7d3386a3e2b4658b5e6"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/build-and-package-inputs.json",
+      "bytes": 3267,
+      "sha256": "900dd74a7bbed80cc13904011ee201ba608b970c648460152a443145b5bee373"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/clippy-final-02.command.json",
+      "bytes": 1114,
+      "sha256": "5addd32d934e079b53919ba0cc2e17f45c2d341049b3f0fb0aa27541b14d88d9"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/clippy-final-02.stderr.log",
+      "bytes": 179,
+      "sha256": "c2b854f8d53e9f302c18ac7529d3d3a99ca5ebac655d5cba6ef389e3c14fe856"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/clippy-final-02.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/clippy-final.command.json",
+      "bytes": 1108,
+      "sha256": "570224aa15a956d2f6872abd510e2a578c1bf7947e2efd81b319240d8a78884a"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/clippy-final.stderr.log",
+      "bytes": 179,
+      "sha256": "e03eff13af42e6c7d592afa39f1725bd78b37d39899f1c116c13a8a063ff70d8"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/clippy-final.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/clippy.stderr.log",
+      "bytes": 179,
+      "sha256": "372e4fffde7feef024e9b53c886ed2cdf71659af78c2085a1a2368419d9e0031"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/clippy.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/diagnostic-lifecycle-summary.json",
+      "bytes": 6531,
+      "sha256": "32c8f1b342d3a9a69f54d511d90fe90d6a9516afc390e8327aa7eb30ee5209c5"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/electron-comparison-inputs.json",
+      "bytes": 2573,
+      "sha256": "976a4ca069fa643c8da29a0cc76985e1265943fb27ff2ee231c7842f903a2700"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/electron-lifecycle.cjs",
+      "bytes": 2628,
+      "sha256": "81736b66e3ebc065e7f0ba76d355bbedf218a5760aa355816783370dd0041ae0"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/electron-lifecycle.initial.cjs",
+      "bytes": 2631,
+      "sha256": "208077852ab8617a4784443a898747ef6df9ede7b3794fe6569b5774b16e3c4b"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/electron-original-02.stderr.log",
+      "bytes": 8192,
+      "sha256": "e0868e2713ff9e16ba880b03308aaaf82752c131f3d97fe1bec2c72f15786680"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/electron-original-02.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/electron-original-03.stderr.log",
+      "bytes": 595,
+      "sha256": "c366217539a1c1c171182f928cfe9c568b45640f9a807ea647a179918e057f04"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/electron-original-03.stdout.log",
+      "bytes": 3799,
+      "sha256": "d3b75d28d61333d76919efa2e8a533d6f35dd8b135d8b3540fa80ce411e813c8"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/electron-original.stderr.log",
+      "bytes": 909,
+      "sha256": "29407889d45a6197d9fa98f010ffd54f9b7d964f217663b272d86ee5f9153edc"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/electron-original.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/electron-oversize.stderr.log",
+      "bytes": 1186,
+      "sha256": "044604c3da6c07bf02eff09dcfa040658c7fbd99bb5f09611d9ea7c4a6d86cc2"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/electron-oversize.stdout.log",
+      "bytes": 6143,
+      "sha256": "eeea9ed84ff32f0f83b5e55c38e0ba36cce0a33e42484d4e878b15b1a445a2ab"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/evidence-manifest.json",
+      "bytes": 14272,
+      "sha256": "ee8946b6987b5a5148ac72502dc54d845b7565cd7211f222013e85514fca16e3"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/existing-artifacts.json",
+      "bytes": 358,
+      "sha256": "444aab93e4e3439b746d1416b056c285f4e90745aa55de08b85ed16bc4374abe"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/final-build-and-package-inputs.json",
+      "bytes": 3279,
+      "sha256": "01433f6947d9c731fab8aed48e984c67274ed16b7d52e44c1b5d9fe48e5c1da8"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/final-diagnostic-lifecycle-summary.json",
+      "bytes": 7669,
+      "sha256": "2d50d17082996534f36fd7011d9fd7086c8cc7669f4c33e8e6b647a2eb25b4da"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/final-evidence-manifest.json",
+      "bytes": 13839,
+      "sha256": "79b61355fa304f6ab30a0f022ff4dd2021279cb40c5c4a4b3bfe939ae682390b"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/final-packaged-binary-file.command.json",
+      "bytes": 853,
+      "sha256": "8e1f9fbf3f9f146cdc6b49e3dd378c276a058b576cd6bf2488b04f2b3b7af0c6"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/final-packaged-binary-file.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/final-packaged-binary-file.stdout.log",
+      "bytes": 133,
+      "sha256": "7327880c187b551e1fafcde4b3643af4bcc8b64f5679f43ad5563cb7b86e3261"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/final-packaged-binary-libraries.command.json",
+      "bytes": 876,
+      "sha256": "c1e6e230c6f504bed0c60d8c497706f90846c0469ff75b8d32e6e2836ad833b4"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/final-packaged-binary-libraries.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/final-packaged-binary-libraries.stdout.log",
+      "bytes": 1627,
+      "sha256": "e3a592089953d9c2cf3b8c4a129acacfeeedada7d590af11246f68b0eb6901df"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/final-report.md",
+      "bytes": 8343,
+      "sha256": "376684dd5ca253bb0e7857db43d22b0a396012c4feba0a88c066bd70869e8a0e"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/fmt-final-02.command.json",
+      "bytes": 797,
+      "sha256": "4109202574fd47358c8fd3cbb5529147fb8d112b5b0fdb5e2bc0361d7afead1f"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/fmt-final-02.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/fmt-final-02.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/fmt-final.command.json",
+      "bytes": 791,
+      "sha256": "29f1b4661fcefa02434b54e0a88d7b6b502b32b049b2cf35608918a19db19994"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/fmt-final.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/fmt-final.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/fmt.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/fmt.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/inputs-before.json",
+      "bytes": 2505,
+      "sha256": "789b95880b72eebedb8d1a90e8dd53fc3376d0de804bee765325753e3f6a496c"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/native-tests-final.command.json",
+      "bytes": 1083,
+      "sha256": "1dd97d2bd5ccab569164f7bfdb11643a86ddc30a7c3c83771bdb4b222d050958"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/native-tests-final.stderr.log",
+      "bytes": 476,
+      "sha256": "a67054f4abb9f500a3394fbf4280bd2339a49ffa774ad63607e918da97f1d5a7"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/native-tests-final.stdout.log",
+      "bytes": 1104,
+      "sha256": "90414881a54c8d286e41347683b07dbfeadbda781cf16c8cc980d18788f404ac"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/native-tests.command.json",
+      "bytes": 1072,
+      "sha256": "58a8f992cbf99b651658a6e2259aca11f7ca444d6e9ee2e5c8a071230395adfd"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/native-tests.stderr.log",
+      "bytes": 476,
+      "sha256": "ee27d229b2e4d13fbb6d8cc633ceffcc586b846a660ccf531318265b01179de8"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/native-tests.stdout.log",
+      "bytes": 1104,
+      "sha256": "04a6a27325cdb6567d91b40ebbec859cf936fe8e9363eee656a7d21c949db07c"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/native_window_mac.v44.mm",
+      "bytes": 65646,
+      "sha256": "4550c2a4a113dc58964450a46ecf0b07f9c3c758520401aedccdf845f69ceb30"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-binary-file.command.json",
+      "bytes": 836,
+      "sha256": "bb46382de38bc5775a04d0d4f2cfb7beccb625cef261167614f54197f339cc1c"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-binary-file.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-binary-file.stdout.log",
+      "bytes": 127,
+      "sha256": "47e668a06d6a4d24bd69a422eeba1cd1b9fcc3d9c959b479a93aefb728a95959"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-binary-libraries.command.json",
+      "bytes": 858,
+      "sha256": "132c234799adea32924c1e85c15421ebbd9ee7eaf2dfbd742a210481e6d1523a"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-binary-libraries.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-binary-libraries.stdout.log",
+      "bytes": 1621,
+      "sha256": "85042736d141df242cf63e9dc8375be3ccbf45d04bd860ee623bfaa125f479d8"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-smoke-final-geometry.command.json",
+      "bytes": 974,
+      "sha256": "3575395f2168d5761cfd38ba9c8b0089e7052f108bffe279beb42d5dec1f5046"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-smoke-final-geometry.stderr.log",
+      "bytes": 120779,
+      "sha256": "728ce60d07fc137acf7f9101a0734d93eae03db24585acc6901e00af7cd3a21e"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-smoke-final-geometry.stdout.log",
+      "bytes": 1751,
+      "sha256": "918bdd160c7b478576b806c6989c593ff862f5a908fa2bd893fa4d76decc88f3"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-smoke-final-normal.command.json",
+      "bytes": 919,
+      "sha256": "cb648335e7f4425d521161ab6d77f8287e122ccca1110b8a27271449adec7b92"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-smoke-final-normal.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-smoke-final-normal.stdout.log",
+      "bytes": 1751,
+      "sha256": "c9036290486c01df390dc235868b2560029362953f8dcd0b7f1d361ccbf3daa8"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-smoke-geometry.command.json",
+      "bytes": 956,
+      "sha256": "7296a21c4f232613738785730cecf128996b0c97a95906878b692cf375a5c228"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-smoke-geometry.stderr.log",
+      "bytes": 105090,
+      "sha256": "1c36c1e0401b6cdee1745009408043004349894341aec96559c20911e06b262e"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-smoke-geometry.stdout.log",
+      "bytes": 1751,
+      "sha256": "918bdd160c7b478576b806c6989c593ff862f5a908fa2bd893fa4d76decc88f3"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-smoke-normal.command.json",
+      "bytes": 901,
+      "sha256": "fbb7598710f5f7722cde95c4074d6790b30dfb875d8355cd3ea5e79a99b51b56"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-smoke-normal.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/packaged-smoke-normal.stdout.log",
+      "bytes": 1751,
+      "sha256": "c9036290486c01df390dc235868b2560029362953f8dcd0b7f1d361ccbf3daa8"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/reference-retirement.json",
+      "bytes": 904,
+      "sha256": "7144aef2c08e3cea9824ddace55a987b3e040da836834a88a6172d799f7ab386"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/release-build-final.command.json",
+      "bytes": 1158,
+      "sha256": "33a57a7bcd6c579f61067ae3d1ae8d648379ce7d8eb4c44d0d7f63777eef7c18"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/release-build-final.stderr.log",
+      "bytes": 169,
+      "sha256": "90229269656f9cd3b19553dfa406b04ff688297394ea2afa45773a3b5bd96078"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/release-build-final.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/release-build.command.json",
+      "bytes": 1146,
+      "sha256": "95ca41ba60fc1544cdd4f28a5123e92213627836e6d1481dc31aaecd322c90f1"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/release-build.stderr.log",
+      "bytes": 169,
+      "sha256": "ab3babcbc77f14ab922eae45f6006f5265c41bfa285c980cc82ffa15ebffc1a1"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/release-build.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/report.md",
+      "bytes": 8370,
+      "sha256": "9cd2758fc5ed36986c62697712470be6e50766e372b770c943e2461b3a668834"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/run-command.py",
+      "bytes": 1699,
+      "sha256": "8f9c8ae4b7d6832ce681923929e919eea9f80aa6a3f1d0821374f9fd0ef98e4c"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/shell.after.rs",
+      "bytes": 19730,
+      "sha256": "b7246f417a2de63daa01d21246dc22614113770179d22a81f434c1b2fe1b72b6"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/shell.before.rs",
+      "bytes": 12219,
+      "sha256": "d139327d02ba0bca6a8918b568d2d2cabf496f76fa11df52612aac237774b0d3"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/shell.first.rs",
+      "bytes": 17961,
+      "sha256": "dba82aee6d9d18459d796cd76373739a6ef79bbfd560f529c058bdc545252749"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/smoke.after.rs",
+      "bytes": 13546,
+      "sha256": "9f91c343cf458bdb8226405b3dbb47d7a6c7c45334d5d7d3386a3e2b4658b5e6"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/smoke.before.rs",
+      "bytes": 13647,
+      "sha256": "8a0e1cd56f1a7e6f6e77b14a006df97bccb0f3be94b9cf3ef5efc40c40cbbd27"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/smoke.first.rs",
+      "bytes": 13430,
+      "sha256": "878daac53c5948b5c454cc610e339639ddec78e1ed68d4f8d18c79c8fb6b94f2"
+    },
+    {
+      "path": "rust/desktop/target/geometry-followup-20261206-01/unchanged-inputs.json",
+      "bytes": 485,
+      "sha256": "dc19d0bfd25c290cb8b64ae816f91c426bc42908db533d6dce007a4285e4e073"
+    },
+    {
+      "path": "rust/desktop/target/native-geometry-probe-20261206-01/README.md",
+      "bytes": 2618,
+      "sha256": "53920a7ab58a663ff8bbcd116b3c5b9f231430ad6eb153ea8179cf8ea0cfc8cf"
+    },
+    {
+      "path": "rust/desktop/target/native-geometry-probe-20261206-01/control.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/native-geometry-probe-20261206-01/control.stdout.log",
+      "bytes": 1859,
+      "sha256": "e744af931ba92d0864ef6106c45bd628dce2e74ca9d42dc9951355f33d14d7dd"
+    },
+    {
+      "path": "rust/desktop/target/native-geometry-probe-20261206-01/manifest.json",
+      "bytes": 1330,
+      "sha256": "c758498a0af5b4f83c0076eafb68e556024d74d51f3f90fe0b0cf183937e777a"
+    },
+    {
+      "path": "rust/desktop/target/native-geometry-probe-20261206-01/replacement.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/native-geometry-probe-20261206-01/replacement.stdout.log",
+      "bytes": 1853,
+      "sha256": "b81fe280478e8326bde66fe53c6d0378669421cfd642adccc03f3095d99c12cc"
+    },
+    {
+      "path": "rust/desktop/target/native-geometry-probe-20261206-01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/desktop/target/native-geometry-probe-20261206-01/stdout.log",
+      "bytes": 1851,
+      "sha256": "54ceac4bac576993502f60d725a0b9408add89e08eaa285bbc3e5dbbad5ef190"
+    },
+    {
+      "path": "rust/fixture-assets/src/staging.rs",
+      "bytes": 20007,
+      "sha256": "e809ef9b9300b2da39d5de27ffe4ed0cd30729b95e8a1b1b09784d04caab80ce"
+    },
+    {
+      "path": "rust/pipeline/Cargo.lock",
+      "bytes": 46354,
+      "sha256": "564a70eba3ff919596d5454fe4a69d5c5232809bcc6508d53f84a00a06799bb1"
+    },
+    {
+      "path": "rust/pipeline/Cargo.toml",
+      "bytes": 930,
+      "sha256": "7287e6bacbbfc20097a311c64b5cc108715398c16004ea780afee4fd73f724cc"
+    },
+    {
+      "path": "rust/pipeline/default-tools/build-outer-vercel.mjs",
+      "bytes": 4156,
+      "sha256": "1d30abe71a2a993c633955e01143a3bf99ea6d6052fed368ba8aea03e17bf0b1"
+    },
+    {
+      "path": "rust/pipeline/default-tools/package-lock.json",
+      "bytes": 33757,
+      "sha256": "875f2ef0d326445020db2541a2b34593c18b0f76b5564a163488791b52476a83"
+    },
+    {
+      "path": "rust/pipeline/default-tools/package.json",
+      "bytes": 208,
+      "sha256": "75aaf60c7ba2910495dbd331c31e28f90b43cfefcf058eb3a73c46d463e79be8"
+    },
+    {
+      "path": "rust/pipeline/src/checks.rs",
+      "bytes": 14391,
+      "sha256": "b435e3a8730a9f51d355c04ac0e80eb2dd1c1aabcf66a6e975afbd9454450e9d"
+    },
+    {
+      "path": "rust/pipeline/src/cli.rs",
+      "bytes": 9301,
+      "sha256": "006b25f8e3b3755d62aab115d2f5d2add05c150808889f8a1ed074c9504dfd3f"
+    },
+    {
+      "path": "rust/pipeline/src/defaults.rs",
+      "bytes": 12230,
+      "sha256": "ce4942ce358347fe46f5e832525f08edb645561588a24eebde798bb4a3e4f4b1"
+    },
+    {
+      "path": "rust/pipeline/src/desktop.rs",
+      "bytes": 15046,
+      "sha256": "6b13db73a199e8f18e1f1111d73d948c5a12fd4800f9414c0bf1c8c3ea2ddcc8"
+    },
+    {
+      "path": "rust/pipeline/src/files.rs",
+      "bytes": 8919,
+      "sha256": "74ce28957d57741fb3228acb7b4826b368811dab9e6f85c7f5fc57c6e4f199f8"
+    },
+    {
+      "path": "rust/pipeline/src/lib.rs",
+      "bytes": 675,
+      "sha256": "207547cedce737a415aa2c9a6f1df1bb8afd470d98aaea7f94c0c08a94de76b6"
+    },
+    {
+      "path": "rust/pipeline/src/macos_display.rs",
+      "bytes": 18319,
+      "sha256": "ab1c71f78262ab44c34edc72f090aa7bf8ef0858f71050c4355ae94ee16348b9"
+    },
+    {
+      "path": "rust/pipeline/src/stage.rs",
+      "bytes": 38875,
+      "sha256": "22ef9b198a79fa0eb42a353c976952a56244220ba2eb897e0fa261f07489dc05"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-1/fmt.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-1/fmt.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-1/linux-clippy.stderr",
+      "bytes": 133,
+      "sha256": "eb95a56818cf2b38831c366fdf36e0fde199df38e29168dc9b870c05f6abc70e"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-1/linux-clippy.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-1/report.json",
+      "bytes": 55949,
+      "sha256": "db94ace2dc5d7057db726ae47567c43469b702b4383822d9577edb4fa6619a93"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-2/fmt.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-2/fmt.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-2/linux-clippy.stderr",
+      "bytes": 1582,
+      "sha256": "becc0ea40076deac3d419fabc33d86fde2405980b366d0c87a9b3f663f7021ee"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-2/linux-clippy.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-2/native-clippy.stderr",
+      "bytes": 193,
+      "sha256": "922ddcec70debcbaf29fd93a123a58fce377d5849ac9ace6cf03ed52ad55828f"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-2/native-clippy.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-2/native-test.stderr",
+      "bytes": 594,
+      "sha256": "60968cd14dc515ee94df0e9137cd83c4a78c1d3323fbfadf272bcef409821f0a"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-2/native-test.stdout",
+      "bytes": 1209,
+      "sha256": "9a584d86a8cae98130a3e40de93bc7b273b8d6760eaecfefbb4bb6c0a6ce99d8"
+    },
+    {
+      "path": "rust/pipeline/target/fixture-linux-followup-2/report.json",
+      "bytes": 56925,
+      "sha256": "37c69219072249b6a26ecd36b02c7bf76d22fa7343c54faf7c09e1f15df801e9"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-01/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-01/001.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-01/002.stderr",
+      "bytes": 181,
+      "sha256": "5fe6c79b27feae03507a91d3cbcd1e98ee7ab3b985071294ce5a8b0190e66b81"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-01/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-01/003.stderr",
+      "bytes": 705,
+      "sha256": "461d45f3098ff4aece3db99053c0e1fc031138ea67f9e8b6f326491154e4e709"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-01/003.stdout",
+      "bytes": 3580,
+      "sha256": "96b70576a8e7745d4c54119aeba8bbfed897417504e9709cf2cbab0b7ddd6484"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-01/004.stderr",
+      "bytes": 8727,
+      "sha256": "bca8d8b2a967834980b7d57760d291b3ca270eeb875a1ae800c4fb52f4c614d5"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-01/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-01/report.json",
+      "bytes": 4531,
+      "sha256": "3fd6f1106acecb054c8b91c4320e448fc5a77e4c19c27abbb028dca96189c4d2"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-01/run.py",
+      "bytes": 2502,
+      "sha256": "d7734ff8b1a037e54e14fb09b35ea8b622f9a7726ddf90bacc92faa066c0f612"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-02/001.stderr",
+      "bytes": 5065,
+      "sha256": "c80b69d9d3b2869c45f89263ed843439d1e59d9030bc76fb1dcd9e3385b99714"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-02/001.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-02/002.stderr",
+      "bytes": 519,
+      "sha256": "d3db38f817633873f95d1fa64e5a826c9b3f3aa485d8258de2cff7d04aab1f3e"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-02/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-02/compiler-cache-retirement.json",
+      "bytes": 381,
+      "sha256": "c6a012355bc0d8a9d27da1f846842e025fc429cb30796ba0ff062f0a98612764"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-02/report.json",
+      "bytes": 3621,
+      "sha256": "5fc2c748012458143e50eaf5de17e2f53a8434b27aa34f468dcb7e7851a03ad5"
+    },
+    {
+      "path": "rust/pipeline/target/primary-boundary-checks-20261206-02/run.py",
+      "bytes": 2664,
+      "sha256": "04ee4869f7e91a0954ba4f94826abf4a3b485a47a5a36d743ec7db167268a147"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/001.stdout",
+      "bytes": 41,
+      "sha256": "9a849d12daffa2aec1f1fcaab254620e91eb587a44c3776b61d12445bc229058"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/002.stderr",
+      "bytes": 83,
+      "sha256": "67ad8dba4a21801a5beed4ade6ef758caec74826b6032dfdaf873f5f88b6f6c6"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/003.stdout",
+      "bytes": 41,
+      "sha256": "9a849d12daffa2aec1f1fcaab254620e91eb587a44c3776b61d12445bc229058"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/004.stderr",
+      "bytes": 1872,
+      "sha256": "691c7b76dc79442f30f4f71c6bf02fbad7f7c7bbcc8645191faab1feabb41f93"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/005.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/006.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/007.stdout",
+      "bytes": 174,
+      "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/008.stdout",
+      "bytes": 178,
+      "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/009.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/009.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/010.stderr",
+      "bytes": 2768,
+      "sha256": "47b0388c00b9174475bbde1d8ec55f08fb18642c7c98e8dc891232dd0e6058be"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/010.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/commands.json",
+      "bytes": 23328,
+      "sha256": "4e9efe8e76c5672df8705a644a6f5a54f6e392de5f35380f4138596cb46a301c"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/fixture-namespace-original-root.json",
+      "bytes": 454,
+      "sha256": "fb19c807cb892a4c5d34a7b881be67eb98e19807cb80c466c1be7b5439a154de"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/fixture-namespace.json",
+      "bytes": 455,
+      "sha256": "0f49df8fd61af879d6aadc3bc2f98bf92abcee6656e93dd2a9779ca4923b324d"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/source-view.json",
+      "bytes": 304,
+      "sha256": "be5c533ba2328f2a038fe6e352b2dfeee3d4da468c84a47a4aa83c0979aeb8a1"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-linux/checks/staging.json",
+      "bytes": 481845,
+      "sha256": "a33e8d46ee53eda9ed6cdabeb17748d4d68a358a5fab9b92f6d71e18e91d7e33"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/01-cleared/condition.json",
+      "bytes": 4065,
+      "sha256": "a0139db571e2bb953f620d53a4c689560a4d80fb36ece84e39876312135a17ed"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/01-cleared/stderr.bin",
+      "bytes": 67,
+      "sha256": "c2d7325a1f89f95b4e9d6c3f617ecde717ea0d7b9d9306377c0d2b2f45ca4e3b"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/01-cleared/stdout.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/02-home/condition.json",
+      "bytes": 4072,
+      "sha256": "57b2b3d882fb6f4fdefa33a2c323b3007a7562fb12dd70e2cc3b529a58d36949"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/02-home/stderr.bin",
+      "bytes": 67,
+      "sha256": "c2d7325a1f89f95b4e9d6c3f617ecde717ea0d7b9d9306377c0d2b2f45ca4e3b"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/02-home/stdout.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/03-tmpdir/condition.json",
+      "bytes": 4090,
+      "sha256": "69f69d425826dc9ee19540b04069daaa8864ff72c99bb449922d38fedcdd009d"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/03-tmpdir/stderr.bin",
+      "bytes": 67,
+      "sha256": "c2d7325a1f89f95b4e9d6c3f617ecde717ea0d7b9d9306377c0d2b2f45ca4e3b"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/03-tmpdir/stdout.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/04-identity/condition.json",
+      "bytes": 4157,
+      "sha256": "8444420449190815e3fdfd44c4d4057e4dcd4b3db19baf780dae970766289f0c"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/04-identity/stderr.bin",
+      "bytes": 67,
+      "sha256": "c2d7325a1f89f95b4e9d6c3f617ecde717ea0d7b9d9306377c0d2b2f45ca4e3b"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/04-identity/stdout.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/05-cf-identity/condition.json",
+      "bytes": 4190,
+      "sha256": "6f53059d8e9d8daa8f66884a5b45d38125bc17f009f9d40c70f8f68c00428fd7"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/05-cf-identity/stderr.bin",
+      "bytes": 67,
+      "sha256": "c2d7325a1f89f95b4e9d6c3f617ecde717ea0d7b9d9306377c0d2b2f45ca4e3b"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/05-cf-identity/stdout.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/06-home-tmpdir/condition.json",
+      "bytes": 4149,
+      "sha256": "68ce87139d04ec34586020ea4cc3770a49c3574b73197faf567dcd28d1b6231f"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/06-home-tmpdir/stderr.bin",
+      "bytes": 67,
+      "sha256": "c2d7325a1f89f95b4e9d6c3f617ecde717ea0d7b9d9306377c0d2b2f45ca4e3b"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/06-home-tmpdir/stdout.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/07-home-identity/condition.json",
+      "bytes": 4309,
+      "sha256": "3c1ebe52aacf2e10ba1bb2d47f31773a7d8ae7ff0db02baccd572cb8b3a9cd9d"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/07-home-identity/stderr.bin",
+      "bytes": 67,
+      "sha256": "c2d7325a1f89f95b4e9d6c3f617ecde717ea0d7b9d9306377c0d2b2f45ca4e3b"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/07-home-identity/stdout.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/08-os-launch/condition.json",
+      "bytes": 4312,
+      "sha256": "206f14a8531cb59cd6187489922eb3dbaf5bac11c651fc677d9fcfaf52279b05"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/08-os-launch/stderr.bin",
+      "bytes": 29,
+      "sha256": "ff77b023736cfc28ddc4c2b8bf9a891b07909166f68b7c1d670a5802d28842f9"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/08-os-launch/stdout.bin",
+      "bytes": 1725,
+      "sha256": "34858825d441c13c08892dac9ebd6fe42b791f67f48b23cc96a700a816473cf7"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos-launch-diagnostics/report.json",
+      "bytes": 41652,
+      "sha256": "ed3da93e45608f1e68d13cf35050356da9ee51454a524bb8f688235d901fd0b1"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/001.stdout",
+      "bytes": 41,
+      "sha256": "9a849d12daffa2aec1f1fcaab254620e91eb587a44c3776b61d12445bc229058"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/002.stderr",
+      "bytes": 115,
+      "sha256": "7f38e2bca4c278f472e89da5f5ff028229e1b510eaf51c3cc4367bf87b336853"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/003.stdout",
+      "bytes": 41,
+      "sha256": "9a849d12daffa2aec1f1fcaab254620e91eb587a44c3776b61d12445bc229058"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/004.stderr",
+      "bytes": 1812,
+      "sha256": "aba2e51bf78959ac22837ae6304b690ea05132dd640b14880e06dd777b6bcfd4"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/005.stdout",
+      "bytes": 1580,
+      "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/006.stdout",
+      "bytes": 1580,
+      "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/007.stdout",
+      "bytes": 174,
+      "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/008.stdout",
+      "bytes": 178,
+      "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/009.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/009.stdout",
+      "bytes": 192,
+      "sha256": "e003fd3d385fcd0de16bc6b049124efb20207831dd810fd4ab39ff079bbb12a5"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/010.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/010.stdout",
+      "bytes": 36,
+      "sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/011.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/011.stdout",
+      "bytes": 21,
+      "sha256": "fd69e3062d74b1da5a4f88cbc40bdd8cc9bfc885aa74d58cc481641f1169c73c"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/012.stderr",
+      "bytes": 4117,
+      "sha256": "ab5d38f62e9e0bb8ce676ee6bf8b0ff9671c2dce3eb0ba697ce43e65527c48ef"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/012.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/013.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/013.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/014.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/014.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/015.stderr",
+      "bytes": 3848,
+      "sha256": "1ff78756002a13d547ebf6d9363f929553029dcac8532ea37d0560eedeb205e2"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/015.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/016.stderr",
+      "bytes": 2803,
+      "sha256": "1441c72fa493be350551a101217f7c2d6428eeb10b0707f6fd529d2163965d00"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/016.stdout",
+      "bytes": 1104,
+      "sha256": "c92d0c00aa4d64d71f913772a3c4afbd10ead03c0a30b0c01b85603bf281488a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/017.stderr",
+      "bytes": 2685,
+      "sha256": "79b6f56da87f043f6c859ea99aedae233a8095b6ab3e70b05bdd3fb836d11972"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/017.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/018.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/018.stdout",
+      "bytes": 158,
+      "sha256": "52dbdbe1f5718042f702ad05fec97a4bf07d20dfc0a86587de4444fbc4431ba1"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/019.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/019.stdout",
+      "bytes": 66,
+      "sha256": "e0a9e270c507499fb163b6bb80e62f10c6fca344ce2c93fa2987fe42caf94b29"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/020.stderr",
+      "bytes": 67,
+      "sha256": "c2d7325a1f89f95b4e9d6c3f617ecde717ea0d7b9d9306377c0d2b2f45ca4e3b"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/020.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/archives/krds-offline-macos-arm64.tar.gz",
+      "bytes": 3162040,
+      "sha256": "0ec0801faacd811569a696895c7db65d412f23f33f75c28b1a80134babed41a6"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/archives/krds-offline-macos-arm64.tar.gz.json",
+      "bytes": 778,
+      "sha256": "dcdd8db7dec2bfeaea5ac394635ed0d21a7673e07ed2a792b4b24c8c9cff367b"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/commands.json",
+      "bytes": 46310,
+      "sha256": "f389181c389086481aadd2cf3e463084eba476fafc4c34bb6a813c9a631c9722"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/desktop-package.json",
+      "bytes": 1095,
+      "sha256": "f6788cb794f28a026ada9b02f1197637babcee46d20c7300df8ddf886dcc3edf"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/offline-build.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/offline-build.stdout",
+      "bytes": 408,
+      "sha256": "f50eb1993071ad639e43bdf75f939c3d29a38eec4935056b6ee6e5b641c79f3d"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/offline-verify.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/offline-verify.stdout",
+      "bytes": 684,
+      "sha256": "d25146001111c9183039cd620e3bb9b4389ee67f3970655dcbf17280afe84043"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/offline.json",
+      "bytes": 1400,
+      "sha256": "43ce0fff8a5bb98d720da7dd9198148dd450e4c21395f3a21d84c9317928e95c"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/staging.json",
+      "bytes": 477316,
+      "sha256": "f05a82c6a8a66633be453039f48b723a5b0523e59b5db9ff8312c9793cc85be5"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-macos/macos/versions.json",
+      "bytes": 307,
+      "sha256": "93bdc52a1f49a6da13e4f486b03e6df30387636b92f43edb316dc4964b3e166f"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/001.stdout",
+      "bytes": 41,
+      "sha256": "9a849d12daffa2aec1f1fcaab254620e91eb587a44c3776b61d12445bc229058"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/002.stderr",
+      "bytes": 124,
+      "sha256": "bb87211cf92bfd84a7551f0ec456d55e01665e853f9034b3623cbed6bb9fe118"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/003.stdout",
+      "bytes": 41,
+      "sha256": "9a849d12daffa2aec1f1fcaab254620e91eb587a44c3776b61d12445bc229058"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/004.stderr",
+      "bytes": 1912,
+      "sha256": "06809a9993b804d2f775e6553e90b8782d85cfc5c69054b80162471e645954a7"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/005.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/006.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/007.stdout",
+      "bytes": 174,
+      "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/008.stdout",
+      "bytes": 178,
+      "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/009.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/009.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/010.stderr",
+      "bytes": 2211,
+      "sha256": "57f72d8954e20b4e8def13969334a4e5718f0278c729399e9a36ebecf6ac0b18"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/010.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/011.stderr",
+      "bytes": 2202,
+      "sha256": "89cb0c859341243ee8cb88871ff6a9c5454c3dda328e615fca0ec0d548a25682"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/011.stdout",
+      "bytes": 911,
+      "sha256": "9ce9629e6495aac5c96cbf38bf7e3806f31a104260ccd0f2a687725fa2ef7b55"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/012.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/012.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/013.stderr",
+      "bytes": 6656,
+      "sha256": "63d23cf9fd47b73b7f288589677e1a5fc24c283a58a466751641e2a938500f4f"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/013.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/014.stderr",
+      "bytes": 5221,
+      "sha256": "7595dc5760860f17e81b924631a1f6e546c28802cebd6bcfaa1eb86f6d7b75ec"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/014.stdout",
+      "bytes": 579,
+      "sha256": "293597117386bae958a9b871232811a422fcb18b581eeb0f0d1d79417c216d76"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/015.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/015.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/016.stderr",
+      "bytes": 2781,
+      "sha256": "34d148c6eba6bde2e71a1d36b902399b7297bf3bc68ffb5e215dd2c7dc6c0afd"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/016.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/017.stderr",
+      "bytes": 2331,
+      "sha256": "1745e8cc7470cf4e975ce5b7fcc10e74306a07f2dfe404dfc30b3bf19cf5391b"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/017.stdout",
+      "bytes": 402,
+      "sha256": "fa3492c90a4e97398bbd7c33e33f5f88cf64f6550325afd1aca4565906d5fe56"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/018.stderr",
+      "bytes": 3513,
+      "sha256": "117aee9c5b27662830a1f430c8f65f68e631cbd15ca53555a25a4774dd84c217"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/018.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/019.stderr",
+      "bytes": 3417,
+      "sha256": "d49f2e4f27ccc72dfcab8710cacd83ab951801045bb8cfacd5b8642cce840366"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/019.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/checks.json",
+      "bytes": 908,
+      "sha256": "474aacf3d69b4cd2c94b09ac4ef7dfc9824e8d646303ed9603f73b36689fa410"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/commands.json",
+      "bytes": 47863,
+      "sha256": "472d71986b07ab4d9e4b7d578df8883e7d07084dd52cc020375173f7cd5fd4e3"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform-checks/staging.json",
+      "bytes": 483239,
+      "sha256": "3150c94758e6b4aa076b04db55796cc08cb34c0dbbd4bf952afe6c426512176d"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/001.stdout",
+      "bytes": 41,
+      "sha256": "9a849d12daffa2aec1f1fcaab254620e91eb587a44c3776b61d12445bc229058"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/002.stderr",
+      "bytes": 117,
+      "sha256": "9fc18c5eff113cb4c29daed1852cf7d00fdae26e2d4cb2e2bcb1653524aaf3d6"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/003.stdout",
+      "bytes": 41,
+      "sha256": "9a849d12daffa2aec1f1fcaab254620e91eb587a44c3776b61d12445bc229058"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/004.stderr",
+      "bytes": 1490,
+      "sha256": "46c4ec2b9062043439607b457464844769742df4ad971a41f202fa6e1e600d5c"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/005.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/006.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/007.stdout",
+      "bytes": 174,
+      "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/008.stdout",
+      "bytes": 178,
+      "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/009.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/009.stdout",
+      "bytes": 6,
+      "sha256": "9d8c94f1ad3ea96b1e2ac4914fda4cb93c76b4a3e0d8cc6dd8976d6c0b227d15"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/010.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/010.stdout",
+      "bytes": 22,
+      "sha256": "b66b74dc890ade27e9c232b28fd467011e4589cebc67713f7308d78aff853b76"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/011.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/011.stdout",
+      "bytes": 7,
+      "sha256": "355a2e14f6a7f2cb387d9d3b75a3550980d020ee1d005b139b62290c1645068a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/012.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/012.stdout",
+      "bytes": 196,
+      "sha256": "f22d5e4e9ced367e774ce5bc140d9e6b1235c1882fec80d011044851f3ae6369"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/013.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/013.stdout",
+      "bytes": 36,
+      "sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/014.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/014.stdout",
+      "bytes": 21,
+      "sha256": "fd69e3062d74b1da5a4f88cbc40bdd8cc9bfc885aa74d58cc481641f1169c73c"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/015.stderr",
+      "bytes": 3861,
+      "sha256": "ba7f3c14bce898a4ef228605e505b5f27d04b714e4a5c502f577453d911ed6e0"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/015.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/016.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/016.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/017.stderr",
+      "bytes": 93,
+      "sha256": "9c06cf1a9709d4e19ec0a9b7488f4d9a8ea575baf77ab26cfe28e8c863cc376c"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/017.stdout",
+      "bytes": 26,
+      "sha256": "aa12ffcbee226dfb84509e74b380a1fd329c11acbc6e9bac97aba152dee66635"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/018.stderr",
+      "bytes": 871,
+      "sha256": "66d7c5fcee6029c4891dfa597088a751cd2091209a7f7164ba62cd80c5eb9156"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/018.stdout",
+      "bytes": 1516,
+      "sha256": "195c91ef7c79aef8c2bcc3592153ba4ba7fb54c76d134ddfa7c3bc5e1985cbf1"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/019.stderr",
+      "bytes": 573,
+      "sha256": "7844bfef7b4aea1500be7e78633bcac605d7e1079f507b8acafba7a86fb4235c"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/019.stdout",
+      "bytes": 489,
+      "sha256": "1e1f0976ffa6c0ea925917873ba94a14a143956de5b9861d28ea57cde0ad7962"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/020.stderr",
+      "bytes": 2684,
+      "sha256": "5adb6357fe7d83573fbbc9cf70c35ea33450e69bc09d22dc8f82ecf9d804314b"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/020.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/021.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/021.stdout",
+      "bytes": 1273,
+      "sha256": "09d6bde966ecaae33166c2cda0e8afdb94ef081d772426f179e0835f7feb2fe3"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/022.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/022.stdout",
+      "bytes": 533,
+      "sha256": "ca2a3b3f7673d50b5c663ccb4699a8e97701d102bdf8bcca535474b6a4505e76"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/023.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/023.stdout",
+      "bytes": 355,
+      "sha256": "f46b16071af92c86130e5d52db596a22384ff9d6c2379cbdadd5ae754dc5fa68"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/archives/cloudflare-dry-run.tar.gz",
+      "bytes": 399009,
+      "sha256": "df154e709b50cc3b4a2a85ff8679ac894ece896e74d5f1bcd7d5f2c75f2531e6"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/archives/cloudflare-dry-run.tar.gz.json",
+      "bytes": 1122,
+      "sha256": "a5a5c90d39de8e94cbab0a4456196307bd3aba4019022faeba61d6cd7d04ad56"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/archives/cloudflare-source.tar.gz",
+      "bytes": 2324625,
+      "sha256": "d5dcee4ae0361a3e7b93f5e0f3e99eb96b828f2bd88bd1f5a7b54420e050d89b"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/archives/cloudflare-source.tar.gz.json",
+      "bytes": 18256,
+      "sha256": "26b0150c9e8440b6d02658868f5b6945e8c58c8f88da7142a8e29ee9cf7f0042"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/archives/site.tar.gz",
+      "bytes": 2225078,
+      "sha256": "93fb2ee0d4e06d100d8cdf28d5b84cfef92d7c8c25038d2e4f595658950e5a6f"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/archives/site.tar.gz.json",
+      "bytes": 12103,
+      "sha256": "2fbe56bd84c38613a55f5bda262b61aa2922b204f205da921495eb38cd3546ac"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/archives/vercel-build-output.tar.gz",
+      "bytes": 4868877,
+      "sha256": "8b40f10f7dff490a22f1541df792dea9d410ec960f75f79da1d268446537cfda"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/archives/vercel-build-output.tar.gz.json",
+      "bytes": 13690,
+      "sha256": "3583184addfd3e5c637be4de15a738d43bf34fc5169b54229b352cd99ccebfbe"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/archives/vercel-source.tar.gz",
+      "bytes": 2337820,
+      "sha256": "0d049df791e2738255c2dc1e2a21da611b47874ce1de144ade0c49152e28ebe5"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/archives/vercel-source.tar.gz.json",
+      "bytes": 19744,
+      "sha256": "9ff77572e2ff8c03f427404157f4f4bb14ed5febebf1818f84dcca0506458928"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/archives/worker-upload.form",
+      "bytes": 888871,
+      "sha256": "37f93472495916052e9497f2c6a99af808d199d8af584eaea7dedc0c1f8790b1"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/artifact-audit.json",
+      "bytes": 16686,
+      "sha256": "da750679f2c3a0bf472ef7c3049cc27c80701eff76d7d480636113890ae01d82"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/cloudflare-project-final.json",
+      "bytes": 22665,
+      "sha256": "a5845d9eaf9e6dae38b684a581aa3c517505eb7a3af1bc238ab7ac3927066656"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/cloudflare-project-repro.json",
+      "bytes": 22665,
+      "sha256": "a5845d9eaf9e6dae38b684a581aa3c517505eb7a3af1bc238ab7ac3927066656"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/cloudflare-runtime.json",
+      "bytes": 254188,
+      "sha256": "4a92bcea905be841be39fcd0acef90a7154081dede02bcf40d716cb97f03b47f"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/commands.json",
+      "bytes": 54582,
+      "sha256": "e32f4ea799062609f35ad62ea0ebd21c31fbbda250e6d430f3cea2da95ad68a9"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/platform.json",
+      "bytes": 172453,
+      "sha256": "e0866f681601ff18a6ed17c19a4e8dcd81d594848f79a3bc6f460ab8379f0f08"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/primary-archive-verification.json",
+      "bytes": 1375,
+      "sha256": "3d822a884e08b840fa33c3b1ef81ca61892438dc05e5cd102f64f861d098ae7e"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/site.json",
+      "bytes": 25049,
+      "sha256": "6c2693904883e6f0d18903a47a00d84ef24d07abc7e0728949a5f5be6b7381b4"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/staging.json",
+      "bytes": 483001,
+      "sha256": "6434773b570f02efb1875a3d4a11696a01aa078110722cd02fd99254edb23d6a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/vercel-project-final.json",
+      "bytes": 24418,
+      "sha256": "733171633c15458845ec339d2134fba47233f71f25dd81b2922f102272a21c3d"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/vercel-project-repro.json",
+      "bytes": 24418,
+      "sha256": "733171633c15458845ec339d2134fba47233f71f25dd81b2922f102272a21c3d"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/vercel-runtime.json",
+      "bytes": 195565,
+      "sha256": "7f24393637be1907c62428b0ecfcd4f3160635a29bb6cedd7610a486e63438d5"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/platform/versions.json",
+      "bytes": 311,
+      "sha256": "4b33e8b282f92618d395b18b917c1f84200de529e4e168e8124c605e75c0bae7"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-official/primary-archives.py",
+      "bytes": 1511,
+      "sha256": "06e015817a526d4e9fdf85d0aa13f12278986018501ff7ae46f656b0575d5415"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/001.stdout",
+      "bytes": 41,
+      "sha256": "9a849d12daffa2aec1f1fcaab254620e91eb587a44c3776b61d12445bc229058"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/002.stderr",
+      "bytes": 103,
+      "sha256": "03b36e5117e7ef3cdff1e698fbc4d31b7bdf1ff5c6405c2ac9ccac5060b73d93"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/003.stdout",
+      "bytes": 41,
+      "sha256": "9a849d12daffa2aec1f1fcaab254620e91eb587a44c3776b61d12445bc229058"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/004.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/004.stdout",
+      "bytes": 194,
+      "sha256": "341fed434cf52bd9ba5ab2f3507dbd943a2062212028574e529fc3e7e5ecd7a8"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/005.stdout",
+      "bytes": 36,
+      "sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/006.stdout",
+      "bytes": 21,
+      "sha256": "fd69e3062d74b1da5a4f88cbc40bdd8cc9bfc885aa74d58cc481641f1169c73c"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/007.stderr",
+      "bytes": 4081,
+      "sha256": "ff48576e2304330e333dc410b105e8348193e01e34a70a4e420951205e8278b6"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/007.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/008.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/009.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/009.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/010.stderr",
+      "bytes": 3946,
+      "sha256": "6d331da7e8b6f4e28d90f1b527760352031b1470dce9fba6b01580e6de45a46a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/010.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/011.stderr",
+      "bytes": 2821,
+      "sha256": "fdb78b25d091d036130a5aa6b3eed023c67fb4ce5260d033777dd160774f5842"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/011.stdout",
+      "bytes": 1104,
+      "sha256": "324ac56ef08ecee0f2f6e7bc742fab7f7cfd4f16732c04e546a1780c57639db4"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/012.stderr",
+      "bytes": 2844,
+      "sha256": "fc7afef70d459b7d00ab4510fc85926fffbda61b9f48d33b0ba13ea3875bbe2a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/012.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/013.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/013.stdout",
+      "bytes": 148,
+      "sha256": "1197dd86fae7783f697775cd5a8a5f7f180f67c572e500ec267b7911da66bf12"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/014.stderr",
+      "bytes": 75,
+      "sha256": "f441ad85601f9eb5f698450818c42155f1961fd925522e4d7687721e316b4fc8"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/014.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/015.stderr",
+      "bytes": 75,
+      "sha256": "f441ad85601f9eb5f698450818c42155f1961fd925522e4d7687721e316b4fc8"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/015.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/016.stderr",
+      "bytes": 69,
+      "sha256": "78950bfd85702439f3d5fd23304219e7554c0d7e7e115aa7a89abdbd6df1ce5a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/016.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/commands.json",
+      "bytes": 35667,
+      "sha256": "1856bb586218e072cbb6ce2238d393c92fd4c6e8c0a20d69dbd26b486ecc1a34"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/offline-build.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/offline-build.stdout",
+      "bytes": 384,
+      "sha256": "18caacf33ad7595c49492a91ad7f78be4105fe67345fd9fd10370e2dad4473c6"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/offline-verify.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/offline-verify.stdout",
+      "bytes": 684,
+      "sha256": "d25146001111c9183039cd620e3bb9b4389ee67f3970655dcbf17280afe84043"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/offline.json",
+      "bytes": 1404,
+      "sha256": "71677315a75dad2cae22f6f6589c969748f18e3bca1532a1bb1f3dfea073589d"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/staging.json",
+      "bytes": 461771,
+      "sha256": "838a6b389ae3eac0bdf940f97d9a090571d18e1b02c0d2a78938efcd91c0425f"
+    },
+    {
+      "path": "rust/pipeline/target/primary-ci-followup-windows/versions.json",
+      "bytes": 309,
+      "sha256": "3eedd8cd2a694b012030a2a9f2b41f46a5af71863f9e439ab6c2bdfd7ace04e9"
+    },
+    {
+      "path": "rust/pipeline/target/primary-display-checks-20261206-01/Cargo.lock.before.asset",
+      "bytes": 45138,
+      "sha256": "2637aa83bf8186c6c428fd6079b0f6a407b2661aead9f5e32a01952bdd88e790"
+    },
+    {
+      "path": "rust/pipeline/target/primary-display-checks-20261206-01/geometry-feature-failure.json",
+      "bytes": 1761,
+      "sha256": "2793fd1b3772de731c666674d6595ebc9b8535c8c0974a82edcc719c0f15dd11"
+    },
+    {
+      "path": "rust/pipeline/target/primary-display-checks-20261206-01/initial-check.tool-output.asset",
+      "bytes": 652,
+      "sha256": "76fe29cd68f85e7acfd0e82afe6a4f9b73600530f824fc5bb0e54011f4dbc866"
+    },
+    {
+      "path": "rust/pipeline/target/primary-display-checks-20261206-01/lock-after.json",
+      "bytes": 242,
+      "sha256": "371f846bd67a2dc73ca475b0edd7e3a7e7f5cb5a054166d024f58bd1de588808"
+    },
+    {
+      "path": "rust/pipeline/target/primary-display-checks-20261206-01/lock-before.json",
+      "bytes": 178,
+      "sha256": "804946c145cd7087921c690d3ad37061633f6e9cdb5d0e604a48fe9e8cf83c38"
+    },
+    {
+      "path": "rust/pipeline/target/primary-display-checks-20261206-01/primary-unchanged-smoke.json",
+      "bytes": 503,
+      "sha256": "1f7c679ddef87b27790a8af8cf3dc97464c94ea0cd659ea1ad7ed63866d994a4"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/001.stdout",
+      "bytes": 41,
+      "sha256": "4da86b3ffaefb256c208b1b7857169a6edbfc0b55a098840661bb2be5e8817b2"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/002.stderr",
+      "bytes": 151,
+      "sha256": "a898c0ea4dac03ba7b153ad1f885a84bce1de309488528fd8b2f9ae2bcbb2c41"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/003.stdout",
+      "bytes": 41,
+      "sha256": "4da86b3ffaefb256c208b1b7857169a6edbfc0b55a098840661bb2be5e8817b2"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/004.stderr",
+      "bytes": 1473,
+      "sha256": "0283ea919431aba6f16eddd7e9be72fd6ffd34cd69cab28f06e732cce4749403"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/005.stdout",
+      "bytes": 1580,
+      "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/006.stdout",
+      "bytes": 1580,
+      "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/007.stdout",
+      "bytes": 174,
+      "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/008.stdout",
+      "bytes": 178,
+      "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/009.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/009.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/010.stderr",
+      "bytes": 6698,
+      "sha256": "37c01b0e8572a91456d7c25471779cd6bd1a8a6e43714944a4e10e0761f909ba"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/010.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/011.stderr",
+      "bytes": 7359,
+      "sha256": "354811a9c2cfe6edac59a93fa04d0851008a947d25f6751a24b14768a4554150"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/011.stdout",
+      "bytes": 3773,
+      "sha256": "9ab148627ce11419328988efefb568ea56e761a645185c39cf13a57400a5d6c9"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/012.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/012.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/013.stderr",
+      "bytes": 2435,
+      "sha256": "0e8aca7637e0bea3986ddacb111680929b42258ebbfa417c91ee89474ee451c6"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/013.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/014.stderr",
+      "bytes": 5027,
+      "sha256": "faf194ad60664662128b2f26013646f833d5685865127eb5eefb975dbb3af872"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/014.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/commands.json",
+      "bytes": 41537,
+      "sha256": "bd1f261e4e8508fde93b1039121005a61d72ddb7e9c2a47e57c316c033c6ea01"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-boundaries-20261206-01/staging.json",
+      "bytes": 815647,
+      "sha256": "008d76b8eea76ad63122340a09778613d73c13f7e63f3829d48752b813139421"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/001.stdout",
+      "bytes": 41,
+      "sha256": "4da86b3ffaefb256c208b1b7857169a6edbfc0b55a098840661bb2be5e8817b2"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/002.stderr",
+      "bytes": 155,
+      "sha256": "bd47aca7e94724c46d071a707a9358a10e4ee7310daba91b8ea90144ce526b92"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/003.stdout",
+      "bytes": 41,
+      "sha256": "4da86b3ffaefb256c208b1b7857169a6edbfc0b55a098840661bb2be5e8817b2"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/004.stderr",
+      "bytes": 1477,
+      "sha256": "fbf5f2ff3e3af21bd8b7e022f7854968746755996f19af18a870c51188a529df"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/005.stdout",
+      "bytes": 1580,
+      "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/006.stdout",
+      "bytes": 1580,
+      "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/007.stdout",
+      "bytes": 174,
+      "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/008.stdout",
+      "bytes": 178,
+      "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/009.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/009.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/010.stderr",
+      "bytes": 2448,
+      "sha256": "3c45ac6f74809dbad66d6ea852487702a24d57cba04986b5d8288a126511d174"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/010.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/011.stderr",
+      "bytes": 2358,
+      "sha256": "bfdea125fabde62cbb42e2aa022494c5c6442284ff41d321bc10ed2c236a9dd2"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/011.stdout",
+      "bytes": 1413,
+      "sha256": "0c67d4abe5a7715930ad2b534c59f8a07cda5106c98b63d1f2684f0757ddd3a2"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/checks.json",
+      "bytes": 445,
+      "sha256": "e96c8e87ef767cfcfab686decc13affcd89e2df307095f01bb0eec6cfdecdd9e"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/commands.json",
+      "bytes": 33471,
+      "sha256": "c9e83efe7d262df346867e6ecd2cfc9b3a42985c40e112c8150215c94dd37ba1"
+    },
+    {
+      "path": "rust/pipeline/target/primary-final-default-checks-20261206-02/staging.json",
+      "bytes": 815783,
+      "sha256": "3a55dc1e24049f712fa24a0f408288d5cae3fa7bc849535cec080e2860f63a93"
+    },
+    {
+      "path": "rust/pipeline/target/primary-recovery-20261206-01/compiler-cache-retirement.json",
+      "bytes": 4114,
+      "sha256": "90c77861b982da1fb68efca80baf51891a732526e89b9d8d032630a5dd165003"
+    },
+    {
+      "path": "rust/pipeline/target/primary-recovery-20261206-01/pipeline-compiler-cache-retirement.json",
+      "bytes": 1971136,
+      "sha256": "5ddf7be0a532247abc5fb5ece1ed484694462c4ec9335f294cf86b30525a174d"
+    },
+    {
+      "path": "rust/pipeline/target/primary-recovery-20261206-01/preserve-reviewed-evidence.py",
+      "bytes": 5961,
+      "sha256": "06932f3b5bc564d709f4aca5b96e93a984cc0676c2b5294b5c88c6d748f11fcc"
+    },
+    {
+      "path": "rust/pipeline/target/primary-recovery-20261206-01/retire-pipeline-cache.py",
+      "bytes": 2942,
+      "sha256": "b0295168b9c9d4b70fff6a06785d3883d48a3b91f96355a12ca62c844815d541"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/001.stdout",
+      "bytes": 41,
+      "sha256": "4da86b3ffaefb256c208b1b7857169a6edbfc0b55a098840661bb2be5e8817b2"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/002.stderr",
+      "bytes": 152,
+      "sha256": "596b1a121147dad09c59dfd1316725a3742e24580cbeb141f2bc95b65de2245d"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/003.stdout",
+      "bytes": 41,
+      "sha256": "4da86b3ffaefb256c208b1b7857169a6edbfc0b55a098840661bb2be5e8817b2"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/004.stderr",
+      "bytes": 1474,
+      "sha256": "120b52583fe279a4d848d1eb2c32dcbf2e306f89015f00522d01252eacfbfc08"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/005.stdout",
+      "bytes": 1580,
+      "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/006.stdout",
+      "bytes": 1580,
+      "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/007.stdout",
+      "bytes": 174,
+      "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/008.stdout",
+      "bytes": 178,
+      "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/009.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/009.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/010.stderr",
+      "bytes": 6705,
+      "sha256": "a3f8adcc60ce3fc02d0f3b2d97f3ae853b103905aba3f1ed409eb292077b39db"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/010.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/011.stderr",
+      "bytes": 7371,
+      "sha256": "3169c15b509f4d74bad8308dd3ccce7c9e91305849a46ff93de6f7617520052a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/011.stdout",
+      "bytes": 3773,
+      "sha256": "d3a0f1c0ff30951f78e320f380ac3fe3e6fd7d6f6b12872fd6bac1f42404ec6a"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/checks.json",
+      "bytes": 435,
+      "sha256": "454b6ef355f95878e8755745d75c5f80772fdd7cc38683700f3ed77a9aa8ddd9"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/commands.json",
+      "bytes": 32896,
+      "sha256": "7d73803e7c53c8bddf9f40580e74e247f10f8b97538484f3c5c82e32b2e0e643"
+    },
+    {
+      "path": "rust/pipeline/target/primary-reviewed-pipeline-20261206-01/staging.json",
+      "bytes": 815681,
+      "sha256": "a187adb2fb7096161554f18820a923dfddcc9fabf110b6d22f709f85c87cca9e"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 327,
+      "sha256": "38531a84249e653db4d3bb6d22c90af845685995015e9f10ee666b00ee4bcec3"
+    },
+    {
+      "path": "wrangler.toml",
+      "bytes": 449,
+      "sha256": "fe314e1da4bd5abeab2c74857e0fedb1d61e3d51557336a1a25076ecce820759"
+    }
+  ],
+  "compiler_caches_excluded": true,
+  "failures_preserved": true,
+  "recording_assertions_and_archives_rewritten": false,
+  "archive": {
+    "path": "proofs.asset",
+    "format": "gzip compressed tar of exact evidence file bytes",
+    "bytes": 17349677,
+    "sha256": "477ad81354445e845f2c7311b1083f6c56fb6020417d9f9f36b934ce39778297"
+  },
+  "all_archived_file_bytes_verified": true
+}

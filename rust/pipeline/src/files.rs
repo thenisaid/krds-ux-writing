@@ -24,6 +24,46 @@ pub fn p(path: &Path) -> Result<String> {
         .ok_or_else(|| format!("non-UTF-8 tool argument path: {}", path.display()))
 }
 
+// Git and PowerShell accept ordinary drive/UNC spelling for native paths.
+// Keep every suffix unit; this is namespace syntax conversion, not decoding.
+pub(crate) fn external_path_argument(path: &Path) -> std::ffi::OsString {
+    #[cfg(windows)]
+    {
+        use std::os::windows::ffi::{OsStrExt, OsStringExt};
+        let units = path.as_os_str().encode_wide().collect::<Vec<_>>();
+        std::ffi::OsString::from_wide(&windows_tool_path_units(&units))
+    }
+    #[cfg(not(windows))]
+    {
+        path.as_os_str().to_owned()
+    }
+}
+
+#[cfg(any(windows, test))]
+pub(crate) fn windows_tool_path_units(path: &[u16]) -> Vec<u16> {
+    let Some(rest) = path.strip_prefix(&[0x005c, 0x005c, 0x003f, 0x005c]) else {
+        return path.to_vec();
+    };
+    if rest.len() >= 3
+        && matches!(rest[0], 0x0041..=0x005a | 0x0061..=0x007a)
+        && rest[1] == u16::from(b':')
+        && rest[2] == u16::from(b'\\')
+    {
+        return rest.to_vec();
+    }
+    if rest.len() >= 4
+        && rest[3] == u16::from(b'\\')
+        && rest[..3].iter().zip(b"unc").all(|(actual, expected)| {
+            *actual == u16::from(*expected) || *actual == u16::from(expected.to_ascii_uppercase())
+        })
+    {
+        let mut argument = vec![u16::from(b'\\'); 2];
+        argument.extend_from_slice(&rest[4..]);
+        return argument;
+    }
+    path.to_vec()
+}
+
 pub fn create(path: &Path, bytes: &[u8]) -> Result<()> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).map_err(|e| e.to_string())?;

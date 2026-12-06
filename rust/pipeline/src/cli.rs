@@ -1,6 +1,6 @@
 use crate::{
-    Result, app, bytes, checks, desktop, files, platform, products, reference, runner::Runner,
-    stage,
+    Result, app, bytes, checks, defaults, desktop, files, platform, products, reference,
+    runner::Runner, stage,
 };
 use serde_json::{Value, json};
 use std::{
@@ -16,6 +16,7 @@ pub const USAGE: &str = concat!(
     "app-lift: --source-view <new original absolute path>; ephemeral Linux only, actual anchored Rust site and pinned automated lift\n",
     "release|site|offline|stage: build the actual shared products or private source view\n",
     "platform: --zig <native Zig 0.15.2> [--host-vercel]\nplatform-audit: --source <existing private assembled workspace>\ndesktop: --platform macos|windows\n",
+    "default-platforms: --zig <native Zig 0.15.2>; actual root provider entry builds\ndefault-native: actual root build and empty-PATH native launches\n",
     "linux-byte-paths: --release-root <pipeline release outputs>\n",
     "container: --release-root <pipeline release outputs> --fixtures <rust directory>\n",
     "native-runtime|inside-container: --release <payload> --fixtures <recorded data> --anchor <external digest>\n",
@@ -62,12 +63,17 @@ pub fn run(args: &[String]) -> Result<Value> {
     if args == ["--version"] {
         return Ok(json!({"krds-pipeline":env!("CARGO_PKG_VERSION")}));
     }
+    if args == ["macos-display-snapshot"] {
+        return crate::macos_display::snapshot();
+    }
     let command = args[0].as_str();
     let options = options(&args[1..])?;
     let specific: &[&str] = match command {
         "checks" => &["--profile", "--source-view", "--crates"],
         "gates" | "stage" | "app-lift" => &["--source-view"],
-        "reference-tests" | "release" | "site" | "offline" | "platform-audit" => &[],
+        "reference-tests" | "release" | "site" | "offline" | "platform-audit"
+        | "default-native" => &[],
+        "default-platforms" => &["--zig"],
         "platform" => &["--zig", "--host-vercel"],
         "desktop" => &["--platform"],
         "container" => &["--release-root", "--fixtures"],
@@ -173,6 +179,10 @@ pub fn run(args: &[String]) -> Result<Value> {
         _ => {
             let private = stage::run(&source, &mut runner)?;
             match command {
+                "default-native" => defaults::native(&private, &mut runner),
+                "default-platforms" => {
+                    defaults::platforms(&private, &required(&options, "--zig")?, &mut runner)
+                }
                 "release" => products::release(&private, &mut runner),
                 "site" => products::site(&private, &mut runner),
                 "offline" => {
