@@ -1,0 +1,238 @@
+{
+  "schema": "rust-anything/analyze@1",
+  "language": "ts",
+  "summary": {
+    "packages": 1,
+    "source_files": 18,
+    "test_files": 0,
+    "ui_files": 0,
+    "loc": 1390,
+    "units": 3,
+    "ready": 1,
+    "caution": 1,
+    "blocked": 1,
+    "keep": 0,
+    "parse_errors": 0
+  },
+  "packages": [
+    {
+      "name": "characterization",
+      "dir": "",
+      "order": 1,
+      "runtime": "node",
+      "workspace_deps": [],
+      "test_files": 0,
+      "units": [
+        "functional.ts",
+        "reference.cjs",
+        "reference/"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "functional.ts",
+      "package": "characterization",
+      "files": [
+        "functional.ts"
+      ],
+      "loc": 15,
+      "wave": 1,
+      "readiness": 96,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 23,
+          "samples": [
+            "functional.ts:3",
+            "functional.ts:4",
+            "functional.ts:5"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "reference.cjs"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0.0,
+      "priority": 50,
+      "exports": 14,
+      "bridgeable": 14,
+      "notes": [
+        "Imports `reference.cjs`: port it first, or port them together.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    },
+    {
+      "id": "reference.cjs",
+      "package": "characterization",
+      "files": [
+        "reference.cjs"
+      ],
+      "loc": 28,
+      "wave": 0,
+      "readiness": 76,
+      "status": "blocked",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 17,
+          "samples": [
+            "reference.cjs:9",
+            "reference.cjs:11",
+            "reference.cjs:15"
+          ]
+        },
+        {
+          "risk": "dynamic-code",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "reference.cjs:6"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 1,
+      "density": 60.7,
+      "priority": 67,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Uses dynamic code (eval, new Function or computed imports).",
+        "Leaf: imports no other unit.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    },
+    {
+      "id": "reference/",
+      "package": "characterization",
+      "files": [
+        "reference/archive-0.js",
+        "reference/before-after-0.js",
+        "reference/before-after-1.js",
+        "reference/demo-slides-0.js",
+        "reference/index-0.js",
+        "reference/index-1.js",
+        "reference/krds-guide-intro-0.js",
+        "reference/ontology-query-0.js",
+        "reference/ontology-query-1.js",
+        "reference/prompt-library-0.js",
+        "reference/prompt-library-1.js",
+        "reference/sema_p1-0.js",
+        "reference/sema_p2-0.js",
+        "reference/sema_p3-0.js",
+        "reference/sema_p4-0.js",
+        "reference/term-graph-0.js"
+      ],
+      "loc": 1347,
+      "wave": 0,
+      "readiness": 28,
+      "status": "caution",
+      "bridge": "napi-rs",
+      "platforms": [
+        "browser"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 23,
+          "samples": [
+            "reference/before-after-1.js:50",
+            "reference/before-after-1.js:178",
+            "reference/before-after-1.js:182"
+          ]
+        },
+        {
+          "risk": "async",
+          "severity": "medium",
+          "count": 9,
+          "samples": [
+            "reference/demo-slides-0.js:38",
+            "reference/krds-guide-intro-0.js:66",
+            "reference/krds-guide-intro-0.js:85"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 6,
+          "samples": [
+            "reference/krds-guide-intro-0.js:33",
+            "reference/term-graph-0.js:99",
+            "reference/term-graph-0.js:181"
+          ]
+        },
+        {
+          "risk": "web-apis",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "reference/ontology-query-1.js:126"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 11,
+          "samples": [
+            "reference/archive-0.js:1",
+            "reference/before-after-0.js:1",
+            "reference/before-after-1.js:22"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "reference/term-graph-0.js:100",
+            "reference/term-graph-0.js:185"
+          ]
+        },
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "reference/ontology-query-1.js:102",
+            "reference/ontology-query-1.js:141"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 1.9,
+      "priority": 23,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    }
+  ],
+  "start_here": [
+    "functional.ts"
+  ],
+  "dependencies": []
+}

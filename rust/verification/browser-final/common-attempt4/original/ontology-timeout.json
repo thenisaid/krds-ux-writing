@@ -1,0 +1,733 @@
+[
+  {
+    "label": "initial",
+    "theme": "light",
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [],
+    "elements": {
+      ".chip": [
+        {
+          "attrs": {
+            "class": "chip active",
+            "data-mode": "ontology-query"
+          },
+          "text": "일반 질문",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "chip",
+            "data-mode": "ontology-explain"
+          },
+          "text": "용어 설명",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "chip",
+            "data-mode": "ontology-compare"
+          },
+          "text": "기관 비교",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      ".example": [
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "홈택스에서 가장 많이 쓰이는 행정어는?",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "무번역 원칙을 위반하는 용어 목록을 보여줘",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "3개 기관 모두에서 공통으로 등장하는 용어는?",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "\"귀하\"를 어떻게 바꾸면 좋은가?",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#question": [
+        {
+          "attrs": {
+            "id": "question",
+            "placeholder": "예: 정보핵심화 원칙을 위반하는 전문용어를 모두 알려주세요",
+            "rows": "3",
+            "style": "margin-top:16px"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#charCount": [
+        {
+          "attrs": {
+            "id": "charCount",
+            "style": "font-size:12px;color:var(--text-muted);margin-left:auto"
+          },
+          "text": "0자"
+        }
+      ],
+      "#askBtn": [
+        {
+          "attrs": {
+            "class": "btn-primary",
+            "id": "askBtn"
+          },
+          "text": "\n        \n        온톨로지 질문\n      ",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#resultCard": [
+        {
+          "attrs": {
+            "class": "result-card",
+            "id": "resultCard"
+          },
+          "text": "\n    답변\n    \n    \n  "
+        }
+      ],
+      "#resultText": [
+        {
+          "attrs": {
+            "class": "result-text",
+            "id": "resultText"
+          },
+          "text": ""
+        }
+      ],
+      "#status": [
+        {
+          "attrs": {
+            "class": "status",
+            "id": "status"
+          },
+          "text": ""
+        }
+      ]
+    }
+  },
+  {
+    "label": "0",
+    "theme": "light",
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [
+      {
+        "step": 0,
+        "error": {
+          "name": "EvalError",
+          "message": "Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'wasm-unsafe-eval' 'self' 'sha256-4XwdVnJVmjRqK4pFyEyRrus4Hkg5KnQ6LBzuiwRrR5k=' 'sha256-FeSoA/No8+P70p2XbER/08Hebov2wRXB2Nd3sBz6LDA='\".\n"
+        }
+      }
+    ],
+    "elements": {
+      ".chip": [
+        {
+          "attrs": {
+            "class": "chip active",
+            "data-mode": "ontology-query"
+          },
+          "text": "일반 질문",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "chip",
+            "data-mode": "ontology-explain"
+          },
+          "text": "용어 설명",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "chip",
+            "data-mode": "ontology-compare"
+          },
+          "text": "기관 비교",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      ".example": [
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "홈택스에서 가장 많이 쓰이는 행정어는?",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "무번역 원칙을 위반하는 용어 목록을 보여줘",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "3개 기관 모두에서 공통으로 등장하는 용어는?",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "\"귀하\"를 어떻게 바꾸면 좋은가?",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#question": [
+        {
+          "attrs": {
+            "id": "question",
+            "placeholder": "예: 정보핵심화 원칙을 위반하는 전문용어를 모두 알려주세요",
+            "rows": "3",
+            "style": "margin-top:16px"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#charCount": [
+        {
+          "attrs": {
+            "id": "charCount",
+            "style": "font-size:12px;color:var(--text-muted);margin-left:auto"
+          },
+          "text": "0자"
+        }
+      ],
+      "#askBtn": [
+        {
+          "attrs": {
+            "class": "btn-primary",
+            "id": "askBtn"
+          },
+          "text": "\n        \n        온톨로지 질문\n      ",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#resultCard": [
+        {
+          "attrs": {
+            "class": "result-card",
+            "id": "resultCard"
+          },
+          "text": "\n    답변\n    \n    \n  "
+        }
+      ],
+      "#resultText": [
+        {
+          "attrs": {
+            "class": "result-text",
+            "id": "resultText"
+          },
+          "text": ""
+        }
+      ],
+      "#status": [
+        {
+          "attrs": {
+            "class": "status",
+            "id": "status"
+          },
+          "text": ""
+        }
+      ]
+    }
+  },
+  {
+    "label": "1",
+    "theme": "light",
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [
+      {
+        "step": 0,
+        "error": {
+          "name": "EvalError",
+          "message": "Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'wasm-unsafe-eval' 'self' 'sha256-4XwdVnJVmjRqK4pFyEyRrus4Hkg5KnQ6LBzuiwRrR5k=' 'sha256-FeSoA/No8+P70p2XbER/08Hebov2wRXB2Nd3sBz6LDA='\".\n"
+        }
+      }
+    ],
+    "elements": {
+      ".chip": [
+        {
+          "attrs": {
+            "class": "chip active",
+            "data-mode": "ontology-query"
+          },
+          "text": "일반 질문",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "chip",
+            "data-mode": "ontology-explain"
+          },
+          "text": "용어 설명",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "chip",
+            "data-mode": "ontology-compare"
+          },
+          "text": "기관 비교",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      ".example": [
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "홈택스에서 가장 많이 쓰이는 행정어는?",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "무번역 원칙을 위반하는 용어 목록을 보여줘",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "3개 기관 모두에서 공통으로 등장하는 용어는?",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "\"귀하\"를 어떻게 바꾸면 좋은가?",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#question": [
+        {
+          "attrs": {
+            "id": "question",
+            "placeholder": "예: 정보핵심화 원칙을 위반하는 전문용어를 모두 알려주세요",
+            "rows": "3",
+            "style": "margin-top:16px"
+          },
+          "text": "",
+          "value": "ABORT",
+          "disabled": false
+        }
+      ],
+      "#charCount": [
+        {
+          "attrs": {
+            "id": "charCount",
+            "style": "font-size:12px;color:var(--text-muted);margin-left:auto"
+          },
+          "text": "5자"
+        }
+      ],
+      "#askBtn": [
+        {
+          "attrs": {
+            "class": "btn-primary",
+            "id": "askBtn"
+          },
+          "text": "\n        \n        온톨로지 질문\n      ",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#resultCard": [
+        {
+          "attrs": {
+            "class": "result-card",
+            "id": "resultCard"
+          },
+          "text": "\n    답변\n    \n    \n  "
+        }
+      ],
+      "#resultText": [
+        {
+          "attrs": {
+            "class": "result-text",
+            "id": "resultText"
+          },
+          "text": ""
+        }
+      ],
+      "#status": [
+        {
+          "attrs": {
+            "class": "status",
+            "id": "status"
+          },
+          "text": ""
+        }
+      ]
+    }
+  },
+  {
+    "label": "2",
+    "theme": "light",
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [
+      {
+        "step": 0,
+        "error": {
+          "name": "EvalError",
+          "message": "Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'wasm-unsafe-eval' 'self' 'sha256-4XwdVnJVmjRqK4pFyEyRrus4Hkg5KnQ6LBzuiwRrR5k=' 'sha256-FeSoA/No8+P70p2XbER/08Hebov2wRXB2Nd3sBz6LDA='\".\n"
+        }
+      }
+    ],
+    "elements": {
+      ".chip": [
+        {
+          "attrs": {
+            "class": "chip active",
+            "data-mode": "ontology-query"
+          },
+          "text": "일반 질문",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "chip",
+            "data-mode": "ontology-explain"
+          },
+          "text": "용어 설명",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "chip",
+            "data-mode": "ontology-compare"
+          },
+          "text": "기관 비교",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      ".example": [
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "홈택스에서 가장 많이 쓰이는 행정어는?",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "무번역 원칙을 위반하는 용어 목록을 보여줘",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "3개 기관 모두에서 공통으로 등장하는 용어는?",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "\"귀하\"를 어떻게 바꾸면 좋은가?",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#question": [
+        {
+          "attrs": {
+            "id": "question",
+            "placeholder": "예: 정보핵심화 원칙을 위반하는 전문용어를 모두 알려주세요",
+            "rows": "3",
+            "style": "margin-top:16px"
+          },
+          "text": "",
+          "value": "ABORT",
+          "disabled": false
+        }
+      ],
+      "#charCount": [
+        {
+          "attrs": {
+            "id": "charCount",
+            "style": "font-size:12px;color:var(--text-muted);margin-left:auto"
+          },
+          "text": "5자"
+        }
+      ],
+      "#askBtn": [
+        {
+          "attrs": {
+            "class": "btn-primary",
+            "disabled": "",
+            "id": "askBtn"
+          },
+          "text": "\n        \n        온톨로지 질문\n      ",
+          "value": "",
+          "disabled": true
+        }
+      ],
+      "#resultCard": [
+        {
+          "attrs": {
+            "class": "result-card visible",
+            "id": "resultCard"
+          },
+          "text": "\n    답변\n    \n     AI가 온톨로지를 분석하는 중...\n  "
+        }
+      ],
+      "#resultText": [
+        {
+          "attrs": {
+            "class": "result-text",
+            "id": "resultText"
+          },
+          "text": ""
+        }
+      ],
+      "#status": [
+        {
+          "attrs": {
+            "class": "status",
+            "id": "status"
+          },
+          "text": " AI가 온톨로지를 분석하는 중..."
+        }
+      ]
+    }
+  },
+  {
+    "label": "3",
+    "theme": "light",
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [
+      {
+        "step": 0,
+        "error": {
+          "name": "EvalError",
+          "message": "Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'wasm-unsafe-eval' 'self' 'sha256-4XwdVnJVmjRqK4pFyEyRrus4Hkg5KnQ6LBzuiwRrR5k=' 'sha256-FeSoA/No8+P70p2XbER/08Hebov2wRXB2Nd3sBz6LDA='\".\n"
+        }
+      },
+      {
+        "step": 3,
+        "error": {
+          "name": "EvalError",
+          "message": "Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'wasm-unsafe-eval' 'self' 'sha256-4XwdVnJVmjRqK4pFyEyRrus4Hkg5KnQ6LBzuiwRrR5k=' 'sha256-FeSoA/No8+P70p2XbER/08Hebov2wRXB2Nd3sBz6LDA='\".\n"
+        }
+      }
+    ],
+    "elements": {
+      ".chip": [
+        {
+          "attrs": {
+            "class": "chip active",
+            "data-mode": "ontology-query"
+          },
+          "text": "일반 질문",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "chip",
+            "data-mode": "ontology-explain"
+          },
+          "text": "용어 설명",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "chip",
+            "data-mode": "ontology-compare"
+          },
+          "text": "기관 비교",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      ".example": [
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "홈택스에서 가장 많이 쓰이는 행정어는?",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "무번역 원칙을 위반하는 용어 목록을 보여줘",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "3개 기관 모두에서 공통으로 등장하는 용어는?",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "example"
+          },
+          "text": "\"귀하\"를 어떻게 바꾸면 좋은가?",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#question": [
+        {
+          "attrs": {
+            "id": "question",
+            "placeholder": "예: 정보핵심화 원칙을 위반하는 전문용어를 모두 알려주세요",
+            "rows": "3",
+            "style": "margin-top:16px"
+          },
+          "text": "",
+          "value": "ABORT",
+          "disabled": false
+        }
+      ],
+      "#charCount": [
+        {
+          "attrs": {
+            "id": "charCount",
+            "style": "font-size:12px;color:var(--text-muted);margin-left:auto"
+          },
+          "text": "5자"
+        }
+      ],
+      "#askBtn": [
+        {
+          "attrs": {
+            "class": "btn-primary",
+            "disabled": "",
+            "id": "askBtn"
+          },
+          "text": "\n        \n        온톨로지 질문\n      ",
+          "value": "",
+          "disabled": true
+        }
+      ],
+      "#resultCard": [
+        {
+          "attrs": {
+            "class": "result-card visible",
+            "id": "resultCard"
+          },
+          "text": "\n    답변\n    \n     AI가 온톨로지를 분석하는 중...\n  "
+        }
+      ],
+      "#resultText": [
+        {
+          "attrs": {
+            "class": "result-text",
+            "id": "resultText"
+          },
+          "text": ""
+        }
+      ],
+      "#status": [
+        {
+          "attrs": {
+            "class": "status",
+            "id": "status"
+          },
+          "text": " AI가 온톨로지를 분석하는 중..."
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-12-05T17:07:27.370512+00:00",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/audit.py",
+        "integrity"
+      ],
+      "exit": 0,
+      "log": "rust/final-audit/base-integrity-final.log"
+    },
+    {
+      "command": [
+        "python3",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/inspect.py",
+        "recordings"
+      ],
+      "exit": 0,
+      "log": "rust/final-audit/recording-integrity-final.log"
+    },
+    {
+      "command": [
+        "python3",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/inspect.py",
+        "artifacts"
+      ],
+      "exit": 0,
+      "log": "rust/final-audit/artifact-state-final.log"
+    }
+  ],
+  "closing_recording_check": {
+    "checked_at": "2026-12-05T17:13:04.253972+00:00",
+    "command": [
+      "python3",
+      "rust/final-audit/inspect.py",
+      "recordings"
+    ],
+    "exit": 0,
+    "log": "rust/final-audit/recording-integrity-closing.log",
+    "proof_units": 32,
+    "cases": 5953
+  },
+  "qualification": "Checks are named immutable observations at their individual timestamps, not a claim of settled product artifacts; checkpoint files retain earlier counts."
+}

@@ -3,37 +3,30 @@
 ## 프로젝트 개요
 
 - **서비스**: KRDS UX Writing 가이드 (공공기관 UX 라이팅 원칙 문서)
-- **파일**: `index.html` (HTML + CSS, ~75KB) + `script.js` (JS 로직, 743줄) — 2026-04-07 분리
-- **배포**: GitHub Pages → `git push origin main` 으로 자동 배포
+- **제품 실행**: `rust/http-host`, `rust/cli`, 공유 Rust 라이브러리와 `rust/web` `WASM`. 루트 HTML/CSS/JSON은 콘텐츠 자산이고 원본 JS/Python/셸은 비교 자료다.
+- **빌드·검증**: [`rust/README.md`](rust/%52%45%41%44%4D%45.md), [MAP](rust/MAP.md), [`HANDOFF`](rust/%48%41%4E%44%4F%46%46.md). 고정 Rust 1.99.1·잠금파일·불변 기록을 사용한다.
+- **배포**: 검증된 Rust 산출물을 Pages/Vercel/Cloudflare에 전달한다. main 병합·운영 배포·Pages source 변경은 운영 담당자의 마지막 단계다.
 - **URL**: https://thenisaid.github.io/krds-ux-writing/
 
 ---
 
 ## 파일 수정 규칙
 
-### 대용량 파일 (100KB+) — heredoc 필수
-```bash
-# Write 툴 사용 금지 (content is missing 에러) → Bash heredoc 사용
-cat > /Users/7457948/KRDS/index.html << 'HTMLEOF'
-<!-- 내용 -->
-HTMLEOF
-```
+### 제품 코드와 비교 자료
 
-### JS 수정 후 문법 검사 (필수)
-JS SyntaxError 발생 시 전체 스크립트 실행 불가 → 화면 콘텐츠 미표시
-```bash
-# script.js 직접 검사 (2026-04-07 이후 분리됨)
-node --check /Users/7457948/KRDS/script.js && echo "✅ JS 문법 OK"
-```
+제품 실행 코드는 `rust/`의 네이티브·브라우저 crate에서 수정합니다.
+루트 원본 프로그램은 비교 자료로 보존합니다. 큰 파일도 현재 전용 작업장에
+파일 편집 도구로 작성하며 다른 작업장의 절대 경로로 쓰지 않습니다.
 
-### 흔한 JS 버그 패턴
-- `const` 중복 선언 (같은 함수 스코프) → SyntaxError
-- `getElementById('class-name')` → null (class는 querySelector 사용)
-- IntersectionObserver 앵커 이동 후 `.visible` 미추가 → revealInAndAbove() 패턴 사용
+수정한 crate의 `cargo fmt`, `cargo clippy -- -D warnings`, 실제 테스트와
+불변 기록 비교를 실행합니다. 브라우저 변경은 결합된 `WASM` 제품에서
+기존 화면·검색·드로어·포커스·오류 흐름을 다시 확인합니다.
+DOM 조회 실패와 비동기 초기화·관찰자 순서는 원본의 동작을 유지합니다.
+검증 명령과 입력 복원 절차는 [`rust/README.md`](rust/%52%45%41%44%4D%45.md)를 따릅니다.
 
 ### pre-commit hook (principles-lint)
 `.git/hooks/pre-commit` — principles.md 마크다운 테이블 lint 자동 실행
-- **macOS 주의**: `grep -P` (PCRE) 미지원 → `grep -E` 또는 Python으로 대체
+- **macOS 주의**: `grep -P` (`PCRE`) 미지원 → `grep -E` 또는 Python으로 대체
 - **빈 셀 컬럼 카운팅**: `c.strip()` 필터링 방식은 빈 셀을 제거해 카운트 오류 → `len(parts)-2` (양끝 파이프 제거) 방식 사용
 - chmod +x 필수: `chmod +x .git/hooks/pre-commit`
 
@@ -42,14 +35,14 @@ node --check /Users/7457948/KRDS/script.js && echo "✅ JS 문법 OK"
 ## 로컬 테스트
 
 ```bash
-# 서버 시작 (포트 8300)
-lsof -ti:8300 | xargs kill -9 2>/dev/null; python3 -m http.server 8300 &
-sleep 1
+# 빌드된 Rust 제품으로 서버 시작 (포트 8300)
+PORT=8300 ./rust/dist/product/krds-preview
 # → http://localhost:8300/index.html
-
-# 서버 종료
-lsof -ti:8300 | xargs kill -9 2>/dev/null
 ```
+
+검증에서는 현재 전용 작업장에 소유한 Orca 터미널을 사용하고 그 프로세스만
+종료한다. 원본 `/Users/7457948/KRDS`, 다른 작업장과 무관한 포트 점유 프로세스를
+변경하거나 종료하지 않는다. 웹 검증 도구는 아래 gstack /browse 지시를 따른다.
 
 ---
 
@@ -67,8 +60,8 @@ lsof -ti:8300 | xargs kill -9 2>/dev/null
 
 ### 타이포그래피
 - 폰트: `Pretendard GOV Variable` (공공기관 전용)
-- line-height: **1.5** 고정 (KRDS 표준, WCAG 1.4.12)
-- 최소 폰트: **13px** (WCAG 접근성 기준)
+- line-height: **1.5** 고정 (KRDS 표준, `WCAG` 1.4.12)
+- 최소 폰트: **13px** (`WCAG` 접근성 기준)
 
 ### 컴포넌트 스펙
 | 컴포넌트 | border-radius | padding |
@@ -87,7 +80,7 @@ lsof -ti:8300 | xargs kill -9 2>/dev/null
 
 ---
 
-## 접근성 (WCAG 2.1)
+## 접근성 (`WCAG` 2.1)
 
 - 체크리스트: `role="checkbox"`, `aria-checked`, `tabindex="0"`, Enter/Space 키 지원
 - 모달: trapFocus/releaseFocus 패턴 (Tab 순환 가두기)
@@ -122,7 +115,7 @@ lsof -ti:8300 | xargs kill -9 2>/dev/null
 | `/browse` | 헤드리스 브라우저 |
 | `/document-release` | 문서 자동 업데이트 |
 | `/retro` | 주간 회고 분석 |
-| `/cso` | 보안 감사 (OWASP + STRIDE) |
+| `/cso` | 보안 감사 (`OWASP` + `STRIDE`) |
 | `/autoplan` | CEO+Design+Eng 자동 리뷰 |
 | `/careful` | 파괴적 명령어 경고 |
 | `/freeze` | 편집 범위 제한 |
@@ -154,9 +147,9 @@ lsof -ti:8300 | xargs kill -9 2>/dev/null
 - US-001~010 구현
 - Phase 2 완료 (전체 이슈)
 - P1 KRDS 통일화 (GNB sticky, Hero 색상 토큰, 다크모드 HC)
-- P1 접근성 (체크리스트 ARIA, 포커스 트랩, reduced-motion, clipboard fallback)
+- P1 접근성 (체크리스트 `ARIA`, 포커스 트랩, reduced-motion, clipboard fallback)
 - P1 폰트 (Pretendard GOV Variable CDN, line-height 1.5, 13px 미만 수정)
-- P2 GNB 키보드 내비게이션 (ArrowDown/Up/Esc/Tab, ARIA menu role)
+- P2 GNB 키보드 내비게이션 (ArrowDown/Up/Esc/Tab, `ARIA` menu role)
 - P2 검색 미리보기 강화 (preview 텍스트, 키보드 내비게이션)
 - P2 border-light 토큰화 (--color-border-gray-lightest)
 - P3 CSS 중복 제거 (393줄 감소), 변수명 KRDS 전환

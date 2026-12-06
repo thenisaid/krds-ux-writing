@@ -1,0 +1,42 @@
+mod original;
+mod settings;
+mod units;
+
+use std::net::SocketAddr;
+
+use axum::serve::ListenerExt;
+use original::shutdown_signal;
+
+#[tokio::main]
+async fn main() {
+    original::report_fallbacks();
+    let original = original::Original::start().await;
+    let app = units::router().with_state(original.clone());
+    let configuration = settings::load();
+    let port = configuration
+        .get("PORT")
+        .and_then(|p| p.parse().ok())
+        .unwrap_or(3000);
+    let address = if configuration
+        .get("ALLOW_LAN_ACCESS")
+        .is_some_and(|v| v == "true")
+    {
+        [0, 0, 0, 0]
+    } else {
+        [127, 0, 0, 1]
+    };
+    let listener = tokio::net::TcpListener::bind(SocketAddr::from((address, port)))
+        .await
+        .expect("binding the port");
+    let listener = listener.tap_io(|tcp| {
+        let _ = tcp.set_nodelay(true);
+    });
+    axum::serve(
+        listener,
+        app.into_make_service_with_connect_info::<SocketAddr>(),
+    )
+    .with_graceful_shutdown(shutdown_signal())
+    .await
+    .expect("serving");
+    original.stop();
+}

@@ -1,0 +1,80 @@
+name: Vercel 배포
+
+# main merge and production deployment remain the release owner's final action.
+# Build the official Rust executable and the WASM site before deployment.
+# VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID keep their existing names.
+# AI/KV configuration stays in the Vercel project's runtime environment.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  deploy:
+    name: Vercel Production 배포
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+
+    steps:
+      - name: 코드 체크아웃
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Official SDK and reference-test Node.js
+        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+        with:
+          node-version: '22.23.5'
+
+      - name: Pinned Rust and official platform tools
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy --target wasm32-unknown-unknown,x86_64-unknown-linux-gnu
+          cargo +1.99.1 install wasm-bindgen-cli --version 0.2.130 --locked
+          cargo +1.99.1 install worker-build --version 0.9.0 --locked
+          cargo +1.99.1 install cargo-zigbuild --version 0.24.1 --locked
+
+      - name: Verified native Zig
+        run: |
+          mkdir -p rust/build/deploy-tools
+          curl --fail --silent --show-error --location https://ziglang.org/download/0.15.2/zig-x86_64-linux-0.15.2.tar.xz --output rust/build/deploy-tools/zig.tar.xz
+          printf '%s  %s\n' '02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239' 'rust/build/deploy-tools/zig.tar.xz' | sha256sum --check --status
+          tar -xJf rust/build/deploy-tools/zig.tar.xz -C rust/build/deploy-tools
+
+      - name: Rust build, official routing and actual runtime verification
+        run: cargo +1.99.1 run --locked --release --manifest-path rust/pipeline/Cargo.toml -- platform --source . --zig rust/build/deploy-tools/zig-x86_64-linux-0.15.2/zig --out rust/build/deployment
+
+      - name: Native workflow operations
+        run: cargo +1.99.1 build --locked --release --manifest-path rust/tools/Cargo.toml
+
+      - name: Vercel CLI 설치
+        run: npm install --global vercel@59.3.0
+
+      - name: Vercel 프로젝트 환경 설정 Pull
+        run: vercel pull --yes --environment=production --cwd rust/build/deployment/workspace/rust/vercel/dist/build-output-final --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Vercel Production 배포
+        id: deploy
+        run: rust/tools/target/release/krds-tools --root rust/build/deployment/workspace/rust/vercel/dist/build-output-final ci-deploy-capture
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: 배포 결과 요약
+        if: always()
+        run: rust/tools/target/release/krds-tools ci-deploy-summary
+        env:
+          KRDS_REF_NAME: ${{ github.ref_name }}
+          KRDS_SHA: ${{ github.sha }}
+          KRDS_DEPLOY_URL: ${{ steps.deploy.outputs.deploy_url }}

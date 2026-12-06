@@ -1,0 +1,10 @@
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { EventEmitter } from 'node:events';
+const require = createRequire(import.meta.url);
+const __dirname = fileURLToPath(new URL('../../', import.meta.url));
+const module = {exports:{}};
+process.env.ANTHROPIC_API_KEY = 'recording-only';
+process.env.ANTHROPIC_BASE_URL = 'https://api.anthropic.com/v1';
+process.env.OLLAMA_URL = '';
+Date.now = () => 1807000000000;

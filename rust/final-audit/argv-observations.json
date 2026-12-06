@@ -1,0 +1,93 @@
+{
+  "checked_at": "2026-12-05T16:27:11.005916+00:00",
+  "reference_script_sha256": "082ab26d53159ccd4d9976fdb8db6602cb0ad4db22531df050ea76b315ea3f74",
+  "fixture_values": "only absent/empty audit-owned env files",
+  "observations": [
+    {
+      "label": "original Node CLI help with invalid trailing byte",
+      "argv": [
+        "/opt/homebrew/opt/node@22/bin/node",
+        "bin/krds-lint",
+        "--help",
+        "<raw byte FF>"
+      ],
+      "exit": 0,
+      "stdout_bytes": 306,
+      "stdout_sha256": "d96f3663f62b79b96fd37d56c20583c1551d65311abe6a8a40ebb888d12faef3",
+      "stderr_base64": "",
+      "stderr_display": ""
+    },
+    {
+      "label": "Rust CLI help with invalid trailing byte",
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--help",
+        "<raw byte FF>"
+      ],
+      "exit": 0,
+      "stdout_bytes": 306,
+      "stdout_sha256": "d96f3663f62b79b96fd37d56c20583c1551d65311abe6a8a40ebb888d12faef3",
+      "stderr_base64": "",
+      "stderr_display": ""
+    },
+    {
+      "label": "original Node extractor dry-run with invalid ignored argument",
+      "argv": [
+        "/opt/homebrew/opt/node@22/bin/node",
+        "scripts/extract-jargon.js",
+        "--dry-run",
+        "<raw byte FF>"
+      ],
+      "exit": 0,
+      "stdout_bytes": 50785,
+      "stdout_sha256": "0a1deca77f188227c7f0f0b4f2a65f62de403a44ae562c055aff49138781547c",
+      "stderr_base64": "W2RyeS1ydW5dIOybkOuzuCAyODPqsJwg7LaU7LacLCDstJ0gMjgz6rCcIO2VreuqqSDstpzroKUgKO2MjOydvCDsoIDsnqUg7JWIIO2VqCkK",
+      "stderr_display": "[dry-run] 원본 283개 추출, 총 283개 항목 출력 (파일 저장 안 함)\n"
+    },
+    {
+      "label": "Rust maintenance dispatcher extractor with invalid ignored argument",
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools/target/release/krds-tools",
+        "extract-jargon",
+        "--dry-run",
+        "<raw byte FF>"
+      ],
+      "exit": 101,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_base64": "CnRocmVhZCAnbWFpbicgKDExNTAwOTQzOSkgcGFuaWNrZWQgYXQgL3J1c3RjLzU4Y2Y4ZjljMzViMzU1MTk5NzI3NjI3ZDA3YWUzNGE0ZTI4NDZkNjcvbGlicmFyeS9zdGQvc3JjL2Vudi5yczo4Nzg6NTE6CmNhbGxlZCBgUmVzdWx0Ojp1bndyYXAoKWAgb24gYW4gYEVycmAgdmFsdWU6ICJceEZGIgpub3RlOiBydW4gd2l0aCBgUlVTVF9CQUNLVFJBQ0U9MWAgZW52aXJvbm1lbnQgdmFyaWFibGUgdG8gZGlzcGxheSBhIGJhY2t0cmFjZQo=",
+      "stderr_display": "\nthread 'main' (115009439) panicked at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/env.rs:878:51:\ncalled `Result::unwrap()` on an `Err` value: \"\\xFF\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+    },
+    {
+      "label": "original Bash invalid-byte mode",
+      "argv": [
+        "/bin/bash",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/argv-fixtures/original/scripts/switch-ai-mode.sh",
+        "<raw byte FF>"
+      ],
+      "exit": 1,
+      "stdout_bytes": 146,
+      "stdout_sha256": "bb911b97c1717c6a1c82e9b1a3efb71f2e1b85d2cf18dfe2b05aad02aa138fa8",
+      "stderr_base64": "",
+      "stderr_display": "",
+      "env_created": true,
+      "env_bytes": 0
+    },
+    {
+      "label": "Rust native-support invalid-byte mode",
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/target/release/krds-native-support",
+        "--root",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/argv-fixtures/native",
+        "switch-ai-mode",
+        "<raw byte FF>"
+      ],
+      "exit": 101,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_base64": "CnRocmVhZCAnbWFpbicgKDExNTAwOTQ5NikgcGFuaWNrZWQgYXQgL3J1c3RjLzU4Y2Y4ZjljMzViMzU1MTk5NzI3NjI3ZDA3YWUzNGE0ZTI4NDZkNjcvbGlicmFyeS9zdGQvc3JjL2Vudi5yczo4Nzg6NTE6CmNhbGxlZCBgUmVzdWx0Ojp1bndyYXAoKWAgb24gYW4gYEVycmAgdmFsdWU6ICJceEZGIgpub3RlOiBydW4gd2l0aCBgUlVTVF9CQUNLVFJBQ0U9MWAgZW52aXJvbm1lbnQgdmFyaWFibGUgdG8gZGlzcGxheSBhIGJhY2t0cmFjZQo=",
+      "stderr_display": "\nthread 'main' (115009496) panicked at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/env.rs:878:51:\ncalled `Result::unwrap()` on an `Err` value: \"\\xFF\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "env_created": false
+    }
+  ]
+}

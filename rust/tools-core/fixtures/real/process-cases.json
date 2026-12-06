@@ -1,0 +1,601 @@
+[
+  {
+    "name": "recorded-0",
+    "input": {
+      "tool": "lint-delta",
+      "argv": [],
+      "files": {
+        "pr.json": "{\"issues\":[{\"severity\":\"error\",\"category\":\"행정 관습어\",\"match\":\"귀하\",\"line\":1,\"col\":1,\"suggestion\":\"→ 대체 😀\"}],\"summary\":{\"errors\":1,\"warnings\":0},\"score\":80}",
+        "base.json": "{\"issues\":[],\"summary\":{\"errors\":0,\"warnings\":0},\"score\":80}"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "",
+      "stderr": "7IKs7Jqp67KVOiBsaW50LWRlbHRhLmpzIC0tcHIgPGpzb24+IC0tcHItZXhpdCA8bj4gKC0tYmFzZSA8anNvbj4gLS1iYXNlLWV4aXQgPG4+IHwgLS1uZXctZmlsZSkgWy0tZmlsZSA86rK966GcPl0gWy0tbWQtb3V0IDztjIzsnbw+XQo=",
+      "code": 2,
+      "files": {
+        "base.json": "eyJpc3N1ZXMiOltdLCJzdW1tYXJ5Ijp7ImVycm9ycyI6MCwid2FybmluZ3MiOjB9LCJzY29yZSI6ODB9",
+        "pr.json": "eyJpc3N1ZXMiOlt7InNldmVyaXR5IjoiZXJyb3IiLCJjYXRlZ29yeSI6Iu2WieyglSDqtIDsirXslrQiLCJtYXRjaCI6Iuq3gO2VmCIsImxpbmUiOjEsImNvbCI6MSwic3VnZ2VzdGlvbiI6IuKGkiDrjIDssrQg8J+YgCJ9XSwic3VtbWFyeSI6eyJlcnJvcnMiOjEsIndhcm5pbmdzIjowfSwic2NvcmUiOjgwfQ=="
+      },
+      "directories": []
+    }
+  },
+  {
+    "name": "recorded-1",
+    "input": {
+      "tool": "lint-delta",
+      "argv": [
+        "--bad"
+      ],
+      "files": {
+        "pr.json": "{\"issues\":[{\"severity\":\"error\",\"category\":\"행정 관습어\",\"match\":\"귀하\",\"line\":1,\"col\":1,\"suggestion\":\"→ 대체 😀\"}],\"summary\":{\"errors\":1,\"warnings\":0},\"score\":80}",
+        "base.json": "{\"issues\":[],\"summary\":{\"errors\":0,\"warnings\":0},\"score\":80}"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "",
+      "stderr": "7IKs7Jqp67KVOiBsaW50LWRlbHRhLmpzIC0tcHIgPGpzb24+IC0tcHItZXhpdCA8bj4gKC0tYmFzZSA8anNvbj4gLS1iYXNlLWV4aXQgPG4+IHwgLS1uZXctZmlsZSkgWy0tZmlsZSA86rK966GcPl0gWy0tbWQtb3V0IDztjIzsnbw+XQo=",
+      "code": 2,
+      "files": {
+        "base.json": "eyJpc3N1ZXMiOltdLCJzdW1tYXJ5Ijp7ImVycm9ycyI6MCwid2FybmluZ3MiOjB9LCJzY29yZSI6ODB9",
+        "pr.json": "eyJpc3N1ZXMiOlt7InNldmVyaXR5IjoiZXJyb3IiLCJjYXRlZ29yeSI6Iu2WieyglSDqtIDsirXslrQiLCJtYXRjaCI6Iuq3gO2VmCIsImxpbmUiOjEsImNvbCI6MSwic3VnZ2VzdGlvbiI6IuKGkiDrjIDssrQg8J+YgCJ9XSwic3VtbWFyeSI6eyJlcnJvcnMiOjEsIndhcm5pbmdzIjowfSwic2NvcmUiOjgwfQ=="
+      },
+      "directories": []
+    }
+  },
+  {
+    "name": "recorded-2",
+    "input": {
+      "tool": "lint-delta",
+      "argv": [
+        "--pr"
+      ],
+      "files": {
+        "pr.json": "{\"issues\":[{\"severity\":\"error\",\"category\":\"행정 관습어\",\"match\":\"귀하\",\"line\":1,\"col\":1,\"suggestion\":\"→ 대체 😀\"}],\"summary\":{\"errors\":1,\"warnings\":0},\"score\":80}",
+        "base.json": "{\"issues\":[],\"summary\":{\"errors\":0,\"warnings\":0},\"score\":80}"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "",
+      "stderr": "7IKs7Jqp67KVOiBsaW50LWRlbHRhLmpzIC0tcHIgPGpzb24+IC0tcHItZXhpdCA8bj4gKC0tYmFzZSA8anNvbj4gLS1iYXNlLWV4aXQgPG4+IHwgLS1uZXctZmlsZSkgWy0tZmlsZSA86rK966GcPl0gWy0tbWQtb3V0IDztjIzsnbw+XQo=",
+      "code": 2,
+      "files": {
+        "base.json": "eyJpc3N1ZXMiOltdLCJzdW1tYXJ5Ijp7ImVycm9ycyI6MCwid2FybmluZ3MiOjB9LCJzY29yZSI6ODB9",
+        "pr.json": "eyJpc3N1ZXMiOlt7InNldmVyaXR5IjoiZXJyb3IiLCJjYXRlZ29yeSI6Iu2WieyglSDqtIDsirXslrQiLCJtYXRjaCI6Iuq3gO2VmCIsImxpbmUiOjEsImNvbCI6MSwic3VnZ2VzdGlvbiI6IuKGkiDrjIDssrQg8J+YgCJ9XSwic3VtbWFyeSI6eyJlcnJvcnMiOjEsIndhcm5pbmdzIjowfSwic2NvcmUiOjgwfQ=="
+      },
+      "directories": []
+    }
+  },
+  {
+    "name": "recorded-3",
+    "input": {
+      "tool": "lint-delta",
+      "argv": [
+        "--pr",
+        "pr.json",
+        "--new-file"
+      ],
+      "files": {
+        "pr.json": "{\"issues\":[{\"severity\":\"error\",\"category\":\"행정 관습어\",\"match\":\"귀하\",\"line\":1,\"col\":1,\"suggestion\":\"→ 대체 😀\"}],\"summary\":{\"errors\":1,\"warnings\":0},\"score\":80}",
+        "base.json": "{\"issues\":[],\"summary\":{\"errors\":0,\"warnings\":0},\"score\":80}"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "T0t8MXwwfDB8ODB8Cg==",
+      "stderr": "",
+      "code": 0,
+      "files": {
+        "base.json": "eyJpc3N1ZXMiOltdLCJzdW1tYXJ5Ijp7ImVycm9ycyI6MCwid2FybmluZ3MiOjB9LCJzY29yZSI6ODB9",
+        "pr.json": "eyJpc3N1ZXMiOlt7InNldmVyaXR5IjoiZXJyb3IiLCJjYXRlZ29yeSI6Iu2WieyglSDqtIDsirXslrQiLCJtYXRjaCI6Iuq3gO2VmCIsImxpbmUiOjEsImNvbCI6MSwic3VnZ2VzdGlvbiI6IuKGkiDrjIDssrQg8J+YgCJ9XSwic3VtbWFyeSI6eyJlcnJvcnMiOjEsIndhcm5pbmdzIjowfSwic2NvcmUiOjgwfQ=="
+      },
+      "directories": []
+    }
+  },
+  {
+    "name": "recorded-4",
+    "input": {
+      "tool": "lint-delta",
+      "argv": [
+        "--pr",
+        "pr.json",
+        "--base",
+        "base.json",
+        "--pr-exit",
+        "1",
+        "--base-exit",
+        "0",
+        "--md-out",
+        "report.md",
+        "--file",
+        "한글|😀.md"
+      ],
+      "files": {
+        "pr.json": "{\"issues\":[{\"severity\":\"error\",\"category\":\"행정 관습어\",\"match\":\"귀하\",\"line\":1,\"col\":1,\"suggestion\":\"→ 대체 😀\"}],\"summary\":{\"errors\":1,\"warnings\":0},\"score\":80}",
+        "base.json": "{\"issues\":[],\"summary\":{\"errors\":0,\"warnings\":0},\"score\":80}"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "T0t8MXwwfDB8ODB8Cg==",
+      "stderr": "",
+      "code": 0,
+      "files": {
+        "base.json": "eyJpc3N1ZXMiOltdLCJzdW1tYXJ5Ijp7ImVycm9ycyI6MCwid2FybmluZ3MiOjB9LCJzY29yZSI6ODB9",
+        "pr.json": "eyJpc3N1ZXMiOlt7InNldmVyaXR5IjoiZXJyb3IiLCJjYXRlZ29yeSI6Iu2WieyglSDqtIDsirXslrQiLCJtYXRjaCI6Iuq3gO2VmCIsImxpbmUiOjEsImNvbCI6MSwic3VnZ2VzdGlvbiI6IuKGkiDrjIDssrQg8J+YgCJ9XSwic3VtbWFyeSI6eyJlcnJvcnMiOjEsIndhcm5pbmdzIjowfSwic2NvcmUiOjgwfQ==",
+        "report.md": "IyMjIGDtlZzquIAg8J+YgC5tZGAg4oCUIOyLoOq3nCDsmKTrpZggMeqxtCAo6riw7KG0IDDqsbQpCuKdjCBbMeykhF0gW+2WieyglSDqtIDsirXslrRdIGDqt4DtlZhgIOKGkiDrjIDssrQg8J+YgAoK"
+      },
+      "directories": []
+    }
+  },
+  {
+    "name": "recorded-5",
+    "input": {
+      "tool": "fetch-mcst-terms",
+      "files": {
+        "research/raw/mcst-easy-terms.csv": "단어_용어,이표기_오표기,대안어(안)\n귀하,,당신\n금일,,오늘\n금일,,오늘\n세무신고,신고,세금 신고\n소비자,,사용자\n비자,,체류허가\n",
+        "jargon-dictionary.json": "{\"entries\":[{\"banned\":\"귀하\"},{\"banned\":\"신고\"},{\"banned\":\"\"}]}"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "7LqQ7IucIOyCrOyaqTogcmVzZWFyY2gvcmF3L21jc3QtZWFzeS10ZXJtcy5jc3YgKC0tcmVmcmVzaOuhnCDqsJXsoJwg7J6s64uk7Jq066Gc65OcKQrstJ0gNuqwnCDsmqnslrQg7YyM7IuxIOyZhOujjArsnbTrr7gg65Ox7J6s65CoOiAy6rCcIC8g7Iug6recIO2bhOuztDogM+qwnArstpzroKU6IHJlc2VhcmNoL21jc3QtdGVybXMtY2FuZGlkYXRlcy5tZArstpzroKU6IHJlc2VhcmNoL21jc3QtdGVybXMtY2FuZGlkYXRlcy5qc29uCg==",
+      "stderr": "",
+      "code": 0,
+      "files": {
+        "jargon-dictionary.json": "eyJlbnRyaWVzIjpbeyJiYW5uZWQiOiLqt4DtlZgifSx7ImJhbm5lZCI6IuyLoOqzoCJ9LHsiYmFubmVkIjoiIn1dfQ==",
+        "research/mcst-terms-candidates.json": "ewogICJzb3VyY2UiOiAi66y47ZmU7LK07Jyh6rSA6rSR67aAIOq1reumveq1reyWtOybkF/sib3qs6Ag67CU66W4IOqzteqzteyWuOyWtCDsk7DquLAg7Y+J6rCA7JqpIOyaqeyWtCDrqqnroZ0iLAogICJzb3VyY2VVcmwiOiAiaHR0cHM6Ly93d3cuZGF0YS5nby5rci9kYXRhLzE1MTMwMDA2L2ZpbGVEYXRhLmRvIiwKICAiZmV0Y2hlZEF0IjogIjIwMjYtMTItMDUiLAogICJ0b3RhbFRlcm1zIjogNiwKICAiYWxyZWFkeUNvdmVyZWQiOiAyLAogICJuZXdDYW5kaWRhdGVzIjogMywKICAiY2FuZGlkYXRlcyI6IFsKICAgIHsKICAgICAgImJhbm5lZCI6ICLquIjsnbwiLAogICAgICAiYWx0U3BlbGxpbmciOiBudWxsLAogICAgICAiYWx0IjogIuyYpOuKmCIsCiAgICAgICJjb250ZXh0IjogIuqzte2GtSIKICAgIH0sCiAgICB7CiAgICAgICJiYW5uZWQiOiAi7IaM67mE7J6QIiwKICAgICAgImFsdFNwZWxsaW5nIjogbnVsbCwKICAgICAgImFsdCI6ICLsgqzsmqnsnpAiLAogICAgICAiY29udGV4dCI6ICLqs7XthrUiCiAgICB9LAogICAgewogICAgICAiYmFubmVkIjogIuu5hOyekCIsCiAgICAgICJhbHRTcGVsbGluZyI6IG51bGwsCiAgICAgICJhbHQiOiAi7LK066WY7ZeI6rCAIiwKICAgICAgImNvbnRleHQiOiAi6rO17Ya1IgogICAgfQogIF0KfQo=",
+        "research/mcst-terms-candidates.md": "IyDqta3rpr3qta3slrTsm5Ag6rO16rO17Ja47Ja0IOyaqeyWtCDrqqnroZ0g4oCUIOyLoOq3nCDtm4Trs7QgKOyekOuPmSDsiJjsp5EpCgotIOy2nOyymDogW+usuO2ZlOyytOycoeq0gOq0keu2gCDqta3rpr3qta3slrTsm5Bf7Im96rOgIOuwlOuluCDqs7Xqs7XslrjslrQg7JOw6riwIO2PieqwgOyaqSDsmqnslrQg66qp66GdXShodHRwczovL3d3dy5kYXRhLmdvLmtyL2RhdGEvMTUxMzAwMDYvZmlsZURhdGEuZG8pCi0g7IiY7KeR7J28OiAyMDI2LTEyLTA1Ci0g7JuQ67O4IDbqsJwg7KSRIOq4sOyhtCBqYXJnb24tZGljdGlvbmFyeS5qc29uIOuvuOuTseyerCAz6rCcICjrk7HsnqzrkKggMuqwnCkKCj4g4pqg77iPIOyekOuPmSDrjIDsobAg6rKw6rO87J2066mwIOq3uOuMgOuhnCDrsJjsmIHtlZjrqbQg7JWIIOuQqeuLiOuLpC4gIuunpeudvSIg7Je07J2AIOq4sOuzuOqwkijqs7XthrUp7J6F64uI64ukLgo+IHByaW5jaXBsZXMubWQgwqcgMi4x7JeQIOyYruq4sOq4sCDsoITsl5Ag64uk7J2M7J2EIOyCrOuejOydtCDtmZXsnbjtlZjshLjsmpQ6Cj4gMSkg6rO16rO16riw6rSAIO2WieyglSDshJzruYTsiqQg66el65297JeQ7IScIOyLpOygnOuhnCDsk7DsnbTripQg7Jqp7Ja07J247KeAICjsnbQg66qp66Gd7J2AIOydvOuwmCDsmbjrnpjslrQg7Iic7ZmU7Ja06528IOustOq0gO2VnCDtla3rqqnsnbQg7ISe7JesIOyeiOydjCkKPiAyKSAi66el6529IiDsl7TsnYQg7Iuk7KCcIOyEnOu5hOyKpC/quLDqtIDrqoXsnLzroZwg6rWs7LK07ZmUCj4gMykg67CY7JiBIO2bhCBgbm9kZSBzY3JpcHRzL2V4dHJhY3QtamFyZ29uLmpzYCDsnqzsi6Ttlokg7ZWE7JqUCgp8IOyTsOyngCDrp4jshLjsmpQgfCDrjIDsi6Ag7JOw7IS47JqUIHwg66el6529IHwKfC0tLS0tLS0tLS0tLXwtLS0tLS0tLS0tLS18LS0tLS0tfAp8IOq4iOydvCB8IOyYpOuKmCB8IOqzte2GtSB8Cnwg7IaM67mE7J6QIHwg7IKs7Jqp7J6QIHwg6rO17Ya1IHwKfCDruYTsnpAgfCDssrTrpZjtl4jqsIAgfCDqs7XthrUgfAo=",
+        "research/raw/mcst-easy-terms.csv": "64uo7Ja0X+yaqeyWtCzsnbTtkZzquLBf7Jik7ZGc6riwLOuMgOyViOyWtCjslYgpCuq3gO2VmCws64u57IugCuq4iOydvCws7Jik64qYCuq4iOydvCws7Jik64qYCuyEuOustOyLoOqzoCzsi6Dqs6As7IS46riIIOyLoOqzoArshozruYTsnpAsLOyCrOyaqeyekArruYTsnpAsLOyytOulmO2XiOqwgAo="
+      },
+      "directories": [
+        "research",
+        "research/raw"
+      ]
+    }
+  },
+  {
+    "name": "recorded-6",
+    "input": {
+      "tool": "fetch-mcst-terms",
+      "argv": [
+        "--refresh"
+      ],
+      "download": {
+        "body": "단어_용어,이표기_오표기,대안어(안)\n귀하,,당신\n금일,,오늘\n금일,,오늘\n세무신고,신고,세금 신고\n소비자,,사용자\n비자,,체류허가\n"
+      },
+      "files": {
+        "jargon-dictionary.json": "{\"entries\":[{\"banned\":\"귀하\"},{\"banned\":\"신고\"},{\"banned\":\"\"}]}"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "6rWt66a96rWt7Ja07JuQIOuNsOydtO2EsCDri6TsmrTroZzrk5wg7KSRLi4uIChodHRwczovL3d3dy5kYXRhLmdvLmtyL2RhdGEvMTUxMzAwMDYvZmlsZURhdGEuZG8pCuuLpOyatOuhnOuTnCDsmYTro4w6IDE3MCBieXRlcyDihpIgcmVzZWFyY2gvcmF3L21jc3QtZWFzeS10ZXJtcy5jc3YK7LSdIDbqsJwg7Jqp7Ja0IO2MjOyLsSDsmYTro4wK7J2066+4IOuTseyerOuQqDogMuqwnCAvIOyLoOq3nCDtm4Trs7Q6IDPqsJwK7Lac66ClOiByZXNlYXJjaC9tY3N0LXRlcm1zLWNhbmRpZGF0ZXMubWQK7Lac66ClOiByZXNlYXJjaC9tY3N0LXRlcm1zLWNhbmRpZGF0ZXMuanNvbgo=",
+      "stderr": "",
+      "code": 0,
+      "files": {
+        "jargon-dictionary.json": "eyJlbnRyaWVzIjpbeyJiYW5uZWQiOiLqt4DtlZgifSx7ImJhbm5lZCI6IuyLoOqzoCJ9LHsiYmFubmVkIjoiIn1dfQ==",
+        "research/mcst-terms-candidates.json": "ewogICJzb3VyY2UiOiAi66y47ZmU7LK07Jyh6rSA6rSR67aAIOq1reumveq1reyWtOybkF/sib3qs6Ag67CU66W4IOqzteqzteyWuOyWtCDsk7DquLAg7Y+J6rCA7JqpIOyaqeyWtCDrqqnroZ0iLAogICJzb3VyY2VVcmwiOiAiaHR0cHM6Ly93d3cuZGF0YS5nby5rci9kYXRhLzE1MTMwMDA2L2ZpbGVEYXRhLmRvIiwKICAiZmV0Y2hlZEF0IjogIjIwMjYtMTItMDUiLAogICJ0b3RhbFRlcm1zIjogNiwKICAiYWxyZWFkeUNvdmVyZWQiOiAyLAogICJuZXdDYW5kaWRhdGVzIjogMywKICAiY2FuZGlkYXRlcyI6IFsKICAgIHsKICAgICAgImJhbm5lZCI6ICLquIjsnbwiLAogICAgICAiYWx0U3BlbGxpbmciOiBudWxsLAogICAgICAiYWx0IjogIuyYpOuKmCIsCiAgICAgICJjb250ZXh0IjogIuqzte2GtSIKICAgIH0sCiAgICB7CiAgICAgICJiYW5uZWQiOiAi7IaM67mE7J6QIiwKICAgICAgImFsdFNwZWxsaW5nIjogbnVsbCwKICAgICAgImFsdCI6ICLsgqzsmqnsnpAiLAogICAgICAiY29udGV4dCI6ICLqs7XthrUiCiAgICB9LAogICAgewogICAgICAiYmFubmVkIjogIuu5hOyekCIsCiAgICAgICJhbHRTcGVsbGluZyI6IG51bGwsCiAgICAgICJhbHQiOiAi7LK066WY7ZeI6rCAIiwKICAgICAgImNvbnRleHQiOiAi6rO17Ya1IgogICAgfQogIF0KfQo=",
+        "research/mcst-terms-candidates.md": "IyDqta3rpr3qta3slrTsm5Ag6rO16rO17Ja47Ja0IOyaqeyWtCDrqqnroZ0g4oCUIOyLoOq3nCDtm4Trs7QgKOyekOuPmSDsiJjsp5EpCgotIOy2nOyymDogW+usuO2ZlOyytOycoeq0gOq0keu2gCDqta3rpr3qta3slrTsm5Bf7Im96rOgIOuwlOuluCDqs7Xqs7XslrjslrQg7JOw6riwIO2PieqwgOyaqSDsmqnslrQg66qp66GdXShodHRwczovL3d3dy5kYXRhLmdvLmtyL2RhdGEvMTUxMzAwMDYvZmlsZURhdGEuZG8pCi0g7IiY7KeR7J28OiAyMDI2LTEyLTA1Ci0g7JuQ67O4IDbqsJwg7KSRIOq4sOyhtCBqYXJnb24tZGljdGlvbmFyeS5qc29uIOuvuOuTseyerCAz6rCcICjrk7HsnqzrkKggMuqwnCkKCj4g4pqg77iPIOyekOuPmSDrjIDsobAg6rKw6rO87J2066mwIOq3uOuMgOuhnCDrsJjsmIHtlZjrqbQg7JWIIOuQqeuLiOuLpC4gIuunpeudvSIg7Je07J2AIOq4sOuzuOqwkijqs7XthrUp7J6F64uI64ukLgo+IHByaW5jaXBsZXMubWQgwqcgMi4x7JeQIOyYruq4sOq4sCDsoITsl5Ag64uk7J2M7J2EIOyCrOuejOydtCDtmZXsnbjtlZjshLjsmpQ6Cj4gMSkg6rO16rO16riw6rSAIO2WieyglSDshJzruYTsiqQg66el65297JeQ7IScIOyLpOygnOuhnCDsk7DsnbTripQg7Jqp7Ja07J247KeAICjsnbQg66qp66Gd7J2AIOydvOuwmCDsmbjrnpjslrQg7Iic7ZmU7Ja06528IOustOq0gO2VnCDtla3rqqnsnbQg7ISe7JesIOyeiOydjCkKPiAyKSAi66el6529IiDsl7TsnYQg7Iuk7KCcIOyEnOu5hOyKpC/quLDqtIDrqoXsnLzroZwg6rWs7LK07ZmUCj4gMykg67CY7JiBIO2bhCBgbm9kZSBzY3JpcHRzL2V4dHJhY3QtamFyZ29uLmpzYCDsnqzsi6Ttlokg7ZWE7JqUCgp8IOyTsOyngCDrp4jshLjsmpQgfCDrjIDsi6Ag7JOw7IS47JqUIHwg66el6529IHwKfC0tLS0tLS0tLS0tLXwtLS0tLS0tLS0tLS18LS0tLS0tfAp8IOq4iOydvCB8IOyYpOuKmCB8IOqzte2GtSB8Cnwg7IaM67mE7J6QIHwg7IKs7Jqp7J6QIHwg6rO17Ya1IHwKfCDruYTsnpAgfCDssrTrpZjtl4jqsIAgfCDqs7XthrUgfAo=",
+        "research/raw/mcst-easy-terms.csv": "64uo7Ja0X+yaqeyWtCzsnbTtkZzquLBf7Jik7ZGc6riwLOuMgOyViOyWtCjslYgpCuq3gO2VmCws64u57IugCuq4iOydvCws7Jik64qYCuq4iOydvCws7Jik64qYCuyEuOustOyLoOqzoCzsi6Dqs6As7IS46riIIOyLoOqzoArshozruYTsnpAsLOyCrOyaqeyekArruYTsnpAsLOyytOulmO2XiOqwgAo="
+      },
+      "directories": [
+        "research",
+        "research/raw"
+      ]
+    }
+  },
+  {
+    "name": "recorded-7",
+    "input": {
+      "tool": "fetch-mcst-terms",
+      "argv": [
+        "--refresh"
+      ],
+      "download": {
+        "status": 503
+      },
+      "files": {
+        "jargon-dictionary.json": "{\"entries\":[{\"banned\":\"귀하\"},{\"banned\":\"신고\"},{\"banned\":\"\"}]}"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "6rWt66a96rWt7Ja07JuQIOuNsOydtO2EsCDri6TsmrTroZzrk5wg7KSRLi4uIChodHRwczovL3d3dy5kYXRhLmdvLmtyL2RhdGEvMTUxMzAwMDYvZmlsZURhdGEuZG8pCg==",
+      "stderr": "7Jik66WYOiDri6TsmrTroZzrk5wg7Iuk7YyoOiBIVFRQIDUwMyAoaHR0cHM6Ly93d3cuZGF0YS5nby5rci9kYXRhLzE1MTMwMDA2L2ZpbGVEYXRhLmRvIOyXkOyEnCDri6TsmrTroZzrk5wgVVJM7J20IOuwlOuAjOyXiOydhCDsiJgg7J6I7Iq164uI64ukKQo=",
+      "code": 1,
+      "files": {
+        "jargon-dictionary.json": "eyJlbnRyaWVzIjpbeyJiYW5uZWQiOiLqt4DtlZgifSx7ImJhbm5lZCI6IuyLoOqzoCJ9LHsiYmFubmVkIjoiIn1dfQ=="
+      },
+      "directories": []
+    }
+  },
+  {
+    "name": "recorded-8",
+    "input": {
+      "tool": "fetch-mcst-terms",
+      "argv": [
+        "--refresh"
+      ],
+      "download": {
+        "error": "mock connection failed"
+      },
+      "files": {
+        "jargon-dictionary.json": "{\"entries\":[{\"banned\":\"귀하\"},{\"banned\":\"신고\"},{\"banned\":\"\"}]}"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "6rWt66a96rWt7Ja07JuQIOuNsOydtO2EsCDri6TsmrTroZzrk5wg7KSRLi4uIChodHRwczovL3d3dy5kYXRhLmdvLmtyL2RhdGEvMTUxMzAwMDYvZmlsZURhdGEuZG8pCg==",
+      "stderr": "7Jik66WYOiBtb2NrIGNvbm5lY3Rpb24gZmFpbGVkCg==",
+      "code": 1,
+      "files": {
+        "jargon-dictionary.json": "eyJlbnRyaWVzIjpbeyJiYW5uZWQiOiLqt4DtlZgifSx7ImJhbm5lZCI6IuyLoOqzoCJ9LHsiYmFubmVkIjoiIn1dfQ=="
+      },
+      "directories": []
+    }
+  },
+  {
+    "name": "recorded-9",
+    "input": {
+      "tool": "fetch-mcst-terms",
+      "argv": [
+        "--refresh"
+      ],
+      "download": {
+        "streamError": "mock stream failed"
+      },
+      "files": {
+        "jargon-dictionary.json": "{\"entries\":[{\"banned\":\"귀하\"},{\"banned\":\"신고\"},{\"banned\":\"\"}]}"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "6rWt66a96rWt7Ja07JuQIOuNsOydtO2EsCDri6TsmrTroZzrk5wg7KSRLi4uIChodHRwczovL3d3dy5kYXRhLmdvLmtyL2RhdGEvMTUxMzAwMDYvZmlsZURhdGEuZG8pCg==",
+      "stderr": "7Jik66WYOiBtb2NrIHN0cmVhbSBmYWlsZWQK",
+      "code": 1,
+      "files": {
+        "jargon-dictionary.json": "eyJlbnRyaWVzIjpbeyJiYW5uZWQiOiLqt4DtlZgifSx7ImJhbm5lZCI6IuyLoOqzoCJ9LHsiYmFubmVkIjoiIn1dfQ=="
+      },
+      "directories": []
+    }
+  },
+  {
+    "name": "recorded-10",
+    "input": {
+      "tool": "fetch-mcst-terms",
+      "argv": [
+        "--refresh"
+      ],
+      "download": {
+        "status": 302,
+        "location": "https://example.invalid/redirect"
+      },
+      "files": {
+        "jargon-dictionary.json": "{\"entries\":[{\"banned\":\"귀하\"},{\"banned\":\"신고\"},{\"banned\":\"\"}]}"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "6rWt66a96rWt7Ja07JuQIOuNsOydtO2EsCDri6TsmrTroZzrk5wg7KSRLi4uIChodHRwczovL3d3dy5kYXRhLmdvLmtyL2RhdGEvMTUxMzAwMDYvZmlsZURhdGEuZG8pCg==",
+      "stderr": "7Jik66WYOiDrpqzri6TsnbTroIntirjqsIAg64SI66y0IOunjuyKteuLiOuLpAo=",
+      "code": 1,
+      "files": {
+        "jargon-dictionary.json": "eyJlbnRyaWVzIjpbeyJiYW5uZWQiOiLqt4DtlZgifSx7ImJhbm5lZCI6IuyLoOqzoCJ9LHsiYmFubmVkIjoiIn1dfQ=="
+      },
+      "directories": []
+    }
+  },
+  {
+    "name": "recorded-11",
+    "input": {
+      "tool": "score-mcst-candidates",
+      "files": {
+        "research/mcst-terms-candidates.json": "{\"sourceUrl\":\"https://example.invalid/원본\",\"fetchedAt\":\"2026-12-04\",\"candidates\":[{\"banned\":\"소비자\",\"alt\":\"사용자\"},{\"banned\":\"비자\",\"alt\":\"체류 허가\"},{\"banned\":\"신고전주의\",\"alt\":\"고전 양식\"},{\"banned\":\"신고\",\"alt\":\"신청\\n 등록\"},{\"banned\":\"정부24 납부\",\"alt\":\"세금 납부\"},{\"banned\":\"😀\",\"alt\":\"이모지\"}]}"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "7KCE7LK0IDbqsJwg7KSRIOq0gOugqOyEsSDrp6TsuZg6IDPqsJwgLyDsnbzrsJgg7Ja07ZyYKOygnOyZuCk6IDPqsJwK7Lac66ClOiByZXNlYXJjaC9tY3N0LXRlcm1zLXNjb3JlZC5qc29uCuy2nOugpTogcmVzZWFyY2gvbWNzdC10ZXJtcy1yZXZpZXcubWQK",
+      "stderr": "",
+      "code": 0,
+      "files": {
+        "research/mcst-terms-candidates.json": "eyJzb3VyY2VVcmwiOiJodHRwczovL2V4YW1wbGUuaW52YWxpZC/sm5Drs7giLCJmZXRjaGVkQXQiOiIyMDI2LTEyLTA0IiwiY2FuZGlkYXRlcyI6W3siYmFubmVkIjoi7IaM67mE7J6QIiwiYWx0Ijoi7IKs7Jqp7J6QIn0seyJiYW5uZWQiOiLruYTsnpAiLCJhbHQiOiLssrTrpZgg7ZeI6rCAIn0seyJiYW5uZWQiOiLsi6Dqs6DsoITso7zsnZgiLCJhbHQiOiLqs6DsoIQg7JaR7IudIn0seyJiYW5uZWQiOiLsi6Dqs6AiLCJhbHQiOiLsi6Dssq1cbiDrk7HroZ0ifSx7ImJhbm5lZCI6Iuygleu2gDI0IOuCqeu2gCIsImFsdCI6IuyEuOq4iCDrgqnrtoAifSx7ImJhbm5lZCI6IvCfmIAiLCJhbHQiOiLsnbTrqqjsp4AifV19",
+        "research/mcst-terms-review.md": "IyBNQ1NUIO2bhOuztCDsmqnslrQg4oCUIOq0gOugqOyEsSDqsoDthqAg7LK07YGs66as7Iqk7Yq4CgotIOybkOuzuDogW3Jlc2VhcmNoL21jc3QtdGVybXMtY2FuZGlkYXRlcy5qc29uXSguL21jc3QtdGVybXMtY2FuZGlkYXRlcy5qc29uKSAoaHR0cHM6Ly9leGFtcGxlLmludmFsaWQv7JuQ67O4KQotIOyKpOy9lOyWtOungTogMjAyNi0xMi0wNSDigJQgcHJpbmNpcGxlcy5tZCDCpyAyLjEg6riw6rSA66qFwrftlonsoJUg64+E66mU7J24IO2CpOybjOuTnCDrjIDsobAKLSDqtIDroKjshLEg66ek7LmYIDPqsJwgLyDsnbzrsJgg7Ja07ZyYIOygnOyZuCAz6rCcCgojIyDsgqzsmqnrspUKCjEuIOyVhOuemCDssrTtgazrpqzsiqTtirjsl5DshJwgcHJpbmNpcGxlcy5tZOyXkCDsi6TsnYQg6rCA7LmY6rCAIOyeiOuKlCDtla3rqqnrp4wgYFsgXWAg4oaSIGBbeF1g66GcIOyytO2BrO2VmOyEuOyalC4KMi4g7ZWE7JqU7ZWY66m0IGB8YCDrkqTsnZggIuunpeudvSIg7YWN7Iqk7Yq466W8IOyLpOygnCDshJzruYTsiqQv6riw6rSA66qF7Jy866GcIOqzoOyzkCDsk7DshLjsmpQgKOq4sOuzuOqwkjog6rO17Ya1KS4KMy4g64ukIOqzqOuekOycvOuptCBgbm9kZSBzY3JpcHRzL2FwcGx5LW1jc3QtYXBwcm92ZWQuanNgIOyLpO2WiSDigJQg7LK07YGs65CcIO2VreuqqeunjCBwcmluY2lwbGVzLm1kIMKnIDIuMQogICAi7Lm07YWM6rOg66asIDMuIOyZuOuemOyWtMK37KCE66y4IOyaqeyWtCIg7ZGc7JeQIOyekOuPmSDsgr3snoXrkJjqs6AsIOydtCDtjIzsnbzsnZgg7ZW064u5IOykhOydgCDrsJjsmIEg7JmE66OM66GcIO2RnOyLnOuQqeuLiOuLpC4KNC4g67CY7JiBIO2bhCBgbm9kZSBzY3JpcHRzL2V4dHJhY3QtamFyZ29uLmpzYOulvCDsi6TtlontlbQgamFyZ29uLWRpY3Rpb25hcnkuanNvbuydhCDsnqzsg53shLHtlZjshLjsmpQuCgojIyDqsoDthqAg64yA7IOBIOKAlCDqtIDroKjshLEg66ek7LmYICgz6rCcKQoKLSBbIF0g67mE7J6QIOKGkiDssrTrpZgg7ZeI6rCAIHwg6rO17Ya1ICA8IS0tIOq3vOqxsDog67mE7J6QIC0tPgotIFsgXSDsi6Dqs6Ag4oaSIOyLoOyyrSAg65Ox66GdIHwg6rO17Ya1ICA8IS0tIOq3vOqxsDog7Iug7LKtLCDsi6Dqs6AsIOuTseuhnSAtLT4KLSBbIF0g7KCV67aAMjQg64Kp67aAIOKGkiDshLjquIgg64Kp67aAIHwg6rO17Ya1ICA8IS0tIOq3vOqxsDog7KCV67aAMjQsIOyEuOq4iCwg64Kp67aAIC0tPgoKIyMg7LC46rOgIOKAlCDrp6TsuZgg7JeG7J2MLCDquLDrs7gg7KCc7Jm4ICgz6rCcLCDsg4HsnIQgMjDqsJzrp4wg7ZGc7IucKQoK7KCE7LK0IOuqqeuhneydgCByZXNlYXJjaC9tY3N0LXRlcm1zLXNjb3JlZC5qc29uIOydmCBgdGllcjogImdlbmVyaWMiYCDtla3rqqnsnYQg7LC46rOg7ZWY7IS47JqULgoKLSDshozruYTsnpAg4oaSIOyCrOyaqeyekAotIOyLoOqzoOyghOyjvOydmCDihpIg6rOg7KCEIOyWkeyLnQotIPCfmIAg4oaSIOydtOuqqOyngAo=",
+        "research/mcst-terms-scored.json": "ewogICJzb3VyY2VVcmwiOiAiaHR0cHM6Ly9leGFtcGxlLmludmFsaWQv7JuQ67O4IiwKICAiZmV0Y2hlZEF0IjogIjIwMjYtMTItMDQiLAogICJzY29yZWRBdCI6ICIyMDI2LTEyLTA1IiwKICAidG90YWwiOiA2LAogICJyZWxldmFudCI6IDMsCiAgImdlbmVyaWMiOiAzLAogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiYmFubmVkIjogIuyGjOu5hOyekCIsCiAgICAgICJhbHQiOiAi7IKs7Jqp7J6QIiwKICAgICAgIm1hdGNoZWRLZXl3b3JkcyI6IFtdLAogICAgICAidGllciI6ICJnZW5lcmljIgogICAgfSwKICAgIHsKICAgICAgImJhbm5lZCI6ICLruYTsnpAiLAogICAgICAiYWx0IjogIuyytOulmCDtl4jqsIAiLAogICAgICAibWF0Y2hlZEtleXdvcmRzIjogWwogICAgICAgICLruYTsnpAiCiAgICAgIF0sCiAgICAgICJ0aWVyIjogInJlbGV2YW50IgogICAgfSwKICAgIHsKICAgICAgImJhbm5lZCI6ICLsi6Dqs6DsoITso7zsnZgiLAogICAgICAiYWx0IjogIuqzoOyghCDslpHsi50iLAogICAgICAibWF0Y2hlZEtleXdvcmRzIjogW10sCiAgICAgICJ0aWVyIjogImdlbmVyaWMiCiAgICB9LAogICAgewogICAgICAiYmFubmVkIjogIuyLoOqzoCIsCiAgICAgICJhbHQiOiAi7Iug7LKtXG4g65Ox66GdIiwKICAgICAgIm1hdGNoZWRLZXl3b3JkcyI6IFsKICAgICAgICAi7Iug7LKtIiwKICAgICAgICAi7Iug6rOgIiwKICAgICAgICAi65Ox66GdIgogICAgICBdLAogICAgICAidGllciI6ICJyZWxldmFudCIKICAgIH0sCiAgICB7CiAgICAgICJiYW5uZWQiOiAi7KCV67aAMjQg64Kp67aAIiwKICAgICAgImFsdCI6ICLshLjquIgg64Kp67aAIiwKICAgICAgIm1hdGNoZWRLZXl3b3JkcyI6IFsKICAgICAgICAi7KCV67aAMjQiLAogICAgICAgICLshLjquIgiLAogICAgICAgICLrgqnrtoAiCiAgICAgIF0sCiAgICAgICJ0aWVyIjogInJlbGV2YW50IgogICAgfSwKICAgIHsKICAgICAgImJhbm5lZCI6ICLwn5iAIiwKICAgICAgImFsdCI6ICLsnbTrqqjsp4AiLAogICAgICAibWF0Y2hlZEtleXdvcmRzIjogW10sCiAgICAgICJ0aWVyIjogImdlbmVyaWMiCiAgICB9CiAgXQp9Cg=="
+      },
+      "directories": [
+        "research"
+      ]
+    }
+  },
+  {
+    "name": "recorded-12",
+    "input": {
+      "tool": "score-mcst-candidates",
+      "files": {}
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "",
+      "stderr": "cmVzZWFyY2gvbWNzdC10ZXJtcy1jYW5kaWRhdGVzLmpzb24g7J20IOyXhuyKteuLiOuLpC4g66i87KCAIG5vZGUgc2NyaXB0cy9mZXRjaC1tY3N0LXRlcm1zLmpzIOulvCDsi6TtlontlZjshLjsmpQuCg==",
+      "code": 1,
+      "files": {},
+      "directories": []
+    }
+  },
+  {
+    "name": "recorded-13",
+    "input": {
+      "tool": "apply-mcst-approved",
+      "files": {}
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "",
+      "stderr": "cmVzZWFyY2gvbWNzdC10ZXJtcy1yZXZpZXcubWQg7J20IOyXhuyKteuLiOuLpC4g66i87KCAIGZldGNoLW1jc3QtdGVybXMuanMgLyBzY29yZS1tY3N0LWNhbmRpZGF0ZXMuanMg66W8IOyLpO2Wie2VmOyEuOyalC4K",
+      "code": 1,
+      "files": {},
+      "directories": []
+    }
+  },
+  {
+    "name": "recorded-14",
+    "input": {
+      "tool": "apply-mcst-approved",
+      "files": {
+        "research/mcst-terms-review.md": ""
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "7LK07YGs65CcKFt4XSkg7Iug6recIO2VreuqqeydtCDsl4bsirXri4jri6QuIHJlc2VhcmNoL21jc3QtdGVybXMtcmV2aWV3Lm1kIOyXkOyEnCDrsJjsmIHtlaAg7ZWt66qp7J2EIOyytO2BrO2VmOyEuOyalC4K",
+      "stderr": "",
+      "code": 0,
+      "files": {
+        "research/mcst-terms-review.md": ""
+      },
+      "directories": [
+        "research"
+      ]
+    }
+  },
+  {
+    "name": "recorded-15",
+    "input": {
+      "tool": "apply-mcst-approved",
+      "files": {
+        "research/mcst-terms-review.md": "- [x] 비자 → 체류 허가 | 공통  <!-- 근거: 비자 -->\n- [X] 귀하 → 당신 | 정부24\n- [x] 비자 → 중복 | 공통\n- [ ] 금일 → 오늘 | 공통\n- [x] 금일 → 오늘 | 공통  ✅ 반영됨 2026-01-01\n",
+        "jargon-dictionary.json": "{\"entries\":[{\"banned\":\"귀하\"},{\"banned\":\"신고\"},{\"banned\":\"\"}]}",
+        "principles.md": "#### 카테고리 3. 외래어·전문 용어\n| 쓰지 마세요 | 대신 쓰세요 | 맥락 |\n|---|---|---|\n| 귀하 | 당신 | 공통 |\n\n다음 절\n"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "cHJpbmNpcGxlcy5tZCDCpyAyLjEgIuy5tO2FjOqzoOumrCAzLiDsmbjrnpjslrTCt+yghOusuCDsmqnslrQiIO2RnOyXkCAx6rCcIO2WiSDstpTqsIA6CiAgKyDruYTsnpAg4oaSIOyytOulmCDtl4jqsIAgKOqzte2GtSkK7J2066+4IOyCrOyghOyXkCDsnojslrQg6rG064SI65yAOiDqt4DtlZgsIOu5hOyekAoK64uk7J2MIOuLqOqzhDogbm9kZSBzY3JpcHRzL2V4dHJhY3QtamFyZ29uLmpzIOulvCDsi6TtlontlbQgamFyZ29uLWRpY3Rpb25hcnkuanNvbuydhCDsnqzsg53shLHtlZjshLjsmpQuCg==",
+      "stderr": "",
+      "code": 0,
+      "files": {
+        "jargon-dictionary.json": "eyJlbnRyaWVzIjpbeyJiYW5uZWQiOiLqt4DtlZgifSx7ImJhbm5lZCI6IuyLoOqzoCJ9LHsiYmFubmVkIjoiIn1dfQ==",
+        "principles.md": "IyMjIyDsubTthYzqs6DrpqwgMy4g7Jm4656Y7Ja0wrfsoITrrLgg7Jqp7Ja0Cnwg7JOw7KeAIOuniOyEuOyalCB8IOuMgOyLoCDsk7DshLjsmpQgfCDrp6Xrnb0gfAp8LS0tfC0tLXwtLS18Cnwg6reA7ZWYIHwg64u57IugIHwg6rO17Ya1IHwKfCDruYTsnpAgfCDssrTrpZgg7ZeI6rCAIHwg6rO17Ya1IHwKCuuLpOydjCDsoIgK",
+        "research/mcst-terms-review.md": "LSBbeF0g67mE7J6QIOKGkiDssrTrpZgg7ZeI6rCAIHwg6rO17Ya1ICA8IS0tIOq3vOqxsDog67mE7J6QIC0tPiAg4pyFIOuwmOyYgeuQqCAyMDI2LTEyLTA1Ci0gW1hdIOq3gO2VmCDihpIg64u57IugIHwg7KCV67aAMjQKLSBbeF0g67mE7J6QIOKGkiDspJHrs7UgfCDqs7XthrUgIOKchSDrsJjsmIHrkKggMjAyNi0xMi0wNQotIFsgXSDquIjsnbwg4oaSIOyYpOuKmCB8IOqzte2GtQotIFt4XSDquIjsnbwg4oaSIOyYpOuKmCB8IOqzte2GtSAg4pyFIOuwmOyYgeuQqCAyMDI2LTAxLTAxCg=="
+      },
+      "directories": [
+        "research"
+      ]
+    }
+  },
+  {
+    "name": "fetch-write-directory",
+    "input": {
+      "tool": "fetch-mcst-terms",
+      "argv": [
+        "--refresh"
+      ],
+      "download": {
+        "body": "단어_용어,이표기_오표기,대안어(안)\n귀하,,당신\n금일,,오늘\n"
+      },
+      "files": {
+        "jargon-dictionary.json": "{\"entries\":[{\"banned\":\"귀하\"}]}"
+      },
+      "dirs": [
+        "research/raw/mcst-easy-terms.csv"
+      ]
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "6rWt66a96rWt7Ja07JuQIOuNsOydtO2EsCDri6TsmrTroZzrk5wg7KSRLi4uIChodHRwczovL3d3dy5kYXRhLmdvLmtyL2RhdGEvMTUxMzAwMDYvZmlsZURhdGEuZG8pCg==",
+      "stderr": "bm9kZTpmczo1NjAKICByZXR1cm4gYmluZGluZy5vcGVuKAogICAgICAgICAgICAgICAgIF4KCkVycm9yOiBFSVNESVI6IGlsbGVnYWwgb3BlcmF0aW9uIG9uIGEgZGlyZWN0b3J5LCBvcGVuICcvVXNlcnMvNzQ1Nzk0OC9vcmNhL3dvcmtzcGFjZXMvS1JEUy9ydXN0LXNlcnZpY2UtbWlncmF0aW9uL3J1c3QvdG9vbHMtY29yZS9maXh0dXJlcy9yZWFsL3Jvb3QvcmVzZWFyY2gvcmF3L21jc3QtZWFzeS10ZXJtcy5jc3YnCiAgICBhdCBPYmplY3Qub3BlblN5bmMgKG5vZGU6ZnM6NTYwOjE4KQogICAgYXQgT2JqZWN0LndyaXRlRmlsZVN5bmMgKG5vZGU6ZnM6MjQ0NDozNSkKICAgIGF0IEV2ZW50RW1pdHRlci48YW5vbnltb3VzPiAoL1VzZXJzLzc0NTc5NDgvb3JjYS93b3Jrc3BhY2VzL0tSRFMvcnVzdC1zZXJ2aWNlLW1pZ3JhdGlvbi9ydXN0L3Rvb2xzLWNvcmUvZml4dHVyZXMvcmVhbC9yb290L3NjcmlwdHMvZmV0Y2gtbWNzdC10ZXJtcy5qczo2MzoxNikKICAgIGF0IEV2ZW50RW1pdHRlci5lbWl0IChub2RlOmV2ZW50czo1MTk6MjgpCiAgICBhdCAvVXNlcnMvNzQ1Nzk0OC9vcmNhL3dvcmtzcGFjZXMvS1JEUy9ydXN0LXNlcnZpY2UtbWlncmF0aW9uL3J1c3QvdG9vbHMtY29yZS9jaGFyYWN0ZXJpemF0aW9uL3ByZWxvYWQuY2pzOjIzOjE2CiAgICBhdCBub2RlOmludGVybmFsL3Byb2Nlc3MvdGFza19xdWV1ZXM6MTQ5OjcKICAgIGF0IEFzeW5jUmVzb3VyY2UucnVuSW5Bc3luY1Njb3BlIChub2RlOmFzeW5jX2hvb2tzOjIxNDoxNCkKICAgIGF0IEFzeW5jUmVzb3VyY2UucnVuTWljcm90YXNrIChub2RlOmludGVybmFsL3Byb2Nlc3MvdGFza19xdWV1ZXM6MTQ2OjgpCiAgICBhdCBwcm9jZXNzLnByb2Nlc3NUaWNrc0FuZFJlamVjdGlvbnMgKG5vZGU6aW50ZXJuYWwvcHJvY2Vzcy90YXNrX3F1ZXVlczoxMDM6NSkgewogIGVycm5vOiAtMjEsCiAgY29kZTogJ0VJU0RJUicsCiAgc3lzY2FsbDogJ29wZW4nLAogIHBhdGg6ICcvVXNlcnMvNzQ1Nzk0OC9vcmNhL3dvcmtzcGFjZXMvS1JEUy9ydXN0LXNlcnZpY2UtbWlncmF0aW9uL3J1c3QvdG9vbHMtY29yZS9maXh0dXJlcy9yZWFsL3Jvb3QvcmVzZWFyY2gvcmF3L21jc3QtZWFzeS10ZXJtcy5jc3YnCn0KCk5vZGUuanMgdjIyLjIzLjUK",
+      "code": 1,
+      "files": {
+        "jargon-dictionary.json": "eyJlbnRyaWVzIjpbeyJiYW5uZWQiOiLqt4DtlZgifV19"
+      },
+      "directories": [
+        "research",
+        "research/raw",
+        "research/raw/mcst-easy-terms.csv"
+      ]
+    }
+  },
+  {
+    "name": "fetch-invalid-dictionary",
+    "input": {
+      "tool": "fetch-mcst-terms",
+      "files": {
+        "jargon-dictionary.json": "{",
+        "research/raw/mcst-easy-terms.csv": "단어_용어,이표기_오표기,대안어(안)\n귀하,,당신\n금일,,오늘\n"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "7LqQ7IucIOyCrOyaqTogcmVzZWFyY2gvcmF3L21jc3QtZWFzeS10ZXJtcy5jc3YgKC0tcmVmcmVzaOuhnCDqsJXsoJwg7J6s64uk7Jq066Gc65OcKQrstJ0gMuqwnCDsmqnslrQg7YyM7IuxIOyZhOujjAo=",
+      "stderr": "7Jik66WYOiBFeHBlY3RlZCBwcm9wZXJ0eSBuYW1lIG9yICd9JyBpbiBKU09OIGF0IHBvc2l0aW9uIDEgKGxpbmUgMSBjb2x1bW4gMikK",
+      "code": 1,
+      "files": {
+        "jargon-dictionary.json": "ew==",
+        "research/raw/mcst-easy-terms.csv": "64uo7Ja0X+yaqeyWtCzsnbTtkZzquLBf7Jik7ZGc6riwLOuMgOyViOyWtCjslYgpCuq3gO2VmCws64u57IugCuq4iOydvCws7Jik64qYCg=="
+      },
+      "directories": [
+        "research",
+        "research/raw"
+      ]
+    }
+  },
+  {
+    "name": "fetch-json-write-directory",
+    "input": {
+      "tool": "fetch-mcst-terms",
+      "files": {
+        "jargon-dictionary.json": "{\"entries\":[{\"banned\":\"귀하\"}]}",
+        "research/raw/mcst-easy-terms.csv": "단어_용어,이표기_오표기,대안어(안)\n귀하,,당신\n금일,,오늘\n"
+      },
+      "dirs": [
+        "research/mcst-terms-candidates.json"
+      ]
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "7LqQ7IucIOyCrOyaqTogcmVzZWFyY2gvcmF3L21jc3QtZWFzeS10ZXJtcy5jc3YgKC0tcmVmcmVzaOuhnCDqsJXsoJwg7J6s64uk7Jq066Gc65OcKQrstJ0gMuqwnCDsmqnslrQg7YyM7IuxIOyZhOujjArsnbTrr7gg65Ox7J6s65CoOiAx6rCcIC8g7Iug6recIO2bhOuztDogMeqwnAo=",
+      "stderr": "7Jik66WYOiBFSVNESVI6IGlsbGVnYWwgb3BlcmF0aW9uIG9uIGEgZGlyZWN0b3J5LCBvcGVuICcvVXNlcnMvNzQ1Nzk0OC9vcmNhL3dvcmtzcGFjZXMvS1JEUy9ydXN0LXNlcnZpY2UtbWlncmF0aW9uL3J1c3QvdG9vbHMtY29yZS9maXh0dXJlcy9yZWFsL3Jvb3QvcmVzZWFyY2gvbWNzdC10ZXJtcy1jYW5kaWRhdGVzLmpzb24nCg==",
+      "code": 1,
+      "files": {
+        "jargon-dictionary.json": "eyJlbnRyaWVzIjpbeyJiYW5uZWQiOiLqt4DtlZgifV19",
+        "research/raw/mcst-easy-terms.csv": "64uo7Ja0X+yaqeyWtCzsnbTtkZzquLBf7Jik7ZGc6riwLOuMgOyViOyWtCjslYgpCuq3gO2VmCws64u57IugCuq4iOydvCws7Jik64qYCg=="
+      },
+      "directories": [
+        "research",
+        "research/mcst-terms-candidates.json",
+        "research/raw"
+      ]
+    }
+  },
+  {
+    "name": "fetch-markdown-write-directory",
+    "input": {
+      "tool": "fetch-mcst-terms",
+      "files": {
+        "jargon-dictionary.json": "{\"entries\":[{\"banned\":\"귀하\"}]}",
+        "research/raw/mcst-easy-terms.csv": "단어_용어,이표기_오표기,대안어(안)\n귀하,,당신\n금일,,오늘\n"
+      },
+      "dirs": [
+        "research/mcst-terms-candidates.md"
+      ]
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "7LqQ7IucIOyCrOyaqTogcmVzZWFyY2gvcmF3L21jc3QtZWFzeS10ZXJtcy5jc3YgKC0tcmVmcmVzaOuhnCDqsJXsoJwg7J6s64uk7Jq066Gc65OcKQrstJ0gMuqwnCDsmqnslrQg7YyM7IuxIOyZhOujjArsnbTrr7gg65Ox7J6s65CoOiAx6rCcIC8g7Iug6recIO2bhOuztDogMeqwnAo=",
+      "stderr": "7Jik66WYOiBFSVNESVI6IGlsbGVnYWwgb3BlcmF0aW9uIG9uIGEgZGlyZWN0b3J5LCBvcGVuICcvVXNlcnMvNzQ1Nzk0OC9vcmNhL3dvcmtzcGFjZXMvS1JEUy9ydXN0LXNlcnZpY2UtbWlncmF0aW9uL3J1c3QvdG9vbHMtY29yZS9maXh0dXJlcy9yZWFsL3Jvb3QvcmVzZWFyY2gvbWNzdC10ZXJtcy1jYW5kaWRhdGVzLm1kJwo=",
+      "code": 1,
+      "files": {
+        "jargon-dictionary.json": "eyJlbnRyaWVzIjpbeyJiYW5uZWQiOiLqt4DtlZgifV19",
+        "research/mcst-terms-candidates.json": "ewogICJzb3VyY2UiOiAi66y47ZmU7LK07Jyh6rSA6rSR67aAIOq1reumveq1reyWtOybkF/sib3qs6Ag67CU66W4IOqzteqzteyWuOyWtCDsk7DquLAg7Y+J6rCA7JqpIOyaqeyWtCDrqqnroZ0iLAogICJzb3VyY2VVcmwiOiAiaHR0cHM6Ly93d3cuZGF0YS5nby5rci9kYXRhLzE1MTMwMDA2L2ZpbGVEYXRhLmRvIiwKICAiZmV0Y2hlZEF0IjogIjIwMjYtMTItMDUiLAogICJ0b3RhbFRlcm1zIjogMiwKICAiYWxyZWFkeUNvdmVyZWQiOiAxLAogICJuZXdDYW5kaWRhdGVzIjogMSwKICAiY2FuZGlkYXRlcyI6IFsKICAgIHsKICAgICAgImJhbm5lZCI6ICLquIjsnbwiLAogICAgICAiYWx0U3BlbGxpbmciOiBudWxsLAogICAgICAiYWx0IjogIuyYpOuKmCIsCiAgICAgICJjb250ZXh0IjogIuqzte2GtSIKICAgIH0KICBdCn0K",
+        "research/raw/mcst-easy-terms.csv": "64uo7Ja0X+yaqeyWtCzsnbTtkZzquLBf7Jik7ZGc6riwLOuMgOyViOyWtCjslYgpCuq3gO2VmCws64u57IugCuq4iOydvCws7Jik64qYCg=="
+      },
+      "directories": [
+        "research",
+        "research/mcst-terms-candidates.md",
+        "research/raw"
+      ]
+    }
+  },
+  {
+    "name": "score-invalid-json",
+    "input": {
+      "tool": "score-mcst-candidates",
+      "files": {
+        "research/mcst-terms-candidates.json": "{"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "",
+      "stderr": "PGFub255bW91c19zY3JpcHQ+OjEKewoKU3ludGF4RXJyb3I6IEV4cGVjdGVkIHByb3BlcnR5IG5hbWUgb3IgJ30nIGluIEpTT04gYXQgcG9zaXRpb24gMSAobGluZSAxIGNvbHVtbiAyKQogICAgYXQgSlNPTi5wYXJzZSAoPGFub255bW91cz4pCiAgICBhdCBtYWluICgvVXNlcnMvNzQ1Nzk0OC9vcmNhL3dvcmtzcGFjZXMvS1JEUy9ydXN0LXNlcnZpY2UtbWlncmF0aW9uL3J1c3QvdG9vbHMtY29yZS9maXh0dXJlcy9yZWFsL3Jvb3Qvc2NyaXB0cy9zY29yZS1tY3N0LWNhbmRpZGF0ZXMuanM6NzE6NTMpCiAgICBhdCBPYmplY3QuPGFub255bW91cz4gKC9Vc2Vycy83NDU3OTQ4L29yY2Evd29ya3NwYWNlcy9LUkRTL3J1c3Qtc2VydmljZS1taWdyYXRpb24vcnVzdC90b29scy1jb3JlL2ZpeHR1cmVzL3JlYWwvcm9vdC9zY3JpcHRzL3Njb3JlLW1jc3QtY2FuZGlkYXRlcy5qczoxMjk6MSkKICAgIGF0IE1vZHVsZS5fY29tcGlsZSAobm9kZTppbnRlcm5hbC9tb2R1bGVzL2Nqcy9sb2FkZXI6MTc4MToxNCkKICAgIGF0IE1vZHVsZS5fZXh0ZW5zaW9ucy4uanMgKG5vZGU6aW50ZXJuYWwvbW9kdWxlcy9janMvbG9hZGVyOjE5MTM6MTApCiAgICBhdCBNb2R1bGUubG9hZCAobm9kZTppbnRlcm5hbC9tb2R1bGVzL2Nqcy9sb2FkZXI6MTUwNTozMikKICAgIGF0IE1vZHVsZS5fbG9hZCAobm9kZTppbnRlcm5hbC9tb2R1bGVzL2Nqcy9sb2FkZXI6MTMwOToxMikKICAgIGF0IHdyYXBNb2R1bGVMb2FkIChub2RlOmludGVybmFsL21vZHVsZXMvY2pzL2xvYWRlcjoyNTQ6MTkpCiAgICBhdCBGdW5jdGlvbi5leGVjdXRlVXNlckVudHJ5UG9pbnQgW2FzIHJ1bk1haW5dIChub2RlOmludGVybmFsL21vZHVsZXMvcnVuX21haW46MTcxOjUpCiAgICBhdCBub2RlOmludGVybmFsL21haW4vcnVuX21haW5fbW9kdWxlOjM2OjQ5CgpOb2RlLmpzIHYyMi4yMy41Cg==",
+      "code": 1,
+      "files": {
+        "research/mcst-terms-candidates.json": "ew=="
+      },
+      "directories": [
+        "research"
+      ]
+    }
+  },
+  {
+    "name": "score-read-directory",
+    "input": {
+      "tool": "score-mcst-candidates",
+      "dirs": [
+        "research/mcst-terms-candidates.json"
+      ]
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "",
+      "stderr": "bm9kZTpmczo0NDAKICAgIHJldHVybiBiaW5kaW5nLnJlYWRGaWxlVXRmOChwYXRoLCBzdHJpbmdUb0ZsYWdzKG9wdGlvbnMuZmxhZykpOwogICAgICAgICAgICAgICAgICAgXgoKRXJyb3I6IEVJU0RJUjogaWxsZWdhbCBvcGVyYXRpb24gb24gYSBkaXJlY3RvcnksIHJlYWQKICAgIGF0IE9iamVjdC5yZWFkRmlsZVN5bmMgKG5vZGU6ZnM6NDQwOjIwKQogICAgYXQgbWFpbiAoL1VzZXJzLzc0NTc5NDgvb3JjYS93b3Jrc3BhY2VzL0tSRFMvcnVzdC1zZXJ2aWNlLW1pZ3JhdGlvbi9ydXN0L3Rvb2xzLWNvcmUvZml4dHVyZXMvcmVhbC9yb290L3NjcmlwdHMvc2NvcmUtbWNzdC1jYW5kaWRhdGVzLmpzOjcxOjYyKQogICAgYXQgT2JqZWN0Ljxhbm9ueW1vdXM+ICgvVXNlcnMvNzQ1Nzk0OC9vcmNhL3dvcmtzcGFjZXMvS1JEUy9ydXN0LXNlcnZpY2UtbWlncmF0aW9uL3J1c3QvdG9vbHMtY29yZS9maXh0dXJlcy9yZWFsL3Jvb3Qvc2NyaXB0cy9zY29yZS1tY3N0LWNhbmRpZGF0ZXMuanM6MTI5OjEpCiAgICBhdCBNb2R1bGUuX2NvbXBpbGUgKG5vZGU6aW50ZXJuYWwvbW9kdWxlcy9janMvbG9hZGVyOjE3ODE6MTQpCiAgICBhdCBNb2R1bGUuX2V4dGVuc2lvbnMuLmpzIChub2RlOmludGVybmFsL21vZHVsZXMvY2pzL2xvYWRlcjoxOTEzOjEwKQogICAgYXQgTW9kdWxlLmxvYWQgKG5vZGU6aW50ZXJuYWwvbW9kdWxlcy9janMvbG9hZGVyOjE1MDU6MzIpCiAgICBhdCBNb2R1bGUuX2xvYWQgKG5vZGU6aW50ZXJuYWwvbW9kdWxlcy9janMvbG9hZGVyOjEzMDk6MTIpCiAgICBhdCB3cmFwTW9kdWxlTG9hZCAobm9kZTppbnRlcm5hbC9tb2R1bGVzL2Nqcy9sb2FkZXI6MjU0OjE5KQogICAgYXQgRnVuY3Rpb24uZXhlY3V0ZVVzZXJFbnRyeVBvaW50IFthcyBydW5NYWluXSAobm9kZTppbnRlcm5hbC9tb2R1bGVzL3J1bl9tYWluOjE3MTo1KQogICAgYXQgbm9kZTppbnRlcm5hbC9tYWluL3J1bl9tYWluX21vZHVsZTozNjo0OSB7CiAgZXJybm86IC0yMSwKICBjb2RlOiAnRUlTRElSJywKICBzeXNjYWxsOiAncmVhZCcKfQoKTm9kZS5qcyB2MjIuMjMuNQo=",
+      "code": 1,
+      "files": {},
+      "directories": [
+        "research",
+        "research/mcst-terms-candidates.json"
+      ]
+    }
+  },
+  {
+    "name": "lint-detail-parent-missing",
+    "input": {
+      "tool": "lint-delta",
+      "argv": [
+        "--pr",
+        "pr.json",
+        "--new-file",
+        "--md-out",
+        "missing/detail.md"
+      ],
+      "files": {
+        "pr.json": "{\"issues\":[{\"severity\":\"error\",\"category\":\"A\",\"match\":\"귀하\",\"line\":1,\"col\":1,\"suggestion\":\"당신\"}],\"summary\":{\"errors\":1,\"warnings\":0},\"score\":90}"
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "",
+      "stderr": "bm9kZTpmczoyNDMwCiAgICByZXR1cm4gYmluZGluZy53cml0ZUZpbGVVdGY4KAogICAgICAgICAgICAgICAgICAgXgoKRXJyb3I6IEVOT0VOVDogbm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeSwgb3BlbiAnbWlzc2luZy9kZXRhaWwubWQnCiAgICBhdCBPYmplY3Qud3JpdGVGaWxlU3luYyAobm9kZTpmczoyNDMwOjIwKQogICAgYXQgT2JqZWN0LmFwcGVuZEZpbGVTeW5jIChub2RlOmZzOjI1MTI6NikKICAgIGF0IG1haW4gKC9Vc2Vycy83NDU3OTQ4L29yY2Evd29ya3NwYWNlcy9LUkRTL3J1c3Qtc2VydmljZS1taWdyYXRpb24vcnVzdC90b29scy1jb3JlL2ZpeHR1cmVzL3JlYWwvcm9vdC9zY3JpcHRzL2xpbnQtZGVsdGEuanM6MjA3OjE2KQogICAgYXQgT2JqZWN0Ljxhbm9ueW1vdXM+ICgvVXNlcnMvNzQ1Nzk0OC9vcmNhL3dvcmtzcGFjZXMvS1JEUy9ydXN0LXNlcnZpY2UtbWlncmF0aW9uL3J1c3QvdG9vbHMtY29yZS9maXh0dXJlcy9yZWFsL3Jvb3Qvc2NyaXB0cy9saW50LWRlbHRhLmpzOjIxNDoxNikKICAgIGF0IE1vZHVsZS5fY29tcGlsZSAobm9kZTppbnRlcm5hbC9tb2R1bGVzL2Nqcy9sb2FkZXI6MTc4MToxNCkKICAgIGF0IE1vZHVsZS5fZXh0ZW5zaW9ucy4uanMgKG5vZGU6aW50ZXJuYWwvbW9kdWxlcy9janMvbG9hZGVyOjE5MTM6MTApCiAgICBhdCBNb2R1bGUubG9hZCAobm9kZTppbnRlcm5hbC9tb2R1bGVzL2Nqcy9sb2FkZXI6MTUwNTozMikKICAgIGF0IE1vZHVsZS5fbG9hZCAobm9kZTppbnRlcm5hbC9tb2R1bGVzL2Nqcy9sb2FkZXI6MTMwOToxMikKICAgIGF0IHdyYXBNb2R1bGVMb2FkIChub2RlOmludGVybmFsL21vZHVsZXMvY2pzL2xvYWRlcjoyNTQ6MTkpCiAgICBhdCBGdW5jdGlvbi5leGVjdXRlVXNlckVudHJ5UG9pbnQgW2FzIHJ1bk1haW5dIChub2RlOmludGVybmFsL21vZHVsZXMvcnVuX21haW46MTcxOjUpIHsKICBlcnJubzogLTIsCiAgY29kZTogJ0VOT0VOVCcsCiAgc3lzY2FsbDogJ29wZW4nLAogIHBhdGg6ICdtaXNzaW5nL2RldGFpbC5tZCcKfQoKTm9kZS5qcyB2MjIuMjMuNQo=",
+      "code": 1,
+      "files": {
+        "pr.json": "eyJpc3N1ZXMiOlt7InNldmVyaXR5IjoiZXJyb3IiLCJjYXRlZ29yeSI6IkEiLCJtYXRjaCI6Iuq3gO2VmCIsImxpbmUiOjEsImNvbCI6MSwic3VnZ2VzdGlvbiI6IuuLueyLoCJ9XSwic3VtbWFyeSI6eyJlcnJvcnMiOjEsIndhcm5pbmdzIjowfSwic2NvcmUiOjkwfQ=="
+      },
+      "directories": []
+    }
+  },
+  {
+    "name": "lint-detail-append-binary",
+    "input": {
+      "tool": "lint-delta",
+      "argv": [
+        "--pr",
+        "pr.json",
+        "--new-file",
+        "--md-out",
+        "detail.md"
+      ],
+      "files": {
+        "pr.json": "{\"issues\":[{\"severity\":\"error\",\"category\":\"A\",\"match\":\"귀하\",\"line\":1,\"col\":1,\"suggestion\":\"당신\"}],\"summary\":{\"errors\":1,\"warnings\":0},\"score\":90}",
+        "detail.md": {
+          "$bytes": "/wANCg=="
+        }
+      }
+    },
+    "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools-core/fixtures/real/root",
+    "expected": {
+      "stdout": "T0t8MXwwfDB8OTB8Cg==",
+      "stderr": "",
+      "code": 0,
+      "files": {
+        "detail.md": "/wANCiMjIyBgcHIuanNvbmAg4oCUIOyLoOq3nCDsmKTrpZggMeqxtCAo6riw7KG0IDDqsbQpCuKdjCBbMeykhF0gW0FdIGDqt4DtlZhgIOuLueyLoAoK",
+        "pr.json": "eyJpc3N1ZXMiOlt7InNldmVyaXR5IjoiZXJyb3IiLCJjYXRlZ29yeSI6IkEiLCJtYXRjaCI6Iuq3gO2VmCIsImxpbmUiOjEsImNvbCI6MSwic3VnZ2VzdGlvbiI6IuuLueyLoCJ9XSwic3VtbWFyeSI6eyJlcnJvcnMiOjEsIndhcm5pbmdzIjowfSwic2NvcmUiOjkwfQ=="
+      },
+      "directories": []
+    }
+  }
+]

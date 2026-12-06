@@ -1,0 +1,71 @@
+name: KRDS UX 라이팅 린팅 (CLI)
+
+# Authored selection, delta, comment and summary rules are native Rust.
+# Immutable Node/Bash originals remain under rust/ for characterization.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['**.md', '**.txt', '**.html']
+  workflow_dispatch:
+    inputs:
+      target_file:
+        description: '검사할 파일 경로 (기본: 전체 md/txt/html)'
+        required: false
+        default: ''
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  krds-lint:
+    name: KRDS UX 라이팅 검사
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 체크아웃
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: 고정 Rust 도구체인 준비
+        run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+      - name: 네이티브 도구 빌드
+        run: cargo +1.99.1 build --locked --release --bins --manifest-path rust/tools/Cargo.toml
+      - name: 네이티브 동작 기록 검사
+        run: cargo +1.99.1 test --locked --manifest-path rust/ci-core/Cargo.toml
+      - name: 변경된 파일 목록 수집
+        id: changed-files
+        env:
+          TARGET_FILE: ${{ inputs.target_file }}
+        run: rust/tools/target/release/krds-tools ci-changed-files
+      - name: KRDS 린팅 실행 (CLI, 신규 오류 판정)
+        id: lint
+        env:
+          LINT_FILE_LIST: /tmp/changed_files.txt
+          LINT_BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+        run: rust/tools/target/release/krds-tools lint-delta-run
+      - name: PR 코멘트 게시
+        if: github.event_name == 'pull_request' && always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LINT_OUTCOME: ${{ steps.lint.outcome }}
+          LINT_NEW_ERRORS: ${{ steps.lint.outputs.new_errors }}
+          LINT_EXISTING_ERRORS: ${{ steps.lint.outputs.existing_errors }}
+          LINT_TOTAL_WARNINGS: ${{ steps.lint.outputs.total_warnings }}
+          LINT_FAIL_COUNT: ${{ steps.lint.outputs.fail_count }}
+          LINT_FILE_COUNT: ${{ steps.changed-files.outputs.file_count }}
+          LINT_REPORT: ${{ steps.lint.outputs.report }}
+        run: rust/tools/target/release/krds-tools ci-comment
+      - name: 워크플로우 요약 작성
+        if: always()
+        env:
+          LINT_MODE: ${{ steps.lint.outputs.mode }}
+          LINT_REPORT: ${{ steps.lint.outputs.report }}
+          OUT_changed_files_file_count: ${{ steps.changed-files.outputs.file_count }}
+          OUT_lint_new_errors: ${{ steps.lint.outputs.new_errors }}
+          OUT_lint_existing_errors: ${{ steps.lint.outputs.existing_errors }}
+          OUT_lint_total_warnings: ${{ steps.lint.outputs.total_warnings }}
+          OUT_lint_fail_count: ${{ steps.lint.outputs.fail_count }}
+        run: rust/tools/target/release/krds-tools ci-summary

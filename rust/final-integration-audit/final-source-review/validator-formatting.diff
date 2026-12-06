@@ -1,0 +1,40 @@
+--- probe-consumed-site.rs
++++ current-site.rs
+@@ -132,7 +132,10 @@
+     if !std::fs::symlink_metadata(&manifest_path)
+         .is_ok_and(|metadata| metadata.file_type().is_file())
+     {
+-        return Err(format!("{}: missing regular Rust asset manifest", root.display()));
++        return Err(format!(
++            "{}: missing regular Rust asset manifest",
++            root.display()
++        ));
+     }
+     let manifest: SiteManifest = serde_json::from_slice(&read(&manifest_path)?)
+         .map_err(|error| format!("{}: {error}", manifest_path.display()))?;
+@@ -155,7 +158,10 @@
+     let mut pages = 0;
+     for asset in manifest.assets {
+         if !safe_path(&asset.path) || !allowed.insert(asset.path.clone()) {
+-            return Err(format!("Invalid or duplicate site asset path: {}", asset.path));
++            return Err(format!(
++                "Invalid or duplicate site asset path: {}",
++                asset.path
++            ));
+         }
+         if !actual.contains(&asset.path) {
+             return Err(format!("Missing site asset: {}", asset.path));
+@@ -186,7 +192,12 @@
+             path => return Err(format!("Original executable source in site bundle: {path}")),
+         }
+     }
+-    for required in ["index.html", "wasm/boot.js", "wasm/krds_web.js", "wasm/krds_web_bg.wasm"] {
++    for required in [
++        "index.html",
++        "wasm/boot.js",
++        "wasm/krds_web.js",
++        "wasm/krds_web_bg.wasm",
++    ] {
+         if !allowed.contains(required) {
+             return Err(format!("Missing required Rust site asset: {required}"));
+         }

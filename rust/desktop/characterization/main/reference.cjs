@@ -1,0 +1,13 @@
+const vm=require('node:vm'),path=require('node:path');
+const source="'use strict';\n\nconst path = require('node:path');\nconst { app, BrowserWindow, Menu } = require('electron');\n\nconst ENTRY_FILE = path.join(__dirname, '..', 'index.html');\n\nfunction isAllowedNavigation(targetUrl) {\n  try {\n    const url = new URL(targetUrl);\n    return url.protocol === 'file:' && path.normalize(url.pathname) === path.normalize(ENTRY_FILE);\n  } catch (_err) {\n    return false;\n  }\n}\n\nfunction createWindow() {\n  const win = new BrowserWindow({\n    width: 1000,\n    height: 760,\n    minWidth: 640,\n    minHeight: 480,\n    autoHideMenuBar: true,\n    webPreferences: {\n      contextIsolation: true,\n      nodeIntegration: false,\n      sandbox: true,\n      preload: path.join(__dirname, 'preload.js')\n    }\n  });\n\n  win.loadFile(ENTRY_FILE);\n\n  return win;\n}\n\napp.on('web-contents-created', (_event, contents) => {\n  contents.on('will-navigate', (navEvent, targetUrl) => {\n    if (!isAllowedNavigation(targetUrl)) {\n      navEvent.preventDefault();\n    }\n  });\n\n  contents.setWindowOpenHandler(() => ({ action: 'deny' }));\n});\n\napp.whenReady().then(() => {\n  Menu.setApplicationMenu(null);\n  createWindow();\n\n  app.on('activate', () => {\n    if (BrowserWindow.getAllWindows().length === 0) {\n      createWindow();\n    }\n  });\n});\n\napp.on('window-all-closed', () => {\n  if (process.platform !== 'darwin') {\n    app.quit();\n  }\n});\n";
+exports.characterize=function characterize(input) {
+ const a=JSON.parse(input);let captured;const handlers=new Map();
+ class BrowserWindow {constructor(options){captured=options;}loadFile(){}static getAllWindows(){return []}}
+ const app={on(name,handler){handlers.set(name,handler)},whenReady(){return {then(fn){fn()}}},quit(){}};
+ const electron={app,BrowserWindow,Menu:{setApplicationMenu(){}}};
+ const ctx={__dirname:"/Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/electron",URL,process:{platform:'darwin'},require(m){if(m==='electron')return electron;if(m==='node:path')return path;throw new Error(m)},globalThis:null};ctx.globalThis=ctx;
+ vm.runInNewContext(source+'\nglobalThis.__navigation=isAllowedNavigation;',ctx);
+ if(a.fn==='navigation')return JSON.stringify(ctx.__navigation(a.url));
+ const p=captured.webPreferences;
+ return JSON.stringify({width:captured.width,height:captured.height,minWidth:captured.minWidth,minHeight:captured.minHeight,autoHideMenuBar:captured.autoHideMenuBar,contextIsolation:p.contextIsolation,nodeIntegration:p.nodeIntegration,sandbox:p.sandbox,ipc:false,newWindow:'deny'});
+};

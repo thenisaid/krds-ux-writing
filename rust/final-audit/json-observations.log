@@ -1,0 +1,214 @@
+{
+  "checked_at": "2026-12-05T16:44:02.500694+00:00",
+  "rust_probe": {
+    "path": "rust/final-audit/target/release/json-input",
+    "sha256": "98f3ef118e31bbb5723ac79e81c9286ca578879b621f4b4e7a6c194f10e03b7b",
+    "bytes": 5191776,
+    "consumed_at": "2026-12-05T16:44:01.601977+00:00",
+    "role": "deep-json-rust-probe-binary"
+  },
+  "sources": [
+    {
+      "path": "server.js",
+      "sha256": "4faa48c9d273e24b25f31627d4948dde366d3404a688d26288629d1878dd57b8",
+      "bytes": 34940,
+      "consumed_at": "2026-12-05T16:44:01.595880+00:00",
+      "role": "deep-json-reproduction-source",
+      "snapshot": "rust/final-audit/inputs/4faa48c9d273e24b25f31627d4948dde366d3404a688d26288629d1878dd57b8"
+    },
+    {
+      "path": "api/shared/generate-shared.js",
+      "sha256": "2d003a395be536be3a084988572a62fa6f6c04dcb501e4699accaf9916783079",
+      "bytes": 9582,
+      "consumed_at": "2026-12-05T16:44:01.596703+00:00",
+      "role": "deep-json-reproduction-source",
+      "snapshot": "rust/final-audit/inputs/2d003a395be536be3a084988572a62fa6f6c04dcb501e4699accaf9916783079"
+    },
+    {
+      "path": "rust/domain-core/src/port/values.rs",
+      "sha256": "621ccbec13fb8504c68fd395e4d4654334cb6ed2e59ff37eff5d56eed3d3f40b",
+      "bytes": 13788,
+      "consumed_at": "2026-12-05T16:44:01.597377+00:00",
+      "role": "deep-json-reproduction-source",
+      "snapshot": "rust/final-audit/inputs/621ccbec13fb8504c68fd395e4d4654334cb6ed2e59ff37eff5d56eed3d3f40b"
+    },
+    {
+      "path": "rust/server-rs/src/port.rs",
+      "sha256": "9fc25698cebcfa73227d075f3b8b4841ccca137bb906ec650f06fe4bfa1e9ad6",
+      "bytes": 61861,
+      "consumed_at": "2026-12-05T16:44:01.597887+00:00",
+      "role": "deep-json-reproduction-source",
+      "snapshot": "rust/final-audit/inputs/9fc25698cebcfa73227d075f3b8b4841ccca137bb906ec650f06fe4bfa1e9ad6"
+    },
+    {
+      "path": "rust/http-host/src/lib.rs",
+      "sha256": "bd4a579735884a8a0c60d3b7f2f50f77b90744c9e6c2a89d91df338fd2366ed9",
+      "bytes": 10881,
+      "consumed_at": "2026-12-05T16:44:01.598261+00:00",
+      "role": "deep-json-reproduction-source",
+      "snapshot": "rust/final-audit/inputs/bd4a579735884a8a0c60d3b7f2f50f77b90744c9e6c2a89d91df338fd2366ed9"
+    }
+  ],
+  "qualification": "release Rust host on a 2 MiB worker stack; original real handler with controlled Origin/rate helpers and exact original object predicate; no startup/filesystem/transport execution",
+  "observations": [
+    {
+      "label": "nested ignored array 64",
+      "platform": "original",
+      "body_bytes": 144,
+      "body_sha256": "310d92c6c9bd6e7a1badae4168655569ced9b185cd5474cc0b7ea0883ff971f9",
+      "exit": 1,
+      "response": null,
+      "stderr": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17\nif (helperStart < 0 || helperEnd <= helperStart) throw new Error('original object predicate missing');\n                                                 ^\n\nError: original object predicate missing\n    at Object.<anonymous> (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17:56)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Module._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.23.5\n"
+    },
+    {
+      "label": "nested ignored array 64",
+      "platform": "rust-release",
+      "body_bytes": 144,
+      "body_sha256": "310d92c6c9bd6e7a1badae4168655569ced9b185cd5474cc0b7ea0883ff971f9",
+      "exit": 0,
+      "response": {
+        "status": 400,
+        "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+      },
+      "stderr": ""
+    },
+    {
+      "label": "nested ignored array 512",
+      "platform": "original",
+      "body_bytes": 1040,
+      "body_sha256": "bd66901df4567e2ec6c83d78dc971e12d76a20e6e14e7efd5903bf70f88beaf1",
+      "exit": 1,
+      "response": null,
+      "stderr": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17\nif (helperStart < 0 || helperEnd <= helperStart) throw new Error('original object predicate missing');\n                                                 ^\n\nError: original object predicate missing\n    at Object.<anonymous> (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17:56)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Module._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.23.5\n"
+    },
+    {
+      "label": "nested ignored array 512",
+      "platform": "rust-release",
+      "body_bytes": 1040,
+      "body_sha256": "bd66901df4567e2ec6c83d78dc971e12d76a20e6e14e7efd5903bf70f88beaf1",
+      "exit": 0,
+      "response": {
+        "status": 400,
+        "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+      },
+      "stderr": ""
+    },
+    {
+      "label": "nested ignored array 2048",
+      "platform": "original",
+      "body_bytes": 4112,
+      "body_sha256": "d6892bd12229c56f18d9e99fc21447ea7f559c4f335f7895dcd4259bc78bd7af",
+      "exit": 1,
+      "response": null,
+      "stderr": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17\nif (helperStart < 0 || helperEnd <= helperStart) throw new Error('original object predicate missing');\n                                                 ^\n\nError: original object predicate missing\n    at Object.<anonymous> (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17:56)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Module._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.23.5\n"
+    },
+    {
+      "label": "nested ignored array 2048",
+      "platform": "rust-release",
+      "body_bytes": 4112,
+      "body_sha256": "d6892bd12229c56f18d9e99fc21447ea7f559c4f335f7895dcd4259bc78bd7af",
+      "exit": 0,
+      "response": {
+        "status": 400,
+        "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+      },
+      "stderr": ""
+    },
+    {
+      "label": "nested ignored array 8192",
+      "platform": "original",
+      "body_bytes": 16400,
+      "body_sha256": "25bb96ed0d117d87553b799b7620073cf357cc39a0fc22e98bde1ffc490be008",
+      "exit": 1,
+      "response": null,
+      "stderr": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17\nif (helperStart < 0 || helperEnd <= helperStart) throw new Error('original object predicate missing');\n                                                 ^\n\nError: original object predicate missing\n    at Object.<anonymous> (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17:56)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Module._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.23.5\n"
+    },
+    {
+      "label": "nested ignored array 8192",
+      "platform": "rust-release",
+      "body_bytes": 16400,
+      "body_sha256": "25bb96ed0d117d87553b799b7620073cf357cc39a0fc22e98bde1ffc490be008",
+      "exit": -6,
+      "response": null,
+      "stderr": "\nthread 'audit-http-worker' (115173587) has overflowed its stack\nfatal runtime error: stack overflow, aborting\n"
+    },
+    {
+      "label": "nested ignored array 16384",
+      "platform": "original",
+      "body_bytes": 32784,
+      "body_sha256": "de056f4c6f3fed514a35e3a0ddbe7aaeeac26e67721a9c5109d3b6d38242cd25",
+      "exit": 1,
+      "response": null,
+      "stderr": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17\nif (helperStart < 0 || helperEnd <= helperStart) throw new Error('original object predicate missing');\n                                                 ^\n\nError: original object predicate missing\n    at Object.<anonymous> (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17:56)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Module._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.23.5\n"
+    },
+    {
+      "label": "nested ignored array 16384",
+      "platform": "rust-release",
+      "body_bytes": 32784,
+      "body_sha256": "de056f4c6f3fed514a35e3a0ddbe7aaeeac26e67721a9c5109d3b6d38242cd25",
+      "exit": -6,
+      "response": null,
+      "stderr": "\nthread 'audit-http-worker' (115173617) has overflowed its stack\nfatal runtime error: stack overflow, aborting\n"
+    },
+    {
+      "label": "nested ignored array 32768",
+      "platform": "original",
+      "body_bytes": 65552,
+      "body_sha256": "8b7cdb555aa7df993f43bcbde3aa7dc546d12987263024160337cbafcb6e8298",
+      "exit": 1,
+      "response": null,
+      "stderr": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17\nif (helperStart < 0 || helperEnd <= helperStart) throw new Error('original object predicate missing');\n                                                 ^\n\nError: original object predicate missing\n    at Object.<anonymous> (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17:56)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Module._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.23.5\n"
+    },
+    {
+      "label": "nested ignored array 32768",
+      "platform": "rust-release",
+      "body_bytes": 65552,
+      "body_sha256": "8b7cdb555aa7df993f43bcbde3aa7dc546d12987263024160337cbafcb6e8298",
+      "exit": -6,
+      "response": null,
+      "stderr": "\nthread 'audit-http-worker' (115173629) has overflowed its stack\nfatal runtime error: stack overflow, aborting\n"
+    },
+    {
+      "label": "literal reserved-marker agency object",
+      "platform": "original",
+      "body_bytes": 30,
+      "body_sha256": "d7a8b05f10338d54b35e6460f05c837de24df70bf095a10cd29487e98af982f2",
+      "exit": 1,
+      "response": null,
+      "stderr": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17\nif (helperStart < 0 || helperEnd <= helperStart) throw new Error('original object predicate missing');\n                                                 ^\n\nError: original object predicate missing\n    at Object.<anonymous> (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17:56)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Module._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.23.5\n"
+    },
+    {
+      "label": "literal reserved-marker agency object",
+      "platform": "rust-release",
+      "body_bytes": 30,
+      "body_sha256": "d7a8b05f10338d54b35e6460f05c837de24df70bf095a10cd29487e98af982f2",
+      "exit": 0,
+      "response": {
+        "status": 400,
+        "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+      },
+      "stderr": ""
+    },
+    {
+      "label": "literal object16 agency object",
+      "platform": "original",
+      "body_bytes": 43,
+      "body_sha256": "a0b1093b967f31c338f6bb18a78e326aca374b4f0b165d04055d4f7ac1cbfa55",
+      "exit": 1,
+      "response": null,
+      "stderr": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17\nif (helperStart < 0 || helperEnd <= helperStart) throw new Error('original object predicate missing');\n                                                 ^\n\nError: original object predicate missing\n    at Object.<anonymous> (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/body-json-original.cjs:17:56)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Module._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.23.5\n"
+    },
+    {
+      "label": "literal object16 agency object",
+      "platform": "rust-release",
+      "body_bytes": 43,
+      "body_sha256": "a0b1093b967f31c338f6bb18a78e326aca374b4f0b165d04055d4f7ac1cbfa55",
+      "exit": 0,
+      "response": {
+        "status": 400,
+        "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+      },
+      "stderr": ""
+    }
+  ]
+}

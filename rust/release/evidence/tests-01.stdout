@@ -1,0 +1,102 @@
+
+running 4 tests
+test verify::http::tests::external_or_header_injected_requests_are_rejected_before_connect ... ok
+test verify::http::tests::chunk_transport_preserves_korean_and_split_emoji_bytes ... ok
+test build::tests::final_publish_preserves_a_collision_that_appears_after_staging ... ok
+test verify::http::tests::native_client_records_all_real_local_effect_bytes_and_exact_tool_projection ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test metadata_path_traversal_and_duplicate_paths_are_rejected ... FAILED
+test metadata_role_and_missing_source_hashes_cannot_spoof_an_audit ... FAILED
+test extra_unlisted_static_file_is_detected ... FAILED
+test extra_legacy_javascript_is_detected_even_with_spoofed_metadata ... FAILED
+test external_manifest_anchor_detects_metadata_changes ... FAILED
+test altered_static_bytes_are_detected ... FAILED
+test offline_byte_data_cannot_be_rehashed_to_hide_a_mismatch ... FAILED
+test broad_eval_handlers_and_original_csp_changes_are_detected ... FAILED
+test changed_generated_javascript_cannot_be_relabelled_by_rehashing ... FAILED
+test existing_output_is_preserved_and_report_cannot_pollute_release ... FAILED
+test symlinks_and_forbidden_empty_directories_are_rejected ... FAILED
+
+failures:
+
+---- metadata_path_traversal_and_duplicate_paths_are_rejected stdout ----
+
+thread 'metadata_path_traversal_and_duplicate_paths_are_rejected' (115016791) panicked at tests/audit_negatives.rs:196:5:
+valid synthetic package must pass the audit: ["site/wasm/krds_web_bg.wasm: missing actual product export __wbindgen_start"]
+
+---- metadata_role_and_missing_source_hashes_cannot_spoof_an_audit stdout ----
+
+thread 'metadata_role_and_missing_source_hashes_cannot_spoof_an_audit' (115016792) panicked at tests/audit_negatives.rs:196:5:
+valid synthetic package must pass the audit: ["site/wasm/krds_web_bg.wasm: missing actual product export __wbindgen_start"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- extra_unlisted_static_file_is_detected stdout ----
+
+thread 'extra_unlisted_static_file_is_detected' (115016790) panicked at tests/audit_negatives.rs:196:5:
+valid synthetic package must pass the audit: ["site/wasm/krds_web_bg.wasm: missing actual product export __wbindgen_start"]
+
+---- extra_legacy_javascript_is_detected_even_with_spoofed_metadata stdout ----
+
+thread 'extra_legacy_javascript_is_detected_even_with_spoofed_metadata' (115016789) panicked at tests/audit_negatives.rs:196:5:
+valid synthetic package must pass the audit: ["site/wasm/krds_web_bg.wasm: missing actual product export __wbindgen_start"]
+
+---- external_manifest_anchor_detects_metadata_changes stdout ----
+
+thread 'external_manifest_anchor_detects_metadata_changes' (115016788) panicked at tests/audit_negatives.rs:196:5:
+valid synthetic package must pass the audit: ["site/wasm/krds_web_bg.wasm: missing actual product export __wbindgen_start"]
+
+---- altered_static_bytes_are_detected stdout ----
+
+thread 'altered_static_bytes_are_detected' (115016784) panicked at tests/audit_negatives.rs:196:5:
+valid synthetic package must pass the audit: ["site/wasm/krds_web_bg.wasm: missing actual product export __wbindgen_start"]
+
+---- offline_byte_data_cannot_be_rehashed_to_hide_a_mismatch stdout ----
+
+thread 'offline_byte_data_cannot_be_rehashed_to_hide_a_mismatch' (115016793) panicked at tests/audit_negatives.rs:196:5:
+valid synthetic package must pass the audit: ["site/wasm/krds_web_bg.wasm: missing actual product export __wbindgen_start"]
+
+---- broad_eval_handlers_and_original_csp_changes_are_detected stdout ----
+
+thread 'broad_eval_handlers_and_original_csp_changes_are_detected' (115016785) panicked at tests/audit_negatives.rs:196:5:
+valid synthetic package must pass the audit: ["site/wasm/krds_web_bg.wasm: missing actual product export __wbindgen_start"]
+
+---- changed_generated_javascript_cannot_be_relabelled_by_rehashing stdout ----
+
+thread 'changed_generated_javascript_cannot_be_relabelled_by_rehashing' (115016786) panicked at tests/audit_negatives.rs:196:5:
+valid synthetic package must pass the audit: ["site/wasm/krds_web_bg.wasm: missing actual product export __wbindgen_start"]
+
+---- existing_output_is_preserved_and_report_cannot_pollute_release stdout ----
+
+thread 'existing_output_is_preserved_and_report_cannot_pollute_release' (115016787) panicked at tests/audit_negatives.rs:196:5:
+valid synthetic package must pass the audit: ["site/wasm/krds_web_bg.wasm: missing actual product export __wbindgen_start"]
+
+---- symlinks_and_forbidden_empty_directories_are_rejected stdout ----
+
+thread 'symlinks_and_forbidden_empty_directories_are_rejected' (115016794) panicked at tests/audit_negatives.rs:196:5:
+valid synthetic package must pass the audit: ["site/wasm/krds_web_bg.wasm: missing actual product export __wbindgen_start"]
+
+
+failures:
+    altered_static_bytes_are_detected
+    broad_eval_handlers_and_original_csp_changes_are_detected
+    changed_generated_javascript_cannot_be_relabelled_by_rehashing
+    existing_output_is_preserved_and_report_cannot_pollute_release
+    external_manifest_anchor_detects_metadata_changes
+    extra_legacy_javascript_is_detected_even_with_spoofed_metadata
+    extra_unlisted_static_file_is_detected
+    metadata_path_traversal_and_duplicate_paths_are_rejected
+    metadata_role_and_missing_source_hashes_cannot_spoof_an_audit
+    offline_byte_data_cannot_be_rehashed_to_hide_a_mismatch
+    symlinks_and_forbidden_empty_directories_are_rejected
+
+test result: FAILED. 0 passed; 11 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+

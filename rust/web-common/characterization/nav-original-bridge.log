@@ -1,0 +1,14 @@
+Created rust/web-common/tooling/nav-original-rs (napi-rs) for renderFragment, renderDrawerFragment, readMarkerRegion, readAllMarkers, applyFragment, applyDrawerFragment, applyAll, inspectPage, resolveHref, extractPrimaryLinks, cssHidesGnbNavOnMobile, gnbNavHidingOnMobile, hasGnbMarkup, linksSharedDrawerCss, checkAll, summarize, formatCheckReport, planSync, writePlan, parseArgs, main
+  Cargo.toml
+  src/lib.rs
+  src/port.rs
+  index.cjs
+  .gitignore
+  README.md
+  rust-anything.json
+  build.rs
+  src/utf16.rs
+  src/js.rs
+  src/wire.rs
+- Port each function in src/port.rs, then: rust-anything record rust/web-common/tooling/nav-original-rs && rust-anything build rust/web-common/tooling/nav-original-rs && rust-anything diff rust/web-common/tooling/nav-original-rs
+- The unit works with string offsets: src/utf16.rs has UTF-16 helpers that match JS indexing. A substring that can cut a surrogate pair goes back to JS as a `serde_json::Value` built by `js::utf16_string(utf16::slice_units(..))`, not a `String` (run `refresh` after changing the signature).

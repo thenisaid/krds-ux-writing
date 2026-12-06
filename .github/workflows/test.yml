@@ -15,15 +15,18 @@ jobs:
 
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Setup Node.js
+      - name: Setup original-reference Node.js
         uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4
         with:
-          node-version: '20'
+          node-version: '22.23.5'
           cache: 'npm'
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Pinned Rust verification driver
+        run: rustup toolchain install 1.99.1 --profile minimal
 
-      - name: Run tests
-        run: npm test
+      - name: Run every unchanged original test in its exact source view
+        run: cargo +1.99.1 run --locked --manifest-path rust/pipeline/Cargo.toml -- reference-tests --source . --out rust/build/original-tests

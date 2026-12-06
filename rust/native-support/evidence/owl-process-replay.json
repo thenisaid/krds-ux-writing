@@ -1,0 +1,28 @@
+{
+  "total": 34,
+  "passed": 32,
+  "failures": [
+    {
+      "case": "invalid-control",
+      "different": [
+        "stderr"
+      ],
+      "stderr": {
+        "at": 985,
+        "expected": "g, True)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^\nxml.parsers.expat.ExpatError: not well-formed (invalid token): line 1, column 6120\n",
+        "actual": "g, True)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^\nExpatError: not well-formed (invalid token): line 1, column 6120\n"
+      }
+    },
+    {
+      "case": "malformed-json",
+      "different": [
+        "stderr"
+      ],
+      "stderr": {
+        "at": 1347,
+        "expected": ")\n               ~~~~~~~~~~~~~~^^^^^^^^\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n",
+        "actual": ")\n               ~~~~~~~~~~~~~~^^^^^^^^\nJSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n"
+      }
+    }
+  ]
+}

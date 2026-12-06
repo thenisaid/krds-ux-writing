@@ -1,0 +1,76 @@
+   Compiling num-traits v0.2.19
+   Compiling indexmap v2.14.2
+   Compiling ryu v1.0.23
+   Compiling serde_json v1.0.154
+   Compiling num-integer v0.1.47
+   Compiling chrono v0.4.45
+   Compiling num-bigint v0.4.8
+   Compiling native-support v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support)
+warning: function `equal` is never used
+   --> src/pycompat.rs:222:15
+    |
+222 | pub(crate) fn equal(a: &Value, b: &Value) -> bool {
+    |               ^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `value_hash` is never used
+   --> src/pycompat.rs:235:4
+    |
+235 | fn value_hash(value: &Value, secret: &[u8; 16]) -> Result<u64, PyError> {
+    |    ^^^^^^^^^^
+
+warning: function `set_order` is never used
+   --> src/pycompat.rs:255:15
+    |
+255 | pub(crate) fn set_order(
+    |               ^^^^^^^^^
+
+warning: function `slot` is never used
+   --> src/pycompat.rs:286:4
+    |
+286 | fn slot(table: &[Option<(Value, u64)>], value: &Value, hash: u64) -> usize {
+    |    ^^^^
+
+warning: function `get` is never used
+   --> src/pycompat.rs:304:15
+    |
+304 | pub(crate) fn get<'a>(
+    |               ^^^
+
+warning: function `len` is never used
+   --> src/pycompat.rs:318:15
+    |
+318 | pub(crate) fn len(value: &Value) -> Result<usize, PyError> {
+    |               ^^^
+
+warning: function `values` is never used
+   --> src/pycompat.rs:330:15
+    |
+330 | pub(crate) fn values(value: &Value) -> Result<Vec<Value>, PyError> {
+    |               ^^^^^^
+
+warning: `native-support` (lib) generated 7 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.37s
+     Running tests/owl_json.rs (rust/native-support/target/debug/deps/owl_json-36069befa42211c3)
+
+running 1 test
+test python_json_acceptance_unicode_numbers_deep_values_errors_and_partial_writes ... FAILED
+
+failures:
+
+---- python_json_acceptance_unicode_numbers_deep_values_errors_and_partial_writes stdout ----
+
+thread 'python_json_acceptance_unicode_numbers_deep_values_errors_and_partial_writes' (113587030) panicked at tests/owl_json.rs:12:9:
+assertion `left == right` failed: case 307: "alt-nan-type"
+  left: "{\"stdout\":\"8J+TgiDrjbDsnbTthLAg66Gc65SpLi4uCiAg7IKs7KCEOiAx6rCcIO2VreuqqQogIOq4sOq0gCDsnbTsiog6IDDqsJwKICDquLDqtIAt7Jqp7Ja0IOyXsOqysDogMOqwnAoK8J+UpyBPV0wvUkRGIOyDneyEsSDspJEuLi4K\",\"stderr\":\"VHJhY2ViYWNrIChtb3N0IHJlY2VudCBjYWxsIGxhc3QpOgogIEZpbGUgIi9Vc2Vycy83NDU3OTQ4L29yY2Evd29ya3NwYWNlcy9LUkRTL3J1c3Qtc2VydmljZS1taWdyYXRpb24vcnVzdC9uYXRpdmUtc3VwcG9ydC9yZWZlcmVuY2UvcnVucy9vd2wtanNvbi9hbHQtbmFuLXR5cGUvc2NyaXB0cy9leHBvcnQtb3dsLnB5IiwgbGluZSAxODksIGluIDxtb2R1bGU+CiAgICBjYXRlZ29yaWVzID0gbGlzdCh7ZVsnY2F0J10gZm9yIGUgaW4gZW50cmllcyBpZiAnY2F0JyBpbiBlfSkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5eXl5eXl5eXl4KVHlwZUVycm9yOiAnZmxvYXQnIG9iamVjdCBpcyBub3Qgc3Vic2NyaXB0YWJsZQo=\",\"status\":1,\"files\":{}}"
+ right: "{\"stdout\":\"8J+TgiDrjbDsnbTthLAg66Gc65SpLi4uCiAg7IKs7KCEOiAx6rCcIO2VreuqqQogIOq4sOq0gCDsnbTsiog6IDDqsJwKICDquLDqtIAt7Jqp7Ja0IOyXsOqysDogMOqwnAoK8J+UpyBPV0wvUkRGIOyDneyEsSDspJEuLi4K\",\"stderr\":\"VHJhY2ViYWNrIChtb3N0IHJlY2VudCBjYWxsIGxhc3QpOgogIEZpbGUgIi9Vc2Vycy83NDU3OTQ4L29yY2Evd29ya3NwYWNlcy9LUkRTL3J1c3Qtc2VydmljZS1taWdyYXRpb24vcnVzdC9uYXRpdmUtc3VwcG9ydC9yZWZlcmVuY2UvcnVucy9vd2wtanNvbi9hbHQtbmFuLXR5cGUvc2NyaXB0cy9leHBvcnQtb3dsLnB5IiwgbGluZSAyMjcsIGluIDxtb2R1bGU+CiAgICBhbHRfaWQgPSBmJ3tOU19LUkRTfVJlcGxhY2VtZW50X3tzbHVnaWZ5KGFsdFs6MzBdKX0nCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIH5+fl5eXl5eClR5cGVFcnJvcjogJ2Zsb2F0JyBvYmplY3QgaXMgbm90IHN1YnNjcmlwdGFibGUK\",\"status\":1,\"files\":{}}"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    python_json_acceptance_unicode_numbers_deep_values_errors_and_partial_writes
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.26s
+
+error: test failed, to rerun pass `--test owl_json`

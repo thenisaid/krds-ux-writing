@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "name": "official Vercel relevant root fields",
+      "passed": true,
+      "errors": null
+    },
+    {
+      "name": "pinned build-utils builds",
+      "passed": true,
+      "errors": null
+    },
+    {
+      "name": "Wrangler 4.171.0",
+      "passed": true,
+      "errors": null
+    },
+    {
+      "name": "single nested package producer and locked sibling install",
+      "passed": true
+    }
+  ],
+  "vercel": {
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "builds": [
+      {
+        "src": "rust/default-build/package.json",
+        "use": "@vercel/static-build@2.12.8",
+        "config": {
+          "zeroConfig": true,
+          "installCommand": "npm ci --prefix ../research/platform-runner --no-audit --no-fund"
+        }
+      }
+    ]
+  },
+  "wrangler": {
+    "name": "krds-generator",
+    "main": "rust/build/default-cloudflare/project/build/index.js",
+    "compatibility_date": "2026-12-05",
+    "send_metrics": false,
+    "build": {
+      "command": "cargo +1.99.1 run --locked --release --manifest-path rust/default-build/Cargo.toml -- build cloudflare --source .",
+      "cwd": "."
+    },
+    "assets": {
+      "directory": "rust/build/default-cloudflare/project/public",
+      "binding": "ASSETS",
+      "run_worker_first": true,
+      "html_handling": "none",
+      "not_found_handling": "none"
+    }
+  },
+  "qualification": "Schemas and pinned install/producer source contract only; no actual install or product build"
+}

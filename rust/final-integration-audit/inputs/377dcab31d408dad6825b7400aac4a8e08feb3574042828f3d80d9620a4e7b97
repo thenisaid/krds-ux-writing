@@ -1,0 +1,17 @@
+[package]
+name = "krds-product-tooling"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+krds-web-product = { path = ".." }
+serde_json = { version = "1", features = ["preserve_order"] }
+regex = "1"
+base64 = "0.22"
+
+[[bin]]
+name = "krds-product-tools"
+path = "src/main.rs"
+
+[workspace]

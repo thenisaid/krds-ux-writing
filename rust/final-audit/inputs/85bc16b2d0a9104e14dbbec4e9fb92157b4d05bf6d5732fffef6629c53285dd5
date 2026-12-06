@@ -1,0 +1,31 @@
+pass  fmt         formatted
+pass  clippy      no warnings
+FAIL  cargo test   116 | pub enum Value {
+                       | -------------- this is the found type
+                       |
+                      ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1
+                       |
+                   116 | pub enum Value {
+                       | ^^^^^^^^^^^^^^ this is the expected type
+                       = help: you can use `cargo tree` to explore your dependency tree
+                  note: function defined here
+                      --> /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/generation-core/src/../../server-rs/src/port.rs:994:4
+                       |
+                   994 | fn get(v: &Value, key: &str) -> Value {
+                       |    ^^^ ---------
+                  For more information about this error, try `rustc --explain E0308`.
+                  error: could not compile `krds-generation-core` (lib) due to 11 previous errors
+                  fix: cargo test --manifest-path /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/api-rs/Cargo.toml
+pass  unsafe      0 unsafe uses, each with a `// SAFETY:` comment
+pass  lockfile    Cargo.lock matches Cargo.toml
+pass  ported      nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`
+pass  size        15 lines of Rust for 563 lines of TypeScript/JavaScript (0.0x)
+pass  literals    no recorded values written into the port
+pass  tests       1 test, 1 assertion, none removed since the last passing gate
+pass  error cases the 1 function that fails in the original has a recorded failing case
+pass  panics      no unwrap, expect or panic where the original returns an error
+pass  build       built /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/api-rs/api_rs.node
+pass  coverage    the recorded cases ran 645 of the original's 662 lines (97%); never ran: rust/reference-edge/source.mjs: 79-83, 88-89, 374-375, 402; api/shared/anthropic-edge.js: 20, 22-23, 42-43; api/shared/generate-shared.js: 196-197 (add inputs that reach them, e.g. `record --from-tests`)
+pass  api         exports scenario
+pass  behavior    257/257 recorded cases match
+Gate failed.

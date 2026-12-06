@@ -1,0 +1,51 @@
+   Compiling unicase v2.10.0
+   Compiling http-range-header v0.4.2
+   Compiling if-addrs v0.15.0
+   Compiling mime_guess v2.0.5
+   Compiling tower-http v0.6.11
+   Compiling reqwest v0.12.28
+   Compiling krds-generation-core v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/generation-core)
+   Compiling krds-http-host v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/http-host)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.29s
+     Running unittests src/lib.rs (rust/http-host/target/debug/deps/krds_http_host-600e4a84bcb9aa0f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (rust/http-host/target/debug/deps/krds_http_host-1ccddbf13b233685)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/preview.rs (rust/http-host/target/debug/deps/krds_preview-a8b649471b1068a5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/settings.rs (rust/http-host/target/debug/deps/settings-281e303b242f3cfd)
+
+running 3 tests
+test original_server_startup_output_is_byte_exact ... ok
+test original_node_listen_normalization_and_errors_are_exact ... FAILED
+test immutable_original_dotenv_records_preserve_values_keys_and_precedence ... ok
+
+failures:
+
+---- original_node_listen_normalization_and_errors_are_exact stdout ----
+
+thread 'original_node_listen_normalization_and_errors_are_exact' (113150998) panicked at tests/settings.rs:42:9:
+assertion `left == right` failed: input: "\t"
+  left: Object {"error": String("RangeError"), "message": String("options.port should be >= 0 and < 65536. Received type string ('\\t')."), "code": String("ERR_SOCKET_BAD_PORT")}
+ right: Object {"error": String("RangeError"), "message": String("options.port should be >= 0 and < 65536. Received type string ('\t')."), "code": String("ERR_SOCKET_BAD_PORT")}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    original_node_listen_normalization_and_errors_are_exact
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test settings`

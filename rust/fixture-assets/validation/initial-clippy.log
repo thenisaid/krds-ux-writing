@@ -1,0 +1,78 @@
+   Compiling typenum v1.20.1
+    Checking bitflags v2.13.2
+    Checking libc v0.2.191
+    Checking cfg-if v1.0.5
+    Checking io-lifetimes v3.0.2
+    Checking io-lifetimes v2.0.4
+   Compiling cpufeatures v0.2.17
+   Compiling zmij v1.0.23
+    Checking maybe-owned v0.3.4
+    Checking ipnet v2.12.3
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+    Checking io-extras v0.19.1
+    Checking ambient-authority v0.0.2
+    Checking serde_core v1.0.229
+    Checking simd-adler32 v0.3.10
+    Checking adler2 v2.0.1
+    Checking crc32fast v1.5.6
+    Checking miniz_oxide v0.9.1
+    Checking base64 v0.22.1
+   Compiling serde_json v1.0.154
+    Checking once_cell v1.21.4
+   Compiling generic-array v0.14.7
+    Checking fastrand v2.5.0
+    Checking errno v0.3.15
+    Checking getrandom v0.4.3
+    Checking rustix v1.1.6
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+    Checking flate2 v1.1.11
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+    Checking serde v1.0.229
+   Compiling krds-fixture-assets v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/fixture-assets)
+    Checking fs-set-times v0.20.4
+    Checking tempfile v3.27.0
+    Checking cap-primitives v4.0.3
+    Checking cap-std v4.0.3
+    Checking cap-fs-ext v4.0.3
+error: usage of `contains_key` followed by `insert` on a `BTreeMap`
+   --> src/capture.rs:92:13
+    |
+ 92 | /             if !objects.contains_key(&digest) {
+ 93 | |                 let mut encoder = GzBuilder::new()
+ 94 | |                     .mtime(0)
+ 95 | |                     .operating_system(255)
+...   |
+107 | |                 objects.insert(digest, compressed);
+108 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#map_entry
+    = note: `-D clippy::map-entry` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::map_entry)]`
+help: try
+    |
+ 92 ~             if let std::collections::btree_map::Entry::Vacant(e) = objects.entry(digest) {
+ 93 +                 let mut encoder = GzBuilder::new()
+ 94 +                     .mtime(0)
+ 95 +                     .operating_system(255)
+ 96 +                     .write(Vec::new(), Compression::new(9));
+ 97 +                 encoder.write_all(&raw).map_err(|e| e.to_string())?;
+ 98 +                 let compressed = encoder.finish().map_err(|e| e.to_string())?;
+ 99 +                 manifest.objects.insert(
+100 +                     digest.clone(),
+101 +                     Object {
+102 +                         bytes: raw.len() as u64,
+103 +                         gzip_bytes: compressed.len() as u64,
+104 +                         gzip_sha256: sha256(&compressed),
+105 +                     },
+106 +                 );
+107 +                 e.insert(compressed);
+108 +             }
+    |
+
+error: could not compile `krds-fixture-assets` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `krds-fixture-assets` (lib) due to 1 previous error

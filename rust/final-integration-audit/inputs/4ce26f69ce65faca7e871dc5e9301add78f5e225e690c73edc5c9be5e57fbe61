@@ -1,0 +1,79 @@
+
+// Characterization facade; original source above remains byte-identical.
+export async function nativeScenario(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new TypeError('scenario input must be an object');
+  if (input.kind === 'path') return {
+    stripped: stripSiteBasePath(input.path),
+    normalized: normalizeStaticPath(input.path),
+    public: isPublicStaticPath(input.path),
+    resolved: resolveStaticFilePath(input.path),
+  };
+  if (input.kind === 'env') return parseEnvValue(input.value);
+  if (input.kind === 'header') return getRequestHeader({headers:input.headers},input.name);
+  if (input.kind === 'ip') return getClientIp(input.request);
+  if (input.kind === 'within') return isWithinRoot(input.root,input.candidate);
+  if (input.kind === 'endpoint') return buildApiEndpoint(input.baseUrl);
+  if (input.kind === 'rate') {
+    rateLimitMap.clear();
+    const out = [];
+    for (const step of input.steps) { Date.now = () => step.now; out.push(checkRateLimit(step.ip)); }
+    Date.now = () => 1807000000000;
+    return out;
+  }
+  if (input.kind !== 'http') throw new TypeError('unknown scenario kind');
+  rateLimitMap.clear();
+  const effects = [];
+  const originalRequest = http.request;
+  const originalHttpsRequest = https.request;
+  const mockRequest = (options, callback) => {
+    const req = new EventEmitter();
+    let payload = '';
+    let timeoutCallback;
+    req.write = chunk => { payload += chunk; };
+    req.setTimeout = (_ms, cb) => { timeoutCallback = cb; };
+    req.destroy = () => queueMicrotask(() => req.emit('error', new Error('mock destroyed')));
+    req.end = () => queueMicrotask(() => {
+      effects.push({method:options.method,hostname:options.hostname,port:String(options.port),path:options.path,headers:options.headers,body:JSON.parse(payload)});
+      const mock = input.upstream || {};
+      if (mock.timeout) { timeoutCallback(); return; }
+      if (mock.fetchError) { req.emit('error',new Error('mock transport')); return; }
+      const res = new EventEmitter(); res.statusCode = mock.status || 200;
+      callback(res);
+      for (const chunk of mock.chunks || ['data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"한글 😀"}}\n\ndata: {"type":"message_stop"}\n']) {
+        res.emit('data', Buffer.from(chunk));
+      }
+      if (mock.streamError) res.emit('error',new Error('mock stream')); else res.emit('end');
+    });
+    return req;
+  };
+  http.request = mockRequest; https.request = mockRequest;
+  process.env.ANTHROPIC_API_KEY = input.apiKey === undefined ? 'recording-only' : input.apiKey;
+  process.env.ANTHROPIC_BASE_URL = input.baseUrl === undefined ? 'https://api.anthropic.com/v1' : input.baseUrl;
+  process.env.OLLAMA_URL = input.ollamaUrl || '';
+  const responses = [];
+  try {
+    for (const description of input.requests || [input.request || {}]) {
+      responses.push(await new Promise((resolve) => {
+        const req = new EventEmitter();
+        req.url = description.path || '/api/generate';
+        req.method = description.method || 'POST';
+        req.headers = Object.fromEntries(Object.entries(description.headers || {origin:'http://localhost:8300'}).map(([k,v])=>[k.toLowerCase(),v]));
+        req.socket = {remoteAddress:description.ip || '127.0.0.1'};
+        const headers = {};
+        let body = ''; let status = 200;
+        const res = {
+          setHeader:(k,v)=>{headers[k]=v;},
+          writeHead:(s,h)=>{status=s;Object.assign(headers,h||{});},
+          write:d=>{body+=d;},
+          end:d=>{body+=d||'';resolve({status,headers,body});},
+        };
+        server.emit('request',req,res);
+        const data = description.body === undefined ? '{}' : (typeof description.body === 'string' ? description.body : JSON.stringify(description.body));
+        req.emit('data',Buffer.from(data)); req.emit('end');
+      }));
+    }
+    return {responses,effects};
+  } finally {
+    http.request = originalRequest; https.request = originalHttpsRequest;
+  }
+}

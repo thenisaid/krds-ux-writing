@@ -1,0 +1,81 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "name": "fmt",
+      "passed": true,
+      "detail": "formatted"
+    },
+    {
+      "name": "clippy",
+      "passed": true,
+      "detail": "no warnings"
+    },
+    {
+      "name": "cargo test",
+      "passed": false,
+      "detail": "     | -------------- this is the found type\n     |\n    ::: /Users/7457948/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:116:1\n     |\n 116 | pub enum Value {\n     | ^^^^^^^^^^^^^^ this is the expected type\n     = help: you can use `cargo tree` to explore your dependency tree\nnote: function defined here\n    --> src/port.rs:994:4\n     |\n 994 | fn get(v: &Value, key: &str) -> Value {\n     |    ^^^ ---------\nFor more information about this error, try `rustc --explain E0308`.\nerror: could not compile `server-rs` (lib test) due to 11 previous errors\nerror: could not compile `server-rs` (lib) due to 11 previous errors",
+      "fix": "cargo test --manifest-path /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/server-rs/Cargo.toml"
+    },
+    {
+      "name": "unsafe",
+      "passed": true,
+      "detail": "0 unsafe uses, each with a `// SAFETY:` comment"
+    },
+    {
+      "name": "lockfile",
+      "passed": true,
+      "detail": "Cargo.lock matches Cargo.toml"
+    },
+    {
+      "name": "ported",
+      "passed": true,
+      "detail": "nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`"
+    },
+    {
+      "name": "size",
+      "passed": true,
+      "detail": "1665 lines of Rust for 796 lines of TypeScript/JavaScript (2.1x)"
+    },
+    {
+      "name": "literals",
+      "passed": true,
+      "detail": "2 recorded values written into the port that the original never spells out: \"recording-only\" (src/port.rs:365), \"endpoint\" (src/port.rs:734); compute them unless the original takes them from a library (then mark the line `// recorded-literal: <reason>`)"
+    },
+    {
+      "name": "tests",
+      "passed": true,
+      "detail": "4 tests, 17 assertions, none removed since the last passing gate"
+    },
+    {
+      "name": "error cases",
+      "passed": true,
+      "detail": "the 1 function that fails in the original has a recorded failing case"
+    },
+    {
+      "name": "panics",
+      "passed": true,
+      "detail": "no unwrap, expect or panic where the original returns an error"
+    },
+    {
+      "name": "build",
+      "passed": true,
+      "detail": "built /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/server-rs/server_rs.node"
+    },
+    {
+      "name": "coverage",
+      "passed": true,
+      "detail": "the recorded cases ran 876 of the original's 937 lines (93%); never ran: rust/reference-native/source.mjs: 41-45, 75, 103, 105-106, 129-130, 499-501, 556, 907-908, 910-915, 917-921, 923-932, 936-941, 943-959 (add inputs that reach them, e.g. `record --from-tests`)"
+    },
+    {
+      "name": "api",
+      "passed": true,
+      "detail": "exports nativeScenario"
+    },
+    {
+      "name": "behavior",
+      "passed": true,
+      "detail": "308/308 recorded cases match"
+    }
+  ]
+}

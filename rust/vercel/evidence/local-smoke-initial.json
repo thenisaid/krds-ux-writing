@@ -1,0 +1,431 @@
+{
+  "runtime": "actual official @vercel/rust executable, vercel_runtime 2.4.1 local server",
+  "routingRuntime": "local executor of official routing-utils validated Build Output API config; hosted Vercel CDN untested",
+  "nodeVersion": "v22.23.5",
+  "artifact": {
+    "officialBuilder": "@vercel/rust@24.0.0",
+    "runtime": "vercel_runtime=2.4.1",
+    "mode": "official builder host-development artifact",
+    "deployable": false,
+    "resultVersion": 3,
+    "functionConfig": {
+      "runtime": "executable",
+      "handler": "executable",
+      "architecture": "x86_64",
+      "runtimeLanguage": "rust",
+      "supportsResponseStreaming": true
+    },
+    "executable": ".vercel/output/functions/api/generate.func/executable",
+    "bytes": 23499912,
+    "sha256": "740ec2c57f7a5e50b4812118398ca4bf07e6e6a14dcde597a4196329ebe717aa",
+    "fileType": "Mach-O 64-bit executable arm64",
+    "lockfileSha256": "6bd2c66b04685ca49dc9639c9a2961f15a3cff655848198f302a4f281db53c9e",
+    "functionFiles": [
+      "executable"
+    ],
+    "generatedJavascript": [
+      {
+        "path": "static/public/wasm/boot.js",
+        "bytes": 125,
+        "sha256": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2",
+        "reason": "Rust WASM initialization host glue"
+      },
+      {
+        "path": "static/public/wasm/krds_web.js",
+        "bytes": 81446,
+        "sha256": "1985afc66f9db427f9aa02079047148ddb857a5460ffed333c6cb469ce3b1ab2",
+        "reason": "generated wasm-bindgen Web API imports"
+      }
+    ],
+    "originalRuntimeFallbacks": 0,
+    "config": ".vercel/output/config.json",
+    "officialFunctionZip": {
+      "bytes": 6278572,
+      "sha256": "ca8f0e877ae4f61edaa26439b3d01aa31eb3e54053eb8c4c7973b9f59b9a080d"
+    }
+  },
+  "records": {
+    "path": "rust/api-rs/cases.jsonl",
+    "sha256": "6a5ed57a2867f54cfdcb98cc0af3c7d98748105e2988fc033a8b755246509e93",
+    "total": 257
+  },
+  "cases": [
+    {
+      "id": "prefix-api-korean-emoji",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 200,
+          "bytes": 68,
+          "sha256": "9d303acb32b839f84d2ab2e948f583e9cf8a81f76e5a161bca63c9d37a20b25d",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "cache-control": "no-cache",
+            "content-type": "text/event-stream",
+            "date": "Sat, 05 Dec 2026 15:21:43 GMT",
+            "transfer-encoding": "chunked",
+            "vary": "Origin"
+          }
+        }
+      ],
+      "outboundRequests": 1
+    },
+    {
+      "id": "one-json-bom",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 200,
+          "bytes": 68,
+          "sha256": "9d303acb32b839f84d2ab2e948f583e9cf8a81f76e5a161bca63c9d37a20b25d",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "cache-control": "no-cache",
+            "content-type": "text/event-stream",
+            "date": "Sat, 05 Dec 2026 15:21:43 GMT",
+            "transfer-encoding": "chunked",
+            "vary": "Origin"
+          }
+        }
+      ],
+      "outboundRequests": 1
+    },
+    {
+      "id": "two-json-boms",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 200,
+          "bytes": 68,
+          "sha256": "9d303acb32b839f84d2ab2e948f583e9cf8a81f76e5a161bca63c9d37a20b25d",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "cache-control": "no-cache",
+            "content-type": "text/event-stream",
+            "date": "Sat, 05 Dec 2026 15:21:44 GMT",
+            "transfer-encoding": "chunked",
+            "vary": "Origin"
+          }
+        }
+      ],
+      "outboundRequests": 1
+    },
+    {
+      "id": "three-json-boms",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 400,
+          "bytes": 55,
+          "sha256": "ae488271387a81792e89e1647695574496c4d4f8d884a0b1680af9df2f4c7ea0",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "content-length": "55",
+            "content-type": "application/json",
+            "date": "Sat, 05 Dec 2026 15:21:44 GMT",
+            "vary": "Origin"
+          }
+        }
+      ],
+      "outboundRequests": 0
+    },
+    {
+      "id": "escaped-lone-surrogate",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 200,
+          "bytes": 68,
+          "sha256": "9d303acb32b839f84d2ab2e948f583e9cf8a81f76e5a161bca63c9d37a20b25d",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "cache-control": "no-cache",
+            "content-type": "text/event-stream",
+            "date": "Sat, 05 Dec 2026 15:21:44 GMT",
+            "transfer-encoding": "chunked",
+            "vary": "Origin"
+          }
+        }
+      ],
+      "outboundRequests": 1
+    },
+    {
+      "id": "invalid-utf8-body",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 400,
+          "bytes": 56,
+          "sha256": "d43757163e2de98af5af903e6fa7164a4ac303333e32f5e5c2ea41db35350955",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "content-length": "56",
+            "content-type": "application/json",
+            "date": "Sat, 05 Dec 2026 15:21:44 GMT",
+            "vary": "Origin"
+          }
+        }
+      ],
+      "outboundRequests": 0
+    },
+    {
+      "id": "non-bytestring-api-header",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 200,
+          "bytes": 152,
+          "sha256": "358af7aa78f9ac2230188e19f08d4120fbee171c65722cd5dc57a18b33b9a70c",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "cache-control": "no-cache",
+            "content-type": "text/event-stream",
+            "date": "Sat, 05 Dec 2026 15:21:44 GMT",
+            "transfer-encoding": "chunked",
+            "vary": "Origin"
+          }
+        }
+      ],
+      "outboundRequests": 0
+    },
+    {
+      "id": "lone-api-header",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 200,
+          "bytes": 152,
+          "sha256": "358af7aa78f9ac2230188e19f08d4120fbee171c65722cd5dc57a18b33b9a70c",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "cache-control": "no-cache",
+            "content-type": "text/event-stream",
+            "date": "Sat, 05 Dec 2026 15:21:44 GMT",
+            "transfer-encoding": "chunked",
+            "vary": "Origin"
+          }
+        }
+      ],
+      "outboundRequests": 0
+    },
+    {
+      "id": "stream-one-byte-unicode",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 200,
+          "bytes": 68,
+          "sha256": "9d303acb32b839f84d2ab2e948f583e9cf8a81f76e5a161bca63c9d37a20b25d",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "cache-control": "no-cache",
+            "content-type": "text/event-stream",
+            "date": "Sat, 05 Dec 2026 15:21:44 GMT",
+            "transfer-encoding": "chunked",
+            "vary": "Origin"
+          }
+        }
+      ],
+      "outboundRequests": 1
+    },
+    {
+      "id": "stream-invalid-utf8",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 200,
+          "bytes": 68,
+          "sha256": "9d303acb32b839f84d2ab2e948f583e9cf8a81f76e5a161bca63c9d37a20b25d",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "cache-control": "no-cache",
+            "content-type": "text/event-stream",
+            "date": "Sat, 05 Dec 2026 15:21:45 GMT",
+            "transfer-encoding": "chunked",
+            "vary": "Origin"
+          }
+        }
+      ],
+      "outboundRequests": 1
+    },
+    {
+      "id": "stream-bom",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 200,
+          "bytes": 68,
+          "sha256": "9d303acb32b839f84d2ab2e948f583e9cf8a81f76e5a161bca63c9d37a20b25d",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "cache-control": "no-cache",
+            "content-type": "text/event-stream",
+            "date": "Sat, 05 Dec 2026 15:21:45 GMT",
+            "transfer-encoding": "chunked",
+            "vary": "Origin"
+          }
+        }
+      ],
+      "outboundRequests": 1
+    },
+    {
+      "id": "status-redirect",
+      "requests": 1,
+      "responses": [
+        {
+          "status": 200,
+          "bytes": 151,
+          "sha256": "d39aa3719f9cfc9b5d2be27b1f72c6aba3b8b815b32d7c152dcf10f0965344e6",
+          "headers": {
+            "access-control-allow-origin": "http://localhost:8300",
+            "cache-control": "no-cache",
+            "content-type": "text/event-stream",
+            "date": "Sat, 05 Dec 2026 15:21:45 GMT",
+            "transfer-encoding": "chunked",
+            "vary": "Origin"
+          }
+        }
+      ],
+      "outboundRequests": 1
+    }
+  ],
+  "skipped": [],
+  "routes": [
+    {
+      "path": "/",
+      "asset": "index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 98955,
+      "sha256": "9191dc42d820f87377280f2a6a313b79d0da8c4223f95295f52d1ac6765d71c7"
+    },
+    {
+      "path": "/generator",
+      "asset": "generator/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 41730,
+      "sha256": "d8681e5eff55f81bc3d41a8dba5c37fd871a947736c870109b22e73985d5003f"
+    },
+    {
+      "path": "/generator/",
+      "asset": "generator/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 41730,
+      "sha256": "d8681e5eff55f81bc3d41a8dba5c37fd871a947736c870109b22e73985d5003f"
+    },
+    {
+      "path": "/principles/structure",
+      "asset": "principles/structure/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 48249,
+      "sha256": "d310090debe098a6c5b6e6a9d99f55105c8b03b14db4a092ef4e7961d068d726"
+    },
+    {
+      "path": "/principles/structure/",
+      "asset": "principles/structure/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 48249,
+      "sha256": "d310090debe098a6c5b6e6a9d99f55105c8b03b14db4a092ef4e7961d068d726"
+    },
+    {
+      "path": "/dictionary/full.html",
+      "asset": "dictionary/full.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 19248,
+      "sha256": "7fd5129924bcc981c9171d2ba82d8c4696b67990a01a1deca3cc24d866acbfda"
+    },
+    {
+      "path": "/krds-ux-writing",
+      "asset": "index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 98955,
+      "sha256": "9191dc42d820f87377280f2a6a313b79d0da8c4223f95295f52d1ac6765d71c7"
+    },
+    {
+      "path": "/krds-ux-writing/",
+      "asset": "index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 98955,
+      "sha256": "9191dc42d820f87377280f2a6a313b79d0da8c4223f95295f52d1ac6765d71c7"
+    },
+    {
+      "path": "/krds-ux-writing/generator",
+      "asset": "generator/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 41730,
+      "sha256": "d8681e5eff55f81bc3d41a8dba5c37fd871a947736c870109b22e73985d5003f"
+    },
+    {
+      "path": "/krds-ux-writing/generator/",
+      "asset": "generator/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 41730,
+      "sha256": "d8681e5eff55f81bc3d41a8dba5c37fd871a947736c870109b22e73985d5003f"
+    },
+    {
+      "path": "/krds-ux-writing/principles/structure/",
+      "asset": "principles/structure/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 48249,
+      "sha256": "d310090debe098a6c5b6e6a9d99f55105c8b03b14db4a092ef4e7961d068d726"
+    },
+    {
+      "path": "/wasm/krds_web_bg.wasm",
+      "asset": "wasm/krds_web_bg.wasm",
+      "status": 200,
+      "contentType": "application/wasm",
+      "bytes": 3770645,
+      "sha256": "606a461d762068a9cac5594a1e7a7f737726cac32b0df45f77ee948d655eb87b"
+    },
+    {
+      "path": "/krds-ux-writing/wasm/krds_web_bg.wasm",
+      "asset": "wasm/krds_web_bg.wasm",
+      "status": 200,
+      "contentType": "application/wasm",
+      "bytes": 3770645,
+      "sha256": "606a461d762068a9cac5594a1e7a7f737726cac32b0df45f77ee948d655eb87b"
+    },
+    {
+      "path": "/wasm/boot.js",
+      "asset": "wasm/boot.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "bytes": 125,
+      "sha256": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2"
+    },
+    {
+      "path": "/krds-ux-writing/wasm/krds_web.js",
+      "asset": "wasm/krds_web.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "bytes": 81446,
+      "sha256": "1985afc66f9db427f9aa02079047148ddb857a5460ffed333c6cb469ce3b1ab2"
+    }
+  ],
+  "failures": [
+    {
+      "id": "latin1-api-header",
+      "error": "AssertionError [ERR_ASSERTION]: Response body bytes differ\n+ actual - expected\n... Skipped lines\n\n+ Buffer(152) [Uint8Array] [\n- Buffer(68) [Uint8Array] [\n    100,\n    97,\n    116,\n    97,\n    58,\n...\n    34,\n+   101,\n+   114,\n+   114,\n+   111,\n+   114,\n-   99,\n-   104,\n-   117,\n-   110,\n-   107,\n    34,\n    44,\n    34,\n+   109,\n-   116,\n    101,\n+   115,\n+   115,\n+   97,\n+   103,\n+   101,\n-   120,\n-   116,\n    34,\n    58,\n    34,\n+   65,\n+   73,\n+   32,\n+   236,\n+   132,\n+   156,\n+   235,\n+   185,\n+   132,\n+   236,\n+   138,\n+   164,\n+   236,\n+   151,\n+   144,\n+   32,\n+   236,\n+   151,\n+   176,\n+   234,\n+   178,\n+   176,\n    237,\n    149,\n+   160,\n+   32,\n+   236,\n+   136,\n+   152,\n+   32,\n+   236,\n+   151,\n+   134,\n+   236,\n+   138,\n+   181,\n+   235,\n+   139,\n+   136,\n+   235,\n+   139,\n+   164,\n+   46,\n+   32,\n+   236,\n+   158,\n+   160,\n+   236,\n+   139,\n    156,\n+   32,\n+   237,\n+   155,\n+   132,\n+   32,\n+   235,\n+   139,\n+   164,\n+   236,\n+   139,\n+   156,\n+   32,\n+   236,\n+   139,\n+   156,\n+   235,\n+   143,\n+   132,\n+   237,\n+   149,\n+   152,\n    234,\n+   177,\n+   176,\n+   235,\n+   130,\n+   152,\n+   32,\n+   234,\n    184,\n+   176,\n+   235,\n+   179,\n+   184,\n-   128,\n    32,\n+   236,\n+   150,\n+   145,\n+   236,\n+   139,\n+   157,\n+   236,\n+   157,\n+   132,\n-   240,\n-   159,\n-   152,\n-   128,\n-   34,\n-   125,\n-   10,\n-   10,\n-   100,\n-   97,\n-   116,\n-   97,\n-   58,\n    32,\n+   236,\n+   130,\n+   172,\n+   236,\n+   154,\n+   169,\n+   237,\n+   149,\n+   180,\n+   32,\n+   236,\n+   163,\n+   188,\n+   236,\n+   132,\n+   184,\n+   236,\n+   154,\n+   148,\n+   46,\n-   123,\n    34,\n-   116,\n-   121,\n-   112,\n-   101,\n-   34,\n-   58,\n-   34,\n-   100,\n-   111,\n-   110,\n-   101,\n-   34,\n    125,\n    10,\n    10\n  ]\n\n    at compareResponse (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/runtime-fixtures.mjs:127:10)\n    at file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/verify-vercel.mjs:138:45\n    at Array.forEach (<anonymous>)\n    at file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/verify-vercel.mjs:138:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+    },
+    {
+      "id": "status-no-content",
+      "error": "AssertionError [ERR_ASSERTION]: Response body bytes differ\n+ actual - expected\n... Skipped lines\n\n+ Buffer(151) [Uint8Array] [\n- Buffer(152) [Uint8Array] [\n    100,\n    97,\n    116,\n    97,\n    58,\n...\n    164,\n-   236,\n-   151,\n-   144,\n    32,\n    236,\n    151,\n    176,\n    234,\n    178,\n    176,\n+   236,\n+   151,\n+   144,\n-   237,\n-   149,\n-   160,\n    32,\n    236,\n+   139,\n+   164,\n+   237,\n+   140,\n+   168,\n+   237,\n+   150,\n    136,\n-   152,\n-   32,\n    236,\n-   151,\n-   134,\n-   236,\n    138,\n    181,\n    235,\n    139,\n    136,\n\n    at compareResponse (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/runtime-fixtures.mjs:127:10)\n    at file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/verify-vercel.mjs:138:45\n    at Array.forEach (<anonymous>)\n    at file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/verify-vercel.mjs:138:16\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+    },
+    {
+      "id": "static-routing",
+      "error": "TypeError: immutable\n    at _Headers.set (node:internal/deps/undici/undici:9382:17)\n    at routeResponse (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/verify-vercel.mjs:88:77)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/verify-vercel.mjs:168:24"
+    }
+  ],
+  "elapsedMs": 2778,
+  "passed": false
+}

@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self';">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="핵심 정보 먼저 원칙 — 역피라미드 구조로 결론을 맨 앞에. 민원·환급·심사 결과와 완료 뒤 후속 흐름을 상태 1문장 + 예정일 + 다음 행동으로 재구성합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="3장 정보핵심화의 원칙 — KRDS UX Writing 가이드라인">
+  <meta property="og:description" content="핵심 정보 먼저 원칙 — 역피라미드 구조로 결론을 맨 앞에. 민원·환급·심사 결과와 완료 뒤 후속 흐름을 상태 1문장 + 예정일 + 다음 행동으로 재구성합니다.">
+  <meta property="og:url" content="https://thenisaid.github.io/krds-ux-writing/principles/core-info/">
+  <link rel="canonical" href="https://thenisaid.github.io/krds-ux-writing/principles/core-info/">
+<title>3장 정보핵심화의 원칙 — KRDS UX Writing 가이드라인</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23256ef4'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='bold' fill='white' text-anchor='middle'>K</text></svg>">
+<script>(function(){var prefersDark=typeof window.matchMedia==='function'&&window.matchMedia('(prefers-color-scheme: dark)').matches;var t='light';try{t=localStorage.getItem('krds-theme')||(prefersDark?'dark':'light');}catch(e){t=prefersDark?'dark':'light';}if(t!=='light'&&t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" as="style" crossorigin="anonymous"
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov.min.css"
+  integrity="sha384-o2ZrV2/pmy/zDV8dhdJIibaM1s+TlS8+7JwrtshqmiTJGTczb1GcwzkjzZ80EUyy">
+<link rel="stylesheet" href="../../shared/style.css">
+<style>
+.breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-bottom: 32px; }
+.breadcrumb a { color: var(--text-muted); text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb-sep { color: var(--border-mid); }
+.principle-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 4px; background: rgba(37,110,244,0.07); color: var(--accent); border: 1px solid rgba(37,110,244,0.2); margin-bottom: 14px; }
+.article-section { margin-bottom: 56px; }
+.article-section-heading { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; color: var(--text); margin-bottom: 8px; padding-top: 16px; }
+.article-section-lead { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 28px; max-width: 64ch; }
+.article-divider { height: 1px; background: var(--border); margin: 40px 0; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 20px 0; }
+.data-table th { background: var(--bg-subtle); font-weight: 700; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+.data-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text); line-height: 1.6; vertical-align: top; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--bg-subtle); }
+.do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+.do-dont-box { padding: 16px 18px; border-radius: 8px; font-size: 13.5px; line-height: 1.7; }
+.do-dont-box.do { background: rgba(34,135,56,0.06); border: 1px solid rgba(34,135,56,0.25); }
+.do-dont-box.dont { background: rgba(231,72,72,0.04); border: 1px solid rgba(231,72,72,0.2); }
+.do-dont-label { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; margin-bottom: 10px; }
+.do-dont-label.do { color: #228738; }
+.do-dont-label.dont { color: #c0392b; }
+.code-block { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; font-family: 'SF Mono','Fira Code',monospace; font-size: 13px; line-height: 1.7; overflow-x: auto; margin: 16px 0; white-space: pre-wrap; color: var(--text-mid); }
+.code-ok { color: #228738; }
+.code-bad { color: #c0392b; }
+.info-box { background: rgba(37,110,244,0.05); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 14px 18px; font-size: 13.5px; color: var(--text-mid); line-height: 1.7; margin: 20px 0; }
+.warn-box { background: rgba(255,153,0,0.06); border-left: 3px solid #f90; border-radius: 0 6px 6px 0; padding: 14px 18px; font-size: 13.5px; color: var(--text-mid); line-height: 1.7; margin: 20px 0; }
+.sub-h3 { font-size: 16px; font-weight: 700; color: var(--text); margin: 28px 0 10px; letter-spacing: -0.015em; }
+.sub-h4 { font-size: 13.5px; font-weight: 700; color: var(--text-mid); margin: 20px 0 8px; letter-spacing: 0.02em; text-transform: uppercase; }
+.check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.check-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 13.5px; line-height: 1.6; color: var(--text-mid); }
+.check-list li::before { content: '☐'; font-size: 16px; color: var(--border-mid); flex-shrink: 0; margin-top: 1px; }
+.other-principles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.other-principle-card { padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: inherit; transition: border-color 0.15s, box-shadow 0.15s; }
+.other-principle-card:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(37,110,244,0.08); text-decoration: none; }
+.other-principle-num { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+.other-principle-name { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+
+/* Pyramid diagram */
+.pyramid { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+.pyramid-row { display: flex; align-items: stretch; border: 1px solid var(--border); border-bottom: none; }
+.pyramid-row:last-child { border-bottom: 1px solid var(--border); }
+.pyramid-label { width: 120px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 12px; font-size: 11px; font-weight: 700; text-align: center; border-right: 1px solid var(--border); }
+.pyramid-label.top { background: rgba(37,110,244,0.1); color: var(--accent); }
+.pyramid-label.mid { background: rgba(37,110,244,0.05); color: var(--accent); }
+.pyramid-label.bot { background: var(--bg-subtle); color: var(--text-muted); }
+.pyramid-content { flex: 1; padding: 12px 16px; font-size: 13.5px; line-height: 1.6; color: var(--text-mid); }
+.pyramid-note { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+/* Question box */
+.question-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin: 20px 0; }
+.question-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; line-height: 1.6; }
+.question-item:last-child { border-bottom: none; padding-bottom: 0; }
+.question-num { width: 20px; font-weight: 800; color: var(--accent); flex-shrink: 0; }
+.question-text { color: var(--text-mid); }
+.question-answer { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-style: italic; }
+
+@media (max-width: 600px) {
+  .do-dont { grid-template-columns: 1fr; }
+  .other-principles { grid-template-columns: 1fr; }
+  .pyramid-label { width: 80px; font-size: 10px; }
+}
+</style>
+</head>
+<body>
+<a class="skip-nav" href="#content">본문 바로가기</a>
+<div class="sidebar-backdrop"></div>
+
+<header class="gnb">
+  <button class="gnb-icon-btn gnb-hamburger" id="gnbHamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainSidebar">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <a href="/krds-ux-writing/" class="gnb-logo" aria-label="UXW KRDS UX Writing 가이드라인 홈">
+    <span class="gnb-logo-mark">K</span>
+    <span>UX Writing</span>
+  </a>
+  <!-- gnb:start -->
+  <nav class="gnb-nav" aria-label="섹션 내비게이션">
+    <a href="/krds-ux-writing/principles/" class="gnb-nav-link active" aria-current="true">원칙</a>
+    <a href="/krds-ux-writing/dictionary/" class="gnb-nav-link">사전</a>
+    <a href="/krds-ux-writing/case-studies/" class="gnb-nav-link">사례</a>
+    <a href="/krds-ux-writing/lint.html" class="gnb-nav-link">도구</a>
+  </nav>
+  <!-- gnb:end -->
+  <div class="gnb-actions">
+    <span class="gnb-badge">v2.0</span>
+    <button class="gnb-icon-btn" id="themeToggle" aria-label="다크 모드로 전환" type="button"></button>
+  </div>
+</header>
+
+<div class="page-layout">
+    <aside class="sidebar" id="mainSidebar" aria-label="원칙 섹션 내비게이션">
+    <!-- drawer-nav:start -->
+    <nav class="drawer-nav" aria-label="사이트 메뉴">
+      <ul class="drawer-list">
+        <li><a href="/krds-ux-writing/principles/" class="drawer-link mobile-menu-link" aria-current="true">원칙</a></li>
+        <li><a href="/krds-ux-writing/dictionary/" class="drawer-link mobile-menu-link">사전</a></li>
+        <li><a href="/krds-ux-writing/case-studies/" class="drawer-link mobile-menu-link">사례</a></li>
+        <li><a href="/krds-ux-writing/lint.html" class="drawer-link mobile-menu-link">도구</a></li>
+      </ul>
+    </nav>
+    <!-- drawer-nav:end -->
+    <nav class="lnb-tree" role="tree" aria-label="원칙 가이드 목차">
+
+      <!-- 원칙 체계 -->
+      <div class="lnb-section-label" data-label-section="principle">원칙</div>
+
+      <div class="lnb-item" role="treeitem" aria-expanded="false" data-path="/principles/foundation/" data-section="foundation">
+        <div class="lnb-item-hd">
+          <a href="/krds-ux-writing/principles/foundation/" class="lnb-item-a">
+            파운데이션
+          </a>
+          <button class="lnb-tog" aria-label="1장 펼치기/접기" tabindex="0">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="lnb-sub" role="group" hidden>
+          <a href="/krds-ux-writing/principles/foundation/#vision" class="lnb-sub-a">비전</a>
+          <a href="/krds-ux-writing/principles/foundation/#sovereign" class="lnb-sub-a">주권자</a>
+          <a href="/krds-ux-writing/principles/foundation/#principles-overview" class="lnb-sub-a">3대 원칙 개요</a>
+          <a href="/krds-ux-writing/principles/foundation/#voice-tone" class="lnb-sub-a">보이스·톤 기준</a>
+        </div>
+      </div>
+
+      <div class="lnb-item" role="treeitem" aria-expanded="false" data-path="/principles/no-translation/" data-section="principle">
+        <div class="lnb-item-hd">
+          <a href="/krds-ux-writing/principles/no-translation/" class="lnb-item-a">
+            무번역의 원칙
+          </a>
+          <button class="lnb-tog" aria-label="2장 펼치기/접기" tabindex="0">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="lnb-sub" role="group" hidden>
+          <a href="/krds-ux-writing/principles/no-translation/#overview" class="lnb-sub-a">개요</a>
+          <a href="/krds-ux-writing/principles/no-translation/#dictionary" class="lnb-sub-a">행정어 사전</a>
+          <a href="/krds-ux-writing/principles/no-translation/#legal-exception" class="lnb-sub-a">약관 예외 처리</a>
+          <a href="/krds-ux-writing/principles/no-translation/#form-labels" class="lnb-sub-a">폼 레이블</a>
+          <a href="/krds-ux-writing/principles/no-translation/#button-labels" class="lnb-sub-a">버튼 레이블</a>
+          <a href="/krds-ux-writing/principles/no-translation/#notation" class="lnb-sub-a">표기법·맞춤법 기준</a>
+        </div>
+      </div>
+
+      <div class="lnb-item" role="treeitem" aria-expanded="false" data-path="/principles/core-info/" data-section="principle">
+        <div class="lnb-item-hd">
+          <a href="/krds-ux-writing/principles/core-info/" class="lnb-item-a">
+            정보핵심화의 원칙
+          </a>
+          <button class="lnb-tog" aria-label="3장 펼치기/접기" tabindex="0">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="lnb-sub" role="group" hidden>
+          <a href="/krds-ux-writing/principles/core-info/#overview" class="lnb-sub-a">개요</a>
+          <a href="/krds-ux-writing/principles/core-info/#inverted-pyramid" class="lnb-sub-a">역피라미드 원칙</a>
+          <a href="/krds-ux-writing/principles/core-info/#forty-rule" class="lnb-sub-a">40자 규칙</a>
+          <a href="/krds-ux-writing/principles/core-info/#priority-design" class="lnb-sub-a">중요도 순서 설계</a>
+          <a href="/krds-ux-writing/principles/core-info/#chunking" class="lnb-sub-a">정보 구조와 청킹</a>
+          <a href="/krds-ux-writing/principles/core-info/#notification" class="lnb-sub-a">알림·토스트 기준</a>
+        </div>
+      </div>
+
+      <div class="lnb-item" role="treeitem" aria-expanded="false" data-path="/principles/safety-net/" data-section="principle">
+        <div class="lnb-item-hd">
+          <a href="/krds-ux-writing/principles/safety-net/" class="lnb-item-a">
+            심리적안전망의 원칙
+          </a>
+          <button class="lnb-tog" aria-label="4장 펼치기/접기" tabindex="0">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="lnb-sub" role="group" hidden>
+          <a href="/krds-ux-writing/principles/safety-net/#overview" class="lnb-sub-a">개요</a>
+          <a href="/krds-ux-writing/principles/safety-net/#error-structure" class="lnb-sub-a">3단 구조 정의</a>
+          <a href="/krds-ux-writing/principles/safety-net/#examples" class="lnb-sub-a">유형별 적용 예시</a>
+          <a href="/krds-ux-writing/principles/safety-net/#attribution" class="lnb-sub-a">원인 귀속 원칙</a>
+          <a href="/krds-ux-writing/principles/safety-net/#forbidden" class="lnb-sub-a">금지 표현 목록</a>
+          <a href="/krds-ux-writing/principles/safety-net/#success-message" class="lnb-sub-a">성공·완료 메시지</a>
+          <a href="/krds-ux-writing/principles/safety-net/#empty-state" class="lnb-sub-a">빈 상태 텍스트</a>
+        </div>
+      </div>
+
+      <!-- 실행 기준 -->
+      <div class="lnb-section-label" data-label-section="application">실전 가이드</div>
+
+      <div class="lnb-item" role="treeitem" aria-expanded="false" data-path="/principles/structure/" data-section="application">
+        <div class="lnb-item-hd">
+          <a href="/krds-ux-writing/principles/structure/" class="lnb-item-a">
+            텍스트 구조화
+          </a>
+          <button class="lnb-tog" aria-label="텍스트 구조화 펼치기/접기" tabindex="0">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="lnb-sub" role="group" hidden>
+          <a href="/krds-ux-writing/principles/structure/#overview" class="lnb-sub-a">개요</a>
+          <a href="/krds-ux-writing/principles/structure/#front-loading" class="lnb-sub-a">핵심어 전면 배치</a>
+          <a href="/krds-ux-writing/principles/structure/#hierarchy" class="lnb-sub-a">시각적 분리와 계층화</a>
+          <a href="/krds-ux-writing/principles/structure/#contextual-help" class="lnb-sub-a">맞춤형 도움말</a>
+          <a href="/krds-ux-writing/principles/structure/#active-voice" class="lnb-sub-a">행정 능동태 전환</a>
+        </div>
+      </div>
+
+      <div class="lnb-item" role="treeitem" aria-expanded="false" data-path="/principles/notation/" data-section="application">
+        <div class="lnb-item-hd">
+          <a href="/krds-ux-writing/principles/notation/" class="lnb-item-a">
+            표기법과 맞춤법
+          </a>
+          <button class="lnb-tog" aria-label="표기법 펼치기/접기" tabindex="0">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="lnb-sub" role="group" hidden>
+          <a href="/krds-ux-writing/principles/notation/#overview" class="lnb-sub-a">개요</a>
+          <a href="/krds-ux-writing/principles/notation/#honorific" class="lnb-sub-a">존칭·피동형 해체</a>
+          <a href="/krds-ux-writing/principles/notation/#adverb" class="lnb-sub-a">행정 부사 통제</a>
+          <a href="/krds-ux-writing/principles/notation/#number" class="lnb-sub-a">숫자·변수 표기</a>
+          <a href="/krds-ux-writing/principles/notation/#symbol" class="lnb-sub-a">기호 위계</a>
+        </div>
+      </div>
+
+      <div class="lnb-item" role="treeitem" aria-expanded="false" data-path="/principles/components/" data-section="application">
+        <div class="lnb-item-hd">
+          <a href="/krds-ux-writing/principles/components/" class="lnb-item-a">
+            컴포넌트 라이팅
+          </a>
+          <button class="lnb-tog" aria-label="컴포넌트 라이팅 펼치기/접기" tabindex="0">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="lnb-sub" role="group" hidden>
+          <a href="/krds-ux-writing/principles/components/#overview" class="lnb-sub-a">개요</a>
+          <span class="lnb-sub-group-label">입력</span>
+          <a href="/krds-ux-writing/principles/components/#button" class="lnb-sub-a">버튼 레이블</a>
+          <a href="/krds-ux-writing/principles/components/#form" class="lnb-sub-a">입력 폼</a>
+          <a href="/krds-ux-writing/principles/components/#select" class="lnb-sub-a">선택지</a>
+          <span class="lnb-sub-group-label">알림·피드백</span>
+          <a href="/krds-ux-writing/principles/components/#modal" class="lnb-sub-a">모달·토스트</a>
+          <a href="/krds-ux-writing/principles/components/#empty" class="lnb-sub-a">빈 화면</a>
+          <span class="lnb-sub-group-label">탐색·구조</span>
+          <a href="/krds-ux-writing/principles/components/#accordion" class="lnb-sub-a">아코디언·툴팁</a>
+          <a href="/krds-ux-writing/principles/components/#step" class="lnb-sub-a">단계 표시기</a>
+          <a href="/krds-ux-writing/principles/components/#tab" class="lnb-sub-a">탭</a>
+          <span class="lnb-sub-group-label">식별·분류</span>
+          <a href="/krds-ux-writing/principles/components/#tag" class="lnb-sub-a">태그·배지</a>
+          <a href="/krds-ux-writing/principles/components/#search" class="lnb-sub-a">검색창</a>
+        </div>
+      </div>
+
+      <div class="lnb-item" role="treeitem" aria-expanded="false" data-path="/principles/derivative/" data-section="application">
+        <div class="lnb-item-hd">
+          <a href="/krds-ux-writing/principles/derivative/" class="lnb-item-a">
+            기관별 파생 가이드
+          </a>
+          <button class="lnb-tog" aria-label="기관별 파생 가이드 펼치기/접기" tabindex="0">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="lnb-sub" role="group" hidden>
+          <a href="/krds-ux-writing/principles/derivative/#what-is" class="lnb-sub-a">파생 가이드란</a>
+          <a href="/krds-ux-writing/principles/derivative/#checklist" class="lnb-sub-a">제작 체크리스트</a>
+          <a href="/krds-ux-writing/principles/derivative/#templates" class="lnb-sub-a">빈 양식 템플릿</a>
+        </div>
+      </div>
+
+      <!-- 운영 -->
+      <div class="lnb-section-label" data-label-section="governance">적용</div>
+
+      <div class="lnb-item" role="treeitem" aria-expanded="false" data-path="/principles/governance/" data-section="governance">
+        <div class="lnb-item-hd">
+          <a href="/krds-ux-writing/principles/governance/" class="lnb-item-a">
+            거버넌스
+          </a>
+          <button class="lnb-tog" aria-label="거버넌스 펼치기/접기" tabindex="0">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="lnb-sub" role="group" hidden>
+          <a href="/krds-ux-writing/principles/governance/#overview" class="lnb-sub-a">개요</a>
+          <a href="/krds-ux-writing/principles/governance/#single-source" class="lnb-sub-a">단일 진실 공급원</a>
+          <a href="/krds-ux-writing/principles/governance/#figma" class="lnb-sub-a">Figma 컴포넌트 결합</a>
+          <a href="/krds-ux-writing/principles/governance/#glossary" class="lnb-sub-a">Living Glossary</a>
+          <a href="/krds-ux-writing/principles/governance/#qa" class="lnb-sub-a">UX Writing QA 의무화</a>
+          <a href="/krds-ux-writing/principles/governance/#lint" class="lnb-sub-a">라이팅 자동화</a>
+          <a href="/krds-ux-writing/principles/governance/#education" class="lnb-sub-a">철학 내재화 교육</a>
+          <a href="/krds-ux-writing/principles/governance/#checklist" class="lnb-sub-a">도입 체크리스트</a>
+        </div>
+      </div>
+
+    </nav>
+    <div class="lnb-footer">
+      <a href="/krds-ux-writing/dictionary/" class="lnb-footer-a">사전</a>
+      <a href="/krds-ux-writing/case-studies/" class="lnb-footer-a">사례</a>
+    </div>
+  </aside>
+
+  <div style="display:flex;flex-direction:column;min-height:0">
+  <main class="content" id="content">
+
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="/krds-ux-writing/">홈</a>
+      <span class="breadcrumb-sep" aria-hidden="true">›</span>
+      <a href="/krds-ux-writing/principles/">원칙</a>
+      <span class="breadcrumb-sep" aria-hidden="true">›</span>
+      <span>3장. 정보핵심화의 원칙</span>
+    </nav>
+
+    <div class="content-header">
+      <div class="principle-badge">기초 원칙 02</div>
+      <h1 class="content-title">핵심 정보 먼저<br><span style="font-size:0.55em;color:var(--text-muted);font-weight:600"> (Core Info First)</span></h1>
+      <p class="content-headline">결론을 맨 앞에, 불필요한 말은 뒤로</p>
+      <p class="content-desc">
+        무작정 글자 수를 줄이는 것이 아닙니다. 주권자가 핵심에 도달하는 '생각의 거리'를 물리적으로 줄이는 노이즈 제거 과정입니다. 대표 사이트 순회에서는 민원·환급·심사 결과와 완료 뒤 후속 흐름 화면을 상태 1문장 + 예정일 + 다음 행동 구조로 다시 묶습니다.
+      </p>
+    </div>
+
+    <!-- 1. 원칙 개요 -->
+    <section class="article-section" id="overview" aria-labelledby="overview-title">
+      <h2 class="article-section-heading" id="overview-title">개요</h2>
+      <p class="article-section-lead">주권자는 화면을 꼼꼼히 정독하지 않습니다. 자신이 달성해야 할 목적(버튼, 핵심 결과)만 빠르게 훑어봅니다. 결론을 찾기 위해 2문장 이상 읽어야 한다면 이미 실패입니다.</p>
+
+      <div class="sub-h3">3가지 실행 기준</div>
+      <table class="data-table">
+        <thead><tr><th>기준</th><th>정의</th><th>핵심 질문</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>결론 우선 (Front-loading)</strong></td>
+            <td>가장 중요한 결론과 다음 행동을 화면 최상단에 배치</td>
+            <td>"이 화면에서 주권자가 가장 먼저 알아야 할 것은?"</td>
+          </tr>
+          <tr>
+            <td><strong>당연한 말 생략</strong></td>
+            <td>무의미한 인사말·수식어 제거, 핵심 정보만 유지</td>
+            <td>"이 정보가 없어도 다음 단계로 이동할 수 있는가?"</td>
+          </tr>
+          <tr>
+            <td><strong>청킹 (Chunking)</strong></td>
+            <td>한 문장의 의미 마디(청크)는 3개 이내, 40자 이내</td>
+            <td>"40자를 넘는가? 핵심 1문장을 추출할 수 있는가?"</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sub-h3" style="margin-top:24px">대표 사이트 순회 운영 — 결과·완료·후속 흐름을 같은 정보 위계 축으로 본다</div>
+      <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">정보핵심화는 문장 길이만 줄이는 장이 아닙니다. 대표 사이트 순회에서는 민원 상태, 환급·발급 결과, 심사·판정, 완료 뒤 후속 흐름 화면을 먼저 다시 보며 <strong>상태 1문장</strong>, <strong>예정일</strong>, <strong>다음 행동</strong>이 첫 블록에 함께 있는지 확인합니다.</p>
+      <table class="data-table">
+        <thead><tr><th>화면 묶음</th><th>먼저 볼 대표 사이트·화면</th><th>먼저 확인할 질문</th><th>KRDS 연결</th></tr></thead>
+        <tbody>
+          <tr><td><strong>상태·결과</strong></td><td>국민신문고 답변 확인, 서울특별시 응답소 결과 안내</td><td>상태 첫 줄, 답변 예정일, 다시 확인 경로가 함께 보이는가?</td><td>Status badge + Timeline + Table</td></tr>
+          <tr><td><strong>환급·발급 결과</strong></td><td>홈택스 국세 환급금 조회, 전자가족관계등록시스템 전자 발급본 안내</td><td>산출 근거·효력·예상 시점·재확인 경로가 첫 블록에 모이는가?</td><td>Result page + Notice banner + Structured list</td></tr>
+          <tr><td><strong>심사·판정·허가</strong></td><td>정부24 장기요양인정 신청, 홈택스 종합소득세 신고 도움, 대한민국법원 개명 허가 신청</td><td>판정 기준, 심사 단계, 결과 통보 시점, 다음 행동이 보이는가?</td><td>Step indicator + Structured list + Accordion</td></tr>
+          <tr><td><strong>완료 뒤 후속 흐름</strong></td><td>정부24 전입신고 완료, 대한민국법원 지급명령 이의신청</td><td>자동·별도 처리, 이의 기한, 바로 가기 CTA가 같은 첫 블록에 있는가?</td><td>Result page + Structured list + Notice banner + Link</td></tr>
+        </tbody>
+      </table>
+      <div class="info-box">
+        <strong>실무 규칙</strong>: 민원·환급·심사 결과 화면은 <code>상태 1문장 + 예정일 + 다음 행동</code>, 완료 뒤 후속 흐름 화면은 <code>후속 행동 + 자동/별도 + 이의 기한</code>을 첫 블록에서 함께 확인합니다.
+      </div>
+      <div class="sub-h4">상대적으로 얇은 대표 사이트 재검산 메모</div>
+      <table class="data-table">
+        <thead><tr><th>사이트·화면</th><th>공식 화면에서 먼저 확인할 묶음</th><th>정보핵심화 판단</th><th>KRDS 조합</th></tr></thead>
+        <tbody>
+          <tr><td><strong>서울특별시 응답소 <code>질의응답·답변원문</code>, <code>결과보기</code></strong></td><td><code>처리기관</code>, <code>답변예정일</code>, 결과 첫 줄, 다시 확인 CTA</td><td>인사말보다 결과 요약과 일정이 먼저 보이는지, 기존 민원 확인과 새 민원 버튼이 분리되는지 본다</td><td>Result page + Status badge + Button + Link</td></tr>
+          <tr><td><strong>국민건강보험 <code>보험료 산정</code></strong></td><td>계산 결과, 계산 기준, 적용 시점, 재확인 경로</td><td>숫자만 남기지 않고 왜 이렇게 계산됐는지와 다음 확인 경로가 같은 첫 블록에 모이는지 본다</td><td>Table + Result page + Helper text + Button</td></tr>
+        </tbody>
+      </table>
+      <div class="info-box">
+        <strong>실행 규칙</strong>: 이 두 화면은 상태값이나 숫자만 따로 뽑지 않습니다. <code>상태 1문장 + 기준 또는 예정일 + 다시 확인 CTA</code>가 같이 보여야 3장 근거로 승격합니다.
+      </div>
+      <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-top:16px;">서울특별시 응답소의 <code>질의응답·답변원문</code>, <code>결과보기</code>는 결과를 다시 보는 행동과 새 민원을 넣는 행동을 분리해야 합니다. 국민건강보험 <code>보험료 산정</code>은 월 보험료 숫자만 두지 말고 <strong>계산 기준</strong>, <strong>적용 시점</strong>, <strong>다시 확인 CTA</strong>를 같은 첫 블록에서 보여줘야 합니다. 소득·재산이 바뀌면 <code>변동 신고</code>, 보험료가 부담되면 <code>경감 신청 자가 진단</code>, 퇴직자라면 <code>임의계속가입 확인</code>처럼 부담 완화와 수정 경로도 첫 결과 영역에 같이 붙입니다. 전자가족관계등록시스템 <code>국적 회복 허가</code>는 허가 결과만 남기지 말고 <code>한국 국적 다시 받기</code> 같은 시민 언어 헤더, <code>1년 내 외국 국적 포기</code>, <code>외국국적불행사서약 대상 여부</code>, <code>외국 국적 포기 증명서 제출 경로</code>, 복수 국적·병역 조건, <code>[요건 확인]</code>, <code>[신고 방법 보기]</code>를 같은 첫 결과 영역에서 이어 읽히게 해야 합니다.</p>
+      <div class="sub-h4" style="margin-top:24px">이번 라운드 KRDS/Figma 적용 예시</div>
+      <table class="data-table">
+        <thead><tr><th>대표 사이트·화면</th><th>KRDS 조합</th><th>Description에 꼭 남길 문장</th><th>기본 예시 문구</th><th>상태/CTA 숨은 레이블 메모</th></tr></thead>
+        <tbody>
+          <tr><td><strong>서울특별시 응답소 질의응답·답변원문, 결과보기</strong></td><td>Result page + Status badge + Button + Link</td><td>Description에는 답변 준비 상태, 답변 예정일, 나의 민원 재확인, 답변원문이 등록되면 민원 결과보기, 같은 건이 아니면 새 민원 신청 위계를 함께 적습니다.</td><td>담당 기관에서 답변을 준비하고 있습니다 / 답변 예정일 2026.06.12 / 나의 민원에서 다시 확인 / 답변원문이 등록되면 민원 결과보기 / 같은 건이 아니면 새 민원 신청하기</td><td>현재 답변 상태와 예정일 확인하기 / 나의 민원에서 다시 확인하기 / 기존 민원 결과 확인하기 / 같은 건이 아니면 새 민원 신청 시작하기</td></tr>
+          <tr><td><strong>국민건강보험 보험료 산정</strong></td><td>Table + Result page + Helper text + Button</td><td>Description에는 이번 달 보험료, 계산 기준, 다음 부과 반영 시점, 변동 신고·경감 신청·임의계속가입 CTA를 함께 적습니다.</td><td>이번 달 보험료를 먼저 확인해 주세요 / 계산 기준과 적용 시점 보기 / 다음 부과 반영 시점 확인 / 경감 신청 또는 임의계속가입 확인</td><td>현재 보험료와 계산 기준 보기 / 다음 부과 반영 시점 확인하기 / 보험료 변동 신고하기 / 보험료 경감 신청 가능 여부 확인하기 / 퇴직 뒤 예전 직장 보험료 계속 가입 확인하기</td></tr>
+          <tr><td><strong>전자가족관계등록시스템 국적 회복 허가</strong></td><td>Result page + Notice banner + Checklist + Button</td><td>Description에는 <code>한국 국적 다시 받기</code> 같은 시민 언어 헤더와 공식 용어 병기, <code>1년 내 외국 국적 포기</code>, <code>외국국적불행사서약 대상 여부</code>, <code>외국 국적 포기 증명서</code> 제출 경로, <code>[요건 확인]</code>·<code>[신고 방법 보기]</code> CTA를 함께 적습니다.</td><td>한국 국적 다시 받기 허가 결과를 먼저 확인해 주세요 / 1년 내 외국 국적 포기와 외국국적불행사서약 대상 여부를 확인해 주세요 / 외국 국적 포기 증명서 제출 경로 확인 / 신고 방법 보기</td><td>국적 회복 허가 결과 확인하기 / 외국 국적 포기 기한과 서약 대상 확인하기 / 외국 국적 포기 증명서 제출 경로 확인하기 / 국적 신고 방법 보기</td></tr>
+          <tr><td><strong>국민신문고 민원 유형 선택, 홈택스 휴업·폐업 신고, 대한민국법원 개인회생·파산</strong></td><td>Radio + Segmented control + Structured list + Helper text + Notice banner + Link</td><td>Description에는 내 상황, 절차별 선택 기준, 오선택 위험, 비교·상담 CTA를 함께 적습니다.</td><td>내 상황에 맞는 절차를 먼저 확인해 주세요 / 휴업·폐업 또는 회생·파산 차이 보기 / 무료 상담 연결</td><td>민원 유형 비교하기 / 휴업·폐업 차이 보기 / 개인회생·파산 비교하기</td></tr>
+          <tr><td><strong>정부24 전입신고, 홈택스 사업자 등록 사항 정정 신청, 전자가족관계등록시스템 가족관계등록부 정정</strong></td><td>Radio + Helper text + Structured list + Badge + Button</td><td>Description에는 지금 내야 할 기관, 온라인 가능 여부, 관할이 갈리는 기준, 담당 기관 확인 CTA를 함께 적습니다.</td><td>어느 기관에 내는지 먼저 확인해 주세요 / 온라인 가능 여부와 관할 기준 보기 / 담당 기관 찾기</td><td>담당 기관 찾기 / 담당 세무서 확인하기 / 관할 법원 찾기</td></tr>
+        </tbody>
+      </table>
+      <div class="sub-h4" style="margin-top:24px">상대적으로 얇은 대표 사이트 정보핵심화 직접화</div>
+      <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;"><code>상태 1문장 + 예정일 + 다음 행동</code>이라는 일반 규칙만 적어 두면, 실제 대표 사이트를 다시 볼 때 무엇을 같은 첫 블록에 묶어야 하는지가 흐려지기 쉽습니다. 서울특별시 응답소, 국민건강보험, 전자가족관계등록시스템처럼 결과 직후의 구조가 중요한 화면은 아래 형식으로 바로 남겨야 3장 근거가 사례 카드와 KRDS handoff까지 같은 문장으로 이어집니다.</p>
+      <table class="data-table">
+        <thead><tr><th>대표 사이트·화면</th><th>첫 블록에 남길 순서</th><th>한 로그 행에 같이 적을 근거</th><th>KRDS 조합</th><th>먼저 붙일 CASE</th></tr></thead>
+        <tbody>
+          <tr><td><strong>서울특별시 응답소 <code>질의응답·답변원문</code>, <code>결과보기</code></strong></td><td><code>답변 준비 상태 → 답변 예정일 → 나의 민원 재확인 → 같은 건이 아니면 새 민원 신청</code></td><td><code>담당 기관에서 답변을 준비하고 있습니다</code>, <code>답변 예정일</code>, <code>민원 결과보기</code>, <code>새 민원 신청하기</code>가 같은 결과 영역에서 위계 있게 보이는가?</td><td>Result page + Status badge + Button + Link</td><td><code>CASE 3 / CASE 5 / CASE 56</code></td></tr>
+          <tr><td><strong>국민건강보험 <code>보험료 산정</code></strong></td><td><code>이번 달 보험료 → 계산 기준 → 다음 부과 반영 시점 → 변동 신고·경감 신청·임의계속가입</code></td><td>결과 숫자, <code>소득·재산·자동차</code> 같은 산정 기준, <code>이번 달 적용</code> 또는 <code>다음 부과분부터</code>, 부담 완화 CTA가 한 블록에서 이어지는가?</td><td>Table + Result page + Helper text + Button</td><td><code>CASE 42 / CASE 53</code></td></tr>
+          <tr><td><strong>전자가족관계등록시스템 <code>국적 회복 허가</code></strong></td><td><code>한국 국적 다시 받기 허가 결과 → 1년 내 외국 국적 포기 → 외국국적불행사서약 대상 여부 → 외국 국적 포기 증명서 제출 경로 → 신고 방법 보기</code></td><td><code>한국 국적 다시 받기</code> 같은 시민 언어 헤더, <code>1년 내 외국 국적 포기</code>, <code>외국국적불행사서약 대상 여부</code>, <code>외국 국적 포기 증명서 제출 경로</code>, 복수 국적·병역 조건, <code>[요건 확인]</code>, <code>[신고 방법 보기]</code>가 같은 첫 결과 블록에 모이는가?</td><td>Result page + Notice banner + Checklist + Button</td><td><code>CASE 32 / CASE 45·46</code></td></tr>
+        </tbody>
+      </table>
+      <div class="info-box">
+        <strong>기록 규칙</strong>: 이 화면군은 <code>원문 3개 + 상태 또는 결과 1문장 + 기준·기한 1개 + CTA 1개 + KRDS 조합 1개</code>를 같은 로그 행에 남깁니다. 그래야 3장 근거가 7장 handoff와 사례 카드 본문까지 바로 내려갑니다.
+      </div>
+      <div class="info-box">
+        정보핵심화 장에서 정리한 실문장은 설명으로 끝내지 않습니다. Description, 기본 예시 문구, 숨은 레이블 메모까지 같은 표로 남겨야 결과 화면 규칙이 KRDS/Figma 기본값으로 바로 이어집니다.
+      </div>
+
+      <div class="do-dont" style="margin-top:24px">
+        <div class="do-dont-box dont">
+          <div class="do-dont-label dont">🚫 결론 후치 (쓰지 마세요)</div>
+          귀하의 소득 및 재산 현황, 가구원 수, 건강보험료 납부 실적 등을 종합 검토한 결과, 현재 귀하께서는 지원 요건 충족 기준에 미달하여 이번 지원 대상에 해당되지 않음을 알려드립니다.
+        </div>
+        <div class="do-dont-box do">
+          <div class="do-dont-label do">✅ 결론 우선 (이렇게 쓰세요)</div>
+          <strong>지원 대상이 아닙니다.</strong><br>
+          소득 기준을 초과했습니다.<br>
+          소득 인정액이 기준 중위소득 80% 이하여야 신청 가능합니다.
+        </div>
+      </div>
+    </section>
+
+    <div class="article-divider"></div>
+
+    <!-- 2. 역피라미드 -->
+    <section class="article-section" id="inverted-pyramid" aria-labelledby="pyramid-title">
+      <h2 class="article-section-heading" id="pyramid-title">역피라미드 원칙</h2>
+      <p class="article-section-lead">공공 서비스의 안내문은 전통적으로 배경 → 과정 → 결론 순서로 전개됩니다. 역피라미드는 이 순서를 뒤집습니다: 결론 → 이유 → 부연.</p>
+
+      <div class="pyramid">
+        <div class="pyramid-row">
+          <div class="pyramid-label top">1순위<br>핵심 결론</div>
+          <div class="pyramid-content">
+            <strong>주권자가 취해야 할 핵심 행동 또는 최종 결론</strong>
+            <div class="pyramid-note">1문장, 맨 앞 배치. 굵게 또는 큰 폰트로 강조.</div>
+          </div>
+        </div>
+        <div class="pyramid-row">
+          <div class="pyramid-label mid">2순위<br>이유·조건</div>
+          <div class="pyramid-content">
+            이유 / 조건 / 기준
+            <div class="pyramid-note">필요 시 2-3문장. 이 정보 없이 다음으로 넘어갈 수 없을 때만 포함.</div>
+          </div>
+        </div>
+        <div class="pyramid-row">
+          <div class="pyramid-label bot">3순위<br>부연·법령</div>
+          <div class="pyramid-content">
+            부연 설명 / 법적 근거 / 예외
+            <div class="pyramid-note">생략 가능. 접기(accordion) 처리 권장.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-h3">당연한 말 제거</div>
+      <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">시스템이 당연히 해야 할 일에 대한 수식어, 무의미한 인사말을 삭제합니다.</p>
+      <div class="do-dont">
+        <div class="do-dont-box dont">
+          <div class="do-dont-label dont">🚫 삭제 대상</div>
+          소중한 개인정보 보호를 위해 안전하게 처리됩니다.<br><br>
+          더욱 편리하고 안전한 서비스 제공을 위해…<br><br>
+          원활한 서비스 이용을 위하여…
+        </div>
+        <div class="do-dont-box do">
+          <div class="do-dont-label do">✅ 처리 방법</div>
+          전부 삭제합니다.<br><br>
+          당연한 사항을 설명하는 문장은 정보 가치가 없습니다. 주권자의 시간을 낭비합니다.
+        </div>
+      </div>
+
+      <div class="sub-h3" style="margin-top:24px">Before / After — 탈락 안내문 예시</div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">공공 서비스에서 가장 많이 나타나는 역피라미드 위반 사례입니다. 결론(탈락)을 맨 뒤에 배치하면 시민은 기대감을 갖고 긴 문장을 읽다가 끝에서 실망합니다.</p>
+      <table class="data-table">
+        <thead><tr><th>Before — 결론 후치 (역피라미드 위반)</th><th>After — 결론 선행 (역피라미드 적용)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="color:#c0392b">귀하의 소득 및 재산 현황을 검토한 결과, 지원 대상에 해당되지 않음을 알려드립니다.</td>
+            <td style="color:#228738">지원 대상이 아닙니다.<br>소득 기준을 초과했습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="info-box">결론(지원 불가)을 먼저, 이유(소득 기준 초과)를 다음에 배치합니다. "귀하의 소득 및 재산 현황을 검토한 결과"는 시민이 이미 아는 사실이므로 삭제합니다.</div>
+    </section>
+
+    <div class="article-divider"></div>
+
+    <!-- 3. 40자 규칙 -->
+    <section class="article-section" id="forty-rule" aria-labelledby="forty-title">
+      <h2 class="article-section-heading" id="forty-title">40자 규칙</h2>
+      <p class="article-section-lead">한 문장은 <strong>40자 이내</strong>를 기준으로 합니다. 40자를 초과하는 문장은 분리하거나 핵심만 남겨 재구성합니다.</p>
+
+      <table class="data-table">
+        <thead><tr><th>초과 문장 (Before)</th><th>분리 후 (After)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="color:#c0392b">인터넷 연결이 불안정하거나 서버 응답이 지연되어 처리가 완료되지 않았을 수 있으니 잠시 후 다시 시도해 주시기 바랍니다.</td>
+            <td style="color:#228738">처리가 완료되지 않았습니다.<br>인터넷 연결을 확인하거나 잠시 후 다시 시도해 주세요.</td>
+          </tr>
+          <tr>
+            <td style="color:#c0392b">신청 완료 후 접수 결과 및 심사 진행 현황은 신청하신 이메일로 발송되는 알림 메시지를 통해 확인하실 수 있습니다.</td>
+            <td style="color:#228738">신청이 완료됐습니다.<br>심사 결과는 입력하신 이메일로 알려드립니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sub-h3">버튼·알림별 글자 수 기준</div>
+      <table class="data-table">
+        <thead><tr><th>UI 요소</th><th>권장 글자 수</th><th>이유</th></tr></thead>
+        <tbody>
+          <tr><td>버튼 레이블</td><td><strong>12자 이내</strong></td><td>버튼 너비 제한, 즉각 인지 필요</td></tr>
+          <tr><td>토스트·알림 메시지</td><td><strong>40자 이내</strong></td><td>3초 안에 읽혀야 하는 메시지</td></tr>
+          <tr><td>수식어 (한 문장 내)</td><td><strong>15자 이하</strong></td><td>15자 초과 시 명사 체인 분리 검토</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="article-divider"></div>
+
+    <!-- 4. 중요도 순서 설계 -->
+    <section class="article-section" id="priority-design" aria-labelledby="priority-title">
+      <h2 class="article-section-heading" id="priority-title">중요도 순서 설계</h2>
+      <p class="article-section-lead">주권자가 지금 이 화면에서 필요한 정보와 나중에 참고할 정보를 구분하여 배치합니다.</p>
+
+      <table class="data-table">
+        <thead><tr><th>구분</th><th>배치 위치</th><th>표현 방식</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>지금 필요한 정보</strong></td>
+            <td>상단, 본문 첫 번째</td>
+            <td>굵게 또는 큰 폰트 강조</td>
+          </tr>
+          <tr>
+            <td><strong>나중에 필요한 정보</strong></td>
+            <td>하단, 접기(accordion)</td>
+            <td>기본 숨김 처리</td>
+          </tr>
+          <tr>
+            <td><strong>법적 필수 공지</strong></td>
+            <td>하단, 작은 폰트</td>
+            <td>링크 또는 말줄임 처리</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sub-h3" style="margin-top:24px">설계 질문 3가지</div>
+      <div class="question-box">
+        <div class="question-item">
+          <div class="question-num">1</div>
+          <div>
+            <div class="question-text">"이 화면에서 주권자가 가장 먼저 알아야 할 것은 무엇인가?"</div>
+            <div class="question-answer">→ 그것이 첫 문장이어야 합니다.</div>
+          </div>
+        </div>
+        <div class="question-item">
+          <div class="question-num">2</div>
+          <div>
+            <div class="question-text">"이 정보가 없어도 주권자가 다음 단계로 이동할 수 있는가?"</div>
+            <div class="question-answer">→ 없어도 된다면 하단 또는 접기 처리합니다.</div>
+          </div>
+        </div>
+        <div class="question-item">
+          <div class="question-num">3</div>
+          <div>
+            <div class="question-text">"40자를 넘는가?"</div>
+            <div class="question-answer">→ 넘는다면 핵심 1문장을 추출하고 나머지는 하위에 배치합니다.</div>
+          </div>
+      </div>
+      </div>
+
+      <div class="sub-h3" style="margin-top:24px">대표 민원 결과 페이지 관찰 — 상태 첫 줄, 예정일, 다음 행동을 먼저 묶는다</div>
+      <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">국민신문고와 서울특별시 응답소 계열 결과 화면을 다시 보면, 결과 페이지에는 반복적으로 두 가지 문제가 나타납니다. 인사말과 기관 소개가 결론보다 먼저 나오고, 상태 표는 <code>처리기관 / 답변예정일 / 등록일</code>처럼 내부 용어 위주로만 구성됩니다. 이 구조는 사용자가 가장 먼저 알고 싶은 <strong>지금 상태와 다음 일정</strong>을 뒤로 밀어냅니다.</p>
+      <table class="data-table">
+        <thead><tr><th>반복 패턴</th><th>왜 느린가</th><th>권장 재구성</th></tr></thead>
+        <tbody>
+          <tr><td><code>귀하께서 신청하신 민원 ... 검토 결과 ... 답변드립니다</code> 같은 도입부</td><td>인사말을 다 읽기 전까지 결론이 보이지 않습니다.</td><td>첫 문장에 <code>검토 결과를 안내합니다</code> 또는 <code>아직 답변을 기다리는 중입니다</code>를 배치합니다.</td></tr>
+          <tr><td><code>처리기관 / 답변예정일 / 등록일</code>만 보이는 상태 표</td><td>현재 상태와 사용자의 다음 행동이 표만으로는 드러나지 않습니다.</td><td>상단 상태 요약 + 표 헤더 <code>담당 기관</code>, <code>답변 예정일</code>, <code>접수한 날</code>로 재구성합니다.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>결과 페이지 체크포인트</strong>: 첫 줄에서 상태를, 둘째 줄에서 일정을, 셋째 줄에서 다음 행동을 파악할 수 있어야 합니다. 상태·결과 화면을 수집할 때는 이 3줄 구조를 기준으로 CASE 5·42·54·55·56을 같은 묶음으로 확인합니다.
+      </div>
+      <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-top:16px;">실무에서는 이 3줄 구조를 더 직접 써야 합니다. 서울특별시 응답소는 <code>답변원문</code>이 등록되면 <code>결과보기</code>로 바로 이어지고, <code>민원 신청하기</code>는 별도 행동으로 분리되어야 합니다. 국민건강보험 <code>보험료 산정</code>은 결과 숫자 아래에 <code>왜 이렇게 산정됐는지</code>, <code>언제 반영되는지</code>, <code>어디서 다시 확인하는지</code>가 함께 붙어야 합니다.</p>
+
+      <div class="sub-h3" style="margin-top:24px">대표 서비스 관찰 — 중대한 결정·심사·의무 안내도 결론 → 조건 → 예외 순서로 쪼갠다</div>
+      <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">정부24의 확정일자·장기요양인정, 홈택스의 휴·폐업 신고, 전자가족관계등록의 국적 회복, 대한민국법원의 상속포기·지급명령 신청처럼 결과가 크거나 절차가 길거나 처음에 경로를 잘못 고르면 다시 판단해야 하는 서비스는 용어 뜻부터 설명하면 늦습니다. 첫 줄에서 <strong>지금 주의할 효력이나 결론</strong>을 먼저 밝히고, 다음 줄에서 <strong>기한·판정 단계·유지 조건·선택 기준</strong>을 잇고, 예외·법적 배경은 접기나 도움말로 내려야 합니다.</p>
+      <table class="data-table">
+        <thead><tr><th>서비스</th><th>첫 줄 결론</th><th>뒤에 붙일 조건·예외</th><th>KRDS 연결</th></tr></thead>
+        <tbody>
+          <tr><td><strong>확정일자 신청</strong></td><td>보증금 보호가 완전하지 않을 수 있습니다. 확정일자 + 전입신고 + 실거주를 모두 해야 우선변제 권리가 생깁니다.</td><td>선순위 권리 확인, 계약서 원본 보관, [등기부등본 확인]을 이어 둡니다.</td><td>Notice banner, Helper text, Link</td></tr>
+          <tr><td><strong>상속포기 신고</strong></td><td>사망 사실을 안 날부터 3개월 이내 신청해야 합니다. 한 번 신고하면 취소할 수 없습니다.</td><td>부채가 다음 순위 상속인에게 넘어갈 수 있다는 경고와 [한정승인과 비교]를 바로 붙입니다.</td><td>Alert, Bottom sheet, Comparison card</td></tr>
+          <tr><td><strong>지급명령 신청</strong></td><td>상대방이 2주 이내 이의하지 않으면 확정 판결과 같은 효력이 생깁니다.</td><td>이의가 들어오면 소송으로 전환되고, 상대방 주소를 모르면 신청할 수 없다는 점과 [절차 확인]을 이어 둡니다.</td><td>Notice banner, Structured list, Link</td></tr>
+          <tr><td><strong>사업자 휴·폐업 신고</strong></td><td>잠시 쉬는 사업이면 휴업, 완전히 끝내면 폐업을 선택하세요.</td><td>휴업은 최대 2년 유지, 폐업은 등록 말소 뒤 부가가치세·종합소득세 신고가 남습니다. 남은 재고 부가세와 [차이 보기]를 함께 둡니다.</td><td>Segmented control, Notice banner, Structured list</td></tr>
+          <tr><td><strong>장기요양인정 신청</strong></td><td>신청 가능 대상인지 먼저 확인하세요. 만 65세 이상 또는 노인성 질병이면 신청할 수 있습니다.</td><td>신청 → 방문 조사(7~10일) → 판정위원회 심의(30일)와 [등급별 서비스 비교]를 같은 흐름에 둡니다.</td><td>Structured list, Step indicator, Accordion</td></tr>
+          <tr><td><strong>국적 회복 허가</strong></td><td>허가 뒤에도 끝나지 않습니다. 1년 내 외국 국적 포기 절차를 진행하고, 외국국적불행사서약 대상인지도 확인해야 합니다.</td><td>1년 내 포기나 서약 절차를 마치지 않으면 회복한 대한민국 국적을 다시 잃을 수 있다는 위험과 [신고 방법 보기]를 함께 둡니다.</td><td>Notice banner, Checklist, CTA</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>실무 규칙</strong>: 중대한 결정·심사·의무 안내는 KRDS 컴포넌트에서 첫 문단이나 배너에 결론 1문장을 먼저 두고, Structured list나 Checklist로 기한·단계를 쪼개고, 예외·법적 배경은 Accordion이나 도움말로 내립니다.
+      </div>
+    </section>
+
+    <div class="article-divider"></div>
+
+    <!-- 5. 변환 예시 -->
+    <section class="article-section" id="examples" aria-labelledby="examples-title">
+      <h2 class="article-section-heading" id="examples-title">정부 서비스 공지 변환 예시</h2>
+      <p class="article-section-lead">실제 공공 서비스에서 자주 보이는 문구를 역피라미드 원칙으로 개선한 사례입니다.</p>
+
+      <div class="sub-h3">예시 1 — 신청 결과 안내</div>
+      <div class="code-block"><span class="code-bad">🚫 Before</span>
+안녕하세요. 귀하께서 신청하신 ○○ 지원사업의 신청 결과를
+검토한 결과, 귀하의 신청 건이 접수 처리되었음을 알려드립니다.
+향후 심사 진행 결과는 별도 문자 메시지로 안내해 드릴 예정이오니
+참고하시어 불편함이 없으시길 바랍니다.
+
+<span class="code-ok">✅ After</span>
+신청이 완료됐습니다.
+접수번호: 2026-04-18-0042
+심사 결과는 3영업일 안에 문자로 알려드립니다.</div>
+
+      <div class="sub-h3">예시 2 — 서비스 점검 공지</div>
+      <div class="code-block"><span class="code-bad">🚫 Before</span>
+당사 시스템의 안정적인 서비스 제공을 위해 아래와 같이
+정기 서버 점검을 실시하오니 서비스 이용에 참고하여 주시기 바랍니다.
+점검 일시: 2026년 4월 19일(일) 새벽 2시 ~ 6시
+점검 동안에는 모든 서비스 이용이 제한됩니다.
+
+<span class="code-ok">✅ After</span>
+4월 19일(일) 새벽 2시~6시, 서비스를 이용할 수 없습니다.
+서버 정기 점검 시간입니다.</div>
+
+      <div class="sub-h3">예시 3 — 비밀번호 만료 안내</div>
+      <div class="code-block"><span class="code-bad">🚫 Before</span>
+귀하의 비밀번호 유효기간이 도래하였습니다.
+안전한 계정 보호를 위해 비밀번호를 변경해 주시기 바랍니다.
+
+<span class="code-ok">✅ After</span>
+비밀번호를 바꿔 주세요.
+90일 이상 변경하지 않은 비밀번호는 보안을 위해 변경이 필요합니다.
+[지금 변경하기]</div>
+    </section>
+
+    <div class="article-divider"></div>
+
+    <!-- 6. 청킹·단어 수 제한 -->
+    <section class="article-section" id="chunking" aria-labelledby="chunking-title">
+      <h2 class="article-section-heading" id="chunking-title">정보 구조 원칙 — 단어 수 제한과 청킹</h2>
+      <p class="article-section-lead">단어를 줄이는 것만으로는 부족합니다. <strong>어떻게 배치하느냐</strong>가 주권자의 이해 속도를 결정합니다. 청킹(Chunking)은 관련된 정보를 의미 단위로 묶어 인지 부하를 줄이는 구조화 기술입니다.</p>
+
+      <div class="sub-h3">청킹의 3원칙</div>
+
+      <div class="sub-h4">원칙 1 — 한 문장 한 메시지</div>
+      <p style="font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;">한 문장에 하나의 의미만 담습니다. 의미의 마디(청크)가 3개를 넘으면 문장을 분리합니다.</p>
+      <table class="data-table">
+        <thead><tr><th>🚫 과부하 문장</th><th>✅ 분리 후</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="strike">신청서 작성이 완료되면 제출 버튼을 눌러 주시고, 접수가 완료된 후에는 문자로 안내드릴 예정이오니 참고하여 주시기 바랍니다</td>
+            <td class="ok">신청서를 작성한 후 [제출하기]를 눌러 주세요.<br>접수가 완료되면 문자로 알려드립니다.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="sub-h4">원칙 2 — 단계별 그룹핑</div>
+      <p style="font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;">긴 절차는 <strong>단계(Step)</strong> 단위로 명확히 분리합니다. 각 단계는 하나의 행동만 요청합니다.</p>
+      <div class="code-block"><span class="code-ok">✅ 신청 방법 (3단계)
+
+Step 1. [본인 인증] 버튼을 눌러 주세요.
+Step 2. 신청서를 작성하고 서류를 첨부해 주세요.
+Step 3. [제출하기]를 눌러 신청을 완료해 주세요.</span></div>
+
+      <div class="sub-h4">원칙 3 — 조건과 결과의 분리</div>
+      <p style="font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;">조건문은 결과를 먼저, 조건을 다음에 배치합니다. (결론 우선 원칙 연계)</p>
+      <table class="data-table">
+        <thead><tr><th>🚫 조건 우선</th><th>✅ 결론 우선</th></tr></thead>
+        <tbody>
+          <tr><td class="strike">소득 기준 중위소득 80% 이하에 해당하는 경우 신청하실 수 있습니다</td><td class="ok">신청 가능합니다. 소득이 기준 중위소득 80% 이하여야 합니다.</td></tr>
+          <tr><td class="strike">서류가 미비한 경우 신청이 반려될 수 있습니다</td><td class="ok">서류가 부족하면 신청이 반려됩니다. 아래 서류를 모두 준비해 주세요.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-h3">단어 수 제한 가이드</div>
+      <table class="data-table">
+        <thead><tr><th>텍스트 유형</th><th>권장 단어 수</th><th>기준</th></tr></thead>
+        <tbody>
+          <tr><td>버튼 레이블</td><td><strong>4어절 이내</strong></td><td>"지원금 신청하기" (3어절)</td></tr>
+          <tr><td>레이블</td><td><strong>3어절 이내</strong></td><td>"휴대전화 번호" (2어절)</td></tr>
+          <tr><td>제목·헤더</td><td><strong>6어절 이내</strong></td><td>한눈에 파악 가능한 분량</td></tr>
+          <tr><td>안내 문구 (1문장)</td><td><strong>40자 이내</strong></td><td>약 15–20어절</td></tr>
+          <tr><td>오류 메시지 (전체)</td><td><strong>3문장 이내</strong></td><td>1단+2단+3단 구조</td></tr>
+          <tr><td>툴팁</td><td><strong>2문장 이내</strong></td><td>핵심 설명만</td></tr>
+          <tr><td>토스트 알림</td><td><strong>1–2문장</strong></td><td>서술어 생략 가능</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-h3">목록과 표의 병렬성</div>
+      <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">동일 위계의 항목은 품사와 구조를 통일합니다. 목록 안에서 명사형·동사형이 섞이면 안 됩니다.</p>
+      <table class="data-table">
+        <thead><tr><th>🚫 품사 혼합</th><th>✅ 품사 통일</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="strike">• 신청서 작성<br>• 서류를 제출하세요<br>• 접수 확인 방법</td>
+            <td class="ok">• 신청서 작성<br>• 서류 제출<br>• 접수 확인</td>
+          </tr>
+          <tr>
+            <td class="strike">1. 로그인하기<br>2. 개인정보 동의<br>3. 신청서를 작성해야 함</td>
+            <td class="ok">1. 로그인하기<br>2. 개인정보 동의하기<br>3. 신청서 작성하기</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="article-divider"></div>
+
+    <!-- 7. 알림·토스트·모바일 메시지 기준 -->
+    <section class="article-section" id="notification" aria-labelledby="notification-title">
+      <h2 class="article-section-heading" id="notification-title">알림·토스트·모바일 메시지 기준</h2>
+      <p class="article-section-lead">화면 밖에서 도달하는 알림(푸시·SMS·이메일)과 화면 안의 즉시 피드백(토스트)은 정보 핵심화 원칙의 가장 극단적인 적용 영역입니다. 공간과 주의 시간이 가장 짧기 때문에, 불필요한 말은 단 한 글자도 허용하지 않습니다.</p>
+
+      <div class="sub-h3">모달 팝업 (치명적 오류·경고)</div>
+      <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">느낌표(!)를 쓰지 않고, 건조한 톤으로 <strong>[원인 + 해결책]</strong>을 가장 짧은 청크로 끊어 던집니다.</p>
+      <table class="data-table">
+        <thead><tr><th>🚫 잘못된 모달</th><th>✅ 올바른 모달</th></tr></thead>
+        <tbody>
+          <tr><td class="strike">입력하신 정보가 잘못되었습니다! 다시 확인해주세요.</td><td class="ok">인증 번호가 틀렸습니다.<br>문자로 받은 6자리 숫자를 다시 입력해 주세요.</td></tr>
+          <tr><td class="strike">오류가 발생했습니다. 죄송합니다.</td><td class="ok">처리할 수 없습니다.<br>잠시 후 다시 시도해 주세요.</td></tr>
+        </tbody>
+      </table>
+      <div class="code-block">제목: [상황 요약 — 한 줄, 명사형]
+본문: [원인 or 상세 설명 — 최대 2문장]
+버튼: [주 행동] + [보조 행동 — 선택]</div>
+
+      <div class="sub-h3">토스트 알림 (가벼운 상태 피드백)</div>
+      <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">주권자의 행동이 정상적으로 접수됐음을 <strong>1–2초 내</strong>에 알립니다. 서술어를 생략한 <strong>명사형</strong>으로 짧게 칩니다.</p>
+      <table class="data-table">
+        <thead><tr><th>🚫 너무 긴 토스트</th><th>✅ 간결한 토스트</th></tr></thead>
+        <tbody>
+          <tr><td class="strike">클립보드에 계좌번호가 성공적으로 복사되었습니다</td><td class="ok">계좌번호를 복사했습니다</td></tr>
+          <tr><td class="strike">변경 사항이 저장되었습니다</td><td class="ok">저장 완료</td></tr>
+          <tr><td class="strike">신청이 완료되어 접수번호가 발급되었습니다</td><td class="ok">신청 완료. 접수번호: 2026-04-18-0042</td></tr>
+        </tbody>
+      </table>
+      <table class="data-table" style="margin-top:0">
+        <thead><tr><th>상황</th><th>최대 글자 수</th><th>예시</th></tr></thead>
+        <tbody>
+          <tr><td>단순 성공</td><td><strong>10자 이내</strong></td><td>저장 완료</td></tr>
+          <tr><td>접수 확인</td><td><strong>20자 이내</strong></td><td>신청 완료. 접수번호: {N}</td></tr>
+          <tr><td>오류 피드백</td><td><strong>30자 이내</strong></td><td>업로드 실패. 파일 크기 초과</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-h3">푸시 알림·SMS 기준</div>
+      <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">모바일 알림은 잠금 화면에서 맥락 없이 노출됩니다. <strong>서비스명 + 핵심 정보 + 행동 버튼</strong> 구조를 따릅니다.</p>
+      <div class="code-block">[서비스명] 핵심 내용 (25자 이내)
+상세 설명 (선택, 50자 이내)
+[행동 버튼]</div>
+      <table class="data-table">
+        <thead><tr><th>🚫 맥락 없는 알림</th><th>✅ 명확한 알림</th></tr></thead>
+        <tbody>
+          <tr><td class="strike">새로운 알림이 있습니다</td><td class="ok">[복지로] 기초생활 지원금 신청 결과가 나왔습니다</td></tr>
+          <tr><td class="strike">마감이 다가오고 있습니다</td><td class="ok">[홈택스] 종합소득세 신고 마감 3일 전 — 5월 31일까지</td></tr>
+        </tbody>
+      </table>
+      <table class="data-table" style="margin-top:0">
+        <thead><tr><th>SMS 항목</th><th>기준</th></tr></thead>
+        <tbody>
+          <tr><td>발신자 표시</td><td><code>[기관명]</code> 또는 공식 번호 — 스팸 의심 방지</td></tr>
+          <tr><td>첫 문장</td><td>수신자에게 관련된 핵심 정보 (결론 우선)</td></tr>
+          <tr><td>링크</td><td>단축 URL 사용 시 도메인 명시 (<code>go.kr</code>, <code>gov.kr</code>)</td></tr>
+          <tr><td>길이</td><td>90바이트 이내 권장 (1건 처리)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="article-divider"></div>
+
+    <!-- 8. 3장 요약 빠른 참조표 -->
+    <section class="article-section" id="quick-ref" aria-labelledby="quick-ref-title">
+      <h2 class="article-section-heading" id="quick-ref-title">3장 요약 — 정보핵심화 빠른 참조표</h2>
+      <p class="article-section-lead">글을 쓸 때마다 이 표를 체크리스트로 사용하세요. 하나라도 어기면 주권자가 핵심에 도달하는 시간이 늘어납니다.</p>
+
+      <table class="data-table">
+        <thead><tr><th>원칙</th><th>기준</th><th>위반 시 결과</th></tr></thead>
+        <tbody>
+          <tr><td><strong>결론 우선</strong></td><td>첫 문장에 핵심 결론·행동</td><td>주권자가 스크롤해야 답을 찾음</td></tr>
+          <tr><td><strong>40자 이내</strong></td><td>한 문장 40자 초과 시 분리</td><td>문장이 길어지면 읽기 포기율 3배</td></tr>
+          <tr><td><strong>한 문장 한 메시지</strong></td><td>의미 마디 3개 초과 시 분리</td><td>정보 과부하 → 기억 소실</td></tr>
+          <tr><td><strong>단계 그룹핑</strong></td><td>절차는 Step 단위로 명확히 분리</td><td>순서 혼동 → 이탈</td></tr>
+          <tr><td><strong>조건·결과 분리</strong></td><td>결과 먼저, 조건 다음</td><td>조건 읽다 포기 → 신청 미완료</td></tr>
+          <tr><td><strong>버튼 레이블 4어절</strong></td><td>버튼 레이블 4어절 이내</td><td>행동 파악 실패</td></tr>
+          <tr><td><strong>토스트 10-30자</strong></td><td>상황별 글자 수 제한 준수</td><td>메시지 미인지 또는 화면 overflow</td></tr>
+          <tr><td><strong>푸시 알림 25자</strong></td><td>서비스명 + 핵심 + 행동 버튼 구조</td><td>알림 무시율 증가</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-h3" style="margin-top:32px">정보핵심화 3단계 자가검진</div>
+      <p style="font-size:14px;color:var(--text-mid);line-height:1.8;margin-bottom:16px;">화면 텍스트를 확정하기 전, 3단계를 순서대로 점검하세요.</p>
+
+      <div class="question-box">
+        <div class="question-item">
+          <div class="question-num">1</div>
+          <div>
+            <div class="question-text"><strong>Step 1.</strong> "이 화면에서 주권자가 가장 먼저 알아야 할 것은?"</div>
+            <div class="question-answer">→ 그것이 첫 문장인가? (결론 우선)</div>
+          </div>
+        </div>
+        <div class="question-item">
+          <div class="question-num">2</div>
+          <div>
+            <div class="question-text"><strong>Step 2.</strong> "이 문장이 40자를 넘는가?"</div>
+            <div class="question-answer">→ 넘는다면 핵심 1문장만 남기고 나머지는 아래로</div>
+          </div>
+        </div>
+        <div class="question-item">
+          <div class="question-num">3</div>
+          <div>
+            <div class="question-text"><strong>Step 3.</strong> "이 정보가 없어도 주권자가 다음으로 이동할 수 있는가?"</div>
+            <div class="question-answer">→ 없어도 된다면 하단 또는 접기(accordion) 처리</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box" style="margin-top:16px">
+        <strong>판별 기준</strong>: 읽는 사람이 결론을 찾기 위해 2문장 이상 읽어야 한다면 결론 우선 구조로 재구성하세요.
+      </div>
+
+      <!-- sync:core-info:start -->
+      <!-- auto-updated: 2026-05-29 -->
+      <article class="pl-card" data-principle="core-info" data-category="core-info">
+      <div class="pl-card-head">
+        <div class="pl-card-badges">
+          <span class="pl-badge pl-badge--principle-2">원칙 02 핵심 정보화</span>
+        </div>
+        <span class="pl-card-num">03 / 10</span>
+      </div>
+      <div class="pl-card-title">안내문 역피라미드 변환</div>
+      <div class="pl-card-desc">결론이 맨 뒤에 오는 안내문을 '결론 먼저' 구조로 재작성합니다.</div>
+      <div class="pl-prompt-wrap">
+        <pre class="pl-prompt" id="prompt-03">다음 공공 서비스 안내문을 '결론 먼저(역피라미드)' 구조로 재작성해 주세요.
+
+변환 원칙:
+1. 첫 문장: 사용자가 해야 할 행동 또는 최종 결과를 한 문장으로
+2. 두 번째 단락: 이유·조건·상세 설명
+3. 마지막: 예외 처리·참고 사항 (필요한 경우만)
+
+제거할 것:
+- 인사말, 배경 설명, 불필요한 수식어
+- "안전하게 처리됩니다", "소중한" 등 당연한 설명
+- 결론을 뒤로 미루는 종속절 구조
+
+출력 형식: 변환 전 / 변환 후를 나란히 보여주세요.
+
+[안내문을 붙여넣으세요]</pre>
+        <button class="pl-copy-btn" data-target="prompt-03">복사</button>
+      </div>
+      <div class="pl-example">
+        <div class="pl-example-head">
+          <div class="pl-example-before">
+            <div class="pl-example-label">❌ 변환 전</div>
+            <div class="pl-example-text">귀하의 소득 및 재산 현황을 검토한 결과, 지원 대상에 해당되지 않음을 알려드립니다.</div>
+          </div>
+          <div class="pl-example-after">
+            <div class="pl-example-label">✅ 변환 후</div>
+            <div class="pl-example-text">지원 대상이 아닙니다. 소득 기준을 초과했습니다.</div>
+          </div>
+        </div>
+      </div>
+    </article>
+      <!-- sync:core-info:end -->
+
+      <div class="sub-h3" style="margin-top:32px">다른 원칙 보기</div>
+      <div class="other-principles">
+        <a href="/krds-ux-writing/principles/no-translation/" class="other-principle-card">
+          <div class="other-principle-num">원칙 01</div>
+          <div class="other-principle-name">← 번역 금지</div>
+        </a>
+        <a href="/krds-ux-writing/principles/safety-net/" class="other-principle-card">
+          <div class="other-principle-num">원칙 03</div>
+          <div class="other-principle-name">안전망 원칙 →</div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+  <footer class="page-footer">
+    <span>KRDS UX Writing 가이드라인 v2.0</span>
+    <div class="footer-links">
+      <a href="https://www.krds.go.kr/" target="_blank" rel="noopener">KRDS 공식 사이트</a>
+      <a href="https://github.com/thenisaid/krds-ux-writing" target="_blank" rel="noopener">GitHub</a>
+      <a href="/krds-ux-writing/">홈으로</a>
+    </div>
+  </footer>
+  </div>
+</div>
+
+<script src="../../shared/base-path.js"></script>
+<script src="../../shared/prompt-copy.js"></script>
+<script src="../../shared/nav.js"></script>
+</body>
+</html>

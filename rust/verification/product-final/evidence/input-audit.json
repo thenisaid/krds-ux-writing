@@ -1,0 +1,1306 @@
+{
+  "schema": "krds/product-final-inputs@1",
+  "root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+  "sources": [
+    {
+      "path": "rust/RULES.md",
+      "bytes": 3252,
+      "sha256": "350891e07ddfa65a351aa342b20e967b5b5ad7ff84e49730ddcae2ddc7256c99"
+    },
+    {
+      "path": "rust/web-product/tests/browser.rs",
+      "bytes": 38324,
+      "sha256": "b280062da7873cc211b0ca2ab999e9867533e180eb669fdf6a55abdf1c60ac5e"
+    },
+    {
+      "path": "rust/web-product/tests/host.js",
+      "bytes": 11796,
+      "sha256": "255c9b2ec1fb0dd25312cf31fb2b82e0f9578c7d3d61ccd79b881817ca62156a"
+    },
+    {
+      "path": "rust/web-product/characterization/browser/reference.js",
+      "bytes": 509916,
+      "sha256": "ff351352f5bb7ad7dde5bd42c9e5cc7d0ac32dd628b6e1016787eff87ddbb7f3"
+    },
+    {
+      "path": "rust/web-product/prepare-browser-reference.mjs",
+      "bytes": 1304,
+      "sha256": "3bd5103242ce0500f148d37e3dc884066bdc932cfa67053663806667c0cd944f"
+    },
+    {
+      "path": "rust/web-product-report.md",
+      "bytes": 19208,
+      "sha256": "02e8721f41ff03c6d2456944322669a4a0b3fd3f82fb98e97a0b5b28e6544d81"
+    },
+    {
+      "path": "rust/extension/tests/packaged.mjs",
+      "bytes": 8306,
+      "sha256": "39320d9725aecda139704a0993f7a449bba564375946fe240ccc3db9abf163dc"
+    },
+    {
+      "path": "rust/extension/tests/browser.rs",
+      "bytes": 11849,
+      "sha256": "739beafb4d76f3c9b8e96c6cf113ef08e53fee3828e746f3ccc8f8d12396cad2"
+    },
+    {
+      "path": "rust/native-support/src/chrome.rs",
+      "bytes": 27341,
+      "sha256": "4cee555ffad549616666157050a03ee905764bf88abaa6bfbee16c001d8682d7"
+    },
+    {
+      "path": "rust/native-support/src/lib.rs",
+      "bytes": 85,
+      "sha256": "6043948c39ef12df5cefa433db00b52ed579767b1840754596af92bd1c250dd9"
+    }
+  ],
+  "referenceMatches": [
+    {
+      "key": "generator",
+      "path": "generator/app.js",
+      "currentSha256": "159bf66e0c8334ba0e62cffc4e46428a43b0b19d16f86325a188065ccb53e489",
+      "capturedSha256": "159bf66e0c8334ba0e62cffc4e46428a43b0b19d16f86325a188065ccb53e489",
+      "matches": true
+    },
+    {
+      "key": "theme",
+      "path": "generator/theme-toggle.js",
+      "currentSha256": "8752b37a5d622ef46d65b4a9cac7a25d444be0957c6b3367fadd59d374b245fe",
+      "capturedSha256": "8752b37a5d622ef46d65b4a9cac7a25d444be0957c6b3367fadd59d374b245fe",
+      "matches": true
+    },
+    {
+      "key": "lint",
+      "path": "lint-ui.js",
+      "currentSha256": "804728920c40e2d87f052ff4975b3198afd55c34025a6e8a7f3998035c0455c1",
+      "capturedSha256": "804728920c40e2d87f052ff4975b3198afd55c34025a6e8a7f3998035c0455c1",
+      "matches": true
+    },
+    {
+      "key": "offline",
+      "path": "offline-app/app.js",
+      "currentSha256": "c9e403059c226ee9a58e8b5a4ae8efa05548bd3183d9b7c5c3dbd6aca88dd8cb",
+      "capturedSha256": "c9e403059c226ee9a58e8b5a4ae8efa05548bd3183d9b7c5c3dbd6aca88dd8cb",
+      "matches": true
+    },
+    {
+      "key": "popup",
+      "path": "krds-extension/popup.js",
+      "currentSha256": "b7095025cad13e649b254e6af8546bf12ea35032893cf65f7cf6a8e420b1e142",
+      "capturedSha256": "b7095025cad13e649b254e6af8546bf12ea35032893cf65f7cf6a8e420b1e142",
+      "matches": true
+    },
+    {
+      "key": "content",
+      "path": "krds-extension/content.js",
+      "currentSha256": "eb35841142a22f4c22327215ea10045cf19351d7f990c86941a85c94db0812ce",
+      "capturedSha256": "eb35841142a22f4c22327215ea10045cf19351d7f990c86941a85c94db0812ce",
+      "matches": true
+    },
+    {
+      "key": "pageHook",
+      "path": "krds-extension/page-hook.js",
+      "currentSha256": "406cab1c796619cd0b0d38f834d4b576f565a3a49a24da35349f176c6abcd84b",
+      "capturedSha256": "406cab1c796619cd0b0d38f834d4b576f565a3a49a24da35349f176c6abcd84b",
+      "matches": true
+    },
+    {
+      "key": "jargon",
+      "path": "jargon-dictionary.js",
+      "currentSha256": "54d0ce99e6ab7163bfffc02e7f7f7f6c6427cfad6d4085fc94d42a0e4920f0d6",
+      "capturedSha256": "54d0ce99e6ab7163bfffc02e7f7f7f6c6427cfad6d4085fc94d42a0e4920f0d6",
+      "matches": true
+    },
+    {
+      "key": "engine",
+      "path": "krds-lint.js",
+      "currentSha256": "34b9046bd69cdfb7c7340c74f2900fd6c5842583ffb47e27422985edd48cef78",
+      "capturedSha256": "34b9046bd69cdfb7c7340c74f2900fd6c5842583ffb47e27422985edd48cef78",
+      "matches": true
+    },
+    {
+      "key": "schema",
+      "path": "rulepack-schema.js",
+      "currentSha256": "f61e0ab3ec1aa1afe897a398074525a2cc1fa32b494085408124f6f735c58242",
+      "capturedSha256": "f61e0ab3ec1aa1afe897a398074525a2cc1fa32b494085408124f6f735c58242",
+      "matches": true
+    },
+    {
+      "key": "validator",
+      "path": "rulepack-validator.js",
+      "currentSha256": "eab9cf31d5c34f528b19b322c0708e5837e554cd1fcaaeedb5335382cb0c3cf9",
+      "capturedSha256": "eab9cf31d5c34f528b19b322c0708e5837e554cd1fcaaeedb5335382cb0c3cf9",
+      "matches": true
+    },
+    {
+      "key": "generatorHtml",
+      "path": "generator/index.html",
+      "currentSha256": "162008a844ba37333acb735921dbeed4b61e652419d909e438304e1bac4f4732",
+      "capturedSha256": "162008a844ba37333acb735921dbeed4b61e652419d909e438304e1bac4f4732",
+      "matches": true
+    },
+    {
+      "key": "lintHtml",
+      "path": "lint.html",
+      "currentSha256": "783d2d8f4a7b6a09ab4c3b2084ea3369f3d201345d855498dee9c95acbc70161",
+      "capturedSha256": "783d2d8f4a7b6a09ab4c3b2084ea3369f3d201345d855498dee9c95acbc70161",
+      "matches": true
+    },
+    {
+      "key": "offlineHtml",
+      "path": "offline-app/index.html",
+      "currentSha256": "2f07382055f2c35bf9b43f58570de59a8577b2f16911da275e183942c45afd80",
+      "capturedSha256": "2f07382055f2c35bf9b43f58570de59a8577b2f16911da275e183942c45afd80",
+      "matches": true
+    },
+    {
+      "key": "popupHtml",
+      "path": "krds-extension/popup.html",
+      "currentSha256": "8e15bf3b58011173b14ed19b5e379ce77f49f4938e2ef59dce0588f0a27b6e47",
+      "capturedSha256": "8e15bf3b58011173b14ed19b5e379ce77f49f4938e2ef59dce0588f0a27b6e47",
+      "matches": true
+    },
+    {
+      "key": "markdown",
+      "path": "rust/web-product/characterization/browser/markdown-it.js",
+      "currentSha256": "38c70a1e7ca91ab40e2d9e6e60129851a717ed1c7d4acbbdd41bf9503791cf68",
+      "capturedSha256": "38c70a1e7ca91ab40e2d9e6e60129851a717ed1c7d4acbbdd41bf9503791cf68",
+      "matches": true
+    },
+    {
+      "key": "purify",
+      "path": "rust/web-product/characterization/browser/dompurify.js",
+      "currentSha256": "c0845096a7c4a6741f362ac506c94c1c7d27dc603bcc1bf64a587f76f2dbe3a1",
+      "capturedSha256": "c0845096a7c4a6741f362ac506c94c1c7d27dc603bcc1bf64a587f76f2dbe3a1",
+      "matches": true
+    }
+  ],
+  "artifacts": {
+    "rust/dist/browser-final-compiled": [
+      {
+        "path": ".nojekyll",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "bytes": 5265,
+        "sha256": "a3dee741072f4ee2dc08465b16581cf4d11bfe9206a6fe318cd3ae6d1113b957"
+      },
+      {
+        "path": "CLAUDE.md",
+        "bytes": 11734,
+        "sha256": "2513583943eaece2c57cf64c43c900576b8e2f8e49d18458b28f6d48a97a1206"
+      },
+      {
+        "path": "DESIGN.md",
+        "bytes": 47446,
+        "sha256": "30d13ee10380bf530417a08c05addd827a3c33cd7fb53a3b0721de522e67c74f"
+      },
+      {
+        "path": "LICENSE",
+        "bytes": 1083,
+        "sha256": "f247f2659ce53f3d2c884e524f44379431930aca2516020a6d32e0eadff64358"
+      },
+      {
+        "path": "NOTICE",
+        "bytes": 2719,
+        "sha256": "bf7ea16bedf7cae1cc2b278efbd12da594584044255cdcf8d1483d2b79bdcf63"
+      },
+      {
+        "path": "README.md",
+        "bytes": 3370,
+        "sha256": "56a1abdf56017da57078b81354baf5cdfe555381e25c57fe2140362e1c8ed33b"
+      },
+      {
+        "path": "SECURITY.md",
+        "bytes": 2088,
+        "sha256": "74b5654f55c96d5026a5f51e9d67cecc660da010d509116c2a9f9685d9fd0e84"
+      },
+      {
+        "path": "TESTING.md",
+        "bytes": 8059,
+        "sha256": "1cbb8812f2e3e1f5d492cd0391d086f73556f35c839dca06d130718c1d6051f4"
+      },
+      {
+        "path": "TODOS.md",
+        "bytes": 34161,
+        "sha256": "8a9760e328b3e05a04c597b98627e8a3d8236cef4908a7bcdaae8a9170295f82"
+      },
+      {
+        "path": "TRD.md",
+        "bytes": 76913,
+        "sha256": "645f24139ed45810082a033efb7a848965ec544c8d5f9717326d52e94f4859d4"
+      },
+      {
+        "path": "VERSION",
+        "bytes": 6,
+        "sha256": "297b50f08386d3521f8fdaf2f78eb8d9d0acdf452d2e61596905fba37208c792"
+      },
+      {
+        "path": "agency-behavior.json",
+        "bytes": 3917,
+        "sha256": "7634a8907bca7d27d9649a524743c4a64326adf21e9c787bd470ac8cfc661daf"
+      },
+      {
+        "path": "agency-derivative-guides.md",
+        "bytes": 31556,
+        "sha256": "2e5b970894dcfd2c453289402bbf7fc373666db2f0ea6b44033f15c689378239"
+      },
+      {
+        "path": "agency-graph-data.json",
+        "bytes": 175340,
+        "sha256": "ab9a43e966bf20948ac47cca4711dde2c670090043f4ebd1fc9e35a71d734463"
+      },
+      {
+        "path": "agency-issues.json",
+        "bytes": 266695,
+        "sha256": "99e10430359524cc8b80673496392ba5f4bc7a4c86b545a578cc83c3f2e0b7c4"
+      },
+      {
+        "path": "archive.html",
+        "bytes": 25750,
+        "sha256": "5744fcfd1a811eb36a71c4214a3d3d1bc822abd40abb21b7db36fcdb5e9c6398"
+      },
+      {
+        "path": "before-after.html",
+        "bytes": 44363,
+        "sha256": "4f93e1f778022f82ee50138899429a00835bf97e5a742fb5957a93cf8b033c69"
+      },
+      {
+        "path": "case-studies/index.html",
+        "bytes": 525523,
+        "sha256": "7671b0cf3141a012ce64bec243ebb7c00ae6f9c931e56cf782f00eb8db2927e7"
+      },
+      {
+        "path": "corpus/index.html",
+        "bytes": 31991,
+        "sha256": "5b26c59857b9f6a5f914a919bb228fb40a87f0da86e7777ef366072f64246a50"
+      },
+      {
+        "path": "demo-slides.html",
+        "bytes": 13032,
+        "sha256": "a17a168fe48e926386a8efa98872c64f61866c34d203a98ff790334704211709"
+      },
+      {
+        "path": "derived/efamily-court-guide.md",
+        "bytes": 321639,
+        "sha256": "5575b84a11e5cc92f281aa022edc8f51c8cf2b0bc476160d9eb4607fb9db1c60"
+      },
+      {
+        "path": "derived/hometax-guide.md",
+        "bytes": 304995,
+        "sha256": "69a15730eba426d3747cd0588b6ff8223c00ef6a1a65eafbb71e7f5970b181a6"
+      },
+      {
+        "path": "derived/jeongbu24-guide.md",
+        "bytes": 331017,
+        "sha256": "f6ea62890d059b4b710f406b39f644f993ed39541d22523aac68ef1b8bc740d5"
+      },
+      {
+        "path": "design-guide.md",
+        "bytes": 26824,
+        "sha256": "20567da8b17999b5559403700a31eb9af3382802013d8134870d8f39cbf473bc"
+      },
+      {
+        "path": "design-system.md",
+        "bytes": 53275,
+        "sha256": "06dbd63c3d1550ebcd5ab8f8b5db6bdba6eb26c7a81bf12555cb0d5a73a277b0"
+      },
+      {
+        "path": "dictionary/full.html",
+        "bytes": 19248,
+        "sha256": "7fd5129924bcc981c9171d2ba82d8c4696b67990a01a1deca3cc24d866acbfda"
+      },
+      {
+        "path": "dictionary/index.html",
+        "bytes": 81336,
+        "sha256": "49ff65e27d8b389ee3cf1e27ab37cac40a4960fae5aead75c7f6d60e65038586"
+      },
+      {
+        "path": "dry-run-protocol.md",
+        "bytes": 4507,
+        "sha256": "4d7abe6c625d2f94b10a37c453af9200dd7affc8b4cc43bcebb49643fb31f9e8"
+      },
+      {
+        "path": "dry-run-samples.md",
+        "bytes": 3695,
+        "sha256": "a91f6edb392def80867aead50b68a6c7f9d083314082f0ef097f3d344e65aace"
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 256,
+        "sha256": "d228851f3e0765f7bf228148e8a88ba202d4734a5220fcdff853d589c51fe49f"
+      },
+      {
+        "path": "figma-defaults.md",
+        "bytes": 13550,
+        "sha256": "905212d5d98b7aa088af03b177a4336fa35da952412a27aa119bcc54f6cab102"
+      },
+      {
+        "path": "generator/index.html",
+        "bytes": 41730,
+        "sha256": "d8681e5eff55f81bc3d41a8dba5c37fd871a947736c870109b22e73985d5003f"
+      },
+      {
+        "path": "index.html",
+        "bytes": 98955,
+        "sha256": "9191dc42d820f87377280f2a6a313b79d0da8c4223f95295f52d1ac6765d71c7"
+      },
+      {
+        "path": "jargon-dictionary.json",
+        "bytes": 50784,
+        "sha256": "69fc5a348f99b95d09bdcf089076fb2006d63d3d4d0227e7edf0ab934de75425"
+      },
+      {
+        "path": "krds-guide-intro.html",
+        "bytes": 33777,
+        "sha256": "b5fb5f6176654c2d12e0d80cfc073813a321e444c19f94e7fb1d66a32e64cb5e"
+      },
+      {
+        "path": "krds-site-analysis.md",
+        "bytes": 41463,
+        "sha256": "13cd5ad608473cd953c44a2613424337e6b44f500a58e7d4fa6c9a5b5cdc31e9"
+      },
+      {
+        "path": "lint.html",
+        "bytes": 34959,
+        "sha256": "c98472c180e95e44fe609609f1ffe9d4a6c02650f2e9e92d431db5a6da7beacd"
+      },
+      {
+        "path": "ontology-query.html",
+        "bytes": 8451,
+        "sha256": "0b745e3d5de014aa3145befa2c99f7fd6b971b7cd1f7d94ddbbdcfe631dc3a8e"
+      },
+      {
+        "path": "ontology-report.json",
+        "bytes": 425,
+        "sha256": "3538a0766a2753d85aa6d5dc966b424c19e1df4f675c85f67e51cefc95f060e5"
+      },
+      {
+        "path": "principles/components/index.html",
+        "bytes": 303766,
+        "sha256": "cb4f332249b5300883703aa0e4527de63a30d21f5278de63cf6980b43934cce2"
+      },
+      {
+        "path": "principles/core-info/index.html",
+        "bytes": 72298,
+        "sha256": "82c1b03b02e206fb0cae5ef5d56807a65fd3c5bb1f71afcf82af7356758327cd"
+      },
+      {
+        "path": "principles/derivative/index.html",
+        "bytes": 56639,
+        "sha256": "88447cd971eebde438273ab442232bba78fa079a966c1fe4c3273e73d30917c7"
+      },
+      {
+        "path": "principles/foundation/index.html",
+        "bytes": 53243,
+        "sha256": "312b726589885a983a9896a52521fd7ec239991e10233a8fa305b9e5cd85e643"
+      },
+      {
+        "path": "principles/governance/index.html",
+        "bytes": 98293,
+        "sha256": "137da26b9d42e164f15aa8a234f98f3a70a51718bfcaf65a7a7a8ea1eb1d9a6e"
+      },
+      {
+        "path": "principles/index.html",
+        "bytes": 40987,
+        "sha256": "6b8bb0210df771c94a8dfdd91fb448df87fd299f59f9682039d827b90ddc6606"
+      },
+      {
+        "path": "principles/no-translation/index.html",
+        "bytes": 133507,
+        "sha256": "1220e1b7fa4c0d823d19c80c2aab0eb7f9cd864e37b6cfa13ab29709bb659f26"
+      },
+      {
+        "path": "principles/notation/index.html",
+        "bytes": 59620,
+        "sha256": "c96e00b0a5ba9610c92b1d71b71174954afcff11957103692e54256b8c3be73e"
+      },
+      {
+        "path": "principles/safety-net/index.html",
+        "bytes": 79918,
+        "sha256": "735adc474c713854013787f555e7a84aa250b59d4703820f3f8a919eef6cfe3e"
+      },
+      {
+        "path": "principles/structure/index.html",
+        "bytes": 48249,
+        "sha256": "d310090debe098a6c5b6e6a9d99f55105c8b03b14db4a092ef4e7961d068d726"
+      },
+      {
+        "path": "principles.md",
+        "bytes": 532301,
+        "sha256": "cf6d39036ceff8c80f15dcc6a1a2fe39c1e9e7cb8e0eeb977a6aa5565b09f707"
+      },
+      {
+        "path": "prompt-library.html",
+        "bytes": 40711,
+        "sha256": "54528efe4f1db24dc08106bb43dbe815dd9950af3a8a4202d59f8e5f3b8f24a0"
+      },
+      {
+        "path": "release-manifest.json",
+        "bytes": 2744,
+        "sha256": "9eb4c67af4ae2cddf1c86c491822d4541f9578de821d288cdffb31d56fedeac6"
+      },
+      {
+        "path": "research/public-service-corpus.md",
+        "bytes": 201000,
+        "sha256": "3b6e3e3286617cb8410b85b2d49c123db04aa8f69b5f6bd76d54cb27b61cd647"
+      },
+      {
+        "path": "research/public-service-survey-expanded.md",
+        "bytes": 233141,
+        "sha256": "e1d89954a8aa791c63685243e0fe08cb478fbe157a19538a6c9117f8ebf5c862"
+      },
+      {
+        "path": "response-strategy.md",
+        "bytes": 7734,
+        "sha256": "39566a1f3aa732aa4d52c82093775dae8914e54ced22561d99059d12cbf5ecc4"
+      },
+      {
+        "path": "rust-assets.json",
+        "bytes": 12545,
+        "sha256": "99d3cf49b814d7110d1789598a87a293d842a4ed387960b015bc20d2f0583948"
+      },
+      {
+        "path": "sema_analysis_supplement.md",
+        "bytes": 9157,
+        "sha256": "79cfaad8d6fdf827f52a6b673480836a47b40d9133d2eb80515362bd443431fd"
+      },
+      {
+        "path": "sema_p1.html",
+        "bytes": 32523,
+        "sha256": "385500993ec736a2e4a097d937e04fea123912e931b6d5e40f8013f4a60640f3"
+      },
+      {
+        "path": "sema_p2.html",
+        "bytes": 36330,
+        "sha256": "f1a0c87d759086bd9e8bc39d1f6cd3c63a2e3160368f2bd20b7bea76a672bc56"
+      },
+      {
+        "path": "sema_p3.html",
+        "bytes": 48017,
+        "sha256": "e62eb6052fd07f6e6c8ac1dce665a481de763c5a61a99bea116a8f1b0a63fe28"
+      },
+      {
+        "path": "sema_p4.html",
+        "bytes": 35537,
+        "sha256": "40d5cef9fb863d6245acc5f8b5c5b51ddd4af16fca259f09bff19b30680f87d1"
+      },
+      {
+        "path": "sema_review_IND60.md",
+        "bytes": 3747,
+        "sha256": "dc92ce7f8a4c2aad2b4e14da2daa921c3f9ad0f27ca121d8768ca49628f98b81"
+      },
+      {
+        "path": "shared/drawer.css",
+        "bytes": 4946,
+        "sha256": "b189cb641d39ba80eddada67a0faad4109e50f10444e8a28d546941a16d2d97f"
+      },
+      {
+        "path": "shared/gnb-desktop.css",
+        "bytes": 3765,
+        "sha256": "f3d0906ee84a12b63ff7e55562d166e2bf884eb54bce38b61d7e706a42be70c6"
+      },
+      {
+        "path": "shared/style.css",
+        "bytes": 13559,
+        "sha256": "4ba00634ffb1647fa0684eb9b1acbf9a7d5f462d9357967ce3af246967d4a2ee"
+      },
+      {
+        "path": "term-agency-map.json",
+        "bytes": 5157,
+        "sha256": "5f9e494946f264db925aa103c1b4e8ab102a6281a9fc0e53816d0a3f5a5728de"
+      },
+      {
+        "path": "term-graph-data.json",
+        "bytes": 132065,
+        "sha256": "a7a5abf5e81934a1964c04ddbaa7cf8f0b58092f5ee9687ebd904eebd1e83452"
+      },
+      {
+        "path": "term-graph.html",
+        "bytes": 10927,
+        "sha256": "f79be8cef0c776447971a6c67ce70a3885355e7d833322ff4b78ad2353ffd30d"
+      },
+      {
+        "path": "ux-evaluation.md",
+        "bytes": 32975,
+        "sha256": "e40082337cf8f96144f05b81a8760653b612771a1d380c7f311807d1b867c810"
+      },
+      {
+        "path": "ux-improvement-plan.md",
+        "bytes": 21487,
+        "sha256": "a8bf53c4999b4e765accde7c0fa350d4f0b0043b0835a011f5cee6f392e1c21c"
+      },
+      {
+        "path": "voice-tone-guide.md",
+        "bytes": 33367,
+        "sha256": "34eb470db78a4b262aa0a272a0146924dd46ade637f3414574651f6b7bfeeb3f"
+      },
+      {
+        "path": "wasm/boot.js",
+        "bytes": 125,
+        "sha256": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2"
+      },
+      {
+        "path": "wasm/krds_web.js",
+        "bytes": 78403,
+        "sha256": "7e63814ace4eaccb68d71254bf51e48dfcc420a5c13fe0161805833e01de7725"
+      },
+      {
+        "path": "wasm/krds_web_bg.wasm",
+        "bytes": 3829485,
+        "sha256": "e4d16ac0f1f3a30489434f7b425b4e467008e7722b6075d5194e939f8bc6c2d1"
+      }
+    ],
+    "rust/dist/browser-final-initial": [
+      {
+        "path": ".nojekyll",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "bytes": 5265,
+        "sha256": "a3dee741072f4ee2dc08465b16581cf4d11bfe9206a6fe318cd3ae6d1113b957"
+      },
+      {
+        "path": "CLAUDE.md",
+        "bytes": 11686,
+        "sha256": "8b6995842a413332c769f53c46e0a107e6b92efae864ac84d7e5cff717884945"
+      },
+      {
+        "path": "DESIGN.md",
+        "bytes": 47446,
+        "sha256": "30d13ee10380bf530417a08c05addd827a3c33cd7fb53a3b0721de522e67c74f"
+      },
+      {
+        "path": "LICENSE",
+        "bytes": 1083,
+        "sha256": "f247f2659ce53f3d2c884e524f44379431930aca2516020a6d32e0eadff64358"
+      },
+      {
+        "path": "NOTICE",
+        "bytes": 2719,
+        "sha256": "bf7ea16bedf7cae1cc2b278efbd12da594584044255cdcf8d1483d2b79bdcf63"
+      },
+      {
+        "path": "README.md",
+        "bytes": 3356,
+        "sha256": "512ad9e3f7f42b2b0fc7bcc4768547a99e733933ea7cbb55701e148b3fc6951e"
+      },
+      {
+        "path": "SECURITY.md",
+        "bytes": 2088,
+        "sha256": "74b5654f55c96d5026a5f51e9d67cecc660da010d509116c2a9f9685d9fd0e84"
+      },
+      {
+        "path": "TESTING.md",
+        "bytes": 8021,
+        "sha256": "9354d55751ba654808f77ae9de29ef3054423af2e96896401a90d67f02dbaaf7"
+      },
+      {
+        "path": "TODOS.md",
+        "bytes": 34161,
+        "sha256": "8a9760e328b3e05a04c597b98627e8a3d8236cef4908a7bcdaae8a9170295f82"
+      },
+      {
+        "path": "TRD.md",
+        "bytes": 76913,
+        "sha256": "645f24139ed45810082a033efb7a848965ec544c8d5f9717326d52e94f4859d4"
+      },
+      {
+        "path": "VERSION",
+        "bytes": 6,
+        "sha256": "297b50f08386d3521f8fdaf2f78eb8d9d0acdf452d2e61596905fba37208c792"
+      },
+      {
+        "path": "agency-behavior.json",
+        "bytes": 3917,
+        "sha256": "7634a8907bca7d27d9649a524743c4a64326adf21e9c787bd470ac8cfc661daf"
+      },
+      {
+        "path": "agency-derivative-guides.md",
+        "bytes": 31556,
+        "sha256": "2e5b970894dcfd2c453289402bbf7fc373666db2f0ea6b44033f15c689378239"
+      },
+      {
+        "path": "agency-graph-data.json",
+        "bytes": 175340,
+        "sha256": "ab9a43e966bf20948ac47cca4711dde2c670090043f4ebd1fc9e35a71d734463"
+      },
+      {
+        "path": "agency-issues.json",
+        "bytes": 266695,
+        "sha256": "99e10430359524cc8b80673496392ba5f4bc7a4c86b545a578cc83c3f2e0b7c4"
+      },
+      {
+        "path": "archive.html",
+        "bytes": 25750,
+        "sha256": "5744fcfd1a811eb36a71c4214a3d3d1bc822abd40abb21b7db36fcdb5e9c6398"
+      },
+      {
+        "path": "before-after.html",
+        "bytes": 44363,
+        "sha256": "4f93e1f778022f82ee50138899429a00835bf97e5a742fb5957a93cf8b033c69"
+      },
+      {
+        "path": "case-studies/index.html",
+        "bytes": 525523,
+        "sha256": "7671b0cf3141a012ce64bec243ebb7c00ae6f9c931e56cf782f00eb8db2927e7"
+      },
+      {
+        "path": "corpus/index.html",
+        "bytes": 31991,
+        "sha256": "5b26c59857b9f6a5f914a919bb228fb40a87f0da86e7777ef366072f64246a50"
+      },
+      {
+        "path": "demo-slides.html",
+        "bytes": 13032,
+        "sha256": "a17a168fe48e926386a8efa98872c64f61866c34d203a98ff790334704211709"
+      },
+      {
+        "path": "derived/efamily-court-guide.md",
+        "bytes": 321639,
+        "sha256": "5575b84a11e5cc92f281aa022edc8f51c8cf2b0bc476160d9eb4607fb9db1c60"
+      },
+      {
+        "path": "derived/hometax-guide.md",
+        "bytes": 304995,
+        "sha256": "69a15730eba426d3747cd0588b6ff8223c00ef6a1a65eafbb71e7f5970b181a6"
+      },
+      {
+        "path": "derived/jeongbu24-guide.md",
+        "bytes": 331017,
+        "sha256": "f6ea62890d059b4b710f406b39f644f993ed39541d22523aac68ef1b8bc740d5"
+      },
+      {
+        "path": "design-guide.md",
+        "bytes": 26824,
+        "sha256": "20567da8b17999b5559403700a31eb9af3382802013d8134870d8f39cbf473bc"
+      },
+      {
+        "path": "design-system.md",
+        "bytes": 53275,
+        "sha256": "06dbd63c3d1550ebcd5ab8f8b5db6bdba6eb26c7a81bf12555cb0d5a73a277b0"
+      },
+      {
+        "path": "dictionary/full.html",
+        "bytes": 19248,
+        "sha256": "7fd5129924bcc981c9171d2ba82d8c4696b67990a01a1deca3cc24d866acbfda"
+      },
+      {
+        "path": "dictionary/index.html",
+        "bytes": 81336,
+        "sha256": "49ff65e27d8b389ee3cf1e27ab37cac40a4960fae5aead75c7f6d60e65038586"
+      },
+      {
+        "path": "dry-run-protocol.md",
+        "bytes": 4507,
+        "sha256": "4d7abe6c625d2f94b10a37c453af9200dd7affc8b4cc43bcebb49643fb31f9e8"
+      },
+      {
+        "path": "dry-run-samples.md",
+        "bytes": 3695,
+        "sha256": "a91f6edb392def80867aead50b68a6c7f9d083314082f0ef097f3d344e65aace"
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 256,
+        "sha256": "d228851f3e0765f7bf228148e8a88ba202d4734a5220fcdff853d589c51fe49f"
+      },
+      {
+        "path": "figma-defaults.md",
+        "bytes": 13550,
+        "sha256": "905212d5d98b7aa088af03b177a4336fa35da952412a27aa119bcc54f6cab102"
+      },
+      {
+        "path": "generator/index.html",
+        "bytes": 41730,
+        "sha256": "d8681e5eff55f81bc3d41a8dba5c37fd871a947736c870109b22e73985d5003f"
+      },
+      {
+        "path": "index.html",
+        "bytes": 98955,
+        "sha256": "9191dc42d820f87377280f2a6a313b79d0da8c4223f95295f52d1ac6765d71c7"
+      },
+      {
+        "path": "jargon-dictionary.json",
+        "bytes": 50784,
+        "sha256": "69fc5a348f99b95d09bdcf089076fb2006d63d3d4d0227e7edf0ab934de75425"
+      },
+      {
+        "path": "krds-guide-intro.html",
+        "bytes": 33777,
+        "sha256": "b5fb5f6176654c2d12e0d80cfc073813a321e444c19f94e7fb1d66a32e64cb5e"
+      },
+      {
+        "path": "krds-site-analysis.md",
+        "bytes": 41463,
+        "sha256": "13cd5ad608473cd953c44a2613424337e6b44f500a58e7d4fa6c9a5b5cdc31e9"
+      },
+      {
+        "path": "lint.html",
+        "bytes": 34959,
+        "sha256": "c98472c180e95e44fe609609f1ffe9d4a6c02650f2e9e92d431db5a6da7beacd"
+      },
+      {
+        "path": "ontology-query.html",
+        "bytes": 8451,
+        "sha256": "0b745e3d5de014aa3145befa2c99f7fd6b971b7cd1f7d94ddbbdcfe631dc3a8e"
+      },
+      {
+        "path": "ontology-report.json",
+        "bytes": 425,
+        "sha256": "3538a0766a2753d85aa6d5dc966b424c19e1df4f675c85f67e51cefc95f060e5"
+      },
+      {
+        "path": "principles/components/index.html",
+        "bytes": 303766,
+        "sha256": "cb4f332249b5300883703aa0e4527de63a30d21f5278de63cf6980b43934cce2"
+      },
+      {
+        "path": "principles/core-info/index.html",
+        "bytes": 72298,
+        "sha256": "82c1b03b02e206fb0cae5ef5d56807a65fd3c5bb1f71afcf82af7356758327cd"
+      },
+      {
+        "path": "principles/derivative/index.html",
+        "bytes": 56639,
+        "sha256": "88447cd971eebde438273ab442232bba78fa079a966c1fe4c3273e73d30917c7"
+      },
+      {
+        "path": "principles/foundation/index.html",
+        "bytes": 53243,
+        "sha256": "312b726589885a983a9896a52521fd7ec239991e10233a8fa305b9e5cd85e643"
+      },
+      {
+        "path": "principles/governance/index.html",
+        "bytes": 98293,
+        "sha256": "137da26b9d42e164f15aa8a234f98f3a70a51718bfcaf65a7a7a8ea1eb1d9a6e"
+      },
+      {
+        "path": "principles/index.html",
+        "bytes": 40987,
+        "sha256": "6b8bb0210df771c94a8dfdd91fb448df87fd299f59f9682039d827b90ddc6606"
+      },
+      {
+        "path": "principles/no-translation/index.html",
+        "bytes": 133507,
+        "sha256": "1220e1b7fa4c0d823d19c80c2aab0eb7f9cd864e37b6cfa13ab29709bb659f26"
+      },
+      {
+        "path": "principles/notation/index.html",
+        "bytes": 59620,
+        "sha256": "c96e00b0a5ba9610c92b1d71b71174954afcff11957103692e54256b8c3be73e"
+      },
+      {
+        "path": "principles/safety-net/index.html",
+        "bytes": 79918,
+        "sha256": "735adc474c713854013787f555e7a84aa250b59d4703820f3f8a919eef6cfe3e"
+      },
+      {
+        "path": "principles/structure/index.html",
+        "bytes": 48249,
+        "sha256": "d310090debe098a6c5b6e6a9d99f55105c8b03b14db4a092ef4e7961d068d726"
+      },
+      {
+        "path": "principles.md",
+        "bytes": 532301,
+        "sha256": "cf6d39036ceff8c80f15dcc6a1a2fe39c1e9e7cb8e0eeb977a6aa5565b09f707"
+      },
+      {
+        "path": "prompt-library.html",
+        "bytes": 40711,
+        "sha256": "54528efe4f1db24dc08106bb43dbe815dd9950af3a8a4202d59f8e5f3b8f24a0"
+      },
+      {
+        "path": "release-manifest.json",
+        "bytes": 2744,
+        "sha256": "9eb4c67af4ae2cddf1c86c491822d4541f9578de821d288cdffb31d56fedeac6"
+      },
+      {
+        "path": "research/public-service-corpus.md",
+        "bytes": 201000,
+        "sha256": "3b6e3e3286617cb8410b85b2d49c123db04aa8f69b5f6bd76d54cb27b61cd647"
+      },
+      {
+        "path": "research/public-service-survey-expanded.md",
+        "bytes": 233141,
+        "sha256": "e1d89954a8aa791c63685243e0fe08cb478fbe157a19538a6c9117f8ebf5c862"
+      },
+      {
+        "path": "response-strategy.md",
+        "bytes": 7734,
+        "sha256": "39566a1f3aa732aa4d52c82093775dae8914e54ced22561d99059d12cbf5ecc4"
+      },
+      {
+        "path": "rust-assets.json",
+        "bytes": 12545,
+        "sha256": "52462f0c960907bb7a90aedda78c6d9bd4994fc97ed8e54ca155be5864100901"
+      },
+      {
+        "path": "sema_analysis_supplement.md",
+        "bytes": 9157,
+        "sha256": "79cfaad8d6fdf827f52a6b673480836a47b40d9133d2eb80515362bd443431fd"
+      },
+      {
+        "path": "sema_p1.html",
+        "bytes": 32523,
+        "sha256": "385500993ec736a2e4a097d937e04fea123912e931b6d5e40f8013f4a60640f3"
+      },
+      {
+        "path": "sema_p2.html",
+        "bytes": 36330,
+        "sha256": "f1a0c87d759086bd9e8bc39d1f6cd3c63a2e3160368f2bd20b7bea76a672bc56"
+      },
+      {
+        "path": "sema_p3.html",
+        "bytes": 48017,
+        "sha256": "e62eb6052fd07f6e6c8ac1dce665a481de763c5a61a99bea116a8f1b0a63fe28"
+      },
+      {
+        "path": "sema_p4.html",
+        "bytes": 35537,
+        "sha256": "40d5cef9fb863d6245acc5f8b5c5b51ddd4af16fca259f09bff19b30680f87d1"
+      },
+      {
+        "path": "sema_review_IND60.md",
+        "bytes": 3747,
+        "sha256": "dc92ce7f8a4c2aad2b4e14da2daa921c3f9ad0f27ca121d8768ca49628f98b81"
+      },
+      {
+        "path": "shared/drawer.css",
+        "bytes": 4946,
+        "sha256": "b189cb641d39ba80eddada67a0faad4109e50f10444e8a28d546941a16d2d97f"
+      },
+      {
+        "path": "shared/gnb-desktop.css",
+        "bytes": 3765,
+        "sha256": "f3d0906ee84a12b63ff7e55562d166e2bf884eb54bce38b61d7e706a42be70c6"
+      },
+      {
+        "path": "shared/style.css",
+        "bytes": 13559,
+        "sha256": "4ba00634ffb1647fa0684eb9b1acbf9a7d5f462d9357967ce3af246967d4a2ee"
+      },
+      {
+        "path": "term-agency-map.json",
+        "bytes": 5157,
+        "sha256": "5f9e494946f264db925aa103c1b4e8ab102a6281a9fc0e53816d0a3f5a5728de"
+      },
+      {
+        "path": "term-graph-data.json",
+        "bytes": 132065,
+        "sha256": "a7a5abf5e81934a1964c04ddbaa7cf8f0b58092f5ee9687ebd904eebd1e83452"
+      },
+      {
+        "path": "term-graph.html",
+        "bytes": 10927,
+        "sha256": "f79be8cef0c776447971a6c67ce70a3885355e7d833322ff4b78ad2353ffd30d"
+      },
+      {
+        "path": "ux-evaluation.md",
+        "bytes": 32975,
+        "sha256": "e40082337cf8f96144f05b81a8760653b612771a1d380c7f311807d1b867c810"
+      },
+      {
+        "path": "ux-improvement-plan.md",
+        "bytes": 21487,
+        "sha256": "a8bf53c4999b4e765accde7c0fa350d4f0b0043b0835a011f5cee6f392e1c21c"
+      },
+      {
+        "path": "voice-tone-guide.md",
+        "bytes": 33367,
+        "sha256": "34eb470db78a4b262aa0a272a0146924dd46ade637f3414574651f6b7bfeeb3f"
+      },
+      {
+        "path": "wasm/boot.js",
+        "bytes": 125,
+        "sha256": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2"
+      },
+      {
+        "path": "wasm/krds_web.js",
+        "bytes": 78403,
+        "sha256": "7e63814ace4eaccb68d71254bf51e48dfcc420a5c13fe0161805833e01de7725"
+      },
+      {
+        "path": "wasm/krds_web_bg.wasm",
+        "bytes": 3829485,
+        "sha256": "e4d16ac0f1f3a30489434f7b425b4e467008e7722b6075d5194e939f8bc6c2d1"
+      }
+    ],
+    "rust/web-product/offline-dist": [
+      {
+        "path": "MANIFEST.md",
+        "bytes": 533,
+        "sha256": "2edf8684331352b54721861cd73efaba8d791260e0f5986d8c5e3cd1e95114a4"
+      },
+      {
+        "path": "dist/krds_web_product.js",
+        "bytes": 59762,
+        "sha256": "1f4f0946b368a99825142ff749f15325265d9580fc3b4a578e7fb3d176277551"
+      },
+      {
+        "path": "dist/krds_web_product_bg.wasm",
+        "bytes": 3396518,
+        "sha256": "43d55c05022ed8ab52fd5ebe00c53a180bbeeb57a51c1b7bed6400011edf6f9e"
+      },
+      {
+        "path": "dist/offline-loader.js",
+        "bytes": 345,
+        "sha256": "4ffd261cc033b8afd62047981fa904becc81a00cfd96ce433eb154c9b4d367b5"
+      },
+      {
+        "path": "dist/offline-wasm-bytes.js",
+        "bytes": 4528792,
+        "sha256": "6c923d12ea777491e41211cb3ad63556a2919203838cbfa6c7ff57bbf224867a"
+      },
+      {
+        "path": "index.html",
+        "bytes": 6862,
+        "sha256": "5656c6bdbad98cf230defe511a93f81ede5f78803705b44bfcef4f8c65404600"
+      },
+      {
+        "path": "release-manifest.json",
+        "bytes": 509,
+        "sha256": "c433fa4dda7d80a421491220b7f739e1e3b48835f5e55002201416b964cb4d81"
+      }
+    ],
+    "rust/extension/dist": [
+      {
+        "path": "content-loader.js",
+        "bytes": 304,
+        "sha256": "bbbf78fbc70b7788715112b6873b1e15e6dd39dd7ff8dcccd1372ca35341429d"
+      },
+      {
+        "path": "content.css",
+        "bytes": 3375,
+        "sha256": "4ee9ba0fe52a71d6674b88d86672e1627fc8aab49da3cafb05f253adb69dd357"
+      },
+      {
+        "path": "icons/icon128.png",
+        "bytes": 627,
+        "sha256": "95beb4d3f17b6cef8ac7f8062315876e090bdb551c2a925e56ca462f62448b23"
+      },
+      {
+        "path": "icons/icon16.png",
+        "bytes": 126,
+        "sha256": "2d2a63a092abc44f4a432f4ed3cf77e74af05641b3b4318012375c782e5145cd"
+      },
+      {
+        "path": "icons/icon48.png",
+        "bytes": 217,
+        "sha256": "5cef31fb39eed3318b19a3127f308424be9fe2f3ed48dd7c0cbbc31c45c40747"
+      },
+      {
+        "path": "manifest.json",
+        "bytes": 1660,
+        "sha256": "9fc6d8e0165602044be7afb6656d58d5bcb5c00fbe72bfd854865ad79486d66e"
+      },
+      {
+        "path": "page-hook.js",
+        "bytes": 792,
+        "sha256": "9a201acfbe2daacd7e9d067c27c755c91a42d7411b4932ec7e30316514e1dd94"
+      },
+      {
+        "path": "pkg/krds_extension.js",
+        "bytes": 60043,
+        "sha256": "b874ca881f170919cb684aad906854de08a3c60672ed53b78530bcab8da394d1"
+      },
+      {
+        "path": "pkg/krds_extension_bg.wasm",
+        "bytes": 3545812,
+        "sha256": "c4c074aa644851ea91c09eb529800100f52d1c13ce93d47f48f1adb02fa746eb"
+      },
+      {
+        "path": "popup-loader.js",
+        "bytes": 183,
+        "sha256": "49f91e6a0673d87f4933f8abc6385234f679d910066b62300099931338adee11"
+      },
+      {
+        "path": "popup.css",
+        "bytes": 7752,
+        "sha256": "13dbde4a5fd83a0881e5951ddf224e94d0fbedac3455433ad1d55c8b3fbc3769"
+      },
+      {
+        "path": "popup.html",
+        "bytes": 5277,
+        "sha256": "b3726445e42e062eebc0e8e59090720611b38b0c3c94b576ecfb5aaf4858353b"
+      }
+    ]
+  },
+  "initialCompiledDifferences": [
+    {
+      "path": "CLAUDE.md",
+      "initial": {
+        "path": "CLAUDE.md",
+        "bytes": 11686,
+        "sha256": "8b6995842a413332c769f53c46e0a107e6b92efae864ac84d7e5cff717884945"
+      },
+      "compiled": {
+        "path": "CLAUDE.md",
+        "bytes": 11734,
+        "sha256": "2513583943eaece2c57cf64c43c900576b8e2f8e49d18458b28f6d48a97a1206"
+      }
+    },
+    {
+      "path": "README.md",
+      "initial": {
+        "path": "README.md",
+        "bytes": 3356,
+        "sha256": "512ad9e3f7f42b2b0fc7bcc4768547a99e733933ea7cbb55701e148b3fc6951e"
+      },
+      "compiled": {
+        "path": "README.md",
+        "bytes": 3370,
+        "sha256": "56a1abdf56017da57078b81354baf5cdfe555381e25c57fe2140362e1c8ed33b"
+      }
+    },
+    {
+      "path": "TESTING.md",
+      "initial": {
+        "path": "TESTING.md",
+        "bytes": 8021,
+        "sha256": "9354d55751ba654808f77ae9de29ef3054423af2e96896401a90d67f02dbaaf7"
+      },
+      "compiled": {
+        "path": "TESTING.md",
+        "bytes": 8059,
+        "sha256": "1cbb8812f2e3e1f5d492cd0391d086f73556f35c839dca06d130718c1d6051f4"
+      }
+    },
+    {
+      "path": "rust-assets.json",
+      "initial": {
+        "path": "rust-assets.json",
+        "bytes": 12545,
+        "sha256": "52462f0c960907bb7a90aedda78c6d9bd4994fc97ed8e54ca155be5864100901"
+      },
+      "compiled": {
+        "path": "rust-assets.json",
+        "bytes": 12545,
+        "sha256": "99d3cf49b814d7110d1789598a87a293d842a4ed387960b015bc20d2f0583948"
+      }
+    }
+  ],
+  "identicalWebAssembly": true,
+  "served": [
+    {
+      "url": "http://127.0.0.1:41835/generator/",
+      "status": 200,
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "41730",
+        "content-type": "text/html",
+        "date": "Sat, 05 Dec 2026 20:19:21 GMT",
+        "last-modified": "Sat, 05 Dec 2026 19:47:59 GMT"
+      },
+      "bytes": 41730,
+      "sha256": "d8681e5eff55f81bc3d41a8dba5c37fd871a947736c870109b22e73985d5003f",
+      "diskSha256": "d8681e5eff55f81bc3d41a8dba5c37fd871a947736c870109b22e73985d5003f",
+      "matches": true
+    },
+    {
+      "url": "http://127.0.0.1:41835/lint.html",
+      "status": 200,
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "34959",
+        "content-type": "text/html",
+        "date": "Sat, 05 Dec 2026 20:19:21 GMT",
+        "last-modified": "Sat, 05 Dec 2026 19:47:59 GMT"
+      },
+      "bytes": 34959,
+      "sha256": "c98472c180e95e44fe609609f1ffe9d4a6c02650f2e9e92d431db5a6da7beacd",
+      "diskSha256": "c98472c180e95e44fe609609f1ffe9d4a6c02650f2e9e92d431db5a6da7beacd",
+      "matches": true
+    },
+    {
+      "url": "http://127.0.0.1:41835/wasm/boot.js",
+      "status": 200,
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "125",
+        "content-type": "text/javascript",
+        "date": "Sat, 05 Dec 2026 20:19:21 GMT",
+        "last-modified": "Sat, 05 Dec 2026 19:48:00 GMT"
+      },
+      "bytes": 125,
+      "sha256": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2",
+      "diskSha256": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2",
+      "matches": true
+    },
+    {
+      "url": "http://127.0.0.1:41835/wasm/krds_web.js",
+      "status": 200,
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "78403",
+        "content-type": "text/javascript",
+        "date": "Sat, 05 Dec 2026 20:19:21 GMT",
+        "last-modified": "Sat, 05 Dec 2026 19:47:59 GMT"
+      },
+      "bytes": 78403,
+      "sha256": "7e63814ace4eaccb68d71254bf51e48dfcc420a5c13fe0161805833e01de7725",
+      "diskSha256": "7e63814ace4eaccb68d71254bf51e48dfcc420a5c13fe0161805833e01de7725",
+      "matches": true
+    },
+    {
+      "url": "http://127.0.0.1:41835/wasm/krds_web_bg.wasm",
+      "status": 200,
+      "headers": {
+        "accept-ranges": "bytes",
+        "content-length": "3829485",
+        "content-type": "application/wasm",
+        "date": "Sat, 05 Dec 2026 20:19:21 GMT",
+        "last-modified": "Sat, 05 Dec 2026 19:47:59 GMT"
+      },
+      "bytes": 3829485,
+      "sha256": "e4d16ac0f1f3a30489434f7b425b4e467008e7722b6075d5194e939f8bc6c2d1",
+      "diskSha256": "e4d16ac0f1f3a30489434f7b425b4e467008e7722b6075d5194e939f8bc6c2d1",
+      "matches": true
+    }
+  ],
+  "scripts": {
+    "original-generator": [
+      {
+        "attributes": "",
+        "inlineBytes": 249,
+        "inlineSha256": "9d58ff3673db24be5ee7027eecb0be72a84bbe3411c8221044291adc42d955a9"
+      },
+      {
+        "attributes": "\n    src=\"https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js\"\n    integrity=\"sha384-wLhprpjsmjc/XYIcF+LpMxd8yS1gss6jhevOp6F6zhiIoFK6AmHtm4bGKtehTani\"\n    crossorigin=\"anonymous\"\n  ",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": "\n    src=\"https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js\"\n    integrity=\"sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a\"\n    crossorigin=\"anonymous\"\n  ",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"../shared/base-path.js\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"../jargon-dictionary.js\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"../krds-lint.js\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"app.js\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"theme-toggle.js\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"../shared/drawer.js\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "original-lint": [
+      {
+        "attributes": "",
+        "inlineBytes": 249,
+        "inlineSha256": "9d58ff3673db24be5ee7027eecb0be72a84bbe3411c8221044291adc42d955a9"
+      },
+      {
+        "attributes": " src=\"shared/base-path.js\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"./jargon-dictionary.js?v=2\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"./krds-lint.js?v=2\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"./rulepack-schema.js?v=1\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"./rulepack-validator.js?v=1\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"./lint-ui.js?v=3\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"shared/drawer.js\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "original-offline": [
+      {
+        "attributes": " src=\"./dist/jargon-dictionary.js\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"./dist/krds-lint.js\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"./dist/rulepack-schema.js\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"./dist/rulepack-validator.js\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "attributes": " src=\"./app.js\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "compiled-generator": [
+      {
+        "attributes": " type=\"module\" src=\"../wasm/boot.js\" data-krds-wasm blocking=\"render\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "compiled-lint": [
+      {
+        "attributes": " type=\"module\" src=\"wasm/boot.js\" data-krds-wasm blocking=\"render\"",
+        "inlineBytes": 0,
+        "inlineSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "hostExtraction": {
+    "source": "rust/web-product/tests/host.js",
+    "sourceSha256": "255c9b2ec1fb0dd25312cf31fb2b82e0f9578c7d3d61ccd79b881817ca62156a",
+    "extractedSha256": "c09821218e0958310e2b66d15fea4a954ce3d96f50ee025eadba8d5f0bd18831",
+    "excludes": [
+      "originalSnapshot and original Markdown injection",
+      "setApiRoot product-dispatcher override"
+    ],
+    "productInitializerReplaced": false
+  }
+}

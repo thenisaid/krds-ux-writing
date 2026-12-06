@@ -1,0 +1,23 @@
+[package]
+name = "krds-tools"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[dependencies]
+krds-tools-core = { path = "../tools-core" }
+krds-web-common-tooling = { path = "../web-common/tooling/native" }
+krds-product-tooling = { path = "../web-product/tooling" }
+native-support = { path = "../native-support" }
+krds-ci-core = { path = "../ci-core" }
+krds-quality-core = { path = "../quality-core" }
+domain = { path = "../domain" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[workspace]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

@@ -1,0 +1,146 @@
+{
+  "schema": "krds/native-desktop-diagnostic-validation@1",
+  "local_platform": "macos",
+  "local_architecture": "aarch64",
+  "local_os_version": "26.6.2",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "private_cargo_target_dir": "rust/desktop/diagnostic/target/isolated-build",
+  "checks": [
+    {
+      "command": "cargo +1.99.1 test --locked --offline --manifest-path rust/desktop/diagnostic/Cargo.toml",
+      "exit_code": 0,
+      "unit_tests_passed": 3,
+      "native_process_tests_passed": 8,
+      "ignored_tests": 0,
+      "log": "local-tests.log"
+    },
+    {
+      "command": "cargo +1.99.1 clippy --locked --offline --all-targets --manifest-path rust/desktop/diagnostic/Cargo.toml -- -D warnings",
+      "exit_code": 0,
+      "log": "local-clippy.log"
+    },
+    {
+      "command": "cargo +1.99.1 fmt --manifest-path rust/desktop/diagnostic/Cargo.toml -- --check",
+      "exit_code": 0
+    }
+  ],
+  "initial_hosted_case": {
+    "run_id": 47579453112,
+    "job_id": 145860414492,
+    "os": "macOS 15.8.2 build 24H232",
+    "head": "e0b4615f896ac7128cff45e51e63ab3ef1acfcac",
+    "merge_sha": "3fb2755439474112afb538a77185d883cfb13594",
+    "initial_exit_code": 1,
+    "initial_stderr": "Native desktop smoke: WASM UI did not initialize within 20 seconds",
+    "runner_source_sha256": "f6bb571f1700d082a1f83055522ce55f8b4962a1759bfced6522374e74c4042a",
+    "smoke_source_sha256": "8a0e1cd56f1a7e6f6e77b14a006df97bccb0f3be94b9cf3ef5efc40c40cbbd27",
+    "shell_source_sha256": "d139327d02ba0bca6a8918b568d2d2cabf496f76fa11df52612aac237774b0d3"
+  },
+  "local_sealed_matrix": {
+    "command": "cargo +1.99.1 run --locked --offline --manifest-path rust/desktop/diagnostic/Cargo.toml -- --binary '/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target/primary-ci-initial-macos-runtime/KRDS Offline.app/Contents/MacOS/krds-offline' --out /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/desktop/diagnostic/target/local-sealed-matrix-20261206-01 --cwd /Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+    "exit_code": 0,
+    "initial_passed": true,
+    "all_conditions_passed": true,
+    "report": "../target/local-sealed-matrix-20261206-01/report.json",
+    "tool_bin_prepend_used": false,
+    "source_and_raw_evidence_verification": {
+      "input_binary_sha256": "b6d112bb00418b3b54045ee9c319256085f1deb734436db84f0a1dceb4047faa",
+      "input_binary_bytes": 9658016,
+      "controller_binary_sha256": "0cd08c4acedc0471bb8e8e740168db1ca2087022912ef8223305d49f7e48244c",
+      "report_sha256": "26a8ffb640e4c100eff435b8bd269b477cf76462a9320a2c47181fe6aa5e92a1",
+      "raw_streams_verified": 16,
+      "compiled_source_hashes_verified": 7,
+      "source_hashes": {
+        ".gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+        "Cargo.lock": "ce941fd63c35700313cc787849afccf32f0cec0b4849bbd57fceab5f9281d215",
+        "Cargo.toml": "f1c8a6e56af5933696978433a71f622ecd16a6874439572323902769606fc7ac",
+        "README.md": "4f501556d1ed7d212ee2ed88cb5596c1c68b21ba78a06fd88a9c681cc8f6f7cd",
+        "build.rs": "fcaab7822589349f892c7374bc0e3695dd18098b8901bc63f2c2a4f8efc9696b",
+        "rust-toolchain.toml": "ca67e66659a82661386e5a08471c913cb8b3f7c7ce37592207d3f513589a41c2",
+        "src/lib.rs": "3e8bb60bcfd9cce95a7a6edb7d143c54aca782396dac4dc6cdf492047bbb33b6",
+        "src/main.rs": "ced979037049f31dfe8b5347f5309ca7c945c957486e8a67f263e91d6c60381b",
+        "src/process.rs": "8dcc9c8bcbb10c5247a78ef0082a3bbe2bdcf13cc78b1017fbb9f176903759af",
+        "tests/native_process.rs": "d710aa8c996d35f0234187188e811047e4e4bfd668879689250c1a8abeceb574",
+        "tests/support/process_fixture.rs": "e37aea15aedd93cc1a89c85c1d7f550aee885ef5ea94ffcdcd97e87483805576"
+      },
+      "conditions": [
+        {
+          "exit_code": 0,
+          "signal": null,
+          "timed_out": false,
+          "elapsed_millis": 1397,
+          "condition": "cleared",
+          "stdout_bytes": 1751,
+          "stderr_bytes": 0
+        },
+        {
+          "exit_code": 0,
+          "signal": null,
+          "timed_out": false,
+          "elapsed_millis": 1273,
+          "condition": "home",
+          "stdout_bytes": 1751,
+          "stderr_bytes": 0
+        },
+        {
+          "exit_code": 0,
+          "signal": null,
+          "timed_out": false,
+          "elapsed_millis": 1293,
+          "condition": "tmpdir",
+          "stdout_bytes": 1751,
+          "stderr_bytes": 0
+        },
+        {
+          "exit_code": 0,
+          "signal": null,
+          "timed_out": false,
+          "elapsed_millis": 1333,
+          "condition": "identity",
+          "stdout_bytes": 1751,
+          "stderr_bytes": 0
+        },
+        {
+          "exit_code": 0,
+          "signal": null,
+          "timed_out": false,
+          "elapsed_millis": 1228,
+          "condition": "cf-identity",
+          "stdout_bytes": 1751,
+          "stderr_bytes": 0
+        },
+        {
+          "exit_code": 0,
+          "signal": null,
+          "timed_out": false,
+          "elapsed_millis": 1275,
+          "condition": "home-tmpdir",
+          "stdout_bytes": 1751,
+          "stderr_bytes": 0
+        },
+        {
+          "exit_code": 0,
+          "signal": null,
+          "timed_out": false,
+          "elapsed_millis": 1292,
+          "condition": "home-identity",
+          "stdout_bytes": 1751,
+          "stderr_bytes": 0
+        },
+        {
+          "exit_code": 0,
+          "signal": null,
+          "timed_out": false,
+          "elapsed_millis": 1300,
+          "condition": "os-launch",
+          "stdout_bytes": 1751,
+          "stderr_bytes": 0
+        }
+      ]
+    }
+  },
+  "diagnosis": "No local differential: all eight launches of the exact sealed App passed on macOS 26.6.2. This does not reproduce or qualify macOS 15.8.2 hosted execution. The OS launch boundary remains unproven until the same diagnostic runs on that runner. Initial hosted failure remains failed.",
+  "environment_reporting": "Selected field names and presence only; values and value hashes are never recorded.",
+  "historical_mutations": "None: implementation and report/evidence are confined to rust/desktop/diagnostic. No product/CI/browser source, smoke assertions, fixtures, prior recordings, shared index, commits or pushes were changed by this worker."
+}
+

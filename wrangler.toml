@@ -1,3 +1,15 @@
 name = "krds-generator"
-compatibility_date = "2024-04-27"
-pages_build_output_dir = "."
+main = "rust/build/default-cloudflare/project/build/index.js"
+compatibility_date = "2026-12-05"
+send_metrics = false
+
+[build]
+command = "cargo +1.99.1 run --locked --release --manifest-path rust/default-build/Cargo.toml -- build cloudflare --source ."
+cwd = "."
+
+[assets]
+directory = "rust/build/default-cloudflare/project/public"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+not_found_handling = "none"

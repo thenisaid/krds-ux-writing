@@ -1,0 +1,26 @@
+    Checking krds-web-common v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-common)
+error: this `if` statement can be collapsed
+   --> src/graph_radar.rs:648:9
+    |
+648 | /         if let Some(g) = geometry {
+649 | |             if x >= 0.0 && x <= g.width && y >= g.top && y <= g.width {
+650 | |                 for agency in 0..3 {
+651 | |                     if self.state.borrow().hidden[agency] {
+...   |
+671 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+648 ~         if let Some(g) = geometry
+649 ~             && x >= 0.0 && x <= g.width && y >= g.top && y <= g.width {
+650 |                 for agency in 0..3 {
+...
+669 |                 }
+670 ~             }
+    |
+
+error: could not compile `krds-web-common` (lib) due to 1 previous error

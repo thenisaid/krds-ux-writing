@@ -1,0 +1,24 @@
+[package]
+name = "krds-default-build"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "=0.10.9"
+krds-package = { path = "../package" }
+krds-platform-assembly = { path = "../research/platform-runner" }
+
+[workspace]
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

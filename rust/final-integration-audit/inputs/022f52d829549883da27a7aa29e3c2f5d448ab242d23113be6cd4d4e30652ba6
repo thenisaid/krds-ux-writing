@@ -1,0 +1,36 @@
+[package]
+name = "krds-web-product"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+regex = "1"
+url = "2"
+markdown-it = { version = "0.6", default-features = false }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+domain = { path = "../domain" }
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+serde-wasm-bindgen = "0.6"
+web-sys = { version = "0.3", features = [
+  "AbortController", "AbortSignal", "Blob", "BlobPropertyBag", "Clipboard",
+  "CustomEvent", "CustomEventInit", "CssStyleDeclaration", "Document", "DomRect",
+  "DomTokenList", "Element", "Event", "EventTarget", "File", "FileList", "FileReader",
+  "Headers", "HtmlAnchorElement", "HtmlButtonElement", "HtmlElement", "HtmlInputElement",
+  "HtmlSelectElement", "HtmlTextAreaElement", "KeyboardEvent", "Location", "MediaQueryList",
+  "MouseEvent", "Navigator", "Node", "NodeList", "DocumentFragment", "NamedNodeMap", "Attr", "ReadableStream", "ReadableStreamDefaultReader",
+  "RequestInit", "Response", "ResizeObserver", "Storage", "TextDecoder", "TextDecodeOptions",
+  "Url", "UrlSearchParams", "Window", "console"
+] }
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"
+
+[workspace]

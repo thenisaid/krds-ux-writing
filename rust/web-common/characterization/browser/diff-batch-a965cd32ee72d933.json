@@ -1,0 +1,118 @@
+[
+  {
+    "name": "lint-boundary-issue-null",
+    "states": 4,
+    "passed": false,
+    "differences": [
+      {
+        "path": "$.3.errors.0",
+        "original": {
+          "name": "TypeError",
+          "message": "Uncaught TypeError: Cannot read properties of null (reading 'severity')"
+        }
+      },
+      {
+        "path": "$.3.elements.#lintResults.0.attrs.class",
+        "original": "lint-results",
+        "rust": "lint-results visible"
+      },
+      {
+        "path": "$.3.elements.#lintResults.0.text",
+        "original": "",
+        "rust": "80/ 100 점✗ 오류 1⚠ 경고 0ℹ 안내 0undefinedundefinedundefinedundefined"
+      },
+      {
+        "path": "$.3.elements.#lintResults.0.html",
+        "original": "",
+        "rust": "<div class=\"lint-score-bar\"><div><div class=\"lint-score-num good\">80</div><div class=\"lint-score-label\">/ 100 점</div></div><div class=\"lint-summary\"><span class=\"lint-summary-item error\">✗ 오류 1</span><span class=\"lint-su…"
+      }
+    ]
+  },
+  {
+    "name": "lint-boundary-issue-primitives",
+    "states": 4,
+    "passed": false,
+    "differences": [
+      {
+        "path": "$.3.elements.#lintResults.0.text",
+        "original": "79.999/ 100 점✗ 오류 0⚠ 경고 0ℹ 안내 3undefinedundefinedundefinedundefinedundefinedundefinedundefinedundefinedundefinedfunction match() { [native code] }undefinedundefined",
+        "rust": "79.999/ 100 점✗ 오류 0⚠ 경고 0ℹ 안내 3undefinedundefinedundefinedundefinedundefinedundefinedundefinedundefinedundefinedundefinedundefinedundefined"
+      },
+      {
+        "path": "$.3.elements.#lintResults.0.html",
+        "original": "<div class=\"lint-score-bar\"><div><div class=\"lint-score-num ok\">79.999</div><div class=\"lint-score-label\">/ 100 점</div></div><div class=\"lint-summary\"><span class=\"lint-summary-item error\">✗ 오류 0</span><span class=\"lint-…",
+        "rust": "<div class=\"lint-score-bar\"><div><div class=\"lint-score-num ok\">79.999</div><div class=\"lint-score-label\">/ 100 점</div></div><div class=\"lint-summary\"><span class=\"lint-summary-item error\">✗ 오류 0</span><span class=\"lint-…"
+      }
+    ]
+  },
+  {
+    "name": "lint-boundary-summary-invalid",
+    "states": 4,
+    "passed": true,
+    "differences": []
+  },
+  {
+    "name": "lint-boundary-result-null",
+    "states": 4,
+    "passed": true,
+    "differences": []
+  },
+  {
+    "name": "lint-boundary-score-missing",
+    "states": 4,
+    "passed": true,
+    "differences": []
+  },
+  {
+    "name": "lint-boundary-score-nan",
+    "states": 4,
+    "passed": true,
+    "differences": []
+  },
+  {
+    "name": "lint-boundary-score-object",
+    "states": 4,
+    "passed": false,
+    "differences": [
+      {
+        "path": "$.3.elements.#lintResults.0.text",
+        "original": "80/ 100 점✗ 오류 0⚠ 경고 0ℹ 안내 0원칙 위반이 없습니다. 잘 작성된 텍스트입니다!",
+        "rust": "한국😀/ 100 점✗ 오류 0⚠ 경고 0ℹ 안내 0원칙 위반이 없습니다. 잘 작성된 텍스트입니다!"
+      },
+      {
+        "path": "$.3.elements.#lintResults.0.html",
+        "original": "<div class=\"lint-score-bar\"><div><div class=\"lint-score-num good\">80</div><div class=\"lint-score-label\">/ 100 점</div></div><div class=\"lint-summary\"><span class=\"lint-summary-item error\">✗ 오류 0</span><span class=\"lint-su…",
+        "rust": "<div class=\"lint-score-bar\"><div><div class=\"lint-score-num good\">한국😀</div><div class=\"lint-score-label\">/ 100 점</div></div><div class=\"lint-summary\"><span class=\"lint-summary-item error\">✗ 오류 0</span><span class=\"lint-…"
+      }
+    ]
+  },
+  {
+    "name": "lint-boundary-severity-getter-error",
+    "states": 4,
+    "passed": false,
+    "differences": [
+      {
+        "path": "$.3.errors.0",
+        "original": {
+          "name": "RangeError",
+          "message": "Uncaught RangeError: 한국😀 getter failed"
+        }
+      },
+      {
+        "path": "$.3.elements.#lintResults.0.attrs.class",
+        "original": "lint-results",
+        "rust": "lint-results visible"
+      },
+      {
+        "path": "$.3.elements.#lintResults.0.text",
+        "original": "",
+        "rust": "80/ 100 점✗ 오류 1⚠ 경고 0ℹ 안내 0undefinedundefinedundefinedundefined"
+      },
+      {
+        "path": "$.3.elements.#lintResults.0.html",
+        "original": "",
+        "rust": "<div class=\"lint-score-bar\"><div><div class=\"lint-score-num good\">80</div><div class=\"lint-score-label\">/ 100 점</div></div><div class=\"lint-summary\"><span class=\"lint-summary-item error\">✗ 오류 1</span><span class=\"lint-su…"
+      }
+    ]
+  }
+]

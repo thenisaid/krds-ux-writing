@@ -1,0 +1,135 @@
+{
+  "NS_KRDS": "http://krds.go.kr/ontology/uxwriting#",
+  "NS_OWL": "http://www.w3.org/2002/07/owl#",
+  "NS_RDF": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "NS_RDFS": "http://www.w3.org/2000/01/rdf-schema#",
+  "NS_XSD": "http://www.w3.org/2001/XMLSchema#",
+  "PRINCIPLES": {
+    "무번역": {
+      "label": "무번역 원칙",
+      "desc": "행정어·한자어를 시민이 이해하는 언어로 전환"
+    },
+    "정보핵심화": {
+      "label": "정보핵심화 원칙",
+      "desc": "불필요한 수식·중복을 제거하고 핵심만 남김"
+    },
+    "심리적안전망": {
+      "label": "심리적안전망 원칙",
+      "desc": "오류·경고·안내에 상황+원인+행동 3단 구조"
+    }
+  },
+  "CAT_TO_PRINCIPLE": {
+    "행정 관습어": "무번역",
+    "전문 용어": "무번역",
+    "과도한 수식": "정보핵심화",
+    "이중 부정": "정보핵심화",
+    "과도한 경어": "정보핵심화"
+  },
+  "AGENCIES": {
+    "jeongbu24": {
+      "label": "정부24",
+      "url": "https://www.gov.kr"
+    },
+    "hometax": {
+      "label": "홈택스",
+      "url": "https://www.hometax.go.kr"
+    },
+    "efamily": {
+      "label": "전자가족관계등록시스템",
+      "url": "https://efamily.scourt.go.kr"
+    }
+  },
+  "SEVERITY_MAP": {
+    "행정 관습어": "error",
+    "전문 용어": "error",
+    "과도한 수식": "warning",
+    "이중 부정": "error",
+    "과도한 경어": "warning"
+  },
+  "CLASSES": [
+    [
+      "AdministrativeJargon",
+      "행정어",
+      "공공기관에서 사용되는 행정어·전문어·금지 표현"
+    ],
+    [
+      "Replacement",
+      "대체어",
+      "KRDS 권장 대체 표현"
+    ],
+    [
+      "Principle",
+      "KRDS 원칙",
+      "KRDS UX Writing 3대 원칙"
+    ],
+    [
+      "Agency",
+      "기관",
+      "공공기관 (정부24, 홈택스 등)"
+    ],
+    [
+      "PatternRule",
+      "패턴 규칙",
+      "정규식 기반 문체 패턴 규칙"
+    ],
+    [
+      "JargonCategory",
+      "용어 카테고리",
+      "행정어 유형 분류"
+    ]
+  ],
+  "OBJ_PROPS": [
+    [
+      "hasReplacement",
+      "권장 대체어",
+      "AdministrativeJargon",
+      "Replacement"
+    ],
+    [
+      "violatesPrinciple",
+      "위반 원칙",
+      "AdministrativeJargon",
+      "Principle"
+    ],
+    [
+      "usedByAgency",
+      "사용 기관",
+      "AdministrativeJargon",
+      "Agency"
+    ],
+    [
+      "belongsToCategory",
+      "속하는 카테고리",
+      "AdministrativeJargon",
+      "JargonCategory"
+    ],
+    [
+      "detectedByRule",
+      "감지 규칙",
+      "AdministrativeJargon",
+      "PatternRule"
+    ]
+  ],
+  "DT_PROPS": [
+    [
+      "severity",
+      "심각도",
+      "xsd:string"
+    ],
+    [
+      "bannedForm",
+      "금지 표현",
+      "xsd:string"
+    ],
+    [
+      "altForm",
+      "대체 표현",
+      "xsd:string"
+    ],
+    [
+      "issueCount",
+      "이슈 수",
+      "xsd:integer"
+    ]
+  ]
+}

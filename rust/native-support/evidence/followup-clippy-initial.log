@@ -1,0 +1,15 @@
+    Checking native-support v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support)
+error: this looks like an `else if` but the `else` is missing
+   --> src/pydata.rs:360:279
+    |
+360 | ... else {"Illegal trailing comma before end of object"},comma));} if let Some(f)=stack.last_mut(){f.state=if array {2}else{0};} }
+    |                                                                   ^
+    |
+    = note: to remove this lint, add the missing `else` or add a new line before the second `if`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#possible_missing_else
+    = note: `-D clippy::possible-missing-else` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::possible_missing_else)]`
+
+error: could not compile `native-support` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `native-support` (lib test) due to 1 previous error

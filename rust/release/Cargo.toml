@@ -1,0 +1,30 @@
+[package]
+name = "krds-release"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.1"
+publish = false
+description = "Native KRDS release assembly, byte audit and process verification"
+
+[dependencies]
+base64 = "0.22"
+krds-package = { path = "../package" }
+krds-product-tooling = { path = "../web-product/tooling" }
+krds-extension = { path = "../extension" }
+lol_html = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+tempfile = "3"
+toml = "0.9"
+wasm-bindgen-cli-support = "=0.2.130"
+wasmparser = "0.245"
+
+[workspace]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+strip = "debuginfo"
+

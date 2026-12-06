@@ -1,0 +1,18 @@
+pass  fmt         formatted
+pass  clippy      no warnings
+pass  cargo test  passed
+pass  unsafe      3 unsafe uses, each with a `// SAFETY:` comment
+pass  lockfile    Cargo.lock matches Cargo.toml
+pass  ported      nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`
+pass  size        4 lines of Rust for 65 lines of TypeScript/JavaScript (0.1x)
+pass  literals    no recorded values written into the port
+pass  tests       0 tests, 0 assertions; saved as the baseline once gate passes
+FAIL  error cases no recorded case reaches these error paths: add inputs that fail (record --inputs)
+                  switchAi fails at api-switch.js:14
+                  fix: rust-anything diff /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/proof/switch-rs to see the cases where the port's errors differ
+pass  panics      no unwrap, expect or panic where the original returns an error
+pass  build       built /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/proof/switch-rs/native_switch_proof.node
+pass  coverage    the recorded cases ran 57 of the original's 65 lines (87%); never ran: common.js: 7-14 (add inputs that reach them, e.g. `record --from-tests`)
+pass  api         exports switchAi
+pass  behavior    18/18 recorded cases match
+Gate failed.

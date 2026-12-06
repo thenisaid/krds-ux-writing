@@ -1,0 +1,34 @@
+use std::{
+    io::{self, Write},
+    path::PathBuf,
+};
+
+fn main() {
+    let mut args = std::env::args().skip(1).collect::<Vec<_>>();
+    let mut root = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+    if args.first().map(String::as_str) == Some("--root") && args.len() >= 2 {
+        root = PathBuf::from(args.remove(1));
+        args.remove(0);
+    }
+    let name = if args.is_empty() {
+        "--help".to_owned()
+    } else {
+        args.remove(0)
+    };
+    let result = if name == "--help" {
+        krds_product_tooling::run_tool("build-offline-app", &["--help".into()], &root)
+    } else {
+        krds_product_tooling::run_tool(&name, &args, &root)
+    };
+    match result {
+        Ok((stdout, stderr, code)) => {
+            let _ = io::stdout().write_all(stdout.as_bytes());
+            let _ = io::stderr().write_all(stderr.as_bytes());
+            std::process::exit(code);
+        }
+        Err(error) => {
+            let _ = writeln!(io::stderr(), "Error: {error}");
+            std::process::exit(1);
+        }
+    }
+}

@@ -1,0 +1,3658 @@
+{
+  "schema": "krds/hosted-product-followup-evidence@1",
+  "published_head": "d2cc60765da44d479d364e89fce53f32c57a0d42",
+  "published_tree": "93c4991ad907dd2c79b8476c53abcdadfe7cdaf3",
+  "hosted_run": 47660534207,
+  "hosted_merge_sha": "10ff498818191eaa333a4eafcbd756ea11069938",
+  "hosted_results": {
+    "linux": "failed at frozen Mac symlink mode",
+    "windows": "failed at automatic denied favicon observation",
+    "macos": "passed",
+    "official_platforms": "failed at default metadata ENOENT"
+  },
+  "verified_initial_tracked_files": 13095,
+  "verified_downloaded_files": 474,
+  "reviewed_sources": {
+    "rust/desktop/src/smoke.rs": "7e51b7e2c9ab20f0afd0ba658b95bed089e1425a5648d7d33d9e2b4ab13262da",
+    "rust/pipeline/default-tools/build-outer-vercel.mjs": "7f1a1415522f43d2533f042a1c1e57580c9a321a1bdb86889b0a324ea540b64f",
+    "rust/pipeline/src/checks.rs": "40b666bceb61f9e35d8038dde907e6d719e6345d59d64542703edca15c6710cf",
+    "rust/native-support/reference/switch-platform-probe.mjs": "c5b402b59d802ddf415539118bea259bb899d1d69fd7c32912a71923e96e5f2e"
+  },
+  "scoped_checks": {
+    "pipeline_tests": 36,
+    "desktop_tests": 10,
+    "native_fmt_and_strict_clippy": "passed",
+    "linux_cross_attempts": "infrastructure failures preserved; actual Linux required",
+    "dev_test_debug": 0,
+    "release_profile": "unchanged"
+  },
+  "macos_original_probe": {
+    "cases": 27,
+    "native_matches": true,
+    "original_repeat_matches": true,
+    "raw_streams_match": true,
+    "inputs_unchanged": true,
+    "historical_differences": "27 absolute-root strings in 24 cases only"
+  },
+  "macos_complete_package": {
+    "conditions": 5,
+    "all_passed": true,
+    "deadline_seconds": 20,
+    "binary_sha256": "dd9160cffd8dce9d794a8b42483f16737004596ac6418127332709683def398c",
+    "identical_stdout_sha256": "b259cc69e6de103dbe3f84ee41a8a8a74a188806e09ccfd755995fa37fdde3cd"
+  },
+  "archive": {
+    "path": "proofs.asset",
+    "format": "gzip compressed tar of exact file bytes and modes",
+    "bytes": 34644065,
+    "sha256": "26a5239c049260531bba8bb29ba27feaaa26615bb7743cdfec8e3581b527aac9"
+  },
+  "files": [
+    {
+      "path": "phase/KRDS Offline.app/Contents/Info.plist",
+      "bytes": 666,
+      "sha256": "2ceeb5cff6531b05f51d07499ebaee6dfb8fc957a3cd897027fb07c5fd56c61f",
+      "mode": 420
+    },
+    {
+      "path": "phase/KRDS Offline.app/Contents/MacOS/krds-offline",
+      "bytes": 9825648,
+      "sha256": "dd9160cffd8dce9d794a8b42483f16737004596ac6418127332709683def398c",
+      "mode": 493
+    },
+    {
+      "path": "phase/artifacts.json",
+      "bytes": 3106,
+      "sha256": "a07e33d3bc91a2b06056947a06196a3d4d8988f18fdddbf89889701f2aeee928",
+      "mode": 420
+    },
+    {
+      "path": "phase/bin/krds-native-support",
+      "bytes": 4879600,
+      "sha256": "25c7490a252dab7b8733e2cf241696df3c8bdf30afe4e66168951a013f31f9c1",
+      "mode": 493
+    },
+    {
+      "path": "phase/bin/krds-pipeline",
+      "bytes": 4509680,
+      "sha256": "7b641f2034e5175799424de1f439eb7539a29307f37a65915c158e69e574975b",
+      "mode": 493
+    },
+    {
+      "path": "phase/capture-inputs.py",
+      "bytes": 1431,
+      "sha256": "44c620dc3cbb2dad2c1b4becb83b630dd6c0d92e8d3f19faca8398baa5861fdb",
+      "mode": 420
+    },
+    {
+      "path": "phase/capture-products.py",
+      "bytes": 3926,
+      "sha256": "5042264a2f1d552069be2a9d951faa6f995425b7c55b8223bd4d1e5e4f9bc056",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/001.stdout",
+      "bytes": 41,
+      "sha256": "903f2b14b868a04c0c06fc4ef2a2108376556a323799f6715735a16cf81de5ce",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/002.stderr",
+      "bytes": 83,
+      "sha256": "67ad8dba4a21801a5beed4ade6ef758caec74826b6032dfdaf873f5f88b6f6c6",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/003.stdout",
+      "bytes": 41,
+      "sha256": "903f2b14b868a04c0c06fc4ef2a2108376556a323799f6715735a16cf81de5ce",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/004.stderr",
+      "bytes": 1872,
+      "sha256": "7a97f39d51a2decf1426b356d1eb30919df04685a1524a6dba8154a821a9b37d",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/005.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/006.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/007.stdout",
+      "bytes": 174,
+      "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/008.stdout",
+      "bytes": 178,
+      "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/009.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/009.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/010.stderr",
+      "bytes": 1582,
+      "sha256": "c44f9e52e97f889a33b6dfd79e536bf03ee9f72b64d11152c31fd247b6b146ef",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/010.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/011.stderr",
+      "bytes": 1955,
+      "sha256": "61ef1d823ebb1377fe41fe58e0ba820670d642dc6dc28c6789228c3b41046ba8",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/011.stdout",
+      "bytes": 1209,
+      "sha256": "688e15a049001d0217f52c0c54f5890f6867dd21c847f5c75809e8eae4b1eb5f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/012.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/012.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/013.stderr",
+      "bytes": 1016,
+      "sha256": "7c240fecdf84b35668d4174e1331b783032530157152275878ac31374dceb321",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/013.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/014.stderr",
+      "bytes": 1298,
+      "sha256": "4aeca359e0e43a65501c893cda06c78370306eac95e81b00d3b8c25cfdfe9ea9",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/014.stdout",
+      "bytes": 1682,
+      "sha256": "3e3b24fe0b643ced43d7b654d30f825ebb876ccbe209605a99cd6bb3a80e3704",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/015.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/015.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/016.stderr",
+      "bytes": 282,
+      "sha256": "0fb9d280012a6f55b2fc283972f537fa4faa44ca5fe6bcc3bb5070d6b76642b1",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/016.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/017.stderr",
+      "bytes": 996,
+      "sha256": "817d604ef27a9e94095fd197e510e807796a048a7f619ecb086c051efb19261c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/017.stdout",
+      "bytes": 947,
+      "sha256": "07e1751412781f46092c71d7bb601db48725c60fca6c5d2e3766fade4c100447",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/018.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/018.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/019.stderr",
+      "bytes": 4805,
+      "sha256": "bd230f6b2751c9ef0ec8048a27f4df86ff16f79cafcaeb5f916d2a94d521dcfc",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/019.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/020.stderr",
+      "bytes": 3617,
+      "sha256": "34f196ee63400e51a7787c86ac66b63f7f177d6b63a3bac7c7403a89a70973db",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/020.stdout",
+      "bytes": 1451,
+      "sha256": "5f81e4dba3359c9501883cd02d17751e0caf9551e5a94b41af1521913655a81a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/021.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/021.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/022.stderr",
+      "bytes": 3082,
+      "sha256": "f519e0af2b7b59977d3adacd0e3cd9f12c3c83324659b544d2cbc388959bd595",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/022.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/023.stderr",
+      "bytes": 3950,
+      "sha256": "9f4171c0e506b44f96c14d11b621a2ce62cea3eb0aa5496079893dd6378a0697",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/023.stdout",
+      "bytes": 1959,
+      "sha256": "de9b89bc2285c52c0b671b8f201ecc37018d4d76fa0374b83dcb7680953910b4",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/024.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/024.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/025.stderr",
+      "bytes": 1389,
+      "sha256": "ae8fb39b4f42ecaf5e2491a173bf23716c28ad2f1ddca48657552448eac1b4e8",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/025.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/026.stderr",
+      "bytes": 1672,
+      "sha256": "e2af86bd36ad66c853d072289a6e6428137b70b003115041107d143b11f466d9",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/026.stdout",
+      "bytes": 603,
+      "sha256": "fe98fe9dee90f4376f613ba5d0c08b80e33f1534c72f6f71f03f1f852be8a04f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/027.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/027.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/028.stderr",
+      "bytes": 1053,
+      "sha256": "ce69bc2cb95707313d770d9dc24d89b748ed4f56dfa3ce76ecacad21a2945c5e",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/028.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/029.stderr",
+      "bytes": 1567,
+      "sha256": "1d6bffead756ed742608a159fe8ef97ba8e75240c41f5b7f1a923664ac953b2b",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/029.stdout",
+      "bytes": 728,
+      "sha256": "3d4f79bdf4daaf30ed2d404e9aacda11005d36d93a8578466afe374ed7ce6ab7",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/030.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/030.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/031.stderr",
+      "bytes": 255,
+      "sha256": "98519994fd78991696903690cc1aa826a793b4aca796b4a347e560de86e2c236",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/031.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/032.stderr",
+      "bytes": 631,
+      "sha256": "383791d73418cc5beae1dea99c70e280e69df8a7d1052fbc78f4755c40a0042b",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/032.stdout",
+      "bytes": 672,
+      "sha256": "3896d5cf1bf5799e3666c64325437c252075d8484483cbe10c804a5af4ac2598",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/033.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/033.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/034.stderr",
+      "bytes": 932,
+      "sha256": "bc28547d2f99de0df555d9b6aa8dddf498f904e7f6c83b46f73a5635d1cd91a9",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/034.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/035.stderr",
+      "bytes": 1533,
+      "sha256": "3b618e612ef744176d72554976f5a27ca7748ee952e3f165061ea91d78c1dfb6",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/035.stdout",
+      "bytes": 1196,
+      "sha256": "d264480fb24a7d0945874610efe8db2005e2c2965f27e7b4500a4306ac803218",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/036.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/036.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/037.stderr",
+      "bytes": 3362,
+      "sha256": "b8873d27ec6d1b656a9e1f80cc32d34ef9dbf41c65d7d59783fb7fbee7efd361",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/037.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/038.stderr",
+      "bytes": 3149,
+      "sha256": "e1a357ee1f209b75c76c5272cf994a77190d2a42535670a1a9a42a4137aed521",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/038.stdout",
+      "bytes": 555,
+      "sha256": "6982485838c70587df24de5c9bd304baf30e9ff594b05ef30811cda73507bd4b",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/039.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/039.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/040.stderr",
+      "bytes": 527,
+      "sha256": "8db92a575b6a735141c15093d046b5f9639bc4fce4604209275c99715a15bfb8",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/040.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/041.stderr",
+      "bytes": 1663,
+      "sha256": "4b91c08eac6fc119e1e2c8e29305710d94f3395497ba363f5f62073d41570bb7",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/041.stdout",
+      "bytes": 2742,
+      "sha256": "465823a33766e2c12a29ecc43b4b776cc1598c87baabf57513f145b338d80e39",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/commands.json",
+      "bytes": 94657,
+      "sha256": "24f848ac8bd237e3c36d71b352bacc3ebc44aace40ce8d317706d8cdf9b978e8",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/fixture-namespace-original-root.json",
+      "bytes": 454,
+      "sha256": "fb19c807cb892a4c5d34a7b881be67eb98e19807cb80c466c1be7b5439a154de",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/fixture-namespace.json",
+      "bytes": 455,
+      "sha256": "0f49df8fd61af879d6aadc3bc2f98bf92abcee6656e93dd2a9779ca4923b324d",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/source-view.json",
+      "bytes": 304,
+      "sha256": "be5c533ba2328f2a038fe6e352b2dfeee3d4da468c84a47a4aa83c0979aeb8a1",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/checks/staging.json",
+      "bytes": 484866,
+      "sha256": "adbf8749c40e6928bfbf3a0646922f8b07421d1873b6de412ecc3b737e91b5a6",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/001.stdout",
+      "bytes": 41,
+      "sha256": "903f2b14b868a04c0c06fc4ef2a2108376556a323799f6715735a16cf81de5ce",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/002.stderr",
+      "bytes": 115,
+      "sha256": "7f38e2bca4c278f472e89da5f5ff028229e1b510eaf51c3cc4367bf87b336853",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/003.stdout",
+      "bytes": 41,
+      "sha256": "903f2b14b868a04c0c06fc4ef2a2108376556a323799f6715735a16cf81de5ce",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/004.stderr",
+      "bytes": 1812,
+      "sha256": "8e90b4ee0d704020bbbd37be0c824d8e0f8c32d239286fd95cfb59f011602ec3",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/005.stdout",
+      "bytes": 1580,
+      "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/006.stdout",
+      "bytes": 1580,
+      "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/007.stdout",
+      "bytes": 174,
+      "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/008.stdout",
+      "bytes": 178,
+      "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/009.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/009.stdout",
+      "bytes": 192,
+      "sha256": "e003fd3d385fcd0de16bc6b049124efb20207831dd810fd4ab39ff079bbb12a5",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/010.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/010.stdout",
+      "bytes": 36,
+      "sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/011.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/011.stdout",
+      "bytes": 21,
+      "sha256": "fd69e3062d74b1da5a4f88cbc40bdd8cc9bfc885aa74d58cc481641f1169c73c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/012.stderr",
+      "bytes": 4117,
+      "sha256": "a82d66d587753c0cd17a683eb2320a1b13ca9b8747daee53a4e00bd8874dde35",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/012.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/013.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/013.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/014.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/014.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/015.stderr",
+      "bytes": 3680,
+      "sha256": "6cca848fedefc7324f5db3ce8ecf1958d5a8fc674696b48e3feddda8c9bec5b6",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/015.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/016.stderr",
+      "bytes": 2803,
+      "sha256": "d11af47f08e2f342f9b57491f5ef0e7fa3997e1e4ff6d5a504f6c5fe8b7c46bf",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/016.stdout",
+      "bytes": 1104,
+      "sha256": "e950ced2e53a1d7bcd47f36da884a117f02d16b633aff8aa3b1aa6502d319374",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/017.stderr",
+      "bytes": 2685,
+      "sha256": "93e1c193b0442399379cfea63bfbf8898c7164201a9ab6f7d50495af475fe834",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/017.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/018.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/018.stdout",
+      "bytes": 158,
+      "sha256": "52dbdbe1f5718042f702ad05fec97a4bf07d20dfc0a86587de4444fbc4431ba1",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/019.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/019.stdout",
+      "bytes": 66,
+      "sha256": "e0a9e270c507499fb163b6bb80e62f10c6fca344ce2c93fa2987fe42caf94b29",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/020.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/020.stdout",
+      "bytes": 190,
+      "sha256": "598af9d9b47159e7d2a35eba1e4cbcdfc884149bfba8bf05bdd529fd2258375b",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/021.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/021.stdout",
+      "bytes": 190,
+      "sha256": "f040c2a24f408492b8189093b94ca892793df022ca0e3b97d266ad33305e5130",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/022.stderr",
+      "bytes": 405831,
+      "sha256": "b4598bbb34011d8bf3d7018f088a5dff7e368b453d6e4da651ab14625e450706",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/022.stdout",
+      "bytes": 1752,
+      "sha256": "9c30f3061b9fd981c5c79469ee5e9515c8c93a932d2c0b1e5aaece819c75b632",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/023.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/023.stdout",
+      "bytes": 190,
+      "sha256": "490f6cd6e690e34146aa070dbd89bc46bba94b3053841902dbfa4d5ba0998bf4",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/archives/krds-offline-macos-arm64.tar.gz",
+      "bytes": 3163948,
+      "sha256": "6a38f1142ad7fc1a0f0edb9f28d56596666eb1001c3f289c473b0bb7f5090e5d",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/archives/krds-offline-macos-arm64.tar.gz.json",
+      "bytes": 778,
+      "sha256": "e668cdb1614f2b6a13c107bafa5a9c3dcb2854ba84b8d4cf0248e7293c63df1e",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/commands.json",
+      "bytes": 53023,
+      "sha256": "e0b0a5f762dd45ae2f2118cc65aebc8f2242f8b3d7aabd88ba04337225cab407",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/desktop-package.json",
+      "bytes": 1095,
+      "sha256": "3fc1a108a8749621fd71f26af7202909f541a338ee9140b9aa60dfdfaceb509d",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/desktop-smoke.json",
+      "bytes": 2001,
+      "sha256": "b6477dcd088a54f5d403d11d277f58fc909528964e6b66e88c05f5daa296fc02",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/desktop.json",
+      "bytes": 4484,
+      "sha256": "a0120f26c2a07da02c0dc53fdbdc995992d6bb9895a4a3cdc1593b7c3ce231ec",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/macos-display-restoration.json",
+      "bytes": 435,
+      "sha256": "58fa2e7fbfff83384dade39e1022f3e5fea5ff7bf9b8959307c4feb8fd2575eb",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/macos-display.json",
+      "bytes": 2542,
+      "sha256": "1f212048b69ab4a1298d3a9ac332905a2f34299fa5ce5c0287b070bebe85059f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/offline-build.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/offline-build.stdout",
+      "bytes": 408,
+      "sha256": "f50eb1993071ad639e43bdf75f939c3d29a38eec4935056b6ee6e5b641c79f3d",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/offline-verify.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/offline-verify.stdout",
+      "bytes": 684,
+      "sha256": "d25146001111c9183039cd620e3bb9b4389ee67f3970655dcbf17280afe84043",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/offline.json",
+      "bytes": 1400,
+      "sha256": "43ce0fff8a5bb98d720da7dd9198148dd450e4c21395f3a21d84c9317928e95c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/staging.json",
+      "bytes": 480337,
+      "sha256": "9cdb8875bcfc107d09528e63716b8a9e0e4610e637f22b73e5528c6a00a1b657",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-macos-arm64-10ff498818191eaa333a4eafcbd756ea11069938/macos/versions.json",
+      "bytes": 307,
+      "sha256": "93bdc52a1f49a6da13e4f486b03e6df30387636b92f43edb316dc4964b3e166f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/001.stdout",
+      "bytes": 41,
+      "sha256": "903f2b14b868a04c0c06fc4ef2a2108376556a323799f6715735a16cf81de5ce",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/002.stderr",
+      "bytes": 126,
+      "sha256": "fee9439067900b0f98b2f84af12e50e00360737d8ed7efd0228c5d7ef9dc0197",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/003.stdout",
+      "bytes": 41,
+      "sha256": "903f2b14b868a04c0c06fc4ef2a2108376556a323799f6715735a16cf81de5ce",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/004.stderr",
+      "bytes": 1499,
+      "sha256": "fa04dffc9ffaa65e4699990b95dc38e69c466fa25d407095f12d982e309f79de",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/005.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/006.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/007.stdout",
+      "bytes": 174,
+      "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/008.stdout",
+      "bytes": 178,
+      "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/009.stderr",
+      "bytes": 93,
+      "sha256": "9c06cf1a9709d4e19ec0a9b7488f4d9a8ea575baf77ab26cfe28e8c863cc376c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/009.stdout",
+      "bytes": 26,
+      "sha256": "a28d5503d8db2675ac3c905f96dccf2fc10402dae80610f2d9a2344ee3460627",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/010.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/010.stdout",
+      "bytes": 28,
+      "sha256": "d97921432b0a1e145bbf0c8154cda8efe4adc1d98b8005a915fe974a053d7972",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/011.stderr",
+      "bytes": 6453,
+      "sha256": "49c9443d5acdb34a62306c27afeb3c58699571047d8c445b6d24792147cf672b",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/011.stdout",
+      "bytes": 20847,
+      "sha256": "21968a09741e58bbabd3aa2a3a228c28bd1f56e2ae277ffb1aee79e9989908e6",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/012.stderr",
+      "bytes": 826,
+      "sha256": "84ad144c5735645f962393701f57686d435612cfabd494cb448cc30f11b133e1",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/012.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/archives/default-vercel-output.tar.gz",
+      "bytes": 4868931,
+      "sha256": "d468bcb9c2c58b8de7a70caa5af4f3980dc9c33c0d283da603fc7bbd0c9b7146",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/archives/default-vercel-output.tar.gz.json",
+      "bytes": 13705,
+      "sha256": "8d3c1d90bfdf5e05438dac7d250092256dac0f97d9abbbb44030a286242c753b",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/commands.json",
+      "bytes": 30898,
+      "sha256": "3adc18dbb0d1cd9d9395d5fa9b0eecf6be540151193a800a339bd5d7f0bd7a1a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/default-vercel-outer.json",
+      "bytes": 408854,
+      "sha256": "fbcdc01de8d424082233d1cb64c88ca9ca0e2e3ccdfc7f400c051e2a5fa2f359",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/default-platforms/staging.json",
+      "bytes": 486328,
+      "sha256": "0128096c70e2b7a5908f28a29db2621b3a45b80d327a46dea17ccbe32029dc62",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/001.stdout",
+      "bytes": 41,
+      "sha256": "903f2b14b868a04c0c06fc4ef2a2108376556a323799f6715735a16cf81de5ce",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/002.stderr",
+      "bytes": 124,
+      "sha256": "bb87211cf92bfd84a7551f0ec456d55e01665e853f9034b3623cbed6bb9fe118",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/003.stdout",
+      "bytes": 41,
+      "sha256": "903f2b14b868a04c0c06fc4ef2a2108376556a323799f6715735a16cf81de5ce",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/004.stderr",
+      "bytes": 1912,
+      "sha256": "72cc352511437b04e52779e8a246c5aafe34a461eedd4a5720b432ee82750a66",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/005.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/006.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/007.stdout",
+      "bytes": 174,
+      "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/008.stdout",
+      "bytes": 178,
+      "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/009.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/009.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/010.stderr",
+      "bytes": 2211,
+      "sha256": "32b38d8176672e8ad6fb12f127a04bae8cfeaac3a8b3853c105de9bf920e427d",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/010.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/011.stderr",
+      "bytes": 2202,
+      "sha256": "c462e6c0260a5753c728ef409a5030407ec02745a639eec3f665d6215a35eb4c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/011.stdout",
+      "bytes": 911,
+      "sha256": "0b17f64b21ec92dd11d2c0316850492f507c0d43a4af4c0663d8ba0b8299aae6",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/012.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/012.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/013.stderr",
+      "bytes": 6656,
+      "sha256": "8a5514bca853d9b95454b15c773dc0f6551b416e52e98506a7533a818cef7ab3",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/013.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/014.stderr",
+      "bytes": 5221,
+      "sha256": "5460804a751da41e48180dba4c56050d7735d87c015638f5316a4e468531b98a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/014.stdout",
+      "bytes": 579,
+      "sha256": "293597117386bae958a9b871232811a422fcb18b581eeb0f0d1d79417c216d76",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/015.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/015.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/016.stderr",
+      "bytes": 2781,
+      "sha256": "2a6b5418872491185b9562dac9df8938e8b9614e313ad11d1329eef267b64309",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/016.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/017.stderr",
+      "bytes": 2331,
+      "sha256": "65003281048892d9fa61e85a8ae095620453689c02b7d4b9d060ca6246073078",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/017.stdout",
+      "bytes": 402,
+      "sha256": "586c1c405f7b6944ce206a9f21519f0468ee5ee5d322483ea1964de168a2030e",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/018.stderr",
+      "bytes": 3513,
+      "sha256": "552a5eaa2bc0d8901eb014ad2b606d2b420c2443806bed3e40f4a4c5da90028c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/018.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/019.stderr",
+      "bytes": 3417,
+      "sha256": "353967194b32f777cd24a2eadf6e7e2f3a2bb2ad859bc9423df2666d86be572a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/019.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/checks.json",
+      "bytes": 908,
+      "sha256": "a74e3ba48842dd63debb1d5b232006a922cb50b6ed407402bddf983c6f1f95e7",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/commands.json",
+      "bytes": 47863,
+      "sha256": "36824bb649df61a9aa5505900d121a7d74981715cefdba09f0daa2dd45776220",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform-checks/staging.json",
+      "bytes": 486260,
+      "sha256": "91e4a9bdebba50391d8f8bb5cdb4812c5babd6a2b38387328d53300aebc65c22",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/001.stdout",
+      "bytes": 41,
+      "sha256": "903f2b14b868a04c0c06fc4ef2a2108376556a323799f6715735a16cf81de5ce",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/002.stderr",
+      "bytes": 117,
+      "sha256": "9fc18c5eff113cb4c29daed1852cf7d00fdae26e2d4cb2e2bcb1653524aaf3d6",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/003.stdout",
+      "bytes": 41,
+      "sha256": "903f2b14b868a04c0c06fc4ef2a2108376556a323799f6715735a16cf81de5ce",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/004.stderr",
+      "bytes": 1490,
+      "sha256": "a2151045cce02be170d6f83825869c42d0fb972d13b1a8bf9e5f5a0c17a6c149",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/005.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/006.stdout",
+      "bytes": 2361,
+      "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/007.stdout",
+      "bytes": 174,
+      "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/008.stdout",
+      "bytes": 178,
+      "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/009.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/009.stdout",
+      "bytes": 6,
+      "sha256": "9d8c94f1ad3ea96b1e2ac4914fda4cb93c76b4a3e0d8cc6dd8976d6c0b227d15",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/010.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/010.stdout",
+      "bytes": 22,
+      "sha256": "b66b74dc890ade27e9c232b28fd467011e4589cebc67713f7308d78aff853b76",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/011.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/011.stdout",
+      "bytes": 7,
+      "sha256": "355a2e14f6a7f2cb387d9d3b75a3550980d020ee1d005b139b62290c1645068a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/012.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/012.stdout",
+      "bytes": 196,
+      "sha256": "f22d5e4e9ced367e774ce5bc140d9e6b1235c1882fec80d011044851f3ae6369",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/013.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/013.stdout",
+      "bytes": 36,
+      "sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/014.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/014.stdout",
+      "bytes": 21,
+      "sha256": "fd69e3062d74b1da5a4f88cbc40bdd8cc9bfc885aa74d58cc481641f1169c73c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/015.stderr",
+      "bytes": 3861,
+      "sha256": "cdf41b6380a4e9723004975e6138582ef641efd0cded116fe59bf9b2bcff7461",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/015.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/016.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/016.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/017.stderr",
+      "bytes": 93,
+      "sha256": "9c06cf1a9709d4e19ec0a9b7488f4d9a8ea575baf77ab26cfe28e8c863cc376c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/017.stdout",
+      "bytes": 26,
+      "sha256": "aa12ffcbee226dfb84509e74b380a1fd329c11acbc6e9bac97aba152dee66635",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/018.stderr",
+      "bytes": 871,
+      "sha256": "b63e4950c299959778caf39b49d901149b5e297eee3a755973ccfb9a41f5d6ab",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/018.stdout",
+      "bytes": 1516,
+      "sha256": "195c91ef7c79aef8c2bcc3592153ba4ba7fb54c76d134ddfa7c3bc5e1985cbf1",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/019.stderr",
+      "bytes": 573,
+      "sha256": "3e96b0a513bff277e602ef4572e03db84c48546e343a4eb5a4dae511e01c1554",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/019.stdout",
+      "bytes": 489,
+      "sha256": "1e1f0976ffa6c0ea925917873ba94a14a143956de5b9861d28ea57cde0ad7962",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/020.stderr",
+      "bytes": 2684,
+      "sha256": "da1987c6997704de77bff7d4730e195d020f70c50ec9c6f25928506ed8c5f45b",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/020.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/021.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/021.stdout",
+      "bytes": 1273,
+      "sha256": "e029a0dce85143ff759eac704efd84044e7d97c107c42e7680dce227c5ca960c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/022.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/022.stdout",
+      "bytes": 533,
+      "sha256": "ca2a3b3f7673d50b5c663ccb4699a8e97701d102bdf8bcca535474b6a4505e76",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/023.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/023.stdout",
+      "bytes": 355,
+      "sha256": "f46b16071af92c86130e5d52db596a22384ff9d6c2379cbdadd5ae754dc5fa68",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/archives/cloudflare-dry-run.tar.gz",
+      "bytes": 399009,
+      "sha256": "385ad3172c4e7771510aeef1db1a2e2c77e03b71d4916f993265c0a91e14f5fc",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/archives/cloudflare-dry-run.tar.gz.json",
+      "bytes": 1122,
+      "sha256": "03c2d6bce40b2eceb31579e47ed641b860e5bcf0635f9071e357701c8d5cb299",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/archives/cloudflare-source.tar.gz",
+      "bytes": 2324625,
+      "sha256": "d5dcee4ae0361a3e7b93f5e0f3e99eb96b828f2bd88bd1f5a7b54420e050d89b",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/archives/cloudflare-source.tar.gz.json",
+      "bytes": 18256,
+      "sha256": "26b0150c9e8440b6d02658868f5b6945e8c58c8f88da7142a8e29ee9cf7f0042",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/archives/site.tar.gz",
+      "bytes": 2225078,
+      "sha256": "93fb2ee0d4e06d100d8cdf28d5b84cfef92d7c8c25038d2e4f595658950e5a6f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/archives/site.tar.gz.json",
+      "bytes": 12103,
+      "sha256": "2fbe56bd84c38613a55f5bda262b61aa2922b204f205da921495eb38cd3546ac",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/archives/vercel-build-output.tar.gz",
+      "bytes": 4868877,
+      "sha256": "8b40f10f7dff490a22f1541df792dea9d410ec960f75f79da1d268446537cfda",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/archives/vercel-build-output.tar.gz.json",
+      "bytes": 13690,
+      "sha256": "3583184addfd3e5c637be4de15a738d43bf34fc5169b54229b352cd99ccebfbe",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/archives/vercel-source.tar.gz",
+      "bytes": 2337820,
+      "sha256": "0d049df791e2738255c2dc1e2a21da611b47874ce1de144ade0c49152e28ebe5",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/archives/vercel-source.tar.gz.json",
+      "bytes": 19744,
+      "sha256": "9ff77572e2ff8c03f427404157f4f4bb14ed5febebf1818f84dcca0506458928",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/archives/worker-upload.form",
+      "bytes": 888871,
+      "sha256": "5ba1d905db5799e8ced3c8f2885c61a6f2f0050adeee01b9af53f54a9a89e774",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/artifact-audit.json",
+      "bytes": 16686,
+      "sha256": "ba4f88eca79d984afbea7826b9712a432d7fbbc2c696796e669ae2a2b2ca8b83",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/cloudflare-project-final.json",
+      "bytes": 22665,
+      "sha256": "a5845d9eaf9e6dae38b684a581aa3c517505eb7a3af1bc238ab7ac3927066656",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/cloudflare-project-repro.json",
+      "bytes": 22665,
+      "sha256": "a5845d9eaf9e6dae38b684a581aa3c517505eb7a3af1bc238ab7ac3927066656",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/cloudflare-runtime.json",
+      "bytes": 254188,
+      "sha256": "af18dc2c9e1587e96d8269ef20767ebad2a9a439573b660016f3218e55701866",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/commands.json",
+      "bytes": 54582,
+      "sha256": "46735785b9fbd2285411f93f0986ede45f9d36801873c487e187b26883aea64f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/platform.json",
+      "bytes": 172453,
+      "sha256": "5ad0cf55b71ad228f31d6fdc370b1c1bd9be2441e94d1ded9d091b8904659c52",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/site.json",
+      "bytes": 25049,
+      "sha256": "6c2693904883e6f0d18903a47a00d84ef24d07abc7e0728949a5f5be6b7381b4",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/staging.json",
+      "bytes": 486022,
+      "sha256": "328744548c17bd2d93441995f49fbaf3c23eb9fa68893a22fd3e94bd4d02a94e",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/vercel-project-final.json",
+      "bytes": 24418,
+      "sha256": "733171633c15458845ec339d2134fba47233f71f25dd81b2922f102272a21c3d",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/vercel-project-repro.json",
+      "bytes": 24418,
+      "sha256": "733171633c15458845ec339d2134fba47233f71f25dd81b2922f102272a21c3d",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/vercel-runtime.json",
+      "bytes": 195565,
+      "sha256": "19de23ed24a33f6810be380ec3cf6f1f31c86893b9a33104bcb3c984f2aad90b",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-official-platforms-linux-x64-10ff498818191eaa333a4eafcbd756ea11069938/platform/versions.json",
+      "bytes": 311,
+      "sha256": "4b33e8b282f92618d395b18b917c1f84200de529e4e168e8124c605e75c0bae7",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/001.stdout",
+      "bytes": 41,
+      "sha256": "903f2b14b868a04c0c06fc4ef2a2108376556a323799f6715735a16cf81de5ce",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/002.stderr",
+      "bytes": 103,
+      "sha256": "03b36e5117e7ef3cdff1e698fbc4d31b7bdf1ff5c6405c2ac9ccac5060b73d93",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/003.stdout",
+      "bytes": 41,
+      "sha256": "903f2b14b868a04c0c06fc4ef2a2108376556a323799f6715735a16cf81de5ce",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/004.stderr",
+      "bytes": 69,
+      "sha256": "78950bfd85702439f3d5fd23304219e7554c0d7e7e115aa7a89abdbd6df1ce5a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/005.stdout",
+      "bytes": 177,
+      "sha256": "b87f5cccd13663b91e9269d3b58aa0966c6fd5e5a345587638ee260b9ea16ba3",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/006.stdout",
+      "bytes": 194,
+      "sha256": "341fed434cf52bd9ba5ab2f3507dbd943a2062212028574e529fc3e7e5ecd7a8",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/007.stdout",
+      "bytes": 36,
+      "sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/008.stdout",
+      "bytes": 21,
+      "sha256": "fd69e3062d74b1da5a4f88cbc40bdd8cc9bfc885aa74d58cc481641f1169c73c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/009.stderr",
+      "bytes": 4081,
+      "sha256": "85049e80521c1a94c7bbc57c4a8bce67fba37a8c9e488236dca5f11b9d37e361",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/009.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/010.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/010.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/011.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/011.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/012.stderr",
+      "bytes": 3946,
+      "sha256": "83a4066ad95e52e8d2f28c72f548abf44f9d9fc73882dccebba4185a5f828799",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/012.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/013.stderr",
+      "bytes": 2821,
+      "sha256": "854de424d5e71718ffe3baf98ad45bc58ddbc9d7871973d7b14d540a7a4ecc50",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/013.stdout",
+      "bytes": 1104,
+      "sha256": "324ac56ef08ecee0f2f6e7bc742fab7f7cfd4f16732c04e546a1780c57639db4",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/014.stderr",
+      "bytes": 2844,
+      "sha256": "768bfcfc13910ded9c3aa2d8b6325ce2dd74e98ec4f5dd0ee6e46a0770a3842a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/014.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/015.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/015.stdout",
+      "bytes": 148,
+      "sha256": "1197dd86fae7783f697775cd5a8a5f7f180f67c572e500ec267b7911da66bf12",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/016.stderr",
+      "bytes": 75,
+      "sha256": "f441ad85601f9eb5f698450818c42155f1961fd925522e4d7687721e316b4fc8",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/016.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/017.stderr",
+      "bytes": 75,
+      "sha256": "f441ad85601f9eb5f698450818c42155f1961fd925522e4d7687721e316b4fc8",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/017.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/018.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/018.stdout",
+      "bytes": 769,
+      "sha256": "28d55e93fcae0fe589683ee429a49af8a9fb32f3ffb4a1629af8eb612fa1fa74",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/019.stderr",
+      "bytes": 748,
+      "sha256": "7ae793909d15e04039d724c223fd15e1555e4aba770659d031c6c894fe51bf93",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/019.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/commands.json",
+      "bytes": 42814,
+      "sha256": "6af211b6a4e127fa99b1b25b45ae667ce15af9cb87a4a6fba5bef522fc703c81",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/offline-build.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/offline-build.stdout",
+      "bytes": 384,
+      "sha256": "18caacf33ad7595c49492a91ad7f78be4105fe67345fd9fd10370e2dad4473c6",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/offline-verify.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/offline-verify.stdout",
+      "bytes": 684,
+      "sha256": "d25146001111c9183039cd620e3bb9b4389ee67f3970655dcbf17280afe84043",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/offline.json",
+      "bytes": 1404,
+      "sha256": "71677315a75dad2cae22f6f6589c969748f18e3bca1532a1bb1f3dfea073589d",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/powershell-path-boundary.json",
+      "bytes": 748,
+      "sha256": "51e17a14a5d8117a5a770e1aa40a55525436f4b5086811a769372221e8f64fdf",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/staging.json",
+      "bytes": 464792,
+      "sha256": "8d7cb25497c825df1cf6950a63000eb7ff46544e7adafb6052188f79be0baf3f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/versions.json",
+      "bytes": 309,
+      "sha256": "3eedd8cd2a694b012030a2a9f2b41f46a5af71863f9e439ab6c2bdfd7ace04e9",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64.zip",
+      "bytes": 3109352,
+      "sha256": "787b28670be1764a8ba640e3af6e5c6c6ca59aee32f5441b01b23544f7b798ca",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64.zip.sha256",
+      "bytes": 95,
+      "sha256": "0de77145cade0c9e38c26aad7cc7b9c0e14b22b88b5a974557a4d26dd4be2e2e",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/SHA256SUMS",
+      "bytes": 409,
+      "sha256": "972e9c593b3523aec851f42ea3fe780c91430580c1903a8de90ced3d32d8b8a7",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/WINDOWS.md",
+      "bytes": 4688,
+      "sha256": "d7889d7bbf2dfc451e66383e29059d2b16c94af9b9922a10620a86f1185be9da",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe",
+      "bytes": 9215488,
+      "sha256": "865f8bddf1e14f9afe874000139f8030f9b25603ea42b236b1ed22ed309b5884",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/BrowserMetrics/BrowserMetrics-6B1572B8-B20.pma",
+      "bytes": 1310720,
+      "sha256": "65f795048d64a2b2da859344d96b332eb45f8c725ec61aa3b89efeb40441adaa",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Crashpad/metadata",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Crashpad/settings.dat",
+      "bytes": 280,
+      "sha256": "7a279ebc8fa1fb5281b15c69f1d9f61b4b551bdf734e30fd379417373e545b4a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Crashpad/throttle_store.dat",
+      "bytes": 20,
+      "sha256": "41c91a9c93d76295746a149dce7ebb3b9ee2cb551d84365fff108e59a61cc304",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/ClientCertificates/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/ClientCertificates/LOG",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Code Cache/js/52590a3adafcc7c7_0",
+      "bytes": 270,
+      "sha256": "f378519b8572f3226016ee157050d1ff9e220f7be0f957594cf7476d41c58078",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Code Cache/js/feb3243c0673e576_0",
+      "bytes": 272,
+      "sha256": "636ab8f15889628e0a2eed3deca22ae6227cf298e64485f95969842f9f414b1c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Code Cache/js/index",
+      "bytes": 24,
+      "sha256": "fbcfe23a2ecb82b7100c50811691dde0a33aa3da8d176be9882a9db485dc0f2d",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Code Cache/js/index-dir/the-real-index",
+      "bytes": 96,
+      "sha256": "01af385db3d187a238af7e951f35fc6690d689d567c74e7f96b56c3cb550905a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Code Cache/wasm/index",
+      "bytes": 24,
+      "sha256": "fbcfe23a2ecb82b7100c50811691dde0a33aa3da8d176be9882a9db485dc0f2d",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Code Cache/wasm/index-dir/the-real-index",
+      "bytes": 48,
+      "sha256": "f9f22e3e4f9f60b5b5613a07bcd2d1b4eaf112556ba7f8d919b97d0257f9e44f",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/DawnGraphiteCache/data_0",
+      "bytes": 8192,
+      "sha256": "d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/DawnGraphiteCache/data_1",
+      "bytes": 270336,
+      "sha256": "b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/DawnGraphiteCache/data_2",
+      "bytes": 8192,
+      "sha256": "ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/DawnGraphiteCache/data_3",
+      "bytes": 8192,
+      "sha256": "e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/DawnGraphiteCache/index",
+      "bytes": 262512,
+      "sha256": "e6a88dd9c2848877e3595d0ed52df8dee878adcdf95f3c1a1fae40c9d41ef372",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/DawnWebGPUCache/data_0",
+      "bytes": 8192,
+      "sha256": "d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/DawnWebGPUCache/data_1",
+      "bytes": 270336,
+      "sha256": "b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/DawnWebGPUCache/data_2",
+      "bytes": 8192,
+      "sha256": "ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/DawnWebGPUCache/data_3",
+      "bytes": 8192,
+      "sha256": "e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/DawnWebGPUCache/index",
+      "bytes": 262512,
+      "sha256": "bc7244fe1920a386716824181fb18a72f3aa0b12c24fe9bd67b6880435d9a1cb",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/EdgeHubAppUsage/EdgeHubAppUsageSQLite.db",
+      "bytes": 32768,
+      "sha256": "4e6f18cc1ac51d6fbb7802005df381b4651830ee44e383e5553618997e235613",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/EdgeHubAppUsage/EdgeHubAppUsageSQLite.db-journal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension Rules/000003.log",
+      "bytes": 38,
+      "sha256": "1c43a1bda1e458863c46dfae7fb43bfb3e27802169f37320399b1dd799a819ac",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension Rules/CURRENT",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension Rules/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension Rules/LOG",
+      "bytes": 465,
+      "sha256": "e16dbdfe622426f6028c5c77ddaa6f8c06c830aef4dd454c7c2f3d3c883e4f46",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension Rules/MANIFEST-000001",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension Scripts/000003.log",
+      "bytes": 38,
+      "sha256": "1c43a1bda1e458863c46dfae7fb43bfb3e27802169f37320399b1dd799a819ac",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension Scripts/CURRENT",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension Scripts/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension Scripts/LOG",
+      "bytes": 469,
+      "sha256": "725a6de9c7c7270dfc402642cde52aeed58a5c2e39b72e0918fbda3145f0fd26",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension Scripts/MANIFEST-000001",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension State/000003.log",
+      "bytes": 114,
+      "sha256": "e2610960c3757d1757f206c7b84378efa22d86dcf161a98096a5f0e56e1a367e",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension State/CURRENT",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension State/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension State/LOG",
+      "bytes": 465,
+      "sha256": "cc5db18bdeee1ec5a247d177e08fb54f2308510a9159807a2ad85b92d57f4e94",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Extension State/MANIFEST-000001",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Favicons",
+      "bytes": 20480,
+      "sha256": "46b5ecada4edb2585f87953f7847aefc938be2404b9d9455c772b97295b7b1cb",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Favicons-journal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/GPUCache/data_0",
+      "bytes": 8192,
+      "sha256": "d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/GPUCache/data_1",
+      "bytes": 270336,
+      "sha256": "b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/GPUCache/data_2",
+      "bytes": 8192,
+      "sha256": "ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/GPUCache/data_3",
+      "bytes": 8192,
+      "sha256": "e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/GPUCache/index",
+      "bytes": 262512,
+      "sha256": "3fdb0e7f25c6cfde2d5aae19bb7706dda31877c3838db57218e26073dff79b49",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/History",
+      "bytes": 188416,
+      "sha256": "7eb5b938d06250985b6eeeec81874c70adbffb8342ea2feb85e50b1a04d11b4b",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/History-journal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/LOG",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Local Storage/leveldb/000003.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Local Storage/leveldb/CURRENT",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Local Storage/leveldb/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Local Storage/leveldb/LOG",
+      "bytes": 475,
+      "sha256": "d11b8c893cc67a52e775ec800a1ba811a83c86385990d2bfe675d179a031d3ea",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Local Storage/leveldb/MANIFEST-000001",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Login Data",
+      "bytes": 43008,
+      "sha256": "a5c1d3aad1ea6dfa8484d39b4b6239529889661a0a4d9643175df4d5915c7afa",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Login Data-journal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Network/Cookies",
+      "bytes": 20480,
+      "sha256": "e87b3d155c7582d4c1d889308b58f84e8fe90a1581014b21b785d6694bd156cc",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Network/Cookies-journal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Network/Network Persistent State",
+      "bytes": 111,
+      "sha256": "5dfc321417fc31359f23320ea68014ebfd793c5bbed55f77dab4180bbd4a2026",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Network/NetworkDataMigrated",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Network/SCT Auditing Pending Reports",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Network/Sdch Dictionaries",
+      "bytes": 40,
+      "sha256": "6028bd681dbf11a0a58dde8a0cd884115c04caa59d080ba51bde1b086ce0079d",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Network/Trust Tokens",
+      "bytes": 36864,
+      "sha256": "19e1e0d60dc0a70455014fec98b5e4b73e93a80651600368745ab0d4a49c9529",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Network/Trust Tokens-journal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/PersistentOriginTrials/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/PersistentOriginTrials/LOG",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Preferences",
+      "bytes": 6636,
+      "sha256": "2d4874d738df180065e963fa4d114ed92b22e8f31c90106ee806af0d99346d64",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/README",
+      "bytes": 182,
+      "sha256": "a0c9abae18599f0a65fc654ad36251f6330794bea66b718a09d8b297f3e38e87",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Safe Browsing Network/NetworkDataMigrated",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Safe Browsing Network/Safe Browsing Cookies",
+      "bytes": 20480,
+      "sha256": "e87b3d155c7582d4c1d889308b58f84e8fe90a1581014b21b785d6694bd156cc",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Safe Browsing Network/Safe Browsing Cookies-journal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Secure Preferences",
+      "bytes": 6491,
+      "sha256": "686b18bf25fec601109368cc5563ffb40b5e9a4205b7692f1244956e8866e84e",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Session Storage/000003.log",
+      "bytes": 255,
+      "sha256": "4f53ef3d2382692a0925ec143bbcaf662704a336ce805545af4b0b06223fd288",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Session Storage/CURRENT",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Session Storage/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Session Storage/LOG",
+      "bytes": 463,
+      "sha256": "a3e1e150e301f18a22bcac890dbf63d2d352a3a629ac9d393d250250c7305284",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Session Storage/MANIFEST-000001",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Shared Dictionary/cache/index",
+      "bytes": 24,
+      "sha256": "fbcfe23a2ecb82b7100c50811691dde0a33aa3da8d176be9882a9db485dc0f2d",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Shared Dictionary/cache/index-dir/the-real-index",
+      "bytes": 48,
+      "sha256": "5f9b68922550f718c8daa931ca15d9da9428819615c93fa1ab434a52e9cbf8b8",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Shared Dictionary/db",
+      "bytes": 45056,
+      "sha256": "f8e7cd835195e4eff7855d20676484ca75f7e7e4fe5b13164fc926b365e1dea0",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Shared Dictionary/db-journal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/SharedStorage",
+      "bytes": 4096,
+      "sha256": "1fe8f6113488865c546d2faa55b21482662ce4be19d4f505eeefa09bc3131489",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Site Characteristics Database/000003.log",
+      "bytes": 40,
+      "sha256": "f096bc366a931fba656bdcd77b24af15a5f29fc53281a727c79f82c608ecfab8",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Site Characteristics Database/CURRENT",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Site Characteristics Database/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Site Characteristics Database/LOG",
+      "bytes": 491,
+      "sha256": "8157777ca650daaa60f969fddf5bea7dd607cadcd4e7e2fe3e49a9fdb7ca52b9",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Site Characteristics Database/MANIFEST-000001",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Sync Data/LevelDB/000003.log",
+      "bytes": 46,
+      "sha256": "a2ca52e34b6138624ac2dd20349cde28482143b837db40a7f0fbda023077c26a",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Sync Data/LevelDB/CURRENT",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Sync Data/LevelDB/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Sync Data/LevelDB/LOG",
+      "bytes": 469,
+      "sha256": "bd2bdec17083200317ea0018d2433ae9bbb2d9119503ead62aa3e78c8b02e749",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Sync Data/LevelDB/MANIFEST-000001",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Visited Links",
+      "bytes": 131072,
+      "sha256": "2f68e14d1d925be5f1294192aeaf27120f0776ea033403154a6f0b67ddace24c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Web Data",
+      "bytes": 221184,
+      "sha256": "2a7b3bb5ac287c4d5fd81c76626b1e8e15f32f34d2b37738fdc98fa6ad43baaf",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/Web Data-journal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/commerce_subscription_db/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/commerce_subscription_db/LOG",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/discounts_db/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/discounts_db/LOG",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/parcel_tracking_db/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/parcel_tracking_db/LOG",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/shared_proto_db/000003.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/shared_proto_db/CURRENT",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/shared_proto_db/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/shared_proto_db/LOG",
+      "bytes": 463,
+      "sha256": "53376782ec634427d917738c4951bbcab2790bffd3aeba36df7b745de94a9220",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/shared_proto_db/MANIFEST-000001",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/shared_proto_db/metadata/000003.log",
+      "bytes": 416,
+      "sha256": "28d95b96f584b5d582958095b2b4b1b78de30de7195d185438dce64c1352ef11",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/shared_proto_db/metadata/CURRENT",
+      "bytes": 16,
+      "sha256": "0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/shared_proto_db/metadata/LOCK",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/shared_proto_db/metadata/LOG",
+      "bytes": 481,
+      "sha256": "8cc0ade3c23c3153917904ee7a01874e3730e736ef2ccf76d15c75aba7b360fe",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Default/shared_proto_db/metadata/MANIFEST-000001",
+      "bytes": 41,
+      "sha256": "f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/GrShaderCache/data_0",
+      "bytes": 8192,
+      "sha256": "d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/GrShaderCache/data_1",
+      "bytes": 270336,
+      "sha256": "b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/GrShaderCache/data_2",
+      "bytes": 8192,
+      "sha256": "ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/GrShaderCache/data_3",
+      "bytes": 8192,
+      "sha256": "e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/GrShaderCache/index",
+      "bytes": 262512,
+      "sha256": "f9c5af8eda7259a2ed85a1d7fc5faf7bf324048e9240c05c57ceab603b806b5b",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/GraphiteDawnCache/data_0",
+      "bytes": 8192,
+      "sha256": "d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/GraphiteDawnCache/data_1",
+      "bytes": 270336,
+      "sha256": "b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/GraphiteDawnCache/data_2",
+      "bytes": 8192,
+      "sha256": "ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/GraphiteDawnCache/data_3",
+      "bytes": 8192,
+      "sha256": "e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/GraphiteDawnCache/index",
+      "bytes": 262512,
+      "sha256": "87d7c8febfedd40171550b3e453d27e27f34e840d0e7a76967adb1c9167abddd",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Last Version",
+      "bytes": 13,
+      "sha256": "4a115b999a3507c0cde8b283abcb3d8e217624ecf3ca4ded8965f413ba6ab2d8",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Local State",
+      "bytes": 4647,
+      "sha256": "077f09f8ee35f68b1cfa088a0ab8ac10ab617e35fe1b9fd011b5c69df14cb5af",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/ShaderCache/data_0",
+      "bytes": 8192,
+      "sha256": "d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/ShaderCache/data_1",
+      "bytes": 270336,
+      "sha256": "b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/ShaderCache/data_2",
+      "bytes": 8192,
+      "sha256": "ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/ShaderCache/data_3",
+      "bytes": 8192,
+      "sha256": "e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/ShaderCache/index",
+      "bytes": 262512,
+      "sha256": "a71ee999118a0ad849585e8b33024df57eac7d73ddfa8c99159cf69ced8a4eab",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/krds-offline.exe.WebView2/EBWebView/Variations",
+      "bytes": 85,
+      "sha256": "b26da4f8c7e283aa74386da0229d66af14a37986b8ca828e054fc932f68dd557",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/manifest.json",
+      "bytes": 1377,
+      "sha256": "c665532a1f9d2f18995b2d3e0421ae251d548b451dfaa44548d4ec892aa2b902",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/smoke-windows.ps1",
+      "bytes": 2882,
+      "sha256": "ba9e896254d3fe34a8809ee5a982414e063b6d9796dba3d0f4ba22ce591f61c3",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-package/krds-offline-windows-x64/windows-common.ps1",
+      "bytes": 5878,
+      "sha256": "0647b0f683a5db8979b716c06cb2134dba1829d6ca39ef7770a43d5ed9e46ffc",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-smoke/windows-smoke.stderr.log",
+      "bytes": 134,
+      "sha256": "8c28607ddd8694192867f1df57e25ae115dbfce967fcd3d2e2d7b212c80f4342",
+      "mode": 420
+    },
+    {
+      "path": "phase/downloads/krds-windows-x64-10ff498818191eaa333a4eafcbd756ea11069938/windows-smoke/windows-smoke.stdout.log",
+      "bytes": 1887,
+      "sha256": "e7baf4071bfaa5efb86f7cbab0137632b53ff2b14a72b4acc0542359a24a8e78",
+      "mode": 420
+    },
+    {
+      "path": "phase/failed-steps.log",
+      "bytes": 22822,
+      "sha256": "22de2cf0b843451c0a7f0ea484bfd411fcd9fd855953b5c012d735880736cbfe",
+      "mode": 420
+    },
+    {
+      "path": "phase/historical-path-classification.json",
+      "bytes": 3566,
+      "sha256": "4b5a9dcf912764ae72f4df69a1832778806abb9812911c3d6e4ffa02d159d7dc",
+      "mode": 420
+    },
+    {
+      "path": "phase/initial-inputs.json",
+      "bytes": 2806242,
+      "sha256": "014d9f3d426195e07e621fbcf9ca16c8a64a3e85194cd6645a82cdba8b9a9c6b",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks-resumed.py",
+      "bytes": 4191,
+      "sha256": "b93df672d97c9cb884971067d922f97909da8cc901d1ef12af4b019595623acc",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks-resumed/001.stderr",
+      "bytes": 7269,
+      "sha256": "21b053067cd70107368ce38673aaf960e7bf6b0b42aa54d12b287d6fe997533d",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks-resumed/001.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks-resumed/commands.json",
+      "bytes": 3280,
+      "sha256": "d003ae5a05d1f5590fb040c8da15a1a40586fd9f7d57df6b216f0f79cf4493b4",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks.py",
+      "bytes": 4530,
+      "sha256": "a14ef717b4ecfc5b55d068b8cb654cd4f8064f70bcaa31d8e1fbeda53b2b4997",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks/001.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks/002.stderr",
+      "bytes": 6210,
+      "sha256": "27d5d448b7eb988a4d734f2f94afa4a784daa00d2334277e4f4d8a88ed48ce64",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks/003.stderr",
+      "bytes": 5844,
+      "sha256": "5121a4e34f9f8e12ba32e4c988cb62598d690ee6c7a116d183a887e4bd964627",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks/003.stdout",
+      "bytes": 3773,
+      "sha256": "0c6dd9f67806de0b8ef2c83f0b86e6622d3f98899d537e65370ab5fc24e3269b",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks/004.stderr",
+      "bytes": 7511,
+      "sha256": "e4d1a8efff8392be4205d92c92b2a97a0e0d9413002aa9047f34ed2638202704",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-checks/commands.json",
+      "bytes": 5601,
+      "sha256": "59067e36e67dc96093fcef994d5262926fb14dc617ef3590504f74242c413c41",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest.py",
+      "bytes": 3897,
+      "sha256": "a8f23b8039a2ea12f9c07c33d6c7ab943c2b68562d9694c360982a77465bd9ad",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest/001.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest/002.stderr",
+      "bytes": 2152,
+      "sha256": "ad58650f78b1e895b0e710043a73b517067e950544e62d49d9d89f093693b3fb",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest/003.stderr",
+      "bytes": 2109,
+      "sha256": "978e58f5cc62cc6712e639fb3ba5ab4c9fcc6df40157f4d7635c354fd850e503",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest/003.stdout",
+      "bytes": 1203,
+      "sha256": "e1fb2fa469579492c1feec4ba0404237241896a451d10a68dcbde30e096a011a",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest/004.stderr",
+      "bytes": 1040,
+      "sha256": "1f2cd02fdfd7b747ac1e3cb6cb5da6c348ceeb1fc7d1a6ab34271edc10059726",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest/005.stderr",
+      "bytes": 6212,
+      "sha256": "8aad17932ebf4e4f92071b149c7bc4dec676660dce60ac7a22f2b3f614d8ab59",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest/005.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest/006.stderr",
+      "bytes": 2217,
+      "sha256": "03772d124d6662e1b2831aa69ba56cf70afdeb5fb04f30dd89820596ae3cf831",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest/006.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/local-native-rest/commands.json",
+      "bytes": 7237,
+      "sha256": "7bb28208a0529939d51769ef140b6ec9121a653ce918f615abae9cf70804ce8b",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix.stderr",
+      "bytes": 138,
+      "sha256": "0657a20721b10593b282bdc374293f981e26d421ffd35942cc2421d987fcffdc",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix.stdout",
+      "bytes": 34255,
+      "sha256": "e5cd07d1c115a4d88159548cd9be7cb8945667782c4109cfe0ef66cbfe019f09",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/001.stdout",
+      "bytes": 1774,
+      "sha256": "b259cc69e6de103dbe3f84ee41a8a8a74a188806e09ccfd755995fa37fdde3cd",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/002.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/002.stdout",
+      "bytes": 1774,
+      "sha256": "b259cc69e6de103dbe3f84ee41a8a8a74a188806e09ccfd755995fa37fdde3cd",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/003.stdout",
+      "bytes": 1774,
+      "sha256": "b259cc69e6de103dbe3f84ee41a8a8a74a188806e09ccfd755995fa37fdde3cd",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/004.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/004.stdout",
+      "bytes": 1774,
+      "sha256": "b259cc69e6de103dbe3f84ee41a8a8a74a188806e09ccfd755995fa37fdde3cd",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/005.stdout",
+      "bytes": 1774,
+      "sha256": "b259cc69e6de103dbe3f84ee41a8a8a74a188806e09ccfd755995fa37fdde3cd",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/commands.json",
+      "bytes": 16859,
+      "sha256": "d1eda1a108a39ad35cdbf904cf09210c2927bac9ba05a90ca8970e52634250d3",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/empty.npmrc",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/launch-matrix.json",
+      "bytes": 38636,
+      "sha256": "66845fa95cde112cb7024bd9c89139d7a63a2def74a962dda9665918b25714f7",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/observation-1.json",
+      "bytes": 6873,
+      "sha256": "7e825d3d333fc443ec1396ef135253cf3b4ba33f686d8a781d6e87f1d6cdf3fc",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/observation-2.json",
+      "bytes": 7273,
+      "sha256": "5dd1b0c4582c388584b3945bfb4595fdc5b062f7759b6692444e08a9f37ef1d5",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/observation-3.json",
+      "bytes": 7410,
+      "sha256": "b16e4f997922d2c108d28efe8b08940610b9cf18cc89e1378e8a80925fdd1160",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/observation-4.json",
+      "bytes": 7813,
+      "sha256": "b41bf9b43944cc671ae8040f59e874610f22c02c6b384dd24c7ff408a3b4ec62",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-complete-package-matrix/observation-5.json",
+      "bytes": 6872,
+      "sha256": "d5a107f0edf87d1b57a7d46452b91d95f5d47d662771b65077d9c1e2e3fa273b",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix.stderr",
+      "bytes": 138,
+      "sha256": "0657a20721b10593b282bdc374293f981e26d421ffd35942cc2421d987fcffdc",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix.stdout",
+      "bytes": 34255,
+      "sha256": "41587a7bfb531fd0e3dde1b4cc21ba692ce8c552c44bafd78c9c0bfa18ba66f0",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/001.stdout",
+      "bytes": 1774,
+      "sha256": "0bdbe996e59af5440c159547b50a5181f39a8c3a7abdae678028447d1d889c87",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/002.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/002.stdout",
+      "bytes": 1774,
+      "sha256": "b259cc69e6de103dbe3f84ee41a8a8a74a188806e09ccfd755995fa37fdde3cd",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/003.stdout",
+      "bytes": 1774,
+      "sha256": "b259cc69e6de103dbe3f84ee41a8a8a74a188806e09ccfd755995fa37fdde3cd",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/004.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/004.stdout",
+      "bytes": 1774,
+      "sha256": "b259cc69e6de103dbe3f84ee41a8a8a74a188806e09ccfd755995fa37fdde3cd",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/005.stdout",
+      "bytes": 1774,
+      "sha256": "b259cc69e6de103dbe3f84ee41a8a8a74a188806e09ccfd755995fa37fdde3cd",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/commands.json",
+      "bytes": 16114,
+      "sha256": "f4b6fffd240dc0b828da43b23090471c1d3b3e4a3d7c5851f53169f2fab75099",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/empty.npmrc",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/launch-matrix.json",
+      "bytes": 38636,
+      "sha256": "efe0c161e79816612bddb8fbe42366b9b0ca8e3ebc7944f2b92ad5e86a78b233",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/observation-1.json",
+      "bytes": 6873,
+      "sha256": "f14902768705835849e2ab1d54e947340170089dd05756b3fea143948a5d31f1",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/observation-2.json",
+      "bytes": 7273,
+      "sha256": "e1b14beb382b4bf2790a036768637a3a029464716abac802c0d9e63981404255",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/observation-3.json",
+      "bytes": 7410,
+      "sha256": "d9646e549e9ccf50feb0753fedfa60a6016a1b6bc104b24540fa81038e83175a",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/observation-4.json",
+      "bytes": 7813,
+      "sha256": "3be0f76bf83c1dbd137cd6020340b4223e558fdeaf19a291b1670566b91b6bdf",
+      "mode": 420
+    },
+    {
+      "path": "phase/macos-current-matrix/observation-5.json",
+      "bytes": 6872,
+      "sha256": "bd312fe62cf60919315b8b022e91ba1de1eca444ccccb95038a26145e9c2e551",
+      "mode": 420
+    },
+    {
+      "path": "phase/original-switch-macos-command.json",
+      "bytes": 829,
+      "sha256": "5f3cd352d7e9f64d59b8755226bd95aa536bc8b7872f5e41384efac7feb1ae5b",
+      "mode": 420
+    },
+    {
+      "path": "phase/original-switch-macos.json",
+      "bytes": 272193,
+      "sha256": "216e6c6ef92e389530c6e4691af9a0dd99055c3d3b2cfc9237071225fa3d851a",
+      "mode": 420
+    },
+    {
+      "path": "phase/original-switch-macos.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/original-switch-macos.stdout",
+      "bytes": 573,
+      "sha256": "e74b9aea5b045ba7fe61f2fca2ca4119daf4b751003fc71fd5f1ef5ec0297035",
+      "mode": 420
+    },
+    {
+      "path": "phase/pr-before.json",
+      "bytes": 2876,
+      "sha256": "28bb3641af3f632c7737ea449907ab678eb78b3f29ba6ca385782b48aac7babc",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-stage-2.stderr",
+      "bytes": 460,
+      "sha256": "4845cd812e21b5028158cdf14661c4062659dc42a347b51291df01e25e2d06d8",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-stage-2.stdout",
+      "bytes": 507,
+      "sha256": "a0250466acf441b49bc82d3fbcb9f63c8353feb1da7305f4f88ec03c9c632da9",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-stage.stderr",
+      "bytes": 406,
+      "sha256": "f96b3b34a78913bc27335c7d839e7be9ed53b94bb124b976f9a33294060b5442",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-stage.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/001.stdout",
+      "bytes": 41,
+      "sha256": "5de671ee17a9717e9b24e29a4fa5be1e4c1b737a279c024b0fe709a161d8de2c",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/002.stderr",
+      "bytes": 172,
+      "sha256": "5abea43522b424ac5dcb7b199fd49dcfde749042fd55555ab53147195ce8d42e",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/003.stdout",
+      "bytes": 41,
+      "sha256": "5de671ee17a9717e9b24e29a4fa5be1e4c1b737a279c024b0fe709a161d8de2c",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/004.stderr",
+      "bytes": 1494,
+      "sha256": "1a387e85afa687a75c18f92bb727195140337f06e417d323e3e2afa795b5e51a",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/005.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/005.stdout",
+      "bytes": 1580,
+      "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/006.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/006.stdout",
+      "bytes": 1580,
+      "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/007.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/007.stdout",
+      "bytes": 174,
+      "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/008.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/008.stdout",
+      "bytes": 178,
+      "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/commands.json",
+      "bytes": 26852,
+      "sha256": "9f47447cc79bb6cdacde4dbff9a93703cd7d92d07a7cece3835978e094bf9ce3",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view-2/staging.json",
+      "bytes": 816556,
+      "sha256": "ac3589d8fce81eaf21750e15aed0ad51087a4d75e5eb0ca098b5599d28b15d94",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view/001.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view/001.stdout",
+      "bytes": 41,
+      "sha256": "5de671ee17a9717e9b24e29a4fa5be1e4c1b737a279c024b0fe709a161d8de2c",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view/002.stderr",
+      "bytes": 170,
+      "sha256": "8e651c2fb6808a831e115b5e60ad20db071d634c37ec157f2d95c621d5727639",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view/002.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view/003.stdout",
+      "bytes": 41,
+      "sha256": "5de671ee17a9717e9b24e29a4fa5be1e4c1b737a279c024b0fe709a161d8de2c",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view/004.stderr",
+      "bytes": 1327,
+      "sha256": "0e15dbd7a37f2a9d95356fc0461e3737c970af3583872cb49f97abe24c5626b4",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view/004.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "phase/private-switch-view/commands.json",
+      "bytes": 12960,
+      "sha256": "0675e42d12bd893dfa11ac76b34672a8c03088846d083c16d92809050d68f985",
+      "mode": 420
+    },
+    {
+      "path": "phase/probe-current-macos.py",
+      "bytes": 1972,
+      "sha256": "e1430e399168724bc51384c6b3d49fe877e447210420658a9d3fcaea8b3801be",
+      "mode": 420
+    },
+    {
+      "path": "phase/product-recovery.json",
+      "bytes": 257054,
+      "sha256": "d5057389d2eadb90da545c142406b88c03a26d939762f597ab0dd1d8336e5f88",
+      "mode": 420
+    },
+    {
+      "path": "phase/recover-products.py",
+      "bytes": 4857,
+      "sha256": "d77504ebf6f13e38e86d7d8ed4e62e83d7d9bb09e7d1a3c8053cc204d786124f",
+      "mode": 420
+    },
+    {
+      "path": "phase/retire-successful-caches.py",
+      "bytes": 3411,
+      "sha256": "d0e1915d3efa774e87cd6093e90a43e647b0abac280d4d5e0adb1552948e9d20",
+      "mode": 420
+    },
+    {
+      "path": "phase/seal-phase.py",
+      "bytes": 8191,
+      "sha256": "45d3b269988d67c87628359d2474e7f5c282845c74ae816e95cff88ab896051a",
+      "mode": 420
+    },
+    {
+      "path": "phase/successful-cache-retirement.json",
+      "bytes": 725944,
+      "sha256": "4cc0ebbebba5b459adf28cae479750062f8f036032755277dbbea041e490cc14",
+      "mode": 420
+    },
+    {
+      "path": "phase/vercel-browser-access.json",
+      "bytes": 502,
+      "sha256": "0f66dd2bfc67247d111ebcb2e9c73c995e73a76fde86ce8ae280a59f608e2607",
+      "mode": 420
+    },
+    {
+      "path": "reviewed-source/rust/desktop/src/smoke.rs",
+      "bytes": 16782,
+      "sha256": "7e51b7e2c9ab20f0afd0ba658b95bed089e1425a5648d7d33d9e2b4ab13262da",
+      "mode": 420
+    },
+    {
+      "path": "reviewed-source/rust/native-support/reference/switch-platform-probe.mjs",
+      "bytes": 6329,
+      "sha256": "c5b402b59d802ddf415539118bea259bb899d1d69fd7c32912a71923e96e5f2e",
+      "mode": 420
+    },
+    {
+      "path": "reviewed-source/rust/pipeline/default-tools/build-outer-vercel.mjs",
+      "bytes": 5167,
+      "sha256": "7f1a1415522f43d2533f042a1c1e57580c9a321a1bdb86889b0a324ea540b64f",
+      "mode": 420
+    },
+    {
+      "path": "reviewed-source/rust/pipeline/src/checks.rs",
+      "bytes": 15271,
+      "sha256": "40b666bceb61f9e35d8038dde907e6d719e6345d59d64542703edca15c6710cf",
+      "mode": 420
+    }
+  ],
+  "all_archived_bytes_and_modes_verified": true,
+  "compiler_caches_private_git_and_account_state_excluded": true,
+  "original_streams_first_failures_and_partial_package_observations_preserved": true,
+  "recordings_assertions_or_sealed_archives_changed": false,
+  "external_vercel_preview": "First build error unknown; existing authentication and corporate filter boundaries retained.",
+  "required_next": [
+    "actual Linux original diagnostic and existing tests/gates",
+    "actual Windows 404 observation and packaged GUI",
+    "default Vercel unchanged full runtime verifier",
+    "6239-case hosted gates and isolated app lift",
+    "fresh artifact continuity and final PR qualification"
+  ]
+}

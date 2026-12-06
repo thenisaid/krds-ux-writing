@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="정부24 · 홈택스 · 전자가족관계등록시스템 UX Writing 이슈 805개 deep archive — 대표 사이트 순회에서 반복 이슈를 찾고 사례 승격·KRDS 연결 후보를 고르는 아카이브.">
+<title>이슈 아카이브 — KRDS UX Writing</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net; script-src https://cdn.jsdelivr.net 'self' 'sha256-OesehxV/0tdfNHpD6TWq3YItSgoeYKUmPJGY6PB4dR8=' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:;" />
+
+
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" crossorigin="anonymous"
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov.min.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23256ef4'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='bold' fill='white' text-anchor='middle'>K</text></svg>">
+
+<style>
+/* ── 토큰 ── */
+:root {
+  --accent: #256ef4;
+  --accent-light: #86aff9;
+  --text: #0d1117;
+  --text-muted: #6a737d;
+  --bg-subtle: #f8f7f5;
+  --bg: #ffffff;
+  --border: #cdd1d5;
+  --border-subtle: #e8e8e5;
+  --success: #228738;
+  --krds-color-danger: #d9342b;
+  --warn: #a85c00;
+  --radius: 12px;
+  --surface: var(--bg); /* 공유 드로어 CSS 의 배경(--d-bg)이 읽는 변수 */
+  --font: 'Pretendard GOV Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+[data-theme="dark"] {
+  --accent: #86aff9;
+  --accent-light: #256ef4;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --bg-subtle: #0d1117;
+  --bg: #161b22;
+  --border: #30363d;
+  --border-subtle: #21262d;
+  --success: #3fb950;
+  --krds-color-danger: #f48771;
+  --warn: #d29922;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg-subtle);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── GNB ── */
+.gnb {
+  position: sticky; top: 0; z-index: 100;
+  height: 60px;
+  background: rgba(248,247,245,.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex; align-items: center;
+}
+[data-theme="dark"] .gnb { background: rgba(13,17,23,.92); }
+.gnb-inner {
+  max-width: 1160px; margin: 0 auto; padding: 0 24px;
+  width: 100%; display: flex; align-items: center; gap: 12px;
+}
+.gnb-logo {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: .9rem;
+  color: var(--text); text-decoration: none;
+  flex-shrink: 0;
+}
+.gnb-logo-mark {
+  width: 28px; height: 28px; border-radius: 7px;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; font-weight: 800;
+}
+.gnb-divider { width: 1px; height: 16px; background: var(--border); }
+.gnb-page-title { font-size: .85rem; color: var(--text-muted); }
+.gnb-nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.gnb-nav-link {
+  padding: 6px 12px; border-radius: 6px;
+  font-size: .85rem; color: var(--text-muted);
+  text-decoration: none; transition: all .15s;
+}
+.gnb-nav-link:hover { color: var(--text); background: rgba(0,0,0,.06); text-decoration: none; }
+[data-theme="dark"] .gnb-nav-link:hover { background: rgba(255,255,255,.08); }
+.gnb-nav-link.active { color: var(--accent); font-weight: 600; }
+/* 전역 focus-visible — WCAG 2.1 2.4.7 */
+*:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+/* 버튼 active 피드백 */
+.arc-tab:active { transform: translateY(1px); }
+.arc-filter:active { transform: scale(.97); }
+.gnb-theme-btn {
+  width: 44px; height: 44px; border-radius: 8px;
+  border: 1px solid var(--border); background: transparent;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); margin-left: 4px;
+  flex-shrink: 0;
+}
+.gnb-theme-btn:hover { background: var(--bg-subtle); }
+/* SVG 테마 아이콘 — CSS 기반 전환 */
+.theme-icon-sun { display: none; }
+.theme-icon-moon { display: block; }
+[data-theme="dark"] .theme-icon-sun { display: block; }
+[data-theme="dark"] .theme-icon-moon { display: none; }
+
+/* ── 헤더 ── */
+.arc-header {
+  background: linear-gradient(160deg, #eef4ff 0%, var(--bg-subtle) 65%);
+  padding: 56px 0 44px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+[data-theme="dark"] .arc-header { background: linear-gradient(160deg, #0d1f3c 0%, var(--bg-subtle) 65%); }
+.container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.arc-eyebrow {
+  font-size: 13px; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+}
+.arc-title { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+.arc-desc { font-size: .95rem; color: var(--text-muted); max-width: 600px; }
+.arc-guide {
+  margin-top: 22px;
+  max-width: 860px;
+  padding: 18px 20px;
+  border: 1px solid rgba(37, 110, 244, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 28px rgba(37, 110, 244, 0.08);
+}
+[data-theme="dark"] .arc-guide {
+  background: rgba(13, 17, 23, 0.72);
+  border-color: rgba(134, 175, 249, 0.24);
+  box-shadow: none;
+}
+.arc-guide-title {
+  font-size: .92rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.arc-guide-desc {
+  font-size: .92rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.arc-guide-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.arc-guide-point {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(37, 110, 244, 0.08);
+  color: var(--text);
+  font-size: .82rem;
+  font-weight: 600;
+}
+[data-theme="dark"] .arc-guide-point { background: rgba(134, 175, 249, 0.12); }
+.arc-guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+}
+.arc-guide-link {
+  font-size: .88rem;
+  font-weight: 700;
+}
+.arc-stats {
+  display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap;
+}
+.arc-stat {
+  display: flex; flex-direction: column; gap: 3px;
+}
+.arc-stat-num { font-size: 1.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.arc-stat-label { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+
+/* ── 탭 ── */
+.arc-tabs-wrap {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 60px; z-index: 90;
+}
+.arc-tabs {
+  max-width: 1160px; margin: 0 auto; padding: 0 24px;
+  display: flex; gap: 0;
+}
+.arc-tab {
+  padding: 14px 20px;
+  font-size: 14px; font-weight: 500;
+  color: var(--text-muted);
+  background: none; border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer; transition: all .15s;
+  display: flex; align-items: center; gap: 8px;
+}
+.arc-tab:hover { color: var(--text); }
+.arc-tab[aria-selected="true"] {
+  color: var(--accent); font-weight: 700;
+  border-bottom-color: var(--accent);
+}
+.arc-tab-count {
+  font-size: 13px; font-weight: 600;
+  background: var(--bg-subtle); color: var(--text-muted);
+  padding: 2px 8px; border-radius: 10px;
+}
+.arc-tab[aria-selected="true"] .arc-tab-count {
+  background: rgba(37,110,244,.1); color: var(--accent);
+}
+
+/* ── 패널 ── */
+.arc-panel { display: none; }
+.arc-panel.active { display: block; }
+
+/* ── 컨트롤 바 ── */
+.arc-controls {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 14px 0;
+}
+.arc-controls-inner {
+  max-width: 1160px; margin: 0 auto; padding: 0 24px;
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+}
+.arc-search {
+  flex: 1; min-width: 220px; max-width: 360px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font); font-size: .88rem;
+  background: var(--bg-subtle); color: var(--text);
+  transition: border-color .15s;
+}
+.arc-search:focus { border-color: var(--accent); }
+.arc-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.arc-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.arc-filter {
+  padding: 6px 14px; border-radius: 20px;
+  border: 1px solid var(--border);
+  font-size: 13px; font-weight: 500;
+  background: var(--bg-subtle); color: var(--text-muted);
+  cursor: pointer; transition: all .15s;
+}
+.arc-filter:hover { border-color: var(--accent); color: var(--accent); }
+.arc-filter.active {
+  background: var(--accent); border-color: var(--accent);
+  color: #fff;
+}
+.arc-filter--ai { border-style: dashed; }
+.arc-filter--ai.active { border-style: solid; }
+.arc-result-count { margin-left: auto; font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+
+/* ── 이슈 그리드 ── */
+.arc-list-wrap {
+  max-width: 1160px; margin: 0 auto; padding: 24px;
+}
+.arc-issue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+.arc-card {
+  background: var(--bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 18px 20px;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.arc-card:hover {
+  border-color: var(--border);
+  box-shadow: 0 4px 12px rgba(0,0,0,.07), 0 1px 3px rgba(0,0,0,.04);
+  transform: translateY(-1px);
+}
+.arc-card-head {
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 8px; flex-wrap: wrap;
+}
+.arc-card-id {
+  font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+  color: var(--accent); background: rgba(37,110,244,.07);
+  padding: 2px 8px; border-radius: 4px;
+}
+.arc-card-sev {
+  font-size: 13px; font-weight: 600;
+  padding: 2px 8px; border-radius: 4px;
+}
+.sev-1 { background: rgba(168,92,0,.08); color: var(--warn); }
+.sev-2 { background: rgba(37,110,244,.08); color: var(--accent); }
+.sev-3 { background: rgba(199,55,26,.08); color: var(--krds-color-danger); }
+.arc-card-prin {
+  font-size: 13px; font-weight: 600; color: var(--text-muted);
+  background: var(--bg-subtle); padding: 2px 8px; border-radius: 4px;
+}
+.arc-card-cycle {
+  font-size: 13px; color: var(--text-muted);
+  margin-left: auto;
+}
+.arc-card-title {
+  font-size: .9rem; font-weight: 600; color: var(--text);
+  margin-bottom: 10px; line-height: 1.5;
+}
+.arc-card-row {
+  display: flex; gap: 8px; margin-bottom: 6px;
+  font-size: .82rem; line-height: 1.5;
+}
+.arc-card-label {
+  flex-shrink: 0; width: 40px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-muted); padding-top: 1px;
+}
+.arc-card-val { color: var(--text); }
+.arc-card-rec {
+  position: relative;
+  background: rgba(34,135,56,.06);
+  border-radius: 6px;
+  padding: 8px 12px 8px 26px;
+  margin-top: 10px;
+}
+.arc-card-rec::before {
+  content: ''; position: absolute; left: 8px; top: 50%;
+  transform: translateY(-50%); width: 6px; height: 6px;
+  border-radius: 50%; background: var(--success);
+}
+[data-theme="dark"] .arc-card-rec { background: rgba(63,185,80,.06); }
+.arc-card-rec .arc-card-label { color: var(--success); }
+.arc-card-rec .arc-card-val { color: var(--text); }
+
+/* ── 로딩 / 빈 상태 ── */
+.arc-state {
+  text-align: center; padding: 60px 24px;
+  color: var(--text-muted); font-size: .9rem;
+}
+.arc-loading-dots { display: inline-flex; gap: 5px; }
+.arc-loading-dots span {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); opacity: .4;
+  animation: dot-pulse 1.2s infinite;
+}
+.arc-loading-dots span:nth-child(2) { animation-delay: .2s; }
+.arc-loading-dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes dot-pulse { 0%,80%,100%{opacity:.2} 40%{opacity:.9} }
+
+/* ── 반응형 ── */
+@media (max-width: 600px) {
+  .arc-title { font-size: 1.5rem; }
+  .arc-issue-grid { grid-template-columns: 1fr; }
+  .arc-controls-inner { flex-direction: column; align-items: stretch; }
+  .arc-search { max-width: none; }
+  .arc-result-count { margin-left: 0; }
+  .gnb { height: auto; }
+  .gnb-inner {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 12px 16px;
+  }
+  .gnb-divider { display: none; }
+  .gnb-page-title {
+    order: 3;
+    flex-basis: 100%;
+    font-size: .8rem;
+  }
+  .gnb-nav {
+    order: 4;
+    flex-basis: 100%;
+    margin-left: 0;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .gnb-nav::-webkit-scrollbar { display: none; }
+  .gnb-nav-link { flex-shrink: 0; min-height: 44px; display: flex; align-items: center; }
+  .gnb-theme-btn { margin-left: auto; }
+  /* 이 폭에서는 헤더가 2줄(약 98px)이 되므로 드로어 첫 링크가 헤더에 가리지 않게 내린다.
+     공유 드로어 CSS 의 .site-drawer(padding-top 84px)보다 명시도가 높아 링크 순서와 무관하게 이긴다. */
+  aside.site-drawer { padding-top: 108px; }
+}
+
+/* ── 스킵 링크 ── */
+.skip-link {
+  position: absolute;
+  top: 8px; left: 8px;
+  transform: translateY(-200%);
+  padding: 12px 20px;
+  background: #256ef4; color: #ffffff;
+  font-size: 14px; font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+}
+.skip-link:focus { transform: translateY(0); outline: 3px solid #ffffff; outline-offset: -3px; }
+
+/* ── 인쇄 ── */
+@media print {
+  .gnb, .arc-header, .arc-tabs-wrap, .arc-controls { display: none !important; }
+  body { color: #000; background: #fff; }
+  @page { margin: 2cm; }
+  .arc-card { page-break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+}
+
+/* ── prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .skip-link { transition: none; }
+  .arc-card, .arc-tab, .arc-search, .gnb-theme-btn { transition: none; }
+}
+</style>
+<link rel="stylesheet" href="shared/drawer.css">
+<link rel="stylesheet" href="shared/gnb-desktop.css">
+
+<script type="module" src="wasm/boot.js" data-krds-wasm blocking="render"></script>
+</head>
+
+<body>
+<a href="#main-content" class="skip-link">본문으로 이동</a>
+
+<!-- GNB -->
+<header class="gnb" role="banner">
+  <div class="gnb-inner">
+    <button class="gnb-icon-btn gnb-hamburger" id="gnbHamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainSidebar" type="button">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <a href="/krds-ux-writing/" class="gnb-logo" aria-label="UXW KRDS UX Writing 가이드라인 홈">
+      <span class="gnb-logo-mark" aria-hidden="true">K</span>
+      KRDS UX Writing
+    </a>
+    <div class="gnb-divider" aria-hidden="true"></div>
+    <span class="gnb-page-title">사례 › 이슈 아카이브</span>
+    <!-- gnb:start -->
+    <nav class="gnb-nav" aria-label="섹션 내비게이션">
+      <a href="/krds-ux-writing/principles/" class="gnb-nav-link">원칙</a>
+      <a href="/krds-ux-writing/dictionary/" class="gnb-nav-link">사전</a>
+      <a href="/krds-ux-writing/case-studies/" class="gnb-nav-link active" aria-current="true">사례</a>
+      <a href="/krds-ux-writing/lint.html" class="gnb-nav-link">도구</a>
+    </nav>
+    <nav class="gnb-subnav" aria-label="세부 메뉴">
+      <a href="/krds-ux-writing/case-studies/" class="gnb-subnav-link">실전 사례</a>
+      <a href="/krds-ux-writing/archive.html" class="gnb-subnav-link active" aria-current="page">이슈 아카이브</a>
+    </nav>
+    <!-- gnb:end -->
+    <button class="gnb-theme-btn" id="themeToggle" aria-label="다크모드 전환">
+      <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"/>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<aside class="sidebar site-drawer" id="mainSidebar" aria-label="사이트 메뉴">
+  <!-- drawer-nav:start -->
+  <nav class="drawer-nav" aria-label="사이트 메뉴">
+    <ul class="drawer-list">
+      <li><a href="/krds-ux-writing/principles/" class="drawer-link mobile-menu-link">원칙</a></li>
+      <li><a href="/krds-ux-writing/dictionary/" class="drawer-link mobile-menu-link">사전</a></li>
+      <li><a href="/krds-ux-writing/case-studies/" class="drawer-link mobile-menu-link" aria-current="true">사례</a>
+        <ul class="drawer-sublist">
+          <li><a href="/krds-ux-writing/case-studies/" class="drawer-sublink">실전 사례</a></li>
+          <li><a href="/krds-ux-writing/archive.html" class="drawer-sublink" aria-current="page">이슈 아카이브</a></li>
+        </ul>
+      </li>
+      <li><a href="/krds-ux-writing/lint.html" class="drawer-link mobile-menu-link">도구</a></li>
+    </ul>
+  </nav>
+  <!-- drawer-nav:end -->
+</aside>
+<div class="sidebar-backdrop"></div>
+
+<!-- 아카이브 헤더 -->
+<div class="arc-header">
+  <div class="container">
+    <p class="arc-eyebrow">UX Writing 검수 결과</p>
+    <h1 class="arc-title">이슈 아카이브</h1>
+    <p class="arc-desc">정부24 · 홈택스 · 전자가족관계등록시스템 3개 기관을 42 Cycle 동안 깊게 검수한 결과입니다.<br>대표 사이트 순회에서는 이 3기관을 deep archive 기준점으로 삼아 원칙 위반 이슈와 권장 개선안을 비교하고, 기존 CASE 묶음부터 대조한 뒤 반복되면 사례 승격 후보로 넘깁니다.</p>
+    <div class="arc-guide" aria-label="아카이브 운영 메모">
+      <div class="arc-guide-title">대표 사이트 순회에서 이 아카이브를 쓰는 방법</div>
+      <p class="arc-guide-desc">이 페이지는 대표 사이트 8종 전체 목록이 아니라 정부24·홈택스·전자가족관계등록시스템 3개 기관을 깊게 파고든 deep-dive 기록입니다. 새 실화면을 보면 먼저 <code>원문 3개+CTA 1개</code> 기준으로 비슷한 이슈를 찾고, <code>기존 CASE 묶음</code>부터 대조합니다. 세 대표 사이트에서 같은 실패가 반복되면 <code>Layer 2</code> 사례 카드·관련 원칙·KRDS 컴포넌트 규칙으로 승격하고, 기관 고유 제도면 <code>Layer 3</code> 파생 가이드 후보로 보류합니다.</p>
+      <div class="arc-guide-points" aria-label="아카이브 활용 핵심 포인트">
+        <span class="arc-guide-point">찾을 것: 원문 3개+CTA 1개</span>
+        <span class="arc-guide-point">먼저 대조: 기존 CASE 묶음</span>
+        <span class="arc-guide-point">반복 판정: 세 대표 사이트면 Layer 2 / 기관 고유면 Layer 3</span>
+        <span class="arc-guide-point">다음 도착지: 사례 운영 · 거버넌스 · 파생 가이드</span>
+      </div>
+      <div class="arc-guide-links">
+        <a class="arc-guide-link" href="/krds-ux-writing/case-studies/">실제 사례 추가 운영 방법 →</a>
+        <a class="arc-guide-link" href="/krds-ux-writing/principles/governance/">사례 승격·KRDS 연결 규칙 →</a>
+        <a class="arc-guide-link" href="/krds-ux-writing/principles/derivative/">기관별 파생 가이드 →</a>
+      </div>
+    </div>
+    <div class="arc-stats">
+      <div class="arc-stat">
+        <span class="arc-stat-num" id="stat-total">805</span>
+        <span class="arc-stat-label">전체 이슈</span>
+      </div>
+      <div class="arc-stat">
+        <span class="arc-stat-num">3</span>
+        <span class="arc-stat-label">검수 기관</span>
+      </div>
+      <div class="arc-stat">
+        <span class="arc-stat-num">42</span>
+        <span class="arc-stat-label">검수 사이클</span>
+      </div>
+      <div class="arc-stat">
+        <span class="arc-stat-num">3</span>
+        <span class="arc-stat-label">적용 원칙</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main-content">
+<!-- 탭 -->
+<div class="arc-tabs-wrap">
+  <div class="arc-tabs" role="tablist" aria-label="기관별 이슈 아카이브">
+    <button class="arc-tab" role="tab" aria-selected="true" aria-controls="arc-panel-jeongbu24" id="arc-tab-jeongbu24">
+      정부24
+      <span class="arc-tab-count" id="arc-count-badge-jeongbu24">294</span>
+    </button>
+    <button class="arc-tab" role="tab" aria-selected="false" aria-controls="arc-panel-hometax" id="arc-tab-hometax">
+      홈택스
+      <span class="arc-tab-count" id="arc-count-badge-hometax">252</span>
+    </button>
+    <button class="arc-tab" role="tab" aria-selected="false" aria-controls="arc-panel-efamily" id="arc-tab-efamily">
+      전자가족관계등록
+      <span class="arc-tab-count" id="arc-count-badge-efamily">259</span>
+    </button>
+  </div>
+</div>
+
+<!-- 패널: 정부24 -->
+<div class="arc-panel active" id="arc-panel-jeongbu24" role="tabpanel" aria-labelledby="arc-tab-jeongbu24">
+  <div class="arc-controls">
+    <div class="arc-controls-inner">
+      <input type="search" class="arc-search" id="arc-search-jeongbu24" placeholder="이슈 번호·제목·원문으로 검색..." aria-label="정부24 이슈 검색">
+      <div class="arc-filters" role="group" aria-label="원칙 필터">
+        <button class="arc-filter active" data-agency="jeongbu24" data-principle="all" aria-pressed="true">전체</button>
+        <button class="arc-filter" data-agency="jeongbu24" data-principle="A" aria-pressed="false">A 무번역</button>
+        <button class="arc-filter" data-agency="jeongbu24" data-principle="B" aria-pressed="false">B 정보핵심화</button>
+        <button class="arc-filter" data-agency="jeongbu24" data-principle="C" aria-pressed="false">C 심리적안전망</button>
+        <button class="arc-filter arc-filter--ai" data-agency="jeongbu24" data-principle="ai" aria-pressed="false">AI 설정자</button>
+      </div>
+      <span class="arc-result-count" id="arc-result-jeongbu24"></span>
+    </div>
+  </div>
+  <div class="arc-list-wrap">
+    <div class="arc-issue-grid" id="arc-grid-jeongbu24">
+      <div class="arc-state"><div class="arc-loading-dots"><span></span><span></span><span></span></div><p style="margin-top:12px">이슈 불러오는 중...</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 패널: 홈택스 -->
+<div class="arc-panel" id="arc-panel-hometax" role="tabpanel" aria-labelledby="arc-tab-hometax">
+  <div class="arc-controls">
+    <div class="arc-controls-inner">
+      <input type="search" class="arc-search" id="arc-search-hometax" placeholder="이슈 번호·제목·원문으로 검색..." aria-label="홈택스 이슈 검색">
+      <div class="arc-filters" role="group" aria-label="원칙 필터">
+        <button class="arc-filter active" data-agency="hometax" data-principle="all" aria-pressed="true">전체</button>
+        <button class="arc-filter" data-agency="hometax" data-principle="A" aria-pressed="false">A 무번역</button>
+        <button class="arc-filter" data-agency="hometax" data-principle="B" aria-pressed="false">B 정보핵심화</button>
+        <button class="arc-filter" data-agency="hometax" data-principle="C" aria-pressed="false">C 심리적안전망</button>
+        <button class="arc-filter arc-filter--ai" data-agency="hometax" data-principle="ai" aria-pressed="false">AI 설정자</button>
+      </div>
+      <span class="arc-result-count" id="arc-result-hometax"></span>
+    </div>
+  </div>
+  <div class="arc-list-wrap">
+    <div class="arc-issue-grid" id="arc-grid-hometax">
+      <div class="arc-state"><div class="arc-loading-dots"><span></span><span></span><span></span></div><p style="margin-top:12px">이슈 불러오는 중...</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 패널: 전자가족관계등록 -->
+<div class="arc-panel" id="arc-panel-efamily" role="tabpanel" aria-labelledby="arc-tab-efamily">
+  <div class="arc-controls">
+    <div class="arc-controls-inner">
+      <input type="search" class="arc-search" id="arc-search-efamily" placeholder="이슈 번호·제목·원문으로 검색..." aria-label="전자가족관계등록 이슈 검색">
+      <div class="arc-filters" role="group" aria-label="원칙 필터">
+        <button class="arc-filter active" data-agency="efamily" data-principle="all" aria-pressed="true">전체</button>
+        <button class="arc-filter" data-agency="efamily" data-principle="A" aria-pressed="false">A 무번역</button>
+        <button class="arc-filter" data-agency="efamily" data-principle="B" aria-pressed="false">B 정보핵심화</button>
+        <button class="arc-filter" data-agency="efamily" data-principle="C" aria-pressed="false">C 심리적안전망</button>
+        <button class="arc-filter arc-filter--ai" data-agency="efamily" data-principle="ai" aria-pressed="false">AI 설정자</button>
+      </div>
+      <span class="arc-result-count" id="arc-result-efamily"></span>
+    </div>
+  </div>
+  <div class="arc-list-wrap">
+    <div class="arc-issue-grid" id="arc-grid-efamily">
+      <div class="arc-state"><div class="arc-loading-dots"><span></span><span></span><span></span></div><p style="margin-top:12px">이슈 불러오는 중...</p></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+
+
+</body>
+</html>

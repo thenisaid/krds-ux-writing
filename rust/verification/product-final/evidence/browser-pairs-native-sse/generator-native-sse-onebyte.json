@@ -1,0 +1,661 @@
+{
+  "name": "generator-native-sse-onebyte",
+  "kind": "generator",
+  "options": {},
+  "original": {
+    "steps": [
+      {
+        "label": "configured-generator",
+        "value": {
+          "agency-name": {
+            "value": "서울\ud800😀시"
+          },
+          "agency-type": {
+            "value": "지방자치단체"
+          },
+          "sample-1": {
+            "value": "\ud800😀귀하의 신청이 반려되었습니다.\udc00"
+          },
+          "sample-2": {
+            "value": "해당 서비스는 현재 점검 중입니다. 잠시 후 다시 이용해 주세요."
+          },
+          "sample-3": {
+            "value": "입력하신 정보가 일치하지 않습니다. 다시 확인해 주세요."
+          },
+          "generator-mode": {
+            "value": "guide-draft"
+          },
+          "submit-btn": {
+            "disabled": false
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "native-stream-in-progress",
+        "value": {
+          "stream-output": {
+            "@aria-busy": "true"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "native-stream-finished",
+        "value": {
+          "output-content": {
+            "innerHTML": "<h1>서울\ud800😀시</h1>\n<p>\udc00귀하의 신청입니다.</p>\n"
+          },
+          "output-title": {
+            "textContent": "서울\ud800😀시 UX Writing 가이드라인"
+          },
+          "quality-gates": {
+            "innerHTML": "<article class=\"quality-gate quality-gate--fail\"><div class=\"quality-gate-head\"><div class=\"quality-gate-label\">무번역</div><span class=\"quality-gate-status\">보완 필요</span></div><div class=\"quality-gate-desc\">행정어·금지 표현이 1건 남아 있습니다.</div><div class=\"quality-gate-action\">다음 조치: 기관 내부 용어도 가능한 한 일상어로 다시 풀어 쓰세요.</div></article><article class=\"quality-gate quality-gate--pass\"><div class=\"quality-gate-head\"><div class=\"quality-gate-label\">정보핵심화</div><span class=\"quality-gate-status\">통과</span></div><div class=\"quality-gate-desc\">장문·군더더기 표현 위험이 크지 않습니다.</div><div class=\"quality-gate-action\">다음 조치: 결론을 앞에 두고, 한 문장에 한 판단만 남기세요.</div></article><article class=\"quality-gate quality-gate--warn\"><div class=\"quality-gate-head\"><div class=\"quality-gate-label\">심리적 안전망</div><span class=\"quality-gate-status\">주의</span></div><div class=\"quality-gate-desc\">직접적인 오류 구조 표지는 적지만 재시도형 금지 패턴은 없습니다.</div><div class=\"quality-gate-action\">다음 조치: 오류·완료 문구에는 상황, 이유, 다음 행동을 분리해 적으세요.</div></article><article class=\"quality-gate quality-gate--fail\"><div class=\"quality-gate-head\"><div class=\"quality-gate-label\">보이스·톤</div><span class=\"quality-gate-status\">보완 필요</span></div><div class=\"quality-gate-desc\">톤 일관성을 해치는 표현이 감지됐습니다. (과잉 존칭 0건, 이모지 1개)</div><div class=\"quality-gate-action\">다음 조치: 기관 보이스는 유지하되 과잉 존칭, 감탄, 칭찬 표현은 줄이세요.</div></article>"
+          },
+          "quality-issues-list": {
+            "innerHTML": "<li class=\"quality-issue-item\"><div class=\"quality-issue-category\">행정 관습어</div><div class=\"quality-issue-message\">행정어/금지어: \"귀하\"</div><div class=\"quality-issue-suggestion\">→ 고객님, 신청인</div></li>"
+          },
+          "quality-score": {
+            "textContent": "0"
+          },
+          "stream-output": {
+            "@aria-busy": "false"
+          },
+          "generating-error": {
+            "textContent": "",
+            "className": "alert alert-error"
+          },
+          "fallback-area": {
+            "display": "none"
+          },
+          "copy-md-btn": {
+            "textContent": "\n          텍스트 복사\n        "
+          },
+          "screen-input": {
+            "className": "screen"
+          },
+          "screen-generating": {
+            "className": "screen"
+          },
+          "screen-output": {
+            "className": "screen active"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          },
+          "extra": [
+            {
+              "url": "/api/generate",
+              "body": {
+                "mode": "guide-draft",
+                "agencyName": "서울\ud800😀시",
+                "agencyType": "지방자치단체",
+                "screenType": "",
+                "toneTarget": "",
+                "taskBrief": "",
+                "samples": [
+                  "\ud800😀귀하의 신청이 반려되었습니다.\udc00",
+                  "해당 서비스는 현재 점검 중입니다. 잠시 후 다시 이용해 주세요.",
+                  "입력하신 정보가 일치하지 않습니다. 다시 확인해 주세요."
+                ]
+              },
+              "aborted": false
+            }
+          ]
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "http://127.0.0.1:53453/generator/",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/base-path.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/jargon-dictionary.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/krds-lint.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/generator/app.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/generator/theme-toggle.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/__fixture/stream/generator-native-sse-onebyte",
+          "type": "fetch",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:53453/generator/",
+          "status": 200,
+          "mime": "text/html; charset=utf-8"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "status": 200,
+          "mime": "text/css; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "status": 200,
+          "mime": "text/css; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/base-path.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/jargon-dictionary.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/krds-lint.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/generator/app.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/generator/theme-toggle.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        }
+      ],
+      "blocked": [
+        {
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css",
+          "type": "stylesheet",
+          "method": "GET"
+        }
+      ],
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        }
+      ],
+      "pageErrors": [],
+      "valuesReadBack": [
+        {
+          "id": "agency-name",
+          "configured": "서울\ud800😀시",
+          "actual": "서울\ud800😀시"
+        },
+        {
+          "id": "agency-type",
+          "configured": "지방자치단체",
+          "actual": "지방자치단체"
+        },
+        {
+          "id": "sample-1",
+          "configured": "\ud800😀귀하의 신청이 반려되었습니다.\udc00",
+          "actual": "\ud800😀귀하의 신청이 반려되었습니다.\udc00"
+        }
+      ],
+      "initializer": {
+        "href": "http://127.0.0.1:53453/generator/",
+        "scripts": [
+          {
+            "src": "",
+            "type": ""
+          },
+          {
+            "src": "https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js",
+            "type": ""
+          },
+          {
+            "src": "https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/shared/base-path.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/jargon-dictionary.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/krds-lint.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/generator/app.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/generator/theme-toggle.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/shared/drawer.js",
+            "type": ""
+          }
+        ],
+        "legacy": {
+          "linter": "object",
+          "markdown": "function",
+          "sanitizer": "function"
+        },
+        "csp": "default-src 'none'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net; script-src https://cdn.jsdelivr.net 'self' 'sha256-nVj/NnPbJL5e5wJ+7LC+cqhLvjQRyCIQRCka3ELZVak='; connect-src 'self'; img-src 'self' data:;",
+        "resources": [
+          {
+            "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css",
+            "type": "link"
+          },
+          {
+            "url": "https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js",
+            "type": "script"
+          },
+          {
+            "url": "https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/drawer.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/base-path.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/jargon-dictionary.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/krds-lint.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/generator/app.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/generator/theme-toggle.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/drawer.js",
+            "type": "script"
+          }
+        ],
+        "theme": "light"
+      }
+    }
+  },
+  "rust": {
+    "steps": [
+      {
+        "label": "configured-generator",
+        "value": {
+          "agency-name": {
+            "value": "서울\ud800😀시"
+          },
+          "agency-type": {
+            "value": "지방자치단체"
+          },
+          "sample-1": {
+            "value": "\ud800😀귀하의 신청이 반려되었습니다.\udc00"
+          },
+          "sample-2": {
+            "value": "해당 서비스는 현재 점검 중입니다. 잠시 후 다시 이용해 주세요."
+          },
+          "sample-3": {
+            "value": "입력하신 정보가 일치하지 않습니다. 다시 확인해 주세요."
+          },
+          "generator-mode": {
+            "value": "guide-draft"
+          },
+          "submit-btn": {
+            "disabled": false
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "native-stream-in-progress",
+        "value": {
+          "stream-output": {
+            "@aria-busy": "true"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "native-stream-finished",
+        "value": {
+          "output-content": {
+            "innerHTML": "<h1>서울\ud800😀시</h1>\n<p>\udc00귀하의 신청입니다.</p>\n"
+          },
+          "output-title": {
+            "textContent": "서울\ud800😀시 UX Writing 가이드라인"
+          },
+          "quality-gates": {
+            "innerHTML": "<article class=\"quality-gate quality-gate--fail\"><div class=\"quality-gate-head\"><div class=\"quality-gate-label\">무번역</div><span class=\"quality-gate-status\">보완 필요</span></div><div class=\"quality-gate-desc\">행정어·금지 표현이 1건 남아 있습니다.</div><div class=\"quality-gate-action\">다음 조치: 기관 내부 용어도 가능한 한 일상어로 다시 풀어 쓰세요.</div></article><article class=\"quality-gate quality-gate--pass\"><div class=\"quality-gate-head\"><div class=\"quality-gate-label\">정보핵심화</div><span class=\"quality-gate-status\">통과</span></div><div class=\"quality-gate-desc\">장문·군더더기 표현 위험이 크지 않습니다.</div><div class=\"quality-gate-action\">다음 조치: 결론을 앞에 두고, 한 문장에 한 판단만 남기세요.</div></article><article class=\"quality-gate quality-gate--warn\"><div class=\"quality-gate-head\"><div class=\"quality-gate-label\">심리적 안전망</div><span class=\"quality-gate-status\">주의</span></div><div class=\"quality-gate-desc\">직접적인 오류 구조 표지는 적지만 재시도형 금지 패턴은 없습니다.</div><div class=\"quality-gate-action\">다음 조치: 오류·완료 문구에는 상황, 이유, 다음 행동을 분리해 적으세요.</div></article><article class=\"quality-gate quality-gate--fail\"><div class=\"quality-gate-head\"><div class=\"quality-gate-label\">보이스·톤</div><span class=\"quality-gate-status\">보완 필요</span></div><div class=\"quality-gate-desc\">톤 일관성을 해치는 표현이 감지됐습니다. (과잉 존칭 0건, 이모지 1개)</div><div class=\"quality-gate-action\">다음 조치: 기관 보이스는 유지하되 과잉 존칭, 감탄, 칭찬 표현은 줄이세요.</div></article>"
+          },
+          "quality-issues-list": {
+            "innerHTML": "<li class=\"quality-issue-item\"><div class=\"quality-issue-category\">행정 관습어</div><div class=\"quality-issue-message\">행정어/금지어: \"귀하\"</div><div class=\"quality-issue-suggestion\">→ 고객님, 신청인</div></li>"
+          },
+          "quality-score": {
+            "textContent": "0"
+          },
+          "stream-output": {
+            "@aria-busy": "false"
+          },
+          "generating-error": {
+            "textContent": "",
+            "className": "alert alert-error"
+          },
+          "fallback-area": {
+            "display": "none"
+          },
+          "copy-md-btn": {
+            "textContent": "\n          텍스트 복사\n        "
+          },
+          "screen-input": {
+            "className": "screen"
+          },
+          "screen-generating": {
+            "className": "screen"
+          },
+          "screen-output": {
+            "className": "screen active"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          },
+          "extra": [
+            {
+              "url": "/api/generate",
+              "body": {
+                "mode": "guide-draft",
+                "agencyName": "서울\ud800😀시",
+                "agencyType": "지방자치단체",
+                "screenType": "",
+                "toneTarget": "",
+                "taskBrief": "",
+                "samples": [
+                  "\ud800😀귀하의 신청이 반려되었습니다.\udc00",
+                  "해당 서비스는 현재 점검 중입니다. 잠시 후 다시 이용해 주세요.",
+                  "입력하신 정보가 일치하지 않습니다. 다시 확인해 주세요."
+                ]
+              },
+              "aborted": false
+            }
+          ]
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "http://127.0.0.1:53453/generator/",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/boot.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web_bg.wasm",
+          "type": "fetch",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/__fixture/stream/generator-native-sse-onebyte",
+          "type": "fetch",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:53453/generator/",
+          "status": 200,
+          "mime": "text/html"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "status": 200,
+          "mime": "text/css"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "status": 200,
+          "mime": "text/css"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/boot.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web_bg.wasm",
+          "status": 200,
+          "mime": "application/wasm"
+        }
+      ],
+      "blocked": [
+        {
+          "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css",
+          "type": "stylesheet",
+          "method": "GET"
+        }
+      ],
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        }
+      ],
+      "pageErrors": [],
+      "valuesReadBack": [
+        {
+          "id": "agency-name",
+          "configured": "서울\ud800😀시",
+          "actual": "서울\ud800😀시"
+        },
+        {
+          "id": "agency-type",
+          "configured": "지방자치단체",
+          "actual": "지방자치단체"
+        },
+        {
+          "id": "sample-1",
+          "configured": "\ud800😀귀하의 신청이 반려되었습니다.\udc00",
+          "actual": "\ud800😀귀하의 신청이 반려되었습니다.\udc00"
+        }
+      ],
+      "initializer": {
+        "href": "http://127.0.0.1:53453/generator/",
+        "scripts": [
+          {
+            "src": "http://127.0.0.1:53453/wasm/boot.js",
+            "type": "module"
+          }
+        ],
+        "legacy": {
+          "linter": "undefined",
+          "markdown": "undefined",
+          "sanitizer": "undefined"
+        },
+        "csp": "default-src 'none'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net; script-src https://cdn.jsdelivr.net 'self' 'sha256-nVj/NnPbJL5e5wJ+7LC+cqhLvjQRyCIQRCka3ELZVak=' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:;",
+        "resources": [
+          {
+            "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/drawer.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/wasm/boot.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/wasm/krds_web.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/wasm/krds_web_bg.wasm",
+            "type": "fetch"
+          }
+        ],
+        "theme": "light"
+      }
+    }
+  },
+  "differences": [],
+  "failures": [],
+  "unexpectedRustScripts": [],
+  "passed": true
+}

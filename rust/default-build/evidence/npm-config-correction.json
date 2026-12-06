@@ -1,0 +1,9 @@
+{
+  "finding": "npm refuses loading the same absolute empty file as both userconfig and globalconfig",
+  "previousExample": "npm --userconfig \"$EMPTY_NPM_CONFIG\" --globalconfig \"$EMPTY_NPM_CONFIG\" --prefix rust/research/platform-runner ci --no-audit --no-fund",
+  "correctedExample": "npm --userconfig \"$KRDS_NPM_USER_CONFIG\" --globalconfig \"$KRDS_NPM_GLOBAL_CONFIG\" --prefix rust/research/platform-runner ci --no-audit --no-fund",
+  "requiredSetup": "Create two distinct empty configuration files in an ignored owned tool directory",
+  "reproduction": "The primary agent reproduced npm double-loading rejection using package-lock-only without a product build or download",
+  "localToolPreflightsAffected": false,
+  "npmInstallAttemptedByThisWorker": false
+}

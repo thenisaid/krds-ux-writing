@@ -1,0 +1,69 @@
+{
+  "schema": "rust-anything/app-cases@1",
+  "name": "krds-server",
+  "run": [
+    "node",
+    "rust/characterization/original-server.cjs"
+  ],
+  "timeout_secs": 30,
+  "http": {},
+  "effects": {
+    "http": true,
+    "env": {
+      "ANTHROPIC_BASE_URL": "http-url"
+    },
+    "http_responses": [
+      {
+        "method": "POST",
+        "path": "/v1/messages",
+        "status": 200,
+        "content_type": "text/plain; charset=utf-8",
+        "body": "event: message_start\ndata: {\"type\":\"message_start\"}\n\ndata: {\"type\":\"content_block_delta\",\"delta\":{\"type\":\"text_delta\",\"text\":\"한글 😀 안내\"}}\n\ndata: {\"type\":\"content_block_delta\",\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n다음 행동\"}}\n\ndata: {\"type\":\"message_stop\"}\n\n"
+      }
+    ],
+    "db_reset": "true"
+  },
+  "recorded": [
+    "example-001-post-v1",
+    "options-0",
+    "options-1",
+    "options-2",
+    "options-3",
+    "post-denied",
+    "post-no-origin",
+    "security-10",
+    "security-11",
+    "security-12",
+    "security-13",
+    "security-4",
+    "security-5",
+    "security-6",
+    "security-7",
+    "security-8",
+    "security-9",
+    "stream-base-path",
+    "stream-derivative-guide",
+    "stream-guide-draft",
+    "stream-message-pack",
+    "stream-optional-null",
+    "stream-rewrite",
+    "stream-tone-adjust",
+    "validation-0",
+    "validation-1",
+    "validation-10",
+    "validation-11",
+    "validation-12",
+    "validation-13",
+    "validation-14",
+    "validation-15",
+    "validation-16",
+    "validation-2",
+    "validation-3",
+    "validation-4",
+    "validation-5",
+    "validation-6",
+    "validation-7",
+    "validation-8",
+    "validation-9"
+  ]
+}
