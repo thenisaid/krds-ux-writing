@@ -75,7 +75,21 @@ function Assert-KrdsSmokeReport {
     )
     if (@($v.scripts).Count -ne 3) { throw 'Expected only the three Rust WASM binding/bootstrap scripts.' }
     for ($i = 0; $i -lt 3; $i++) { if ($v.scripts[$i] -cne $scripts[$i]) { throw 'Unexpected renderer script.' } }
-    foreach ($resource in $v.resources) {
-        if ($resource -cnotmatch '^http://krds-offline\.localhost/(index\.html|dist/(offline-loader|offline-wasm-bytes|krds_web_product)\.js|dist/krds_web_product_bg\.wasm)([?#].*)?$') { throw 'Renderer requested an unexpected resource or network origin.' }
+    for ($i = 0; $i -lt @($v.resources).Count; $i++) {
+        $resource = $v.resources[$i]
+        if ($resource -cmatch '^http://krds-offline\.localhost/(index\.html|dist/(offline-loader|offline-wasm-bytes|krds_web_product)\.js|dist/krds_web_product_bg\.wasm)([?#].*)?$') { continue }
+        # WebView2 requests its default favicon independently of the page.
+        # Require the actual denied response; the asset allowlist stays exact.
+        if ($resource -ceq 'http://krds-offline.localhost/favicon.ico') {
+            $responses = @($v.resourceResponses)
+            if ($responses.Count -ne @($v.resources).Count) { throw 'Missing native resource response observations.' }
+            for ($j = 0; $j -lt $responses.Count; $j++) {
+                if ($responses[$j].url -cne $v.resources[$j]) { throw 'Native resource response URL does not match its request.' }
+            }
+            $status = $responses[$i].status
+            if (($status -isnot [long] -and $status -isnot [int]) -or $status -ne 404) { throw 'Default favicon was not denied with the actual native 404 response.' }
+            continue
+        }
+        throw 'Renderer requested an unexpected resource or network origin.'
     }
 }

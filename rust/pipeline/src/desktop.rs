@@ -257,6 +257,17 @@ pub fn run(source: &Path, platform: &str, runner: &mut Runner) -> Result<Value> 
     fs::create_dir(&archives).map_err(|e| e.to_string())?;
     let (package, smoke, runtime) = if platform == "windows" {
         let runtime = webview2(source, runner)?;
+        let command = powershell_command(
+            runner,
+            source,
+            &source.join("rust/desktop/tests/windows-smoke-report.ps1"),
+            &[],
+            &[],
+        )?;
+        runner.run_command(
+            "actual denied-favicon report and strict rejection controls",
+            command,
+        )?;
         let package_dir = runner.out.join("windows-package");
         let command = powershell_command(
             runner,
