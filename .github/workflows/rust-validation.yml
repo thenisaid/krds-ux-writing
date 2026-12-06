@@ -255,6 +255,13 @@ jobs:
           cargo +1.99.1 test --locked --manifest-path rust/pipeline/Cargo.toml
       - name: Final offline WASM, locked ARM64 app package and actual WKWebView GUI
         run: rust/pipeline/target/release/krds-pipeline desktop --source . --platform macos --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/macos
+      - name: Retain bounded same-binary macOS launch diagnostics after a GUI failure
+        if: failure() && hashFiles('rust/pipeline/target/ci/macos/desktop-package.json') != ''
+        # Supplemental evidence only: the required 20-second GUI smoke above
+        # retains its failure. Every condition uses that same sealed executable,
+        # raw streams, and explicitly selected noncredential launch fields.
+        run: |
+          CARGO_TARGET_DIR="$GITHUB_WORKSPACE/rust/pipeline/target/ci/macos-diagnostic-build" cargo +1.99.1 run --locked --release --manifest-path rust/desktop/diagnostic/Cargo.toml -- --binary 'rust/pipeline/target/ci/macos/KRDS Offline.app/Contents/MacOS/krds-offline' --cwd rust/pipeline/target/ci/macos/workspace --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/macos-launch-diagnostics
       - name: Upload actual ARM64 app archive, native tests and GUI report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -267,3 +274,7 @@ jobs:
             rust/pipeline/target/ci/macos/*.stdout
             rust/pipeline/target/ci/macos/*.stderr
             rust/pipeline/target/ci/macos/archives/
+            rust/pipeline/target/ci/macos-launch-diagnostics/report.json
+            rust/pipeline/target/ci/macos-launch-diagnostics/*/condition.json
+            rust/pipeline/target/ci/macos-launch-diagnostics/*/stdout.bin
+            rust/pipeline/target/ci/macos-launch-diagnostics/*/stderr.bin

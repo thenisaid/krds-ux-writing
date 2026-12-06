@@ -390,6 +390,49 @@ pub fn run(source: &Path, runner: &mut Runner) -> Result<PathBuf> {
     Ok(output)
 }
 
+fn git_path_argument(path: &Path) -> std::ffi::OsString {
+    #[cfg(windows)]
+    {
+        use std::os::windows::ffi::{OsStrExt, OsStringExt};
+        let units = path.as_os_str().encode_wide().collect::<Vec<_>>();
+        std::ffi::OsString::from_wide(&windows_git_path_units(&units))
+    }
+    #[cfg(not(windows))]
+    {
+        path.as_os_str().to_owned()
+    }
+}
+
+// Rust retains verbatim filesystem paths after Windows canonicalization.
+// Git arguments use ordinary drive/UNC syntax; only the namespace prefix
+// changes, with native UTF-16 data retained even when it is not Unicode.
+#[cfg(any(windows, test))]
+fn windows_git_path_units(path: &[u16]) -> Vec<u16> {
+    let Some(rest) = path.strip_prefix(&[0x005c, 0x005c, 0x003f, 0x005c]) else {
+        return path.to_vec();
+    };
+    if rest.len() >= 3
+        && matches!(rest[0], 0x0041..=0x005a | 0x0061..=0x007a)
+        && rest[1] == u16::from(b':')
+        && rest[2] == u16::from(b'\\')
+    {
+        return rest.to_vec();
+    }
+    if rest.len() >= 4
+        && rest[3] == u16::from(b'\\')
+        && rest[..3].iter().zip(b"unc").all(|(actual, expected)| {
+            *actual == u16::from(*expected) || *actual == u16::from(expected.to_ascii_uppercase())
+        })
+    {
+        let mut argument = vec![u16::from(b'\\'); 2];
+        argument.extend_from_slice(&rest[4..]);
+        return argument;
+    }
+    // Other namespaces have no equivalent ordinary drive/UNC spelling.
+    // Preserve them rather than redirecting a native filesystem argument.
+    path.to_vec()
+}
+
 fn copy_repository(source: &Path, output: &Path, runner: &mut Runner) -> Result<()> {
     let before = runner.run(
         "source HEAD",
@@ -404,18 +447,16 @@ fn copy_repository(source: &Path, output: &Path, runner: &mut Runner) -> Result<
         .ok_or("Git HEAD was not UTF-8")?
         .trim()
         .to_owned();
-    runner.run(
+    let mut clone_args = Vec::new();
+    if cfg!(windows) {
+        clone_args.extend(["-c", "core.longpaths=true"].map(str::to_owned));
+    }
+    clone_args.extend(["clone", "--local", "--no-hardlinks", "--no-checkout"].map(str::to_owned));
+    let mut clone = runner.command("git", &clone_args, source)?;
+    clone.args([git_path_argument(source), git_path_argument(output)]);
+    runner.run_command(
         "private Git object copy without checkout or shared index",
-        "git",
-        &[
-            "clone".into(),
-            "--local".into(),
-            "--no-hardlinks".into(),
-            "--no-checkout".into(),
-            files::p(source)?,
-            files::p(output)?,
-        ],
-        source,
+        clone,
     )?;
     let copied_head = runner.run(
         "private HEAD",
@@ -431,6 +472,94 @@ fn copy_repository(source: &Path, output: &Path, runner: &mut Runner) -> Result<
     report["git_head"] = json!(head);
     files::json(&runner.out.join("staging.json"), &report)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod git_path_tests {
+    use super::*;
+
+    fn wide(path: &str) -> Vec<u16> {
+        path.encode_utf16().collect()
+    }
+
+    #[test]
+    fn windows_git_arguments_preserve_drive_unc_unicode_and_native_units() {
+        for (input, expected) in [
+            (
+                r"\\?\C:\Users\runneradmin\Temp\source",
+                r"C:\Users\runneradmin\Temp\source",
+            ),
+            (r"\\?\c:\사용자\서울😀\사본", r"c:\사용자\서울😀\사본"),
+            (r"\\?\UNC\서버\자료😀\사본", r"\\서버\자료😀\사본"),
+            (r"\\?\uNc\server\share\source", r"\\server\share\source"),
+        ] {
+            assert_eq!(windows_git_path_units(&wide(input)), wide(expected));
+        }
+        let suffix = wide(&format!("{}\\서울😀", "long-component\\".repeat(30)));
+        let mut long = wide(r"\\?\C:\");
+        long.extend_from_slice(&suffix);
+        let mut expected_long = wide(r"C:\");
+        expected_long.extend_from_slice(&suffix);
+        assert!(long.len() > 260);
+        assert_eq!(windows_git_path_units(&long), expected_long);
+
+        for (prefix, ordinary) in [
+            (r"\\?\C:\", r"C:\"),
+            (r"\\?\UNC\server\share\", r"\\server\share\"),
+        ] {
+            let mut input = wide(prefix);
+            input.extend_from_slice(&[0xd800, u16::from(b'x'), 0xdc00]);
+            let mut expected = wide(ordinary);
+            expected.extend_from_slice(&[0xd800, u16::from(b'x'), 0xdc00]);
+            assert_eq!(windows_git_path_units(&input), expected);
+        }
+    }
+
+    #[test]
+    fn windows_git_arguments_preserve_ordinary_paths_and_other_namespaces() {
+        for path in [
+            r"C:\Users\서울😀",
+            r"\\server\share\서울😀",
+            r"relative\서울😀",
+            r"\\?\C:relative",
+            r"\\?\Volume{identifier}\source",
+            r"\\.\device\source",
+            "/tmp/private/서울😀",
+        ] {
+            let units = wide(path);
+            assert_eq!(windows_git_path_units(&units), units);
+        }
+    }
+
+    #[test]
+    #[cfg(windows)]
+    fn native_windows_git_arguments_keep_utf16_through_the_command_boundary() {
+        use std::os::windows::ffi::{OsStrExt, OsStringExt};
+        for (input_prefix, expected_prefix) in [
+            (r"\\?\C:\사용자😀\", r"C:\사용자😀\"),
+            (r"\\?\UNC\서버\자료😀\", r"\\서버\자료😀\"),
+        ] {
+            let suffix = [0xd800, u16::from(b'x'), 0xdc00];
+            let mut input_units = wide(input_prefix);
+            input_units.extend_from_slice(&suffix);
+            let input = std::ffi::OsString::from_wide(&input_units);
+            let mut expected = wide(expected_prefix);
+            expected.extend_from_slice(&suffix);
+            let argument = git_path_argument(Path::new(&input));
+            assert_eq!(argument.encode_wide().collect::<Vec<_>>(), expected);
+        }
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn unix_git_arguments_keep_literal_windows_prefixes_and_raw_bytes() {
+        use std::os::unix::ffi::OsStrExt;
+        let literal = Path::new(r"\\?\C:\서울😀");
+        assert_eq!(git_path_argument(literal), literal.as_os_str());
+        let bytes = b"private/\xff\xfe";
+        let raw = Path::new(std::ffi::OsStr::from_bytes(bytes));
+        assert_eq!(git_path_argument(raw).as_os_str().as_bytes(), bytes);
+    }
 }
 
 fn materialize_fixtures(workspace: &Path, runner: &mut Runner) -> Result<Value> {

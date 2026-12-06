@@ -1,0 +1,27 @@
+[package]
+name = "krds-desktop-diagnostic"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.1"
+publish = false
+default-run = "krds-desktop-diagnostic"
+description = "Bounded, byte-preserving diagnostics for an already-built native desktop smoke executable"
+
+[[bin]]
+name = "krds-desktop-diagnostic-fixture"
+path = "tests/support/process_fixture.rs"
+test = false
+bench = false
+
+[dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+sha2 = "=0.10.9"
+
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.191"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace]

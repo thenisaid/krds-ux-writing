@@ -19,6 +19,7 @@ pub const CORE_CRATES: &[&str] = &[
     "ci-core",
     "tools",
     "native-support",
+    "desktop/diagnostic",
     "package",
     "web-product/tooling",
     "web-common/tooling/native",
@@ -331,7 +332,12 @@ fn record_namespace(source: &Path, runner: &Runner, original_root: bool) -> Resu
             "original_source_root_required":original_root,
             "path_bound_test_processes_started":0}),
     };
-    files::json(&runner.out.join("fixture-namespace.json"), &report)?;
+    let filename = if original_root {
+        "fixture-namespace-original-root.json"
+    } else {
+        "fixture-namespace.json"
+    };
+    files::json(&runner.out.join(filename), &report)?;
     result.map(|_| ())
 }
 

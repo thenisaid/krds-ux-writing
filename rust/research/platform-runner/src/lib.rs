@@ -213,6 +213,19 @@ pub fn vercel_routes(site_files: &[String]) -> Vec<Value> {
     routes
 }
 
+fn verify_bootstrap_source(root: &Path, site: &Path) -> Result<(), String> {
+    let asset = read(&root.join("rust/web/host/boot.asset"))?;
+    if asset != read(&root.join("rust/web/host/boot.js"))?
+        || asset != read(&site.join("wasm/boot.js"))?
+    {
+        return Err(
+            "Compile-time bootstrap asset differs from retained host source or verified site"
+                .into(),
+        );
+    }
+    Ok(())
+}
+
 pub fn assemble(target: Target, root: &Path, site: &Path, output: &Path) -> Result<Value, String> {
     let root = root.canonicalize().map_err(|e| e.to_string())?;
     let site = site.canonicalize().map_err(|e| e.to_string())?;
@@ -221,6 +234,7 @@ pub fn assemble(target: Target, root: &Path, site: &Path, output: &Path) -> Resu
     }
     let (manifest, site_files) = verify_site(&site)?;
     krds_package::verify_site(&site)?;
+    verify_bootstrap_source(&root, &site)?;
     let parent = output
         .parent()
         .ok_or("Output must have a parent directory")?;
@@ -275,7 +289,7 @@ pub fn assemble(target: Target, root: &Path, site: &Path, output: &Path) -> Resu
                 }
                 copied(&root, &absolute, &file, &file, &mut inputs)?;
             }
-            for file in ["rust/package/Cargo.toml", "rust/web/host/boot.js"] {
+            for file in ["rust/package/Cargo.toml", "rust/web/host/boot.asset"] {
                 copied(&root, &absolute, file, file, &mut inputs)?;
             }
             for file in files(&root, Path::new("rust/http-host/src"))? {
@@ -409,10 +423,100 @@ mod tests {
             .unwrap();
             site
         }
+        fn product_site(&self) -> PathBuf {
+            let source = self.0.join("content");
+            let binding = self.0.join("binding");
+            let site = self.0.join("product");
+            fs::create_dir_all(&source).unwrap();
+            fs::create_dir_all(&binding).unwrap();
+            fs::write(source.join("_config.yml"), "exclude: []\n").unwrap();
+            fs::write(
+                source.join("index.html"),
+                "<html><head></head><body>서울😀시</body></html>",
+            )
+            .unwrap();
+            fs::write(
+                binding.join("krds_web.js"),
+                "export default async function init() {}\n",
+            )
+            .unwrap();
+            fs::write(binding.join("krds_web_bg.wasm"), b"\0asm\x01\0\0\0").unwrap();
+            krds_package::build(&source, &binding, &site, false).unwrap();
+            site
+        }
     }
     impl Drop for Fixture {
         fn drop(&mut self) {
             let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn assembled_sources_embed_bootstrap_as_data_and_keep_runtime_inventory() {
+        let f = Fixture::new();
+        let site = f.product_site();
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..");
+        for target in [Target::Vercel, Target::Cloudflare] {
+            let output = f.0.join(target.directory());
+            assemble(target, &root, &site, &output).unwrap();
+            let javascript: Vec<_> = files(&output, Path::new(""))
+                .unwrap()
+                .into_iter()
+                .filter(|file| {
+                    matches!(
+                        Path::new(file).extension().and_then(|part| part.to_str()),
+                        Some("js" | "mjs" | "cjs")
+                    )
+                })
+                .collect();
+            assert_eq!(
+                javascript,
+                ["public/wasm/boot.js", "public/wasm/krds_web.js"]
+            );
+            assert_eq!(
+                read(&output.join("public/wasm/boot.js")).unwrap(),
+                read(&root.join("rust/web/host/boot.js")).unwrap()
+            );
+            assert!(!output.join("rust/web/host/boot.js").exists());
+            if target == Target::Vercel {
+                assert_eq!(
+                    read(&output.join("rust/web/host/boot.asset")).unwrap(),
+                    read(&root.join("rust/web/host/boot.js")).unwrap()
+                );
+                for file in files(&root, Path::new("rust/package/src")).unwrap() {
+                    assert_eq!(
+                        read(&output.join(&file)).unwrap(),
+                        read(&root.join(&file)).unwrap()
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn bootstrap_source_drift_stops_assembly_before_output_is_created() {
+        let f = Fixture::new();
+        let site = f.product_site();
+        let root = f.0.join("source");
+        let host = root.join("rust/web/host");
+        fs::create_dir_all(&host).unwrap();
+        let bootstrap = read(&site.join("wasm/boot.js")).unwrap();
+        for (asset, retained) in [
+            (b"changed".as_slice(), bootstrap.as_slice()),
+            (bootstrap.as_slice(), b"changed".as_slice()),
+            (b"changed".as_slice(), b"changed".as_slice()),
+        ] {
+            fs::write(host.join("boot.asset"), asset).unwrap();
+            fs::write(host.join("boot.js"), retained).unwrap();
+            for target in [Target::Vercel, Target::Cloudflare] {
+                let output = f.0.join(target.directory());
+                assert!(
+                    assemble(target, &root, &site, &output)
+                        .unwrap_err()
+                        .contains("Compile-time bootstrap asset differs")
+                );
+                assert!(!output.exists());
+            }
         }
     }
 

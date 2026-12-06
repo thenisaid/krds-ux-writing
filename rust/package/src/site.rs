@@ -173,7 +173,7 @@ pub fn verify_site(root: &Path) -> Result<(), String> {
             return Err(format!("Site asset hash or length differs: {}", asset.path));
         }
         match asset.path.as_str() {
-            "wasm/boot.js" if bytes == include_bytes!("../../web/host/boot.js") => {}
+            "wasm/boot.js" if bytes == super::BOOTSTRAP => {}
             "wasm/boot.js" => return Err("Rust bootstrap bytes differ".into()),
             "wasm/krds_web.js" => {
                 std::str::from_utf8(&bytes).map_err(|error| error.to_string())?;

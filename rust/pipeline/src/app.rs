@@ -29,6 +29,7 @@ fn verifier_inputs(inputs: &Inputs) -> Inputs {
                 || path.starts_with("rust/http-host/")
                 || path.starts_with("rust/research/platform-runner/")
                 || path.as_str() == "rust/web/host/boot.js"
+                || path.as_str() == "rust/web/host/boot.asset"
                 || path.as_str() == "rust/app/Cargo.lock"
         })
         .map(|(path, row)| (path.clone(), row.clone()))
@@ -60,6 +61,7 @@ pub fn protected_inputs(source: &Path) -> Result<Inputs> {
                 || path.contains("/tests/")
                 || path.contains(".test.")
                 || path.ends_with("/src/port.rs")
+                || path == "rust/web/host/boot.asset"
                 || ((path.contains("/reference/")
                     || path.contains("/fixtures/")
                     || path.contains("/characterization/"))

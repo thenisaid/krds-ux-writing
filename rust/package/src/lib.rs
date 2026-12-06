@@ -10,6 +10,10 @@ use std::path::{Path, PathBuf};
 mod site;
 pub use site::verify_site;
 
+// Embed bootstrap data without adding executable JavaScript to standalone
+// server source bundles. Source assembly checks the retained host source bytes.
+const BOOTSTRAP: &[u8] = include_bytes!("../../web/host/boot.asset");
+
 fn wasm_csp(value: &str) -> String {
     let mut directives = Vec::new();
     let mut script = false;
@@ -266,11 +270,7 @@ pub fn build(source: &Path, wasm: &Path, out: &Path, internal: bool) -> Result<M
             .assets
             .push(asset(out, &Path::new("wasm").join(name))?);
     }
-    std::fs::write(
-        out.join("wasm/boot.js"),
-        include_bytes!("../../web/host/boot.js"),
-    )
-    .map_err(|error| error.to_string())?;
+    std::fs::write(out.join("wasm/boot.js"), BOOTSTRAP).map_err(|error| error.to_string())?;
     manifest.assets.push(asset(out, Path::new("wasm/boot.js"))?);
     std::fs::write(out.join(".nojekyll"), []).map_err(|error| error.to_string())?;
     std::fs::write(
