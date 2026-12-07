@@ -296,7 +296,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo +1.99.1 clippy --locked --all-targets --manifest-path rust/pipeline/Cargo.toml -- -D warnings
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cargo +1.99.1 test --locked --manifest-path rust/pipeline/Cargo.toml
+          cargo +1.99.1 test --locked --manifest-path rust/pipeline/Cargo.toml -- --nocapture
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Final offline WASM, strict desktop checks, static CRT packaging and real Windows GUI
         # Native driver installs Microsoft's signed official Evergreen runtime

@@ -1,0 +1,26 @@
+[package]
+name = "krds-vercel"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[[bin]]
+name = "generate"
+path = "api/generate.rs"
+
+[dependencies]
+axum = "0.8"
+vercel_runtime = { version = "=2.4.1", features = ["axum"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tower = { version = "0.5", features = ["util"] }
+krds-http-host = { path = "../http-host" }
+krds-generation-core = { path = "../generation-core" }
+
+[dev-dependencies]
+serde_json = "1"
+
+[workspace]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

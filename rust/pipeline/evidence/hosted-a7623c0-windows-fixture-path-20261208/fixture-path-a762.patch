@@ -1,0 +1,66 @@
+diff --git a/rust/pipeline/src/lift_fixture_custody.rs b/rust/pipeline/src/lift_fixture_custody.rs
+--- a/rust/pipeline/src/lift_fixture_custody.rs
++++ b/rust/pipeline/src/lift_fixture_custody.rs
+@@ -1563,14 +1563,59 @@
+     fn cargo_paths_must_consume_the_exact_contained_source() {
+         let model = Model::new();
+         let inputs = model.inputs();
++        let canonical_source = model
++            .root
++            .join(&model.contract.original_test_targets[0].shipped);
++        let joined_dot_source = model
++            .root
++            .join("rust/generation-core/tests/shipped/src/./deep_json.rs");
++        // Windows verbatim PathBuf joining normalizes dot components. Preserve
++        // this negative fixture's native spelling before constructing a PathBuf.
++        let mut native_source = model.root.as_os_str().to_owned();
++        for component in [
++            "rust",
++            "generation-core",
++            "tests",
++            "shipped",
++            "src",
++            ".",
++            "deep_json.rs",
++        ] {
++            native_source.push(std::path::MAIN_SEPARATOR_STR);
++            native_source.push(component);
++        }
++        let noncanonical_source = PathBuf::from(native_source);
++        assert_ne!(noncanonical_source.as_os_str(), canonical_source.as_os_str());
++        let native_units = |path: &Path| {
++            #[cfg(windows)]
++            {
++                use std::os::windows::ffi::OsStrExt;
++                json!(path.as_os_str().encode_wide().collect::<Vec<_>>())
++            }
++            #[cfg(not(windows))]
++            {
++                json!(path.as_os_str().as_encoded_bytes())
++            }
++        };
++        eprintln!(
++            "Retained private fixture path spelling: {}",
++            json!({
++                "schema":"krds/private-fixture-path-spelling@1", "platform":std::env::consts::OS,
++                "canonical_source":canonical_source, "historical_joined_dot_source":joined_dot_source,
++                "supplied_noncanonical_source":noncanonical_source,
++                "historical_join_erased_dot":joined_dot_source.as_os_str() == canonical_source.as_os_str(),
++                "native_unit_encoding":if cfg!(windows) { "UTF-16 code units" } else { "OsStr encoded bytes" },
++                "canonical_native_units":native_units(&canonical_source),
++                "historical_join_native_units":native_units(&joined_dot_source),
++                "supplied_native_units":native_units(&noncanonical_source)
++            })
++        );
+         for wrong in [
+             model
+                 .root
+                 .join(&model.contract.original_test_targets[0].original),
+             model.root.join("outside.rs"),
+-            model
+-                .root
+-                .join("rust/generation-core/tests/shipped/src/./deep_json.rs"),
++            noncanonical_source,
+         ] {
+             let mut metadata = model.metadata();
+             metadata["packages"][0]["targets"][0]["src_path"] = json!(wrong);

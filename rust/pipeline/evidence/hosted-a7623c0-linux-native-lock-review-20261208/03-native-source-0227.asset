@@ -1,0 +1,46 @@
+[package]
+name = "krds-http-host"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+autotests = false
+
+[[test]]
+name = "asset_root"
+path = "tests/asset_root.rs"
+
+[[test]]
+name = "body_order"
+path = "tests/shipped/src/body_order.rs"
+
+[[test]]
+name = "settings"
+path = "tests/shipped/src/settings.rs"
+
+[[test]]
+name = "transport"
+path = "tests/transport.rs"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "time"] }
+tokio-stream = "0.1"
+serde_json = { version = "1", features = ["preserve_order"] }
+krds-generation-core = { path = "../generation-core" }
+krds-package = { path = "../package" }
+if-addrs = "0.15"
+tower-http = { version = "0.6", features = ["fs"] }
+encoding_rs = "0.8"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["io-util", "test-util"] }
+
+[[bin]]
+name = "krds-preview"
+path = "src/preview.rs"
+
+[workspace]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

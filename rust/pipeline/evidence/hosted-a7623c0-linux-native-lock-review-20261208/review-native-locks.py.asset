@@ -1,0 +1,128 @@
+from pathlib import Path
+import datetime
+import difflib
+import hashlib
+import json
+import re
+import stat
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[4]
+OUT = Path(__file__).resolve().parent
+LIFT = ROOT / "rust/build/hosted-a7623c0-1/linux-complete-artifact-1/app-lift"
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def seal(path):
+    st = path.lstat()
+    assert stat.S_ISREG(st.st_mode) and st.st_nlink == 1, path
+    raw = path.read_bytes()
+    return {"path": str(path.relative_to(ROOT)), "bytes": len(raw),
+            "sha256": digest(raw), "mode": stat.S_IMODE(st.st_mode)}
+
+
+def bare(row):
+    return {key: row[key] for key in ("bytes", "sha256", "mode")}
+
+
+def save(name, raw, mode=0o644):
+    path = OUT / name
+    with path.open("xb") as stream:
+        stream.write(raw)
+    path.chmod(mode)
+    return seal(path)
+
+
+source_review = json.loads((OUT / "03-source-archive-review.json").read_bytes())
+copies = source_review["native_source_payload_copies"]
+observation = json.loads((LIFT / "lift-native-lock-observations.json").read_bytes())
+assert observation["before"] and observation["after"] == observation["final_locks"]
+assert observation["qualification"] is False and observation["additional_native_transitions_accepted"] is False
+assert len(observation["before"]) == len(observation["after"]) == 6
+
+allowed_removed = {
+    "domain-core": {"bumpalo", "cfg-if", "rustversion", "wasm-bindgen", "wasm-bindgen-macro",
+                    "wasm-bindgen-macro-support", "wasm-bindgen-shared"},
+    "server-rs": {"convert_case", "ctor", "libloading", "link-section", "napi", "napi-build",
+                  "napi-derive", "napi-derive-backend", "napi-sys", "nohash-hasher", "semver",
+                  "unicode-segmentation"},
+}
+allowed_edges = {"domain-core": {"wasm-bindgen"}, "server-rs": {"napi", "napi-build", "napi-derive"}}
+reviews = {}
+for crate in ("app", "server-rs", "domain-core", "generation-core", "http-host", "package"):
+    relative = "rust/" + crate + "/Cargo.lock"
+    before_path = OUT / ("before-" + crate + "-Cargo.lock.asset")
+    after_path = ROOT / copies[relative]["snapshot"]["path"]
+    before_seal, after_seal = seal(before_path), seal(after_path)
+    assert bare(before_seal) == observation["before"][relative], relative
+    assert bare(after_seal) == observation["after"][relative], relative
+    assert before_seal["mode"] == after_seal["mode"] == 0o644
+    before_raw, after_raw = before_path.read_bytes(), after_path.read_bytes()
+    before, after = tomllib.loads(before_raw.decode()), tomllib.loads(after_raw.decode())
+    assert {k: v for k, v in before.items() if k != "package"} == {k: v for k, v in after.items() if k != "package"}
+    key = lambda package: (package["name"], package["version"], package.get("source"))
+    previous = {key(package): package for package in before["package"]}
+    native = {key(package): package for package in after["package"]}
+    assert len(previous) == len(before["package"]) and len(native) == len(after["package"])
+    assert not (set(native) - set(previous)), relative
+    removed = set(previous) - set(native)
+    assert {p[0] for p in removed} == allowed_removed.get(crate, set()), relative
+    changed_edges = []
+    for identity, package in native.items():
+        original = previous[identity]
+        assert {k: v for k, v in package.items() if k != "dependencies"} == {k: v for k, v in original.items() if k != "dependencies"}
+        old_deps, new_deps = original.get("dependencies", []), package.get("dependencies", [])
+        if old_deps != new_deps:
+            removed_edges = allowed_edges.get(identity[0], set())
+            assert removed_edges and [dep for dep in old_deps if dep not in removed_edges] == new_deps
+            assert set(old_deps) - set(new_deps) == removed_edges
+            changed_edges.append({"package": list(identity), "removed": sorted(removed_edges),
+                                  "before": old_deps, "after": new_deps})
+    assert {p["package"][0] for p in changed_edges} == (set() if crate == "package" else {"domain-core", "server-rs"} if crate == "server-rs" else {"domain-core"})
+    starts = [match.start() for match in re.finditer(rb"(?m)^\[\[package\]\]\n", before_raw)]
+    assert len(starts) == len(previous)
+    modeled = [before_raw[:starts[0]]]
+    for start, end in zip(starts, starts[1:] + [len(before_raw)]):
+        block = before_raw[start:end]
+        package = tomllib.loads(block.decode())["package"][0]
+        if key(package) in removed:
+            continue
+        if package["name"] in {p["package"][0] for p in changed_edges}:
+            for edge in sorted(allowed_edges[package["name"]]):
+                line = b' "' + edge.encode() + b'",\n'
+                assert block.count(line) == 1, (relative, edge)
+                block = block.replace(line, b"")
+        modeled.append(block)
+    modeled_raw = b"".join(modeled)
+    assert modeled_raw == after_raw, relative
+    diff = save("04-" + crate + "-lock-transition.diff.asset",
+        b"".join(difflib.diff_bytes(difflib.unified_diff,
+        before_raw.splitlines(keepends=True), after_raw.splitlines(keepends=True),
+        fromfile=(relative + ":published-before").encode(), tofile=(relative + ":actual-linux-after").encode())))
+    reviews[relative] = {"before": before_seal, "after": after_seal,
+                         "before_packages": len(previous), "after_packages": len(native),
+                         "removed_packages": [previous[p] for p in sorted(removed, key=lambda p: (p[0], p[1], p[2] or ""))],
+                         "removed_dependency_edges": changed_edges,
+                         "no_added_package_or_identity_version_source_checksum_change": True,
+                         "all_other_fields_edges_order_and_raw_bytes_unchanged": True,
+                         "exact_raw_block_and_declared_edge_deletion_matches_actual_output": True,
+                         "unchanged_original_bytes": before_raw == after_raw, "raw_diff": diff}
+
+record = {"schema": "krds/independent-actual-linux-native-lock-transitions@1",
+          "recorded_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          "published_source_head": "a7623c083f70c942c5574b1f55a88e2fff6357ff", "github_run": 47880214277,
+          "artifact_id": 16093458467, "source_archive_review": seal(OUT / "03-source-archive-review.json"),
+          "actual_observation": seal(LIFT / "lift-native-lock-observations.json"),
+          "locks": reviews, "before_payload_custody": "Exact published bytes retained at review baseline and matched to the actual producer's before seals.",
+          "after_payload_custody": "Payloads read from the independently verified actual Linux source archive and matched to its inventory and after seals.",
+          "only_exact_two_original_fixture_transitions_observed": True,
+          "actual_server_and_domain_output_differs_from_17_byte_source_only_candidates": True,
+          "actual_app_lift_qualification_passed": False,
+          "earlier_refusals_or_canonical_locks_rewritten": False}
+identity = save("04-native-lock-transition-review.json", (json.dumps(record, indent=2) + "\n").encode())
+print(json.dumps({"receipt": identity, "locks": {path: {"before": row["before"], "after": row["after"],
+                  "packages": [row["before_packages"], row["after_packages"]],
+                  "pruned": [package["name"] for package in row["removed_packages"]]} for path, row in reviews.items()}}, indent=2))

@@ -1,0 +1,165 @@
+{
+  "schema": "krds/a762-fixture-format-source-ready@1",
+  "parent": "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+  "recorded_utc": "2026-12-07T18:07:49.351172+00:00",
+  "previous_readiness": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/03-fixture-source-ready.json",
+    "bytes": 7799,
+    "sha256": "f861a2ea9d3980e02f075bb1dce5c8d1c75c7415af145ee58956b47d1f1814a2",
+    "mode": 420
+  },
+  "before_source": {
+    "path": "rust/pipeline/src/lift_fixture_custody.rs",
+    "bytes": 85543,
+    "sha256": "ef5c371df78f24b9614898d641cff8d65be2a47dea7053bee4a82d13d0cf4f48",
+    "mode": 420
+  },
+  "before_snapshot": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/fixture-custody-source-ready.rs.asset",
+    "bytes": 85543,
+    "sha256": "ef5c371df78f24b9614898d641cff8d65be2a47dea7053bee4a82d13d0cf4f48",
+    "mode": 420
+  },
+  "current_source": {
+    "path": "rust/pipeline/src/lift_fixture_custody.rs",
+    "bytes": 85577,
+    "sha256": "c16bfadf52d58092d1b3800139061514b6b456fded911a47431470e4d9bf7ed5",
+    "mode": 420
+  },
+  "source_snapshot": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/fixture-custody-formatted-source-ready.rs.asset",
+    "bytes": 85577,
+    "sha256": "c16bfadf52d58092d1b3800139061514b6b456fded911a47431470e4d9bf7ed5",
+    "mode": 420
+  },
+  "patch": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/fixture-path-a762-formatted.patch",
+    "bytes": 3069,
+    "sha256": "c75521eed61b90ead9c2571bc4e57f7046c96ad727dc91bca1e14f7efa9a045e",
+    "mode": 420
+  },
+  "only_delta_since_focused_pass": {
+    "before": "        assert_ne!(noncanonical_source.as_os_str(), canonical_source.as_os_str());\n",
+    "after": "        assert_ne!(\n            noncanonical_source.as_os_str(),\n            canonical_source.as_os_str()\n        );\n"
+  },
+  "all_other_bytes_unchanged_since_focused_pass": true,
+  "production_prefix_unchanged": true,
+  "production_prefix_sha256": "fc77c0ec375a3755cace32e3c0fcf684569453adf2c82335e662f4d129c8bf7d",
+  "other_controls_unchanged": [
+    {
+      "name": "complete_private_sources_and_exact_consumed_metadata_are_required",
+      "bytes": 562,
+      "sha256": "47df5def2ab3c624ad48261faece41b5a00cf4940eda8ed12e8144986fd84c7f"
+    },
+    {
+      "name": "missing_or_changed_original_shipped_and_fixture_files_refuse",
+      "bytes": 835,
+      "sha256": "e91f7659a6136ad030d6bd71c152a11f199085c3a90e403de61548fb626fed95"
+    },
+    {
+      "name": "aliases_escapes_nonordinary_files_and_modes_refuse",
+      "bytes": 1741,
+      "sha256": "adcd1316226365f03c68c2678968d52aa52132c70a9b0542c50f53d9873d621b"
+    },
+    {
+      "name": "omitted_duplicate_disabled_or_ambiguous_cargo_targets_refuse",
+      "bytes": 1734,
+      "sha256": "18cdbeeb69021449487365a3962f778672a4a24e9bbe318389a648fd3b1dd39b"
+    },
+    {
+      "name": "complete_recapture_rejects_manifest_contract_and_lock_changes_at_producer_boundaries",
+      "bytes": 1291,
+      "sha256": "68596462562065ba96b70585ba325f92f1bc6664cfbf8a0a7391e987a1ee171a"
+    },
+    {
+      "name": "every_metadata_producer_rechecks_both_complete_package_maps",
+      "bytes": 2239,
+      "sha256": "8c3aedb9824cff779853dc38dc53e39eee42185229a006c4e2b2d70a8ae2d2c1"
+    },
+    {
+      "name": "private_after_lift_model_refuses_missing_producer_changed_receipt_manifest_and_contract",
+      "bytes": 3434,
+      "sha256": "1a28caf8309362d77fdab1ae8c806847fcb708e58c791d403fb4892869611e91"
+    },
+    {
+      "name": "failed_missing_or_stale_checks_cannot_be_reused_or_overwrite_receipts",
+      "bytes": 1431,
+      "sha256": "77ce918f522d90703c39fa4f15281529a0ea1f387e95f6551f01edb0a9c78e86"
+    },
+    {
+      "name": "native_fixture_locks_require_exact_one_edge_cleanup_and_all_other_frozen_inputs",
+      "bytes": 3191,
+      "sha256": "1066813a1d96489ea7a976243de01004d3db0f59847e789f702b0314ac69a82f"
+    },
+    {
+      "name": "opaque_native_guard_projection_changes_only_the_two_qualified_fixture_rows",
+      "bytes": 2034,
+      "sha256": "f6bd77f496d73978adaf478eff5a271ef5af24fd475ef63a69e9011662ca0861"
+    },
+    {
+      "name": "full_resolved_dependency_metadata_refuses_stale_missing_duplicate_or_changed_native_graphs",
+      "bytes": 3370,
+      "sha256": "f2ad540f50b12b897e6a24db07f09a3d36227baa5180dfbbab4f8849caf9bcd4"
+    },
+    {
+      "name": "copied_native_cases_do_not_replace_or_inflate_original_bridge_accounting",
+      "bytes": 3560,
+      "sha256": "d78857a9a70001f5c94351e988d65285f2053a538b0e81a0143a508019ecd52b"
+    }
+  ],
+  "existing_negative_assertion_and_metadata_mutation_unchanged": true,
+  "focused_pass_reused": {
+    "receipt": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/04-final-affected-fixture.json",
+      "bytes": 80199,
+      "sha256": "c6bc1ee203ae8988176b075505af35550aea7df0257460d3c6d7773dda3e19d2",
+      "mode": 420
+    },
+    "command_sha256": "2100480521a3c64ff07336b5c5bab799a178a0d9075c145354e9ade7649a70a1",
+    "reason": "Only the new assertion's layout changed; all expressions, literals and existing assertions remain byte-identical."
+  },
+  "retained_first_fmt_failure": {
+    "receipt": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/05-final-pinned-fmt.json",
+      "bytes": 80030,
+      "sha256": "2745865c7a38a008eccdd1bedaa40360ad1715a06207227360b464ef4fde602f",
+      "mode": 420
+    },
+    "stdout": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/05-final-pinned-fmt.stdout",
+      "bytes": 528,
+      "sha256": "529b95f3595d3fef8c129e7a0aae862382297828f9bd2967824c49a2de990bad",
+      "mode": 420
+    },
+    "stderr": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/05-final-pinned-fmt.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    }
+  },
+  "required_current_primary_sources": [
+    {
+      "path": "rust/pipeline/src/native_lock_sync.rs",
+      "bytes": 16593,
+      "sha256": "3e9e484c01d1d96c1d25d9bbef706bae048807915e573a699a56e8f71c979c36",
+      "mode": 420
+    },
+    {
+      "path": "rust/research/platform-runner/src/lib.rs",
+      "bytes": 25681,
+      "sha256": "c86c91f32c327722bac4c56013d9efed7543704712cb41a09658eaa5fdd3e5f3",
+      "mode": 420
+    }
+  ],
+  "immutable_inputs_unchanged": true,
+  "shared_index": {
+    "absolute_path": "/Users/7457948/KRDS/.git/worktrees/rust-service-migration/index",
+    "bytes": 1866723,
+    "sha256": "f9de3e251ef18262c65470f8b66560a17a1e9dcad80b6d9eace4de66e0f8e45e"
+  },
+  "shared_index_unchanged": true,
+  "actual_windows_qualification": false,
+  "original_integration_and_gui_executed": false,
+  "additional_native_transitions_accepted": false
+}

@@ -1,0 +1,36 @@
+[package]
+name = "native-support"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "native_support"
+
+[[bin]]
+name = "krds-native-support"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+regress = "0.12"
+tempfile = "3"
+tungstenite = "0.28"
+base64 = "0.22"
+getrandom = "0.4"
+libc = "0.2"
+indexmap = "2"
+num-bigint = "0.4"
+num-traits = "0.2"
+ryu = "1"
+
+[dev-dependencies]
+krds-host-profiles = { path = "host-profiles" }
+
+[workspace]
+exclude = ["proof/owl-rs", "proof/switch-rs", "proof/switch-linux-rs", "proof/chrome-rs", "proof/owl-json-rs", "proof/owl-error-rs", "host-profiles"]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

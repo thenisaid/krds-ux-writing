@@ -1,0 +1,13 @@
+    Checking krds-pipeline v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline)
+error: very complex type used. Consider factoring parts into `type` definitions
+   --> src/native_lock_sync/qualification.rs:960:26
+    |
+960 |     fn after_inputs() -> Vec<(&'static str, &'static [u8], Option<&'static [u8]>)> {
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#type_complexity
+    = note: `-D clippy::type-complexity` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::type_complexity)]`
+
+error: could not compile `krds-pipeline` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

@@ -1,0 +1,12 @@
+Diff in /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/src/lift_fixture_custody.rs:1585:
+             native_source.push(component);
+         }
+         let noncanonical_source = PathBuf::from(native_source);
+-        assert_ne!(noncanonical_source.as_os_str(), canonical_source.as_os_str());
++        assert_ne!(
++            noncanonical_source.as_os_str(),
++            canonical_source.as_os_str()
++        );
+         let native_units = |path: &Path| {
+             #[cfg(windows)]
+             {

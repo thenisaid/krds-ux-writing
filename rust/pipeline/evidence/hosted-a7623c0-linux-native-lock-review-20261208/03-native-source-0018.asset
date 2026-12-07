@@ -1,0 +1,45 @@
+{
+  "schema": "rust-anything/front-door@1",
+  "name": "krds-server",
+  "commands": [],
+  "units": [
+    {
+      "name": "server",
+      "crate": "server-rs",
+      "path": "../server-rs",
+      "commands": [],
+      "routes": [
+        "*"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_SERVER"
+    },
+    {
+      "name": "native-host",
+      "crate": "krds-http-host",
+      "path": "../http-host",
+      "commands": [],
+      "switch": "RUST_ANYTHING_UNIT_NATIVE_HOST"
+    }
+  ],
+  "lifted": true,
+  "kind": "http",
+  "routes": [
+    "POST /v1/index/krds",
+    "OPTIONS /api/generate",
+    "OPTIONS /krds-ux-writing/api/generate",
+    "OPTIONS /absent",
+    "OPTIONS /generator",
+    "POST /api/generate",
+    "GET /offline-app/electron/main.js",
+    "GET /krds-ux-writing/.git/config",
+    "GET /%2e%2e/.env",
+    "GET /한국어😀",
+    "GET /api/generate",
+    "GET /absent",
+    "GET /.env",
+    "GET /server.js",
+    "GET /package.json",
+    "GET /api/shared/anthropic-edge.js",
+    "POST /krds-ux-writing/api/generate"
+  ]
+}

@@ -517,6 +517,13 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
     )?;
     let host_profile_gate = lift_profile_gate(workspace, runner)?;
     verify_protected(workspace, &protected)?;
+    let native_lock_custody_before = crate::native_lock_sync::before_lift(
+        workspace,
+        &original_native_locks,
+        &fixture_custody,
+        &protected,
+        runner,
+    )?;
     let mut command = runner.command(
         "rust-anything",
         &[
@@ -565,21 +572,22 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
     qualify(&report, http_cases)?;
     let fixture_custody_after_lift =
         crate::lift_fixture_custody::after_lift(workspace, &fixture_custody, runner)?;
-    let native_lock_observations = crate::native_lock_sync::observe_after_lift(
+    let native_lock_custody = crate::native_lock_sync::qualify_after_lift(
         workspace,
         &original_native_locks,
+        &native_lock_custody_before,
         &fixture_custody_after_lift,
         runner,
     )?;
-    let qualified_native_protected =
-        fixture_custody_after_lift.expected_protected_inputs(&protected)?;
+    let qualified_native_protected = native_lock_custody.expected_protected_inputs(&protected)?;
     files::json(
         &runner
             .out
             .join("lift-qualified-native-fixture-protected-inputs.json"),
         &json!({"original_protected_inputs":protected,"qualified_fixture_native_inputs":qualified_native_protected,
-            "qualification_scope":"only the two sealed fixture lock transitions; every other row is preserved",
-            "original_protected_inputs_unchanged":false,"native_lock_transitions":fixture_custody_after_lift.report()["native_lock_transitions"]}),
+            "qualification_scope":"two sealed fixture transitions and three independently reviewed actual native lock transitions; every other row is preserved",
+            "original_protected_inputs_unchanged":false,"native_lock_transitions":fixture_custody_after_lift.report()["native_lock_transitions"],
+            "additional_native_lock_custody":native_lock_custody.report()}),
     )?;
     verify_protected(workspace, &qualified_native_protected)?;
     let native_after = native_lift_inputs(workspace);
@@ -620,6 +628,7 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
     }
     app_checks(workspace, &site, "after-lift", runner)?;
     verify_protected(workspace, &qualified_native_protected)?;
+    let native_lock_custody_final = native_lock_custody.finish(workspace, runner)?;
     krds_package::verify_site(&site)?;
     if json!(files::tree(&site)?) != site_report["files"]
         || files::anchor(&anchor)? != manifest_sha256
@@ -635,7 +644,9 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
         "native_lift_inputs_before":native_before,"native_lift_inputs_after":native_after?,
         "lift_fixture_custody":fixture_custody.report(),
         "lift_fixture_custody_after_lift":fixture_custody_after_lift.report(),
-        "native_lock_observations":native_lock_observations,
+        "native_lock_observations":native_lock_custody.observations(),
+        "native_lock_custody":native_lock_custody.report(),
+        "native_lock_custody_final":native_lock_custody_final,
         "site_manifest_sha256":manifest_sha256,"original_protected_inputs_unchanged":false,
         "qualified_native_protected_inputs_unchanged":true,
         "bridge_record_files":cases.len(),"bridge_records":count,"http_cases":http_cases,

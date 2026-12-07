@@ -1,0 +1,23 @@
+{
+  "schema": "krds/retained-portable-product-audit-refusal@1",
+  "first_script": {
+    "path": "rust/build/hosted-a7623c0-1/prepare-product-browser.py",
+    "sha256": "20ad05ef46edfcc86c944698070bb37d0d1c05471899a89d2b4bcbdf6fd61972"
+  },
+  "failed_receipt": "rust/build/hosted-a7623c0-1/87-verify-and-extract-portable-products.json",
+  "failed_extraction": "rust/dist/hosted-a7623c0-linux-browser-1",
+  "first_product_execution": false,
+  "cause": "The audit serialized the staged JSON using sorted keys. The unchanged pinned pipeline and release manifests enable serde_json preserve_order; preserving the original key order reproduces the exact independently sealed staged bytes.",
+  "correction": {
+    "hosted-a7623c0-linux-browser-1": "hosted-a7623c0-linux-browser-2",
+    "hosted-a7623c0-browser-fixture-1": "hosted-a7623c0-browser-fixture-2",
+    "browser-product-custody-1.json": "browser-product-custody-2.json",
+    "ensure_ascii=False, sort_keys=True, indent=2": "ensure_ascii=False, sort_keys=False, indent=2"
+  },
+  "replacement_script": {
+    "path": "rust/build/hosted-a7623c0-1/prepare-product-browser-v2.py",
+    "sha256": "029ffcc5979464a40cb396594776f002b9cf059d4b36dbcf40a95c9824992686"
+  },
+  "original_inputs_changed": false,
+  "archive_requirements_or_hashes_relaxed": false
+}

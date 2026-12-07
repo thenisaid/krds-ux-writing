@@ -1,0 +1,81 @@
+{
+  "schema": "krds/vercel-current-permitted-access-and-build-cause@1",
+  "published_head": "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+  "user_error_verbatim": "Command \"npm run verciel-build\" exited with 1",
+  "root_script_aliases": {
+    "verciel-build": "node rust/default-build/bootstrap-loader.mjs .",
+    "vercel-build": "node rust/default-build/bootstrap-loader.mjs ."
+  },
+  "repository_vercel_config": {
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "builds": [
+      {
+        "src": "rust/default-build/package.json",
+        "use": "@vercel/static-build@2.12.8",
+        "config": {
+          "zeroConfig": true,
+          "installCommand": "npm ci --prefix ../research/platform-runner --no-audit --no-fund"
+        }
+      }
+    ]
+  },
+  "package_source": {
+    "path": "package.json",
+    "bytes": 1761,
+    "sha256": "89116aa46a949624f248ead507d342533bd2ba063c88e700a58d57d6da18d9da",
+    "mode": 420
+  },
+  "vercel_config_source": {
+    "path": "vercel.json",
+    "bytes": 327,
+    "sha256": "38531a84249e653db4d3bb6d22c90af845685995015e9f10ee666b00ee4bcec3",
+    "mode": 420
+  },
+  "ordinary_dashboard_navigation": {
+    "json": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-primary-20261208/51-vercel-dashboard-current.json.asset",
+      "bytes": 966,
+      "sha256": "86690b1bf8784fb5f9cdd1096f14d82e344cecbd98b700d5b1294e78e15c016a",
+      "mode": 420
+    },
+    "stdout": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-primary-20261208/51-vercel-dashboard-current.stdout.asset",
+      "bytes": 1141,
+      "sha256": "25a2ad3890f8c6fe92ee789c5b169ad485a959a1bb976d00dde055badb6550b8",
+      "mode": 420
+    },
+    "stderr": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-primary-20261208/51-vercel-dashboard-current.stderr.asset",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    }
+  },
+  "actual_url": "http://secinfo.hmg-corp.io/webfilter_block.html",
+  "actual_title": "현대차/기아",
+  "external_preview_first_internal_error_available": false,
+  "external_preview_failure_cause_confirmed": false,
+  "official_linux_first_actual_error": "Unexpected package crate input: rust/package/src/boot.asset",
+  "official_complete_log": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-primary-20261208/official-first-complete-job.log.asset",
+    "bytes": 97293,
+    "sha256": "55ef2de51eec464a6873514d8f39f90cd901d1504f0b31d5bbb6a4d3ab7ffa6b",
+    "mode": 420
+  },
+  "official_failure_artifact": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-primary-20261208/official-first-artifact.zip.asset",
+    "bytes": 2719138,
+    "sha256": "af5b9b41f33ada984a89979e92ec77906ac78ba57968490ce2a4993f0151e343",
+    "mode": 420
+  },
+  "reviewed_platform_source": {
+    "path": "rust/research/platform-runner/src/lib.rs",
+    "bytes": 25681,
+    "sha256": "c86c91f32c327722bac4c56013d9efed7543704712cb41a09658eaa5fdd3e5f3",
+    "mode": 420
+  },
+  "source_correction": "Accept only the required package boot.asset in addition to Rust sources, and require its bytes to match the independently verified site bootstrap.",
+  "fresh_complete_official_runtime_qualification": false,
+  "provider_or_dashboard_changes": false,
+  "policy": "The independent official Linux producer has a retained concrete source failure. The external preview still has an inaccessible internal log; do not infer its first error from the exit-code wrapper or the independent producer."
+}

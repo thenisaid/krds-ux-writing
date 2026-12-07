@@ -381,7 +381,9 @@ try {
 
   await run('lint-ai-clear-stale-focus', 'lint', async a => {
     await a.lintSetup(); await a.page.locator('#aiSuggestBtn').focus(); await a.queue({ raw: raw('늦은😀 결과'), delay: 60 }); await a.click('aiSuggestBtn');
-    await a.pause(10); await a.click('clearBtn'); await a.checkpoint('clear-during-ai', { ...aiFields, 'inputText': ['value'] }, () => document.activeElement.id);
+    await a.pause(10); await a.click('clearBtn');
+    await a.page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0))));
+    await a.checkpoint('clear-during-ai', { ...aiFields, 'inputText': ['value'] }, () => document.activeElement.id);
     await a.pause(120); await a.checkpoint('late-ai-after-clear', { ...aiFields, 'inputText': ['value'] }, () => document.activeElement.id);
   });
 
@@ -574,7 +576,7 @@ try {
   });
 
   for (const status of [400, 429, 500]) await run('generator-http-error-coercion-' + status, 'generator', async a => {
-    await a.generatorSetup(); await a.queue({ status, json: { error: ['앞😀', { toString: 42 }] } });
+    await a.generatorSetup(); await a.queue({ status, raw: JSON.stringify({ error: ['앞😀', { toString: 42 }] }) });
     await a.submit(); await a.pause(100); const value = await a.checkpoint('outer-fetch-catch-' + status, genFields);
     assert.equal(value['generating-error'].textContent, status === 429
       ? '요청이 너무 많습니다. 1시간 후 다시 시도해 주세요.'

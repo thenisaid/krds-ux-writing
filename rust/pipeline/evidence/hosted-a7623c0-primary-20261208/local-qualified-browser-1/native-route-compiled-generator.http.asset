@@ -1,0 +1,1271 @@
+HTTP/1.1 200 OK
+content-type: text/html
+accept-ranges: bytes
+last-modified: Mon, 07 Dec 2026 20:08:46 GMT
+content-length: 41730
+connection: close
+date: Mon, 07 Dec 2026 20:11:59 GMT
+
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net; script-src https://cdn.jsdelivr.net 'self' 'sha256-nVj/NnPbJL5e5wJ+7LC+cqhLvjQRyCIQRCka3ELZVak=' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:;" />
+  <title>기관별 UX Writing 가이드라인 생성기 — KRDS</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23256ef4'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='bold' fill='white' text-anchor='middle'>K</text></svg>">
+  <link
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+  
+  
+  <style>
+    /* ===== KRDS 디자인 토큰 ===== */
+    :root {
+      --color-primary-50: #256ef4;
+      --color-primary-hover: #1a5bcc;
+      --color-danger-50: #d9342b;   /* KRDS 공식 위험 색상 (#d9342b, TODO-008 확정) */
+      --color-border: #9ca3af;       /* 3.1:1 — WCAG UI 기준 충족 */
+      --color-placeholder: #6b7280;  /* 5.0:1 — WCAG AA 충족 */
+      --color-text: #1a1a1a;         /* 19.1:1 */
+      --krds-text-secondary: #4b5563;
+      --krds-surface-subtle: #ffffff;
+      --color-surface: #f8f9fa;
+      --color-disabled-bg: #e5e7eb;
+      --color-disabled-text: #9ca3af;
+      --font: 'PretendardGOV', 'Pretendard GOV Variable', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --max-width: 720px;
+    }
+
+    /* ===== 다크모드 ===== */
+    [data-theme="dark"] {
+      --color-text: #f0f2f5;
+      --krds-text-secondary: #9ea8b3;
+      --krds-surface-subtle: #1e2124;
+      --color-surface: #262b30;
+      --color-border: #3e4855;
+      --color-placeholder: #6b7280;
+      --color-disabled-bg: #333a42;
+      --color-disabled-text: #6b7280;
+      color-scheme: dark;
+    }
+    [data-theme="dark"] .site-header {
+      background: rgba(30,33,36,.92);
+    }
+    [data-theme="dark"] body {
+      background: var(--krds-surface-subtle);
+    }
+
+    /* ===== 리셋 ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--color-text);
+      background: var(--krds-surface-subtle);
+      min-height: 100vh;
+    }
+
+    /* ===== 레이아웃 ===== */
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ===== 헤더 ===== */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(248,247,245,.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      height: 60px;
+      display: flex; align-items: center;
+      padding: 0 24px;
+      gap: 12px;
+      margin-bottom: 0;
+    }
+
+    .site-header .inner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-primary-50);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .site-header .site-name {
+      font-size: 14px; font-weight: 700;
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    .site-header .gnb-divider {
+      width: 1px; height: 16px;
+      background: #d1d5db;
+    }
+
+    .site-header .gnb-page-subtitle {
+      font-size: 13px; color: var(--krds-text-secondary);
+    }
+
+    .site-header .gnb-nav {
+      display: flex; align-items: center; gap: 2px;
+      margin-left: auto;
+    }
+
+    .site-header .gnb-nav-link {
+      font-size: 13px; font-weight: 500;
+      color: var(--krds-text-secondary);
+      text-decoration: none; padding: 6px 10px;
+      border-radius: 6px;
+      transition: background .15s, color .15s;
+    }
+
+    .site-header .gnb-nav-link:hover {
+      background: #f3f4f6; color: var(--color-text);
+    }
+    /* 현재 위치 탭의 색·굵기·밑줄은 공유 헤더 탭 CSS(gnb-desktop)의 [aria-current] 규칙이 맡는다.
+       여기 있던 .site-header .gnb-nav-link.active(명시도 0,3,0)는 그것을 덮어 대비 4.27:1 로 떨어뜨려 지웠다. */
+
+    @media (max-width: 640px) {
+      .site-header .gnb-divider { display: none; }
+      .site-header .gnb-page-subtitle { display: none; }
+      .site-header .gnb-nav-link { padding: 6px 7px; font-size: 12px; }
+    }
+
+    /* 모바일 드로어(shared/drawer.css)와 함께 쓰는 보정.
+       위 .site-header .gnb-nav(명시도 0,2,0)가 drawer.css 의 .gnb-nav { display:none }(0,1,0)을 이기므로
+       같은 명시도로 다시 숨긴다. 탭이 숨으면 .gnb-nav 의 margin-left:auto 도 사라지므로 테마 버튼이 오른쪽 끝을 맡는다. */
+    @media (max-width: 900px) {
+      /* 드로어(160)·backdrop(150)보다 위에 둬서 열린 채로도 햄버거·테마 버튼을 누를 수 있게 한다
+         (drawer.css 의 .gnb { z-index:200 } 은 이 페이지의 .site-header 에 적용되지 않는다) */
+      .site-header { z-index: 200; }
+      .site-header .gnb-nav { display: none; }
+      .site-header #genThemeToggle { margin-left: auto; }
+    }
+
+    /* 데스크톱 헤더 탭 공유 CSS(gnb-desktop)가 쓰는 색 변수를 이 페이지의 토큰으로 공급한다.
+       그 CSS 는 변수를 .gnb 위에서만 정의하는데 이 페이지의 헤더에는 .gnb 클래스가 없다. */
+    @media (min-width: 901px) {
+      .site-header {
+        --g-text: var(--color-text);
+        --g-muted: var(--krds-text-secondary);
+        --g-accent: var(--color-primary-50);
+        --g-border: var(--color-border);
+        --g-current: var(--g-accent);
+      }
+      [data-theme="dark"] .site-header { --g-accent: #86aff9; }
+      @supports (color: color-mix(in srgb, red 50%, blue)) {
+        .site-header { --g-current: color-mix(in srgb, var(--g-accent) 70%, var(--g-text)); }
+        [data-theme="dark"] .site-header { --g-current: var(--g-accent); }
+      }
+    }
+
+    /* ===== 화면 전환 ===== */
+    .screen { display: none; flex: 1; padding-bottom: 48px; }
+    .screen.active { display: block; }
+
+    /* ===== 타이포그래피 ===== */
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      color: var(--krds-text-secondary);
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    /* ===== 폼 ===== */
+    fieldset { border: none; padding: 0; margin-bottom: 24px; }
+
+    legend {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--color-text);
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field-help {
+      font-size: 13px;
+      color: var(--krds-text-secondary);
+      margin-top: 8px;
+      line-height: 1.7;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--color-text);
+    }
+
+    .required-mark {
+      color: var(--color-danger-50);
+      margin-left: 2px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .optional-mark {
+      color: var(--krds-text-secondary);
+      font-size: 12px;
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-family: var(--font);
+      font-size: 16px;
+      color: var(--color-text);
+      background: var(--krds-surface-subtle);
+      transition: border-color 150ms ease, outline 150ms ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder { color: var(--color-placeholder); }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--color-primary-50);
+      outline-offset: 2px;
+      border-color: var(--color-primary-50);
+    }
+
+    input[type="text"].has-error,
+    select.has-error,
+    textarea.has-error {
+      border-color: var(--color-danger-50);
+    }
+
+    select {
+      min-height: 44px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    /* ===== 에러 메시지 ===== */
+    .error-msg {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      color: var(--color-danger-50);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .error-msg.visible { display: flex; }
+    .error-icon { flex-shrink: 0; }
+
+    /* ===== 알림 배너 ===== */
+    .alert {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .alert.visible { display: block; }
+
+    .alert-error {
+      background: rgba(200, 32, 32, 0.06);
+      border: 1px solid var(--color-danger-50);
+      color: var(--color-danger-50);
+    }
+
+    /* ===== 버튼 ===== */
+    /* 전역 focus-visible — WCAG 2.1 2.4.7 */
+    *:focus-visible { outline: 2px solid var(--color-primary-50); outline-offset: 2px; border-radius: 2px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background-color 150ms ease;
+      text-decoration: none;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--color-primary-50);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--color-primary-50);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+    .btn-primary:active:not(:disabled) { transform: translateY(1px); opacity: .92; }
+    .btn-secondary:active { transform: translateY(1px); opacity: .85; }
+
+    .btn-primary:disabled {
+      background: var(--color-disabled-bg);
+      color: var(--color-disabled-text);
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-primary-50);
+      border: 1px solid var(--color-primary-50);
+      min-height: 44px;
+      padding: 10px 20px;
+      font-size: 15px;
+    }
+
+    .btn-secondary:hover { background: rgba(37, 110, 244, 0.06); }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--color-primary-50);
+      font-family: var(--font);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 10px 0;
+      display: inline-block;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-link:hover { text-decoration: none; }
+
+    .btn-link:focus-visible {
+      outline: 2px solid var(--color-primary-50);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .cta-wrapper { margin-top: 32px; }
+
+    /* ===== 화면 2 — 생성 중 ===== */
+    .generating-header {
+      text-align: center;
+      padding: 24px 0 16px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(37, 110, 244, 0.2);
+      border-top-color: var(--color-primary-50);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 12px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .generating-status {
+      font-size: 15px;
+      color: var(--krds-text-secondary);
+    }
+
+    .stream-output {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      min-height: 120px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--color-text);
+      margin: 16px 0;
+    }
+
+    .cancel-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    /* ===== 화면 3 — 출력 ===== */
+    .output-heading {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .output-card {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .quality-review {
+      background: linear-gradient(180deg, rgba(37, 110, 244, 0.04), rgba(37, 110, 244, 0.01));
+    }
+
+    .quality-review[hidden] { display: none; }
+
+    .quality-review h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .quality-review-intro {
+      font-size: 14px;
+      color: var(--krds-text-secondary);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .quality-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .quality-stat {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: #fff;
+    }
+
+    .quality-stat-label {
+      font-size: 12px;
+      color: var(--krds-text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .quality-stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--color-text);
+    }
+
+    .quality-gates {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .quality-gate {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: #fff;
+    }
+
+    .quality-gate--pass {
+      border-color: rgba(34, 135, 56, 0.28);
+      background: rgba(34, 135, 56, 0.05);
+    }
+
+    .quality-gate--warn {
+      border-color: rgba(180, 120, 18, 0.28);
+      background: rgba(245, 166, 35, 0.08);
+    }
+
+    .quality-gate--fail {
+      border-color: rgba(217, 52, 43, 0.28);
+      background: rgba(217, 52, 43, 0.06);
+    }
+
+    .quality-gate-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quality-gate-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .quality-gate-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 26px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .quality-gate--pass .quality-gate-status {
+      background: rgba(34, 135, 56, 0.12);
+      color: #16652a;
+    }
+
+    .quality-gate--warn .quality-gate-status {
+      background: rgba(180, 120, 18, 0.12);
+      color: #8a5c0b;
+    }
+
+    .quality-gate--fail .quality-gate-status {
+      background: rgba(217, 52, 43, 0.12);
+      color: #a5261f;
+    }
+
+    .quality-gate-desc,
+    .quality-gate-action {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--krds-text-secondary);
+    }
+
+    .quality-gate-action {
+      margin-top: 6px;
+      color: var(--color-text);
+    }
+
+    .quality-issues-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .quality-issue-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .quality-issue-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: #fff;
+    }
+
+    .quality-issue-category {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-primary-50);
+      margin-bottom: 4px;
+    }
+
+    .quality-issue-message {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--color-text);
+    }
+
+    .quality-issue-suggestion {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--krds-text-secondary);
+      margin-top: 4px;
+    }
+
+    .quality-empty {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--krds-text-secondary);
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--color-border);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    /* 마크다운 스타일 */
+    .output-card h1, .output-card h2,
+    .output-card h3, .output-card h4 {
+      margin-top: 1.5em;
+      margin-bottom: 0.5em;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .output-card > *:first-child,
+    .output-card h1:first-child,
+    .output-card h2:first-child { margin-top: 0; }
+
+    .output-card h1 { font-size: 22px; }
+    .output-card h2 {
+      font-size: 18px;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 6px;
+    }
+    .output-card h3 { font-size: 16px; }
+    .output-card h4 { font-size: 15px; }
+    .output-card p { margin-bottom: 0.75em; }
+    .output-card ul, .output-card ol {
+      padding-left: 1.5em;
+      margin-bottom: 0.75em;
+    }
+    .output-card li { margin-bottom: 0.3em; }
+    .output-card code {
+      background: var(--color-surface);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    .output-card pre {
+      background: var(--color-surface);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      margin-bottom: 0.75em;
+    }
+    .output-card pre code { background: none; padding: 0; }
+    .output-card table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 0.75em;
+      font-size: 14px;
+    }
+    .output-card th, .output-card td {
+      border: 1px solid var(--color-border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .output-card th {
+      background: var(--color-surface);
+      font-weight: 600;
+    }
+    .output-card blockquote {
+      border-left: 3px solid var(--color-primary-50);
+      padding-left: 16px;
+      color: var(--krds-text-secondary);
+      margin-bottom: 0.75em;
+    }
+
+    .usage-guide {
+      border-top: 1px solid var(--color-border);
+      padding-top: 16px;
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--krds-text-secondary);
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .action-group .btn-primary { flex: 1; min-width: 200px; }
+
+    .download-error {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      color: var(--color-danger-50);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .download-error.visible { display: flex; }
+
+    /* ── 다운로드 드롭다운 버튼 그룹 ── */
+    .dl-btn-group {
+      position: relative;
+      display: flex;
+      flex: 1;
+      min-width: 200px;
+    }
+    .dl-btn-group #download-btn {
+      flex: 1;
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+      width: auto;
+    }
+    .dl-divider {
+      width: 1px;
+      background: rgba(255,255,255,.3);
+      flex-shrink: 0;
+      align-self: stretch;
+    }
+    .dl-chevron {
+      background: var(--color-primary-50);
+      color: #fff;
+      border: none;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 0 14px;
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      transition: background-color 150ms ease;
+    }
+    .dl-chevron:hover { background: var(--color-primary-hover); }
+    .dl-chevron[aria-expanded="true"] { background: var(--color-primary-hover); }
+    .dl-menu {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      right: 0;
+      min-width: 200px;
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 16px rgba(0,0,0,.12);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      padding: 4px 0;
+    }
+    .dl-menu.open { display: flex; }
+    .dl-menu-item {
+      padding: 10px 16px;
+      font-size: 14px; font-weight: 500;
+      color: var(--color-text);
+      background: none; border: none;
+      text-align: left; cursor: pointer;
+      font-family: var(--font);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .dl-menu-item:hover { background: var(--krds-surface-subtle); }
+    .dl-menu-item:focus-visible { outline: 2px solid var(--color-primary-50); outline-offset: -2px; }
+    .dl-badge { font-size: 10px; font-weight: 600; background: rgba(37,110,244,.1); color: var(--color-primary-50); padding: 1px 6px; border-radius: 3px; margin-left: auto; }
+    .dl-badge-soon { font-size: 10px; font-weight: 600; background: rgba(0,0,0,.06); color: #666; padding: 1px 6px; border-radius: 3px; margin-left: auto; }
+
+    /* ===== 반응형 ===== */
+    @media (max-width: 767px) {
+      h1 { font-size: 22px; }
+      .action-group { flex-direction: column; align-items: stretch; }
+      .action-group .btn-primary { min-width: unset; }
+      .btn-link { text-align: center; }
+      .field-grid,
+      .quality-stats { grid-template-columns: 1fr; }
+    }
+
+    /* ===== 접근성 ===== */
+    :focus-visible {
+      outline: 2px solid var(--color-primary-50);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spinner {
+        animation: none;
+        border: 3px solid var(--color-primary-50);
+        opacity: 0.6;
+      }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+
+    /* ── 스킵 링크 ── */
+    .skip-link {
+      position: absolute;
+      top: 8px; left: 8px;
+      transform: translateY(-200%);
+      padding: 12px 20px;
+      background: #256ef4; color: #ffffff;
+      font-size: 14px; font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+      z-index: 9999;
+      transition: transform 0.15s ease;
+    }
+    .skip-link:focus { transform: translateY(0); outline: 3px solid #ffffff; outline-offset: -3px; }
+    @media (prefers-reduced-motion: reduce) { .skip-link { transition: none; } }
+
+    /* ── 인쇄 ── */
+    @media print {
+      .site-header, .action-group, .btn-link { display: none !important; }
+      body { color: #000; background: #fff; }
+      @page { margin: 2cm; }
+      .output-card { page-break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+  <link rel="stylesheet" href="../shared/drawer.css">
+<link rel="stylesheet" href="../shared/gnb-desktop.css">
+
+<script type="module" src="../wasm/boot.js" data-krds-wasm blocking="render"></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">본문으로 이동</a>
+<div class="page-wrapper">
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="inner">
+      <button class="gnb-icon-btn gnb-hamburger" id="gnbHamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainSidebar" type="button">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <a href="/krds-ux-writing/" class="site-name gnb-logo" aria-label="UXW KRDS UX Writing 가이드라인 홈" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;">
+        <span class="logo-badge" aria-hidden="true">K</span>
+        KRDS
+      </a>
+      <div class="gnb-divider" aria-hidden="true"></div>
+      <span class="gnb-page-subtitle">가이드라인 생성기</span>
+      <!-- gnb:start -->
+      <nav class="gnb-nav" aria-label="섹션 내비게이션">
+        <a href="/krds-ux-writing/principles/" class="gnb-nav-link">원칙</a>
+        <a href="/krds-ux-writing/dictionary/" class="gnb-nav-link">사전</a>
+        <a href="/krds-ux-writing/case-studies/" class="gnb-nav-link">사례</a>
+        <a href="/krds-ux-writing/lint.html" class="gnb-nav-link active" aria-current="true">도구</a>
+      </nav>
+      <nav class="gnb-subnav" aria-label="세부 메뉴">
+        <a href="/krds-ux-writing/prompt-library.html" class="gnb-subnav-link">프롬프트</a>
+        <a href="/krds-ux-writing/before-after.html" class="gnb-subnav-link">전후 비교</a>
+        <a href="/krds-ux-writing/lint.html" class="gnb-subnav-link">린터</a>
+        <a href="/krds-ux-writing/generator/" class="gnb-subnav-link active" aria-current="page">생성기</a>
+      </nav>
+      <!-- gnb:end -->
+      <button id="genThemeToggle" aria-label="다크모드 전환" style="border:none;background:transparent;cursor:pointer;padding:6px;border-radius:6px;color:#6b7280;width:44px;height:44px;display:flex;align-items:center;justify-content:center;transition:background .15s;">
+        <svg class="gen-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="gen-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:none;"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <aside class="sidebar site-drawer" id="mainSidebar" aria-label="사이트 메뉴">
+    <!-- drawer-nav:start -->
+    <nav class="drawer-nav" aria-label="사이트 메뉴">
+      <ul class="drawer-list">
+        <li><a href="/krds-ux-writing/principles/" class="drawer-link mobile-menu-link">원칙</a></li>
+        <li><a href="/krds-ux-writing/dictionary/" class="drawer-link mobile-menu-link">사전</a></li>
+        <li><a href="/krds-ux-writing/case-studies/" class="drawer-link mobile-menu-link">사례</a></li>
+        <li><a href="/krds-ux-writing/lint.html" class="drawer-link mobile-menu-link" aria-current="true">도구</a>
+          <ul class="drawer-sublist">
+            <li><a href="/krds-ux-writing/prompt-library.html" class="drawer-sublink">프롬프트</a></li>
+            <li><a href="/krds-ux-writing/before-after.html" class="drawer-sublink">전후 비교</a></li>
+            <li><a href="/krds-ux-writing/lint.html" class="drawer-sublink">린터</a></li>
+            <li><a href="/krds-ux-writing/generator/" class="drawer-sublink" aria-current="page">생성기</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <!-- drawer-nav:end -->
+  </aside>
+  <div class="sidebar-backdrop"></div>
+
+  <main class="container" id="main-content" aria-label="UX Writing 가이드라인 생성기">
+
+    <!-- ===== 화면 1: 입력 폼 ===== -->
+    <section id="screen-input" class="screen active" aria-label="기관 정보 입력">
+      <h1>기관별 UX Writing<br>가이드라인 생성기</h1>
+      <p id="page-subtitle" class="page-subtitle">
+        기관명과 유형을 입력하고, 현재 서비스에서 사용 중인 UI 문구를 붙여넣으세요.<br>
+        KRDS 3원칙 기반 맞춤 가이드라인 초안을 즉시 생성합니다.
+      </p>
+
+      <div id="form-alert" class="alert alert-error" role="alert" aria-live="polite"></div>
+
+      <form id="generator-form" aria-label="기관 정보 입력" novalidate>
+
+        <fieldset>
+          <legend>작업 모드</legend>
+
+          <div class="form-group">
+            <label for="generator-mode">작업 유형</label>
+            <select id="generator-mode" name="mode" aria-describedby="mode-help">
+              <option value="guide-draft">기관 가이드 초안</option>
+              <option value="rewrite">문장 재작성</option>
+              <option value="message-pack">상태 메시지 개선</option>
+              <option value="tone-adjust">톤 조정</option>
+              <option value="derivative-guide">Layer 3 파생 가이드 초안</option>
+            </select>
+            <p id="mode-help" class="field-help">
+              기관 전체 UX Writing 기준을 빠르게 초안화합니다.
+            </p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>기관 정보</legend>
+
+          <div class="form-group">
+            <label for="agency-name">
+              기관명<span class="required-mark" aria-hidden="true"> *</span>
+            </label>
+            <input
+              type="text"
+              id="agency-name"
+              name="agencyName"
+              placeholder="예: 서울시립미술관"
+              maxlength="50"
+              required
+              aria-required="true"
+              aria-describedby="agency-name-error"
+            />
+            <span id="agency-name-error" class="error-msg" role="alert">
+              <span class="error-icon" aria-hidden="true">⚠</span>
+              기관명을 입력해 주세요. (1~50자)
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="agency-type">
+              기관 유형<span class="required-mark" aria-hidden="true"> *</span>
+            </label>
+            <select
+              id="agency-type"
+              name="agencyType"
+              required
+              aria-required="true"
+              aria-describedby="agency-type-error"
+            >
+              <option value="">유형을 선택해 주세요</option>
+              <option value="지방자치단체">시청/군청/구청 (지방자치단체)</option>
+              <option value="광역자치단체">광역시도청 (광역자치단체)</option>
+              <option value="중앙행정기관">중앙행정기관 (부/처/청)</option>
+              <option value="공공기관">공공기관/공기업 (공사/공단/재단)</option>
+              <option value="교육기관">교육기관 (교육청/대학교)</option>
+              <option value="기타공공기관">기타 공공기관</option>
+            </select>
+            <span id="agency-type-error" class="error-msg" role="alert">
+              <span class="error-icon" aria-hidden="true">⚠</span>
+              기관 유형을 선택해 주세요.
+            </span>
+          </div>
+
+          <div class="field-grid">
+            <div class="form-group">
+              <label for="screen-type">
+                화면 맥락<span class="optional-mark">(선택)</span>
+              </label>
+              <select id="screen-type" name="screenType">
+                <option value="">화면 맥락을 선택해 주세요</option>
+                <option value="일반 안내">일반 안내</option>
+                <option value="폼/입력">폼/입력</option>
+                <option value="버튼/CTA">버튼/CTA</option>
+                <option value="에러/경고">에러/경고</option>
+                <option value="완료/성공">완료/성공</option>
+                <option value="빈 상태">빈 상태</option>
+                <option value="검색/탐색">검색/탐색</option>
+                <option value="공지/배너">공지/배너</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="tone-target-group">
+              <label for="tone-target">
+                목표 톤<span class="optional-mark">(선택)</span>
+              </label>
+              <select id="tone-target" name="toneTarget">
+                <option value="">현재 톤 유지</option>
+                <option value="기본 KRDS">기본 KRDS</option>
+                <option value="더 단정하게">더 단정하게</option>
+                <option value="더 친근하게">더 친근하게</option>
+                <option value="더 안내형으로">더 안내형으로</option>
+                <option value="더 단호하게">더 단호하게</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="task-brief">
+              추가 요청<span class="optional-mark">(선택)</span>
+            </label>
+            <textarea
+              id="task-brief"
+              name="taskBrief"
+              maxlength="300"
+              placeholder="예: 로그인 실패 메시지와 완료 화면 문장을 우선 정리해 주세요."
+              aria-describedby="task-brief-help"
+            ></textarea>
+            <p id="task-brief-help" class="field-help">
+              우선 다뤄야 할 화면, 서비스 흐름, 특정 문체 요구가 있으면 적어 주세요.
+            </p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend id="samples-legend">현재 사용 중인 UI 문구</legend>
+          <p id="samples-help" style="font-size:14px;color:var(--krds-text-secondary);margin-bottom:16px;">
+            에러 메시지, 버튼 레이블, 안내문 등 현재 서비스에서 사용하는 문구를 그대로 붙여넣어 주세요.
+          </p>
+
+          <div class="form-group">
+            <label for="sample-1" id="sample-1-label">
+              샘플 텍스트 1<span class="required-mark" aria-hidden="true"> *</span>
+            </label>
+            <textarea
+              id="sample-1"
+              name="sample1"
+              placeholder="예: 오류가 발생하였습니다. 담당 부서에 문의하시기 바랍니다."
+              maxlength="500"
+              required
+              aria-required="true"
+              aria-describedby="sample-1-error"
+            ></textarea>
+            <span id="sample-1-error" class="error-msg" role="alert">
+              <span class="error-icon" aria-hidden="true">⚠</span>
+              샘플 텍스트를 1개 이상 입력해 주세요. (각 최대 500자)
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="sample-2" id="sample-2-label">
+              샘플 텍스트 2<span class="optional-mark">(선택)</span>
+            </label>
+            <textarea
+              id="sample-2"
+              name="sample2"
+              placeholder="예: 해당 항목은 필수 입력 사항입니다."
+              maxlength="500"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="sample-3" id="sample-3-label">
+              샘플 텍스트 3<span class="optional-mark">(선택)</span>
+            </label>
+            <textarea
+              id="sample-3"
+              name="sample3"
+              placeholder="예: 신청서 제출이 완료되었습니다."
+              maxlength="500"
+            ></textarea>
+          </div>
+        </fieldset>
+
+        <div class="cta-wrapper">
+          <button type="submit" id="submit-btn" class="btn btn-primary" disabled>
+            가이드라인 생성하기
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- ===== 화면 2: 생성 중 ===== -->
+    <section id="screen-generating" class="screen" aria-label="가이드라인 생성 중">
+
+      <div class="generating-header">
+        <div class="spinner" role="status" aria-hidden="true"></div>
+        <p
+          class="generating-status"
+          id="generating-status"
+          aria-live="polite"
+          aria-atomic="true"
+        >가이드라인을 생성하고 있습니다…</p>
+      </div>
+
+      <div
+        id="stream-output"
+        class="stream-output"
+        role="region"
+        aria-label="생성 중인 가이드라인"
+        aria-live="polite"
+        aria-atomic="false"
+        aria-busy="true"
+      ></div>
+
+      <div
+        id="generating-error"
+        class="alert alert-error"
+        role="alert"
+        aria-live="assertive"
+      ></div>
+
+      <div class="cancel-area">
+        <button type="button" id="cancel-btn" class="btn btn-secondary">
+          취소하기
+        </button>
+        <div id="fallback-area" style="display:none;">
+          <button type="button" id="fallback-btn" class="btn btn-secondary">
+            기본 양식 사용하기
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== 화면 3: 출력 ===== -->
+    <section id="screen-output" class="screen" aria-label="생성된 가이드라인">
+
+      <h2 id="output-title" class="output-heading" tabindex="-1"></h2>
+
+      <div
+        id="output-content"
+        class="output-card"
+        role="region"
+        aria-label="생성된 가이드라인 내용"
+      ></div>
+
+      <div
+        id="quality-review"
+        class="output-card quality-review"
+        role="region"
+        aria-label="자동 KRDS 검수"
+        hidden
+      >
+        <h3>자동 KRDS 검수</h3>
+        <p class="quality-review-intro">
+          생성 결과에서 권장안 중심 본문만 다시 검사해 점수와 주요 보완 포인트를 요약했습니다.
+        </p>
+
+        <div class="quality-stats">
+          <div class="quality-stat">
+            <div class="quality-stat-label">품질 점수</div>
+            <div id="quality-score" class="quality-stat-value">-</div>
+          </div>
+          <div class="quality-stat">
+            <div class="quality-stat-label">오류</div>
+            <div id="quality-errors" class="quality-stat-value">0</div>
+          </div>
+          <div class="quality-stat">
+            <div class="quality-stat-label">경고</div>
+            <div id="quality-warnings" class="quality-stat-value">0</div>
+          </div>
+          <div class="quality-stat">
+            <div class="quality-stat-label">안내</div>
+            <div id="quality-infos" class="quality-stat-value">0</div>
+          </div>
+        </div>
+
+        <div id="quality-gates" class="quality-gates"></div>
+
+        <div class="quality-issues">
+          <div class="quality-issues-title">우선 확인할 항목</div>
+          <ul id="quality-issues-list" class="quality-issue-list"></ul>
+          <div id="quality-empty" class="quality-empty" hidden>
+            자동 검수에서 추가 이슈를 찾지 못했습니다. 사람이 최종 검수해 바로 활용해도 됩니다.
+          </div>
+        </div>
+      </div>
+
+      <div id="usage-guide" class="usage-guide">
+        이 가이드라인을 내부 문서로 활용하거나 출력하여 결재 자료로 사용하세요.
+      </div>
+
+      <div class="action-group">
+        <button type="button" id="copy-md-btn" class="btn btn-secondary">
+          텍스트 복사
+        </button>
+        <div class="dl-btn-group">
+          <button type="button" id="download-btn" class="btn btn-primary">
+            HTML 파일 다운로드
+          </button>
+          <div class="dl-divider" aria-hidden="true"></div>
+          <button type="button" id="dl-chevron" class="dl-chevron"
+            aria-haspopup="true" aria-expanded="false" aria-controls="dl-menu" aria-label="다운로드 포맷 선택">▾</button>
+          <div id="dl-menu" class="dl-menu" role="menu" aria-label="다운로드 포맷 선택">
+            <button class="dl-menu-item" role="menuitem" data-format="html">
+              HTML 파일 <span class="dl-badge">.html</span>
+            </button>
+            <button class="dl-menu-item" role="menuitem" data-format="hwp">
+              한글 <span class="dl-badge-soon">.hwp · 준비 중</span>
+            </button>
+            <button class="dl-menu-item" role="menuitem" data-format="docx">
+              Word <span class="dl-badge-soon">.docx · 준비 중</span>
+            </button>
+          </div>
+        </div>
+        <button type="button" id="restart-btn" class="btn-link">
+          다시 생성하기
+        </button>
+      </div>
+
+      <div id="download-error" class="download-error" role="alert">
+        <span class="error-icon" aria-hidden="true">⚠</span>
+        다운로드 중 오류가 발생했습니다. 다시 시도해 주세요.
+      </div>
+
+      <!-- US-G04: lint 연동 CTA -->
+      <div style="margin-top:24px; padding:16px 20px; background:var(--color-surface-sub,#f8f7f5); border:1px solid var(--color-border,#e4e2df); border-radius:12px; text-align:center;">
+        <div style="font-size:14px; font-weight:600; color:var(--color-text,#1e2124); margin-bottom:6px;">
+          이 기관의 기존 텍스트를 바로 검사해 보세요
+        </div>
+        <div style="font-size:13px; color:var(--color-text-sub,#5a6270); margin-bottom:12px;">
+          행정어 자동 감지 · 품질 점수 · 개선문 자동 생성
+        </div>
+        <a href="../lint.html" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">
+          텍스트 검사 도구 열기 →
+        </a>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+
+
+
+
+
+
+</body>
+</html>

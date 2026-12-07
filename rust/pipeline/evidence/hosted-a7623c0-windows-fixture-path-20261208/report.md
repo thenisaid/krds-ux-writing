@@ -1,0 +1,20 @@
+The private fixture now appends native separators and the literal dot component to an `OsString`, then constructs its `PathBuf` directly. This supplies the intended noncanonical path to the unchanged production validator. The existing three negative assertions remain intact, and a new assertion checks that the supplied native spelling differs from the canonical source. Exact local path bytes are retained in the focused stderr streams; the Windows branch records UTF-16 units when executed.
+
+The published Windows run 47880214277, job 146842602510, reports 32 library passes and two failures. Its complete 88,343-byte ``REST`` log is SHA256 `9b075a8ee6beefcb67733513acc9bd5c1a6289a1f771863216e450a9a159c2a3`. It identifies the owned assertion at published line 1577 but does not identify the negative fixture index or returned native spelling. Windows verbatim `PathBuf::join` normalization explains how the third fixture can lose its dot before validation; no historical Windows path value is invented. The separate native metadata factory correction is primary-owned.
+
+| Source | Bytes | SHA256 |
+| --- | ---: | --- |
+| Published fixture module at `a7623c083f70c942c5574b1f55a88e2fff6357ff` | 83485 | `e6d85ca573c0a0214fc8af4583990bed97abecf08c5b2760a881cab63b01285c` |
+| Final owned module | 85577 | `c16bfadf52d58092d1b3800139061514b6b456fded911a47431470e4d9bf7ed5` |
+| Primary native metadata factory | 16593 | `3e9e484c01d1d96c1d25d9bbef706bae048807915e573a699a56e8f71c979c36` |
+| Primary platform dependency | 25681 | `c86c91f32c327722bac4c56013d9efed7543704712cb41a09658eaa5fdd3e5f3` |
+
+The [scoped patch](/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/fixture-path-a762-formatted.patch) is 3069 bytes, SHA256 `c75521eed61b90ead9c2571bc4e57f7046c96ad727dc91bca1e14f7efa9a045e`. A disposable review applied it to the exact published bytes and reproduced the final source and mode. The preserved shared index has no entry for this published file, so the patch compares exact source bytes directly; no index operation was performed.
+
+The focused Mac control passes with one test and 33 filtered. Receipt 04 consumes the current primary dependency; its result is reused after the sole layout replacement requested by the retained first fmt failure in receipt 05. Final receipts 08, 09 and 10 pass pinned Rust 1.99.1 formatting, strict locked release all-target Clippy and the locked CLI build. Every command retains argv, consumed source hashes and raw stdout/stderr. The 204-file table covers ten local dependency manifests and remains unchanged across all final commands. The current CLI is 5061600 bytes, SHA256 `baea7219963f6167907015108bec8905e7d5f28064722e0491da49d3ac98b0ce`, with its pre-build bytes preserved separately.
+
+All production bytes in the owned module, twelve other private control bodies, existing negative assertions, 99 original proof files, 6239 recorded cases, the separate 27-case Linux profile and all 67 canonical locks remain unchanged. The index remains 1,866,723 bytes, SHA256 `f9de3e251ef18262c65470f8b66560a17a1e9dcad80b6d9eace4de66e0f8e45e`. The manifest, shipped ELF, loader and eleven bootstrap inputs match their retained seals; no shipped bootstrap build ran. Historical source-ready receipts, the first Windows refusal and first formatting failure remain preserved.
+
+Actual Windows qualification remains pending. The unchanged original bootstrap integration and GUI stages did not execute in the failed Windows job, and it produced no product artifact. Both complete Mac/Linux matrices, original replay and independent Linux coverage remain required. Additional native lock transitions continue to refuse pending actual producer and full resolved evidence. Publication and hosted artifact custody remain primary-owned; this delivery executes no full path-dependent proof or original capture in the canonical Mac workspace.
+
+[Machine-readable delivery and exact command streams](/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/12-final-delivery.json)

@@ -226,6 +226,13 @@ fn verify_bootstrap_source(root: &Path, site: &Path) -> Result<(), String> {
     Ok(())
 }
 
+fn verify_package_bootstrap_source(root: &Path, site: &Path) -> Result<(), String> {
+    if read(&root.join("rust/package/src/boot.asset"))? != read(&site.join("wasm/boot.js"))? {
+        return Err("Package bootstrap asset differs from verified site".into());
+    }
+    Ok(())
+}
+
 pub fn assemble(target: Target, root: &Path, site: &Path, output: &Path) -> Result<Value, String> {
     let root = root.canonicalize().map_err(|e| e.to_string())?;
     let site = site.canonicalize().map_err(|e| e.to_string())?;
@@ -235,6 +242,9 @@ pub fn assemble(target: Target, root: &Path, site: &Path, output: &Path) -> Resu
     let (manifest, site_files) = verify_site(&site)?;
     krds_package::verify_site(&site)?;
     verify_bootstrap_source(&root, &site)?;
+    if target == Target::Vercel {
+        verify_package_bootstrap_source(&root, &site)?;
+    }
     let parent = output
         .parent()
         .ok_or("Output must have a parent directory")?;
@@ -284,7 +294,7 @@ pub fn assemble(target: Target, root: &Path, site: &Path, output: &Path) -> Resu
         if target == Target::Vercel {
             cargo = cargo.replace("path = \"../http-host\"", "path = \"rust/http-host\"");
             for file in files(&root, Path::new("rust/package/src"))? {
-                if !file.ends_with(".rs") {
+                if !file.ends_with(".rs") && file != "rust/package/src/boot.asset" {
                     return Err(format!("Unexpected package crate input: {file}"));
                 }
                 copied(&root, &absolute, &file, &file, &mut inputs)?;
@@ -518,6 +528,30 @@ mod tests {
                 assert!(!output.exists());
             }
         }
+    }
+
+    #[test]
+    fn contained_package_bootstrap_must_match_the_verified_product() {
+        let f = Fixture::new();
+        let site = f.product_site();
+        let root = f.0.join("source");
+        let package = root.join("rust/package/src");
+        fs::create_dir_all(&package).unwrap();
+        let asset = package.join("boot.asset");
+        let verified = read(&site.join("wasm/boot.js")).unwrap();
+        fs::write(&asset, &verified).unwrap();
+        assert!(verify_package_bootstrap_source(&root, &site).is_ok());
+        fs::write(&asset, b"changed bootstrap").unwrap();
+        assert!(
+            verify_package_bootstrap_source(&root, &site)
+                .unwrap_err()
+                .contains("Package bootstrap asset differs")
+        );
+        fs::remove_file(&asset).unwrap();
+        assert!(verify_package_bootstrap_source(&root, &site).is_err());
+        fs::write(&asset, &verified).unwrap();
+        fs::write(site.join("wasm/boot.js"), b"changed product").unwrap();
+        assert!(verify_package_bootstrap_source(&root, &site).is_err());
     }
 
     #[test]

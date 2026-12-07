@@ -1,4 +1,7 @@
 //! Record the actual native producer's complete lock scope without accepting candidates.
+mod qualification;
+pub use qualification::{before_lift, qualify_after_lift};
+
 use crate::{Result, files, lift_fixture_custody::ExecutedFixtureCustody, runner::Runner, stage};
 use serde_json::{Value, json};
 use std::{collections::BTreeMap, fs, path::Path};
@@ -312,8 +315,8 @@ mod tests {
     fn metadata(source: &Path) -> Value {
         let root = "path+file:///private/native/app#krds-server@0.1.0";
         json!({"packages":[{"name":"krds-server","id":root,
-            "manifest_path":source.join("rust/app/Cargo.toml")}],
-            "workspace_root":source.join("rust/app"),"workspace_members":[root],
+            "manifest_path":source.join("rust").join("app").join("Cargo.toml")}],
+            "workspace_root":source.join("rust").join("app"),"workspace_members":[root],
             "resolve":{"root":root,"nodes":[{"id":root,"dependencies":[]}]}})
     }
 

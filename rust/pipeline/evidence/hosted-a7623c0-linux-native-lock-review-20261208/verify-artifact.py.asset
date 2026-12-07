@@ -1,0 +1,101 @@
+from pathlib import Path, PurePosixPath
+import datetime
+import hashlib
+import json
+import stat
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[4]
+OUT = Path(__file__).resolve().parent
+BASE = ROOT / "rust/build/hosted-a7623c0-1"
+BASELINE = json.loads((OUT / "01-review-baseline.json").read_bytes())
+
+
+def digest_file(path):
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def seal(path):
+    assert path.is_file() and not path.is_symlink(), path
+    return {"path": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+            "bytes": path.stat().st_size, "sha256": digest_file(path),
+            "mode": stat.S_IMODE(path.stat().st_mode)}
+
+
+def save(name, raw, mode=0o644):
+    path = OUT / name
+    with path.open("xb") as stream:
+        stream.write(raw)
+    path.chmod(mode)
+    return seal(path)
+
+
+def copy(path, name):
+    original = seal(path)
+    return {"original": original, "snapshot": save(name, path.read_bytes(), original["mode"])}
+
+
+ready_path = BASE / "linux-complete-artifact-ready-1.json"
+custody_path = BASE / "linux-complete-artifact-1-custody.json"
+ready, custody = (json.loads(path.read_bytes()) for path in (ready_path, custody_path))
+assert ready["ready"] and ready["all_current_extracted_bytes_and_modes_match_custody"]
+assert ready["github_run"] == 47880214277 and ready["head"] == BASELINE["parent"]
+assert ready["artifact_id"] == 16093458467
+assert ready["archive_bytes"] == 130296558 and ready["archive_sha256"] == "94f6b78beb4ca8639b72efc8f22fcff1c1704cd089cea377f91c1f08b31bd901"
+assert digest_file(custody_path) == ready["custody_receipt_sha256"] == "d3549ffe9f388fd982f674ff47dd9c37d6181b67be5b39d6ed8bfbe848ff68fa"
+archive_path = ROOT / custody["archive"]
+archive_before = seal(archive_path)
+assert archive_before["bytes"] == ready["archive_bytes"] == custody["archive_bytes"]
+assert archive_before["sha256"] == ready["archive_sha256"] == custody["archive_sha256"]
+entries = {row["archive_path"]: row for row in custody["entries"]}
+assert len(entries) == len(custody["entries"]) == ready["verified_retained_entries"] == 674
+destination = ROOT / custody["destination"]
+verified = []
+with zipfile.ZipFile(archive_path) as archive:
+    infos = archive.infolist()
+    assert len(infos) == len(entries) and len({info.filename for info in infos}) == len(entries)
+    assert {info.filename for info in infos} == set(entries)
+    for info in infos:
+        name = info.filename
+        assert not info.is_dir() and not name.startswith("/") and "\\" not in name
+        assert all(part not in ("", ".", "..") for part in name.split("/"))
+        assert not PurePosixPath(name).is_absolute()
+        row = entries[name]
+        path = ROOT / row["path"]
+        assert path == destination / name
+        assert path.is_file() and not path.is_symlink() and path.stat().st_nlink == 1
+        h = hashlib.sha256()
+        count = 0
+        with archive.open(info) as payload:
+            for chunk in iter(lambda: payload.read(1024 * 1024), b""):
+                count += len(chunk)
+                h.update(chunk)
+        stored_mode = info.external_attr >> 16
+        assert stored_mode == row["archive_external_mode"]
+        assert stat.S_IFMT(stored_mode) in (0, stat.S_IFREG)
+        actual = seal(path)
+        assert count == info.file_size == actual["bytes"] == row["bytes"]
+        assert h.hexdigest() == actual["sha256"] == row["sha256"]
+        assert actual["mode"] == row["observed_mode"] == stat.S_IMODE(stored_mode)
+        verified.append({"archive_path": name, **actual, "zip_crc32": info.CRC,
+                         "archive_external_mode": stored_mode})
+assert seal(archive_path) == archive_before
+assert all(seal(ROOT / row["path"]) == row for row in
+           BASELINE["original_proof_and_linux_profile_inputs"] + BASELINE["canonical_locks"])
+record = {"schema": "krds/independent-actual-linux-artifact-custody@1",
+          "recorded_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          "run": 47880214277, "parent": BASELINE["parent"], "artifact_id": 16093458467,
+          "archive": archive_before,
+          "ready_signal": copy(ready_path, "02-ready-signal.json.asset"),
+          "primary_custody": copy(custody_path, "02-primary-custody.json.asset"),
+          "all_674_zip_payloads_crc_hashes_extracted_bytes_and_modes_independently_verified": True,
+          "verified_entries": verified,
+          "archive_and_extraction_modified": False, "originals_and_canonical_locks_unchanged": True,
+          "producer_capture_or_runtime_invoked": False}
+identity = save("02-independent-artifact-custody.json", (json.dumps(record, ensure_ascii=False, indent=2) + "\n").encode())
+print(json.dumps({"receipt": identity, "archive": archive_before,
+                  "verified_entries": len(verified), "payload_bytes": sum(row["bytes"] for row in verified)}, indent=2))

@@ -1,0 +1,950 @@
+{
+  "schema": "krds/independent-actual-native-runtime-contract-review@1",
+  "recorded_utc": "2026-12-07T19:44:52.594249+00:00",
+  "published_source_head": "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+  "github_run": 47880214277,
+  "artifact_id": 16093458467,
+  "contract": {
+    "original": {
+      "path": "rust/pipeline/fixtures/native-lock-sync/reviewed-actual-native-lock-transition.json",
+      "bytes": 157854,
+      "sha256": "001c39ad2e36640cedb556924a29a4d345cd86cb0e5480432caa1f79ba9b3c19",
+      "mode": 420
+    },
+    "snapshot": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-runtime-contract.json.asset",
+      "bytes": 157854,
+      "sha256": "001c39ad2e36640cedb556924a29a4d345cd86cb0e5480432caa1f79ba9b3c19",
+      "mode": 420
+    }
+  },
+  "primary_review": {
+    "original": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-primary-20261208/actual-native-lock-transition-1/actual-host-review.json",
+      "bytes": 42779,
+      "sha256": "fd2a8bb1ed604a98abbc0321a460ec18826f2b1e4d4cf1b4bdc7b919fc239adc",
+      "mode": 420
+    },
+    "snapshot": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-primary-actual-host-review.json.asset",
+      "bytes": 42779,
+      "sha256": "fd2a8bb1ed604a98abbc0321a460ec18826f2b1e4d4cf1b4bdc7b919fc239adc",
+      "mode": 420
+    }
+  },
+  "independent_source_archive_review": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-source-archive-review.json",
+    "bytes": 991048,
+    "sha256": "6b3c703e1b45106247e58de294db931b9f56aaecee4f215ba84238ddddcca8c6",
+    "mode": 420
+  },
+  "independent_lock_review": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/04-native-lock-transition-review.json",
+    "bytes": 18454,
+    "sha256": "97d4a87c8978c2b383a7072b26be2f6421d43d703b28ce386e1d2f4a9113a607",
+    "mode": 420
+  },
+  "independent_full_commands_and_fixture_review": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/05-producer-commands-fixtures-review.json",
+    "bytes": 236343,
+    "sha256": "825fa9cd717082dbdef78e5499dc4b059e495f6d78ea15091a84dca29f2de98e",
+    "mode": 420
+  },
+  "all_six_original_and_actual_native_lock_bytes_hashes_and_modes_match": true,
+  "exact_published_original_manifests": {
+    "rust/app/Cargo.toml": {
+      "published_bytes": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-app-Cargo.toml.stdout.asset",
+        "bytes": 343,
+        "sha256": "03b1188edffb6f29b9b6b436e10f81ad0b446ad374f29d860f94d823d737f0a4",
+        "mode": 420
+      },
+      "canonical_observed": {
+        "path": "rust/app/Cargo.toml",
+        "bytes": 343,
+        "sha256": "03b1188edffb6f29b9b6b436e10f81ad0b446ad374f29d860f94d823d737f0a4",
+        "mode": 420
+      }
+    },
+    "rust/server-rs/Cargo.toml": {
+      "published_bytes": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-server-rs-Cargo.toml.stdout.asset",
+        "bytes": 970,
+        "sha256": "12b12fb2aa48d6a1c40e8cbef028676a9f4ec8410d9012bde6fe62b19add89e4",
+        "mode": 420
+      },
+      "canonical_observed": {
+        "path": "rust/server-rs/Cargo.toml",
+        "bytes": 970,
+        "sha256": "12b12fb2aa48d6a1c40e8cbef028676a9f4ec8410d9012bde6fe62b19add89e4",
+        "mode": 420
+      }
+    },
+    "rust/domain-core/Cargo.toml": {
+      "published_bytes": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-domain-core-Cargo.toml.stdout.asset",
+        "bytes": 674,
+        "sha256": "960c53c6b5b82440a7d372c834f01c50540c7fbbcd96b03133e41c63e2004c22",
+        "mode": 420
+      },
+      "canonical_observed": {
+        "path": "rust/domain-core/Cargo.toml",
+        "bytes": 674,
+        "sha256": "960c53c6b5b82440a7d372c834f01c50540c7fbbcd96b03133e41c63e2004c22",
+        "mode": 420
+      }
+    },
+    "rust/generation-core/Cargo.toml": {
+      "published_bytes": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-generation-core-Cargo.toml.stdout.asset",
+        "bytes": 928,
+        "sha256": "733237c397753fa43639eb909e891913e8fd9c6d0e9516ff7137a1387a8a9722",
+        "mode": 420
+      },
+      "canonical_observed": {
+        "path": "rust/generation-core/Cargo.toml",
+        "bytes": 928,
+        "sha256": "733237c397753fa43639eb909e891913e8fd9c6d0e9516ff7137a1387a8a9722",
+        "mode": 420
+      }
+    },
+    "rust/http-host/Cargo.toml": {
+      "published_bytes": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-http-host-Cargo.toml.stdout.asset",
+        "bytes": 975,
+        "sha256": "550ab526078c4c88289b99e35cc838673148e1e5170183acb45719e302f84dbe",
+        "mode": 420
+      },
+      "canonical_observed": {
+        "path": "rust/http-host/Cargo.toml",
+        "bytes": 975,
+        "sha256": "550ab526078c4c88289b99e35cc838673148e1e5170183acb45719e302f84dbe",
+        "mode": 420
+      }
+    },
+    "rust/package/Cargo.toml": {
+      "published_bytes": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-package-Cargo.toml.stdout.asset",
+        "bytes": 285,
+        "sha256": "e46a2779073c04299b2467522abce6932bb50fac77f6c00e62513f877b29ae30",
+        "mode": 420
+      },
+      "canonical_observed": {
+        "path": "rust/package/Cargo.toml",
+        "bytes": 285,
+        "sha256": "e46a2779073c04299b2467522abce6932bb50fac77f6c00e62513f877b29ae30",
+        "mode": 420
+      }
+    }
+  },
+  "actual_native_manifest_payloads": {
+    "rust/app/Cargo.toml": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-native-source-0017.asset",
+      "bytes": 425,
+      "sha256": "81fce1404e7f7674d403f0c012270ced9f2fcb528b6548cb91cd57d2b02d5624",
+      "mode": 420
+    },
+    "rust/server-rs/Cargo.toml": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-native-source-0411.asset",
+      "bytes": 827,
+      "sha256": "4aea53d460c8599267a57eb3dc2aa7b40535077539aee8f952191ee60caee59b",
+      "mode": 420
+    },
+    "rust/domain-core/Cargo.toml": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-native-source-0138.asset",
+      "bytes": 609,
+      "sha256": "dd959a23a35880cc078376e90d22d46e268bfd8871f2f8ed29059faa2ba2a980",
+      "mode": 420
+    },
+    "rust/generation-core/Cargo.toml": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-native-source-0213.asset",
+      "bytes": 928,
+      "sha256": "733237c397753fa43639eb909e891913e8fd9c6d0e9516ff7137a1387a8a9722",
+      "mode": 420
+    },
+    "rust/http-host/Cargo.toml": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-native-source-0227.asset",
+      "bytes": 975,
+      "sha256": "550ab526078c4c88289b99e35cc838673148e1e5170183acb45719e302f84dbe",
+      "mode": 420
+    },
+    "rust/package/Cargo.toml": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-native-source-0322.asset",
+      "bytes": 285,
+      "sha256": "e46a2779073c04299b2467522abce6932bb50fac77f6c00e62513f877b29ae30",
+      "mode": 420
+    }
+  },
+  "published_manifest_read_commands_and_exact_raw_streams": [
+    {
+      "command": [
+        "git",
+        "show",
+        "a7623c083f70c942c5574b1f55a88e2fff6357ff:rust/app/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-app-Cargo.toml.stdout.asset",
+        "bytes": 343,
+        "sha256": "03b1188edffb6f29b9b6b436e10f81ad0b446ad374f29d860f94d823d737f0a4",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-app-Cargo.toml.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "command": [
+        "git",
+        "ls-tree",
+        "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+        "--",
+        "rust/app/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-app-Cargo.toml.ls-tree.stdout.asset",
+        "bytes": 73,
+        "sha256": "547b4c064049771a811cfa960d787b42d20622dcd0a4c7ad406d4a59766b7e8d",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-app-Cargo.toml.ls-tree.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "a7623c083f70c942c5574b1f55a88e2fff6357ff:rust/server-rs/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-server-rs-Cargo.toml.stdout.asset",
+        "bytes": 970,
+        "sha256": "12b12fb2aa48d6a1c40e8cbef028676a9f4ec8410d9012bde6fe62b19add89e4",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-server-rs-Cargo.toml.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "command": [
+        "git",
+        "ls-tree",
+        "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+        "--",
+        "rust/server-rs/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-server-rs-Cargo.toml.ls-tree.stdout.asset",
+        "bytes": 79,
+        "sha256": "55caabdff29dff94ab5840e99166f0cb761efffad95f30c2ce0756934e44a2ab",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-server-rs-Cargo.toml.ls-tree.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "a7623c083f70c942c5574b1f55a88e2fff6357ff:rust/domain-core/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-domain-core-Cargo.toml.stdout.asset",
+        "bytes": 674,
+        "sha256": "960c53c6b5b82440a7d372c834f01c50540c7fbbcd96b03133e41c63e2004c22",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-domain-core-Cargo.toml.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "command": [
+        "git",
+        "ls-tree",
+        "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+        "--",
+        "rust/domain-core/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-domain-core-Cargo.toml.ls-tree.stdout.asset",
+        "bytes": 81,
+        "sha256": "e9f995358b4de982b8c607b02ccdf82f33e1358c0aaab7184cebf05af86428c8",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-domain-core-Cargo.toml.ls-tree.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "a7623c083f70c942c5574b1f55a88e2fff6357ff:rust/generation-core/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-generation-core-Cargo.toml.stdout.asset",
+        "bytes": 928,
+        "sha256": "733237c397753fa43639eb909e891913e8fd9c6d0e9516ff7137a1387a8a9722",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-generation-core-Cargo.toml.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "command": [
+        "git",
+        "ls-tree",
+        "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+        "--",
+        "rust/generation-core/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-generation-core-Cargo.toml.ls-tree.stdout.asset",
+        "bytes": 85,
+        "sha256": "44ea3503781e326159260751feb4bf2732809262489045ed1eb8aaf815d823cd",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-generation-core-Cargo.toml.ls-tree.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "a7623c083f70c942c5574b1f55a88e2fff6357ff:rust/http-host/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-http-host-Cargo.toml.stdout.asset",
+        "bytes": 975,
+        "sha256": "550ab526078c4c88289b99e35cc838673148e1e5170183acb45719e302f84dbe",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-http-host-Cargo.toml.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "command": [
+        "git",
+        "ls-tree",
+        "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+        "--",
+        "rust/http-host/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-http-host-Cargo.toml.ls-tree.stdout.asset",
+        "bytes": 79,
+        "sha256": "337f60e7051d148994ccad6f8fbd0c92f5577aef29822845f78fc0243004be48",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-http-host-Cargo.toml.ls-tree.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "a7623c083f70c942c5574b1f55a88e2fff6357ff:rust/package/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-package-Cargo.toml.stdout.asset",
+        "bytes": 285,
+        "sha256": "e46a2779073c04299b2467522abce6932bb50fac77f6c00e62513f877b29ae30",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-package-Cargo.toml.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "command": [
+        "git",
+        "ls-tree",
+        "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+        "--",
+        "rust/package/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-package-Cargo.toml.ls-tree.stdout.asset",
+        "bytes": 77,
+        "sha256": "dd879fb068585b75fb95e7be353f5b05e8d85d404a6515e1ca63c1562d2d9d29",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-original-package-Cargo.toml.ls-tree.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    }
+  ],
+  "published_manifest_command_streams_reused_from_retained_initial_audit": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/06-runtime-contract-review-command-1.json",
+    "bytes": 1319,
+    "sha256": "e4078db665a011fd9563cf6b9aa10783dab1416d220f68e97527031ac26bffe7",
+    "mode": 420
+  },
+  "presentation_order_comparison": "All local-package and target objects are matched one-to-one by exact identity and all supplied fields; presentation order is not a source or graph change.",
+  "actual_resolutions": {
+    "app": {
+      "one_based_actual_command_event": 31,
+      "packages": 195,
+      "nodes": 195,
+      "root_package": 72,
+      "package": "krds-server",
+      "actual_full_resolved_stdout": {
+        "path": "rust/build/hosted-a7623c0-1/linux-complete-artifact-1/app-lift/031.stdout",
+        "bytes": 958830,
+        "sha256": "c27c25cda1c80dcf42b3ae294a8221894ce8715663e5479ce5c052b37f3c26e4",
+        "mode": 420
+      },
+      "all_package_identities_graph_edges_features_and_complete_local_targets_equal_contract": true,
+      "local_targets": [
+        {
+          "package": 25,
+          "directory": "domain-core",
+          "targets": [
+            {
+              "kind": [
+                "lib"
+              ],
+              "crate_types": [
+                "lib"
+              ],
+              "name": "domain_core",
+              "src_path": "rust/domain-core/src/lib.rs",
+              "edition": "2024",
+              "doc": true,
+              "doctest": true,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "json_boundaries",
+              "src_path": "rust/domain-core/tests/json_boundaries.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "recorded_cases",
+              "src_path": "rust/domain-core/tests/recorded_cases.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            }
+          ]
+        },
+        {
+          "package": 69,
+          "directory": "generation-core",
+          "targets": [
+            {
+              "kind": [
+                "lib"
+              ],
+              "crate_types": [
+                "lib"
+              ],
+              "name": "krds_generation_core",
+              "src_path": "rust/generation-core/src/lib.rs",
+              "edition": "2024",
+              "doc": true,
+              "doctest": true,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "deep_json",
+              "src_path": "rust/generation-core/tests/shipped/src/deep_json.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "json_records",
+              "src_path": "rust/generation-core/tests/shipped/src/json_records.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            }
+          ]
+        },
+        {
+          "package": 70,
+          "directory": "http-host",
+          "targets": [
+            {
+              "kind": [
+                "bin"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "krds-http-host",
+              "src_path": "rust/http-host/src/main.rs",
+              "edition": "2024",
+              "doc": true,
+              "doctest": false,
+              "test": true
+            },
+            {
+              "kind": [
+                "bin"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "krds-preview",
+              "src_path": "rust/http-host/src/preview.rs",
+              "edition": "2024",
+              "doc": true,
+              "doctest": false,
+              "test": true
+            },
+            {
+              "kind": [
+                "lib"
+              ],
+              "crate_types": [
+                "lib"
+              ],
+              "name": "krds_http_host",
+              "src_path": "rust/http-host/src/lib.rs",
+              "edition": "2024",
+              "doc": true,
+              "doctest": true,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "asset_root",
+              "src_path": "rust/http-host/tests/asset_root.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "body_order",
+              "src_path": "rust/http-host/tests/shipped/src/body_order.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "settings",
+              "src_path": "rust/http-host/tests/shipped/src/settings.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "transport",
+              "src_path": "rust/http-host/tests/transport.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            }
+          ]
+        },
+        {
+          "package": 71,
+          "directory": "package",
+          "targets": [
+            {
+              "kind": [
+                "bin"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "krds-package",
+              "src_path": "rust/package/src/main.rs",
+              "edition": "2024",
+              "doc": true,
+              "doctest": false,
+              "test": true
+            },
+            {
+              "kind": [
+                "lib"
+              ],
+              "crate_types": [
+                "lib"
+              ],
+              "name": "krds_package",
+              "src_path": "rust/package/src/lib.rs",
+              "edition": "2024",
+              "doc": true,
+              "doctest": true,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "site",
+              "src_path": "rust/package/tests/site.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            }
+          ]
+        },
+        {
+          "package": 72,
+          "directory": "app",
+          "targets": [
+            {
+              "kind": [
+                "bin"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "krds-server",
+              "src_path": "rust/app/src/main.rs",
+              "edition": "2024",
+              "doc": true,
+              "doctest": false,
+              "test": true
+            }
+          ]
+        }
+      ]
+    },
+    "server-rs": {
+      "one_based_actual_command_event": 32,
+      "packages": 150,
+      "nodes": 150,
+      "root_package": 87,
+      "package": "server-rs",
+      "actual_full_resolved_stdout": {
+        "path": "rust/build/hosted-a7623c0-1/linux-complete-artifact-1/app-lift/032.stdout",
+        "bytes": 792092,
+        "sha256": "0d9d04e4c90d1e8e928778f30463ae6e80709e81098f9d5aca33cae2e0308b36",
+        "mode": 420
+      },
+      "all_package_identities_graph_edges_features_and_complete_local_targets_equal_contract": true,
+      "local_targets": [
+        {
+          "package": 14,
+          "directory": "domain-core",
+          "targets": [
+            {
+              "kind": [
+                "lib"
+              ],
+              "crate_types": [
+                "lib"
+              ],
+              "name": "domain_core",
+              "src_path": "rust/domain-core/src/lib.rs",
+              "edition": "2024",
+              "doc": true,
+              "doctest": true,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "json_boundaries",
+              "src_path": "rust/domain-core/tests/json_boundaries.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "recorded_cases",
+              "src_path": "rust/domain-core/tests/recorded_cases.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            }
+          ]
+        },
+        {
+          "package": 87,
+          "directory": "server-rs",
+          "targets": [
+            {
+              "kind": [
+                "lib"
+              ],
+              "crate_types": [
+                "lib"
+              ],
+              "name": "server_rs",
+              "src_path": "rust/server-rs/src/lib.rs",
+              "edition": "2024",
+              "doc": true,
+              "doctest": true,
+              "test": true
+            }
+          ]
+        }
+      ]
+    },
+    "domain-core": {
+      "one_based_actual_command_event": 33,
+      "packages": 18,
+      "nodes": 18,
+      "root_package": 1,
+      "package": "domain-core",
+      "actual_full_resolved_stdout": {
+        "path": "rust/build/hosted-a7623c0-1/linux-complete-artifact-1/app-lift/033.stdout",
+        "bytes": 78029,
+        "sha256": "a2b8b95d374ab0a233317ecccf1f56182300f9c6ac711843fa3feb10224351f0",
+        "mode": 420
+      },
+      "all_package_identities_graph_edges_features_and_complete_local_targets_equal_contract": true,
+      "local_targets": [
+        {
+          "package": 1,
+          "directory": "domain-core",
+          "targets": [
+            {
+              "kind": [
+                "lib"
+              ],
+              "crate_types": [
+                "lib"
+              ],
+              "name": "domain_core",
+              "src_path": "rust/domain-core/src/lib.rs",
+              "edition": "2024",
+              "doc": true,
+              "doctest": true,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "json_boundaries",
+              "src_path": "rust/domain-core/tests/json_boundaries.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "recorded_cases",
+              "src_path": "rust/domain-core/tests/recorded_cases.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            }
+          ]
+        }
+      ]
+    },
+    "package": {
+      "one_based_actual_command_event": 34,
+      "packages": 61,
+      "nodes": 61,
+      "root_package": 21,
+      "package": "krds-package",
+      "actual_full_resolved_stdout": {
+        "path": "rust/build/hosted-a7623c0-1/linux-complete-artifact-1/app-lift/034.stdout",
+        "bytes": 223931,
+        "sha256": "f07f168f6091ad7f624e5292958ea12d612673550c168954f663b6e19d744c92",
+        "mode": 420
+      },
+      "all_package_identities_graph_edges_features_and_complete_local_targets_equal_contract": true,
+      "local_targets": [
+        {
+          "package": 21,
+          "directory": "package",
+          "targets": [
+            {
+              "kind": [
+                "bin"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "krds-package",
+              "src_path": "rust/package/src/main.rs",
+              "edition": "2024",
+              "doc": true,
+              "doctest": false,
+              "test": true
+            },
+            {
+              "kind": [
+                "lib"
+              ],
+              "crate_types": [
+                "lib"
+              ],
+              "name": "krds_package",
+              "src_path": "rust/package/src/lib.rs",
+              "edition": "2024",
+              "doc": true,
+              "doctest": true,
+              "test": true
+            },
+            {
+              "kind": [
+                "test"
+              ],
+              "crate_types": [
+                "bin"
+              ],
+              "name": "site",
+              "src_path": "rust/package/tests/site.rs",
+              "edition": "2024",
+              "doc": false,
+              "doctest": false,
+              "test": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "all_140_actual_native_input_rows_match_primary_scope": true,
+  "all_other_protected_inputs_unchanged_outside_five_actual_lock_transitions": true,
+  "source_only_predicted_extra_lock_identities_accepted": false,
+  "actual_app_lift_qualification_passed": false,
+  "failed_qualification_preserved": true,
+  "source_or_producer_or_path_dependent_gate_invoked_locally": false,
+  "canonical_locks_manifests_or_index_modified": false,
+  "primary_production_qualifier_source_ready": false,
+  "limitations": [
+    "The source archive explicitly excludes target/cache directories; their complete file hashes and modes remain in the full inventory.",
+    "The producer binary is inventoried but its raw target payload is not in this source archive.",
+    "The pinned tool report contains stage:null, so no separate internal tool-stage archive is supplied."
+  ]
+}

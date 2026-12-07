@@ -1,0 +1,131 @@
+from pathlib import Path
+import base64
+import collections
+import datetime
+import hashlib
+import json
+import stat
+import tarfile
+
+ROOT = Path(__file__).resolve().parents[4]
+OUT = Path(__file__).resolve().parent
+LIFT = ROOT / "rust/build/hosted-a7623c0-1/linux-complete-artifact-1/app-lift"
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def seal(path):
+    assert path.is_file() and not path.is_symlink(), path
+    raw = path.read_bytes()
+    return {"path": str(path.relative_to(ROOT)), "bytes": len(raw), "sha256": digest(raw),
+            "mode": stat.S_IMODE(path.stat().st_mode)}
+
+
+def save(name, raw, mode=0o644):
+    path = OUT / name
+    with path.open("xb") as stream:
+        stream.write(raw)
+    path.chmod(mode)
+    return seal(path)
+
+
+def copy(path, name):
+    original = seal(path)
+    return {"original": original, "snapshot": save(name, path.read_bytes(), original["mode"])}
+
+
+verified = json.loads((OUT / "02-independent-artifact-custody.json").read_bytes())
+assert verified["all_674_zip_payloads_crc_hashes_extracted_bytes_and_modes_independently_verified"]
+result = json.loads((LIFT / "app-lift.json").read_bytes())
+inventory_path = LIFT / "lift-view-files.json"
+inventory = json.loads(inventory_path.read_bytes())
+assert seal(inventory_path)["sha256"] == result["artifacts"]["view_files_sha256"]
+rows = {base64.b64decode(row["path_base64"]): row for row in inventory["files"]}
+assert len(rows) == len(inventory["files"]) == 15797
+archive_info = json.loads((LIFT / "archives/lift-source-copy.tar.gz.json").read_bytes())
+assert archive_info == result["artifacts"]["source_archive"]
+archive_path = LIFT / "archives/lift-source-copy.tar.gz"
+archive_seal = seal(archive_path)
+assert archive_seal["bytes"] == archive_info["bytes"] == 60240675
+assert archive_seal["sha256"] == archive_info["sha256"] == "deb0abb4775fc4a416744d22cac361e70b74a9abc4b1d88c0a8f7461cf79764f"
+excluded = [base64.b64decode(row["path_base64"]) for row in archive_info["excluded"]]
+expected = {name: row for name, row in rows.items()
+            if not any(name == prefix or name.startswith(prefix + b"/") for prefix in excluded)}
+native_prefixes = [b"rust/" + name.encode() for name in
+                   ("app", "server-rs", "domain-core", "generation-core", "http-host", "package")]
+seen = set()
+members = []
+copies = {}
+with tarfile.open(archive_path, mode="r|gz") as archive:
+    for member in archive:
+        name = member.name.encode("utf-8", "surrogateescape")
+        assert not name.startswith(b"/") and all(part not in (b"", b".", b"..") for part in name.split(b"/"))
+        assert name not in seen and name in expected, name
+        seen.add(name)
+        source = expected[name]
+        assert member.mode == source["mode"], name
+        observed = {"path_base64": base64.b64encode(name).decode(), "mode": member.mode}
+        if member.isdir():
+            assert source["kind"] == "directory", name
+            observed["kind"] = "directory"
+        elif member.issym():
+            assert source["kind"] == "symlink", name
+            target = member.linkname.encode("utf-8", "surrogateescape")
+            assert base64.b64encode(target).decode() == source["target_base64"]
+            assert len(target) == source["bytes"] and digest(target) == source["sha256"]
+            observed.update(kind="symlink", target_base64=source["target_base64"],
+                            bytes=len(target), sha256=digest(target))
+        else:
+            assert member.isfile() and not member.islnk() and source["kind"] == "file", name
+            payload = archive.extractfile(member).read()
+            assert len(payload) == member.size == source["bytes"] and digest(payload) == source["sha256"], name
+            observed.update(kind="file", bytes=len(payload), sha256=digest(payload))
+            retain = (any(name.startswith(prefix + b"/") for prefix in native_prefixes)
+                      or (name.startswith(b"rust/") and
+                          (name.endswith(b".rs") or name.endswith(b"/Cargo.toml") or name.endswith(b"/Cargo.lock"))))
+            if retain:
+                snapshot = save("03-native-source-" + format(len(copies), "04d") + ".asset", payload, member.mode)
+                copies[name.decode("utf-8", "surrogateescape")] = {"source": observed.copy(), "snapshot": snapshot}
+        members.append(observed)
+assert seen == set(expected), sorted(set(expected) - seen)
+native_observations = json.loads((LIFT / "lift-native-lock-observations.json").read_bytes())
+phase_inputs = native_observations["phase_inputs"]
+assert len(phase_inputs) == 140
+for name, source in phase_inputs.items():
+    row = expected[name.encode()]
+    assert row["kind"] == source["kind"] and row["mode"] == source["mode"]
+    if row["kind"] == "file":
+        assert row["bytes"] == source["bytes"] and row["sha256"] == source["sha256"]
+native_binary = json.loads((LIFT / "lift-report.json").read_bytes())["binary"]
+relative_binary = native_binary.removeprefix(inventory["root"] + "/")
+binary_row = rows[relative_binary.encode()]
+assert binary_row["kind"] == "file" and relative_binary.encode() not in expected
+for crate in ("app", "server-rs", "domain-core", "generation-core", "http-host", "package"):
+    assert "rust/" + crate + "/Cargo.lock" in copies
+record = {"schema": "krds/independent-actual-linux-source-archive-review@1",
+          "recorded_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          "artifact_custody": seal(OUT / "02-independent-artifact-custody.json"),
+          "archive": archive_seal,
+          "archive_receipt": copy(LIFT / "archives/lift-source-copy.tar.gz.json", "03-source-archive-receipt.json.asset"),
+          "full_source_target_inventory": copy(inventory_path, "03-full-source-target-inventory.json.asset"),
+          "view_inventory_count": 15797, "archive_member_count": len(members),
+          "archive_kinds": dict(collections.Counter(member["kind"] for member in members)),
+          "members": members, "all_nonexcluded_source_bytes_and_modes_match_full_inventory": True,
+          "all_140_six_crate_phase_inputs_present_with_exact_bytes_modes_and_hashes": True,
+          "native_source_payload_copies": copies, "cache_exclusions": archive_info["excluded"],
+          "excluded_inventory_count": len(rows) - len(expected),
+          "producer_binary_inventory": binary_row,
+          "producer_binary_payload_present_in_source_archive": False,
+          "pinned_tool_stage_retained": result["artifacts"]["tool_stage"] is not None,
+          "limitations": ["The source archive explicitly excludes target/cache directories; their complete file hashes and modes remain in the full inventory.",
+                          "The producer binary is inventoried but its raw target payload is not in this source archive.",
+                          "The pinned tool report contains stage:null, so no separate internal tool-stage archive is supplied."],
+          "source_or_target_runtime_invoked_locally": False,
+          "canonical_source_or_archive_modified": False}
+identity = save("03-source-archive-review.json", (json.dumps(record, ensure_ascii=True, indent=2) + "\n").encode())
+print(json.dumps({"receipt": identity, "source_archive": archive_seal,
+                  "members": len(members), "kinds": record["archive_kinds"],
+                  "retained_source_payloads": len(copies), "excluded_inventory_count": record["excluded_inventory_count"],
+                  "producer_binary_inventory": binary_row}, indent=2))

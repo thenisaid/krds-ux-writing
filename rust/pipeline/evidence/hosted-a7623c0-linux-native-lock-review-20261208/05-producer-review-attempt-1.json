@@ -1,0 +1,23 @@
+{
+  "schema": "krds/independent-review-audit-first-failure@1",
+  "script": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/review-commands-and-fixtures.py.asset",
+    "bytes": 20194,
+    "sha256": "eb7c05cf2a2d1ff5399c3648d7ceeda9f1802afae72d895c8d9f256ddc42fc38",
+    "mode": 420
+  },
+  "exact_script_snapshot": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/05-producer-review-attempt-1.py.asset",
+    "bytes": 20194,
+    "sha256": "eb7c05cf2a2d1ff5399c3648d7ceeda9f1802afae72d895c8d9f256ddc42fc38",
+    "mode": 420
+  },
+  "raw_failed_command": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/05-producer-review-command-1.json",
+    "bytes": 1316,
+    "sha256": "f723d36b9f0974945b269d7496449fc78cd0aad61bd18cc3bd80edec341ff5c7",
+    "mode": 420
+  },
+  "cause": "The producer-boundary recapture deliberately records the exact two original-to-native fixture lock differences; metadata phase recaptures are unchanged. The audit incorrectly required the boundary changed_inputs list to be empty.",
+  "production_or_artifact_inputs_changed": false
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "krds/product-fixture-source-correction@1",
+  "parent": "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+  "before_source": {
+    "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/browser-pairs-before-fixture-fix.mjs.asset",
+    "bytes": 48958,
+    "sha256": "e6bd46ef784d2d3102e90ab92d406fe80cb6a861ce6415c409ce7b8f02f51314",
+    "mode": 420
+  },
+  "source": {
+    "path": "rust/verification/product-final/scripts/browser-pairs.mjs",
+    "bytes": 49087,
+    "sha256": "21d2951c3d8c201a8223ec2be85ec9042571cf093c0726225b18b7f3d13d10e7",
+    "mode": 420
+  },
+  "retained_source": {
+    "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/browser-pairs-fixture-corrected.mjs.asset",
+    "bytes": 49087,
+    "sha256": "21d2951c3d8c201a8223ec2be85ec9042571cf093c0726225b18b7f3d13d10e7",
+    "mode": 420
+  },
+  "exact_replacements_account_for_every_changed_byte": true,
+  "replacements": [
+    [
+      "await a.generatorSetup(); await a.queue({ status, json: { error: ['앞😀', { toString: 42 }] } });",
+      "await a.generatorSetup(); await a.queue({ status, raw: JSON.stringify({ error: ['앞😀', { toString: 42 }] }) });"
+    ],
+    [
+      "    await a.pause(10); await a.click('clearBtn'); await a.checkpoint('clear-during-ai', { ...aiFields, 'inputText': ['value'] }, () => document.activeElement.id);",
+      "    await a.pause(10); await a.click('clearBtn');\n    await a.page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0))));\n    await a.checkpoint('clear-during-ai', { ...aiFields, 'inputText': ['value'] }, () => document.activeElement.id);"
+    ]
+  ],
+  "assertion_occurrences_before_and_after": 71,
+  "all_existing_assertion_bytes_and_expected_values_unchanged": true,
+  "raw_diff_function_and_all_checkpoint_fields_unchanged": true,
+  "ten_ms_sixty_ms_and_one_hundred_twenty_ms_inputs_unchanged": true,
+  "synchronous_and_physical_focus_controls_unchanged": true,
+  "host_source": {
+    "path": "rust/verification/product-final/inputs/host-sinks.js",
+    "bytes": 6493,
+    "sha256": "c09821218e0958310e2b66d15fea4a954ce3d96f50ee025eadba8d5f0bd18831",
+    "mode": 420
+  },
+  "first_failed_summary": {
+    "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/browser-pairs-first-failure-summary.json.asset",
+    "bytes": 30029,
+    "sha256": "c06fe901fa590faec2ddc5ddf513992a2a9338a1f1f30e52dd26c53aba9edaae",
+    "mode": 420
+  },
+  "native_focus_trace": {
+    "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/focus-native-trace-summary.json.asset",
+    "bytes": 370752,
+    "sha256": "54f7656ea659abbe55dde166be14a59c197df147b83eee547855a4284b171770",
+    "mode": 420
+  },
+  "actual_response_byte_diagnostic": {
+    "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/http-coercion-byte-diagnostic.log.asset",
+    "bytes": 777,
+    "sha256": "496434cd04f637eba9e567c1ff4c678113e12361662dc06065fbc84daf1790e4",
+    "mode": 420
+  },
+  "historical_diagnostic": {
+    "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/historical-fixture-diagnostics-1.json",
+    "bytes": 7697,
+    "sha256": "e8f872e8e04b2594e8c8de256e55d6768c33e5e7d054992c67e6dfe767fcf60c",
+    "mode": 420
+  },
+  "historical_diagnostic_passed_http_scenarios": 3,
+  "historical_diagnostic_passed_focus_scenarios": 1,
+  "host_contract": "Only spec.raw supplies TextEncoder response bytes; the old unsupported spec.json supplied an empty response. The retained 400/500 status-fallback failures describe that empty stimulus, not the intended coercion response.",
+  "focus_contract": "The retained native trace keeps the AI button focused in both same-task observations and moves focus to body after the rendering update. The asynchronous clear checkpoint now waits for a renderer callback and its following timer without altering either raw focus value or immediate focus coverage.",
+  "accepted_product_behavior_difference": false,
+  "current_head_product_qualification": false,
+  "all_98_final_head_scenarios_and_all_other_product_requirements_remain_required": true,
+  "policy": "retain every first failure and original assertion; correct only the intended response stimulus and asynchronous rendering observation boundary; a historical-package diagnostic never replaces final-head independent product qualification"
+}
