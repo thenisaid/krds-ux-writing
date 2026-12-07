@@ -46,6 +46,19 @@ describe('Vercel 배포 구성 (2026-12-08 전 경로 500 회귀 방지)', () =>
     expect(fs.existsSync(path.join(ROOT, 'tools', 'local-server.js'))).toBe(true);
   });
 
+  it('vercel.json builds로 zero-config 백엔드 감지를 끄고 정적·Edge 구조를 명시한다', () => {
+    // builds가 있으면 Vercel zero-config 감지가 아예 동작하지 않는다. 이 프로젝트는
+    // 루트 엔트리포인트를 지워도 `Error: No entrypoint found`로 빌드가 실패할 만큼
+    // 백엔드 모드로 잡히므로, 정적 사이트 + Edge 함수 1개 구조를 명시하는 것이
+    // 유일하게 확실한 방법이다(2026-12-08 진단·검증).
+    const config = readJson('vercel.json');
+
+    expect(config.builds).toEqual([
+      { src: 'api/generate.js', use: '@vercel/edge' },
+      { src: '**/*', use: '@vercel/static' },
+    ]);
+  });
+
   it('vercel.json은 /generator rewrite와 기존 보안 헤더를 그대로 유지한다', () => {
     const config = readJson('vercel.json');
 
