@@ -34,7 +34,8 @@ def main():
             raise RuntimeError("Build the pinned native binary first: " + str(binary))
     scratch = ROOT / "rust/build"
     scratch.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="pr-lint-", dir=scratch) as work:
+    # Keep desktop metadata writers out of the private verification view.
+    with tempfile.TemporaryDirectory(prefix=".pr-lint-", dir=scratch) as work:
         work = Path(work)
         source = work / "source"
         source.mkdir()
