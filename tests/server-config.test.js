@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import EventEmitter from 'node:events';
 import https from 'node:https';
 import { createRequire } from 'node:module';
-import serverModule from '../server.js';
+import serverModule from '../tools/local-server.js';
 import { default as vercelHandler } from '../api/generate.js';
 
 const {
@@ -122,7 +122,7 @@ function buildUniqueTestIp(index) {
 }
 
 function loadFreshServerModule() {
-  const resolved = requireModule.resolve('../server.js');
+  const resolved = requireModule.resolve('../tools/local-server.js');
   delete requireModule.cache[resolved];
   return requireModule(resolved);
 }
@@ -131,7 +131,7 @@ function callFreshClaudeStream(body, onChunk, onDone, onError) {
   return loadFreshServerModule().callClaudeStream(body, onChunk, onDone, onError);
 }
 
-describe('server.js configuration', () => {
+describe('tools/local-server.js configuration', () => {
   it('normalizes Anthropic API endpoints without duplicating /v1', () => {
     expect(buildApiEndpoint('https://api.anthropic.com/v1')).toBe('https://api.anthropic.com/v1/messages');
     expect(buildApiEndpoint('https://api.anthropic.com/v1/')).toBe('https://api.anthropic.com/v1/messages');
@@ -294,7 +294,7 @@ describe('server.js configuration', () => {
     expect(ALLOWED_ORIGINS.length).toBeGreaterThanOrEqual(fixedOrigins.length);
     expect(ALLOWED_ORIGINS.length).toBeLessThanOrEqual(fixedOrigins.length + 1);
     if (ALLOWED_ORIGINS.length > fixedOrigins.length) {
-      // server.js는 process.env.PORT || 3000을 읽어 LAN origin을 만든다 —
+      // tools/local-server.js는 process.env.PORT || 3000을 읽어 LAN origin을 만든다 —
       // 3000을 하드코딩하면 PORT 환경변수로 테스트를 돌릴 때 깨진다
       // (2026-08-21 codex 재검토).
       const port = process.env.PORT || 3000;
@@ -484,7 +484,7 @@ describe('server.js configuration', () => {
     expect(normalizeStaticPath('/krds-ux-writing/')).toBe('/index.html');
     expect(normalizeStaticPath('/krds-ux-writing/principles/foundation/')).toBe('/principles/foundation/index.html');
     expect(normalizeStaticPath('/krds-ux-writing/archive.html')).toBe('/archive.html');
-    expect(normalizeStaticPath('/shared/../server.js')).toBe('/server.js');
+    expect(normalizeStaticPath('/shared/../tools/local-server.js')).toBe('/tools/local-server.js');
     expect(normalizeStaticPath('/generator')).toBe('/generator/index.html');
     expect(normalizeStaticPath('/generator/')).toBe('/generator/index.html');
   });
@@ -509,7 +509,7 @@ describe('server.js configuration', () => {
     expect(isWithinRoot(process.cwd(), escapedParent)).toBe(true);
     expect(isPublicStaticPath('/../KRDS-evil')).toBe(false);
     expect(isPublicStaticPath('/../../etc/passwd')).toBe(false);
-    expect(isPublicStaticPath('/shared/../server.js')).toBe(false);
+    expect(isPublicStaticPath('/shared/../tools/local-server.js')).toBe(false);
     expect(isPublicStaticPath('/corpus/')).toBe(true);
     expect(isPublicStaticPath('/research/public-service-corpus.md')).toBe(true);
     expect(isPublicStaticPath('/jargon-dictionary.json')).toBe(true);
@@ -522,7 +522,7 @@ describe('server.js configuration', () => {
     });
     const internalSource = await runServerRequest({
       method: 'GET',
-      url: '/server.js',
+      url: '/tools/local-server.js',
     });
     const testSource = await runServerRequest({
       method: 'GET',
@@ -530,7 +530,7 @@ describe('server.js configuration', () => {
     });
     const traversedInternalSource = await runServerRequest({
       method: 'GET',
-      url: '/shared/../server.js',
+      url: '/shared/../tools/local-server.js',
     });
     const traversedTestSource = await runServerRequest({
       method: 'GET',

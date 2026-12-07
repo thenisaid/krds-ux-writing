@@ -40,6 +40,7 @@
 
 ## Notes
 
+- 이 문서의 서버는 정적 파일만 서빙하는 Playwright용 서버다. AI 생성(`/api/generate`)까지 확인하려면 저장소 루트에서 `node tools/local-server.js`(기본 3000, `PORT`로 변경)를 띄운다 — 이 서버는 2026-12-08에 `server.js`에서 옮겨졌다(Vercel zero-config 엔트리포인트 오감지 방지).
 - **Playwright 검증 시퀀스**: `/test-server start` → `browser_navigate` → 검증 → `/test-server stop`
 - 서버 시작 후 2초 대기 (python3 http.server 초기화 시간)
 - 포트 충돌 방지를 위해 항상 kill-first 패턴 사용

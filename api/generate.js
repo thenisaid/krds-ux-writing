@@ -18,13 +18,15 @@ const RATE_LIMIT_MAP_MAX = 1000;              // 최대 추적 IP 수
 const rateLimitMap = new Map();
 
 // CORS 허용 오리진 (배포 도메인 + 로컬 개발)
-// 2026-08-21 codex 감사: Origin 강제 거부(403)를 도입하면서 Vercel 자신의
-// 배포 도메인(*.vercel.app 또는 커스텀 도메인)이 이 목록에 없다는 지적을
-// 받았다 — 확인 결과 이 프로젝트는 실제로 Vercel에 배포해 쓰고 있지
-// 않으므로(사용자 확인) 지금은 추가하지 않는다. 나중에 실제로 Vercel
-// 배포를 쓰기 시작하면 그 도메인을 반드시 여기 추가해야 한다 — 안 하면
-// 배포된 사이트 자신이 /api/generate를 호출할 때도 403으로 거부된다.
+// 2026-08-21 codex 감사: Origin 강제 거부(403)를 도입하면서 배포 도메인이
+// 이 목록에 없다는 지적을 받았다. 당시에는 Vercel 배포를 쓰지 않아 보류했지만,
+// 2026-11-25부터 GitHub Actions(`deploy-vercel.yml`)가 운영 도메인
+// https://krds-ux-writing.vercel.app 을 실제로 배포·서비스하고 있다
+// (2026-12-08 확인). 배포 도메인이 목록에 없으면 배포된 사이트 자신이
+// /api/generate를 호출할 때 403으로 거부되므로 반드시 함께 넣어야 한다
+// — 안 하면 정적 라우팅만 살아나고 생성기 기능은 죽는다.
 const ALLOWED_ORIGINS = new Set([
+  'https://krds-ux-writing.vercel.app',
   'https://thenisaid.github.io',
   'http://localhost:3000',
   'http://127.0.0.1:3000',

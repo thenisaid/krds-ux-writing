@@ -14,7 +14,7 @@ This file records the completed A/B runs for the KRDS-local forward-test set.
 
 Task: API Handler Simplification  
 Run type: baseline  
-Files touched: `server.js`, `api/generate.js`, `functions/api/generate.js`, `shared/anthropic-config.js`  
+Files touched: `tools/local-server.js`, `api/generate.js`, `functions/api/generate.js`, `shared/anthropic-config.js`  
 Approx diff size: ~59 insertions / 140 deletions  
 New dependency added: no  
 Checks run: `node --check server.js`, `node --check api/generate.js`, `node --check functions/api/generate.js`, `./node_modules/.bin/vitest run tests/server-config.test.js tests/generate-api.test.js`  
@@ -34,7 +34,7 @@ Accessibility preserved: yes
 CSP / DOM safety preserved: yes  
 Resilience preserved: yes  
 Design quality preserved: n/a  
-Notes: Passed `50/50` tests. Preferred because it kept the shared logic inside the edge runtime boundary and left `server.js` alone.
+Notes: Passed `50/50` tests. Preferred because it kept the shared logic inside the edge runtime boundary and left `tools/local-server.js` alone.
 
 ## Task 2
 

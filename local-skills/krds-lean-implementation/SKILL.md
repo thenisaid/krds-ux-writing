@@ -60,7 +60,7 @@ Use the first option that safely solves the task:
 ## Validation
 
 - Run `node --check` on any edited JS file.
-- Run targeted `pnpm vitest run ...` coverage for touched tested modules such as API handlers, `server.js`, or `krds-lint.js`.
+- Run targeted `pnpm vitest run ...` coverage for touched tested modules such as API handlers, `tools/local-server.js`, or `krds-lint.js`.
 - When changing HTML or DOM behavior, verify that required nodes, CSP expectations, and keyboard behavior still hold.
 - If behavior is user-visible and easy to exercise locally, serve the site and smoke-test the changed path instead of assuming.
 - For KRDS-specific forward tests and comparison prompts, read `references/krds-forward-tests.md`.
