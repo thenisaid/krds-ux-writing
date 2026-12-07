@@ -1,0 +1,153 @@
+from pathlib import Path
+import ast
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = Path.cwd()
+OUT = ROOT / 'rust/pipeline/evidence/hosted-a67-prerequisites-20261207'
+DIAGNOSTICS = ROOT / 'rust/pipeline/evidence/hosted-a67-diagnostics-20261207'
+BASE = 'a67e1874d29d5ae8fbf019418b5d7af5426e779e'
+ORIGINAL = '9d7d9ab48b10c37ecf6d039942c8cdbcab5c35ac'
+ENV = dict(os.environ, GIT_OPTIONAL_LOCKS='0')
+label = sys.argv[1]
+assert re.fullmatch(r'[a-z0-9-]+', label)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def seal(path):
+    assert path.is_file() and not path.is_symlink(), path
+    raw = path.read_bytes()
+    return {'path': str(path.relative_to(ROOT)), 'bytes': len(raw),
+            'sha256': sha(raw), 'mode': path.stat().st_mode & 0o777}
+
+
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=ROOT, env=ENV)
+
+
+def save(path, value):
+    with path.open('xb') as stream:
+        stream.write((json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode())
+    return seal(path)
+
+
+prior = json.loads((OUT / 'before.json').read_bytes())
+initial = json.loads((DIAGNOSTICS / 'before.json').read_bytes())
+previous = json.loads((DIAGNOSTICS / 'consumed-source-1.json').read_bytes())
+for row in initial['historical_evidence'] + initial['original_inputs']:
+    assert seal(ROOT / row['path']) == row, row['path']
+for row in prior['snapshots'] + prior['actual_linux_inputs']:
+    assert seal(ROOT / row['snapshot']['path']) == row['snapshot']
+    if '/evidence/' in row['original']['path'] or row in prior['actual_linux_inputs']:
+        assert seal(ROOT / row['original']['path']) == row['original']
+assert seal(ROOT / 'rust/pipeline-report.md')['sha256'] == '94698ab517d5bf729861d81157ff4bd6c1582278fdab3f289ef6acf9a274f581'
+primary = json.loads((OUT / 'primary-source-ready.asset').read_bytes())
+assert sha((OUT / 'primary-source-ready.asset').read_bytes()) == '0844dbc47fd8efb485156c002b8bdf9cbf6e47b53e9efc3f667e2ce175d65453'
+for row in primary['files']:
+    assert seal(ROOT / row['path']) == row, row['path']
+
+allowed_owned = {'rust/pipeline/Cargo.lock', 'rust/pipeline/src/app.rs',
+                 'rust/pipeline/src/checks.rs', 'rust/pipeline/src/coverage.rs',
+                 'rust/pipeline/src/lib.rs', 'rust/pipeline/src/proofs.rs',
+                 'rust/pipeline/src/stage.rs', 'rust/pipeline/src/diagnostics.rs'}
+allowed_primary = {row['path'] for row in primary['files']}
+source_changes = []
+for old in previous['sources']:
+    current = seal(ROOT / old['path'])
+    if current != old:
+        assert old['path'] in allowed_owned | allowed_primary, old['path']
+        source_changes.append({'path': old['path'], 'diagnostics_delivery': old, 'current': current})
+names = {row['path'] for row in previous['sources']} | allowed_primary
+names.update(str(path.relative_to(ROOT)) for directory in ['rust/pipeline/src', 'rust/pipeline/tests']
+             for path in (ROOT / directory).rglob('*') if path.is_file())
+names.update(['rust/native-support/Cargo.toml', 'rust/native-support/Cargo.lock',
+              'rust/native-support/proof/owl-error-rs/src/port.rs',
+              'rust/native-support/proof/owl-json-rs/src/port.rs',
+              'rust/native-support/reference/native-owl-json.rs'])
+sources = [seal(ROOT / name) for name in sorted(names)]
+
+utility = ROOT / 'rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/seal-source.py'
+tree = ast.parse(utility.read_text())
+function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'rust_test_spans')
+scope = {'re': re}
+exec(compile(ast.Module(body=[function], type_ignores=[]), str(utility), 'exec'), scope)
+spans = scope['rust_test_spans']
+baseline_bodies = {}
+for baseline, count in [(ORIGINAL, 55), (BASE, 80)]:
+    definitions = []
+    files = git('ls-tree', '-r', '--name-only', baseline, '--', 'rust/pipeline/src', 'rust/pipeline/tests').decode().splitlines()
+    for name in files:
+        if name.endswith('.rs'):
+            published = spans(git('show', baseline + ':' + name))
+            current = spans((ROOT / name).read_bytes())
+            for test, body in published.items():
+                assert current.get(test) == body, name + '::' + test
+                definitions.append({'path': name, 'name': test, 'bytes': len(body),
+                                    'published_sha256': sha(body), 'consumed_sha256': sha(current[test])})
+    assert len(definitions) == count, (baseline, len(definitions))
+    baseline_bodies[baseline] = definitions
+for row in previous['existing_six_bootstrap_controls_unchanged']:
+    assert sha(spans((ROOT / 'rust/pipeline/src/bootstrap.rs').read_bytes())[row['name']]) == row['sha256']
+for row in previous['new_diagnostic_test_definitions']:
+    assert sha(spans((ROOT / 'rust/pipeline/tests/job_diagnostics.rs').read_bytes())[row['name']]) == row['sha256']
+new_tests = []
+for name in ['recorder_contract.rs', 'native_prerequisite.rs', 'hosted_diagnostic_boundaries.rs', 'recording_clock_custody.rs']:
+    path = ROOT / 'rust/pipeline/tests' / name
+    for test, body in spans(path.read_bytes()).items():
+        new_tests.append({'path': str(path.relative_to(ROOT)), 'name': test, 'bytes': len(body), 'sha256': sha(body)})
+assert len(new_tests) == 16
+all_definitions = [(str(path.relative_to(ROOT)), test) for directory in ['rust/pipeline/src', 'rust/pipeline/tests']
+                   for path in (ROOT / directory).rglob('*.rs') for test in spans(path.read_bytes())]
+assert len(all_definitions) == 110
+index = Path(git('rev-parse', '--git-path', 'index').decode().strip())
+if not index.is_absolute():
+    index = ROOT / index
+index_observation = {'bytes': index.stat().st_size, 'sha256': sha(index.read_bytes())}
+assert index_observation == initial['shared_index']
+
+cli_snapshot = OUT / 'diagnostics-only-cli.asset'
+if not cli_snapshot.exists():
+    # Integration tests rebuild the live executable. Historical custody comes
+    # from the exact immutable snapshot named by the diagnostics delivery.
+    cli = DIAGNOSTICS / 'native-cli.asset'
+    assert seal(cli)['sha256'] == '59866490b9021f32b9ffcc727acb8c7e1cfcde4970cc708c4f58eb2114b36304'
+    with cli_snapshot.open('xb') as stream:
+        stream.write(cli.read_bytes())
+    cli_snapshot.chmod(cli.stat().st_mode & 0o777)
+assert seal(cli_snapshot)['sha256'] == '59866490b9021f32b9ffcc727acb8c7e1cfcde4970cc708c4f58eb2114b36304'
+table_hash = sha(json.dumps(sources, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode())
+record = {
+    'schema': 'krds/a67-prerequisite-source-custody@1', 'published_parent': BASE,
+    'observed_head': git('rev-parse', 'HEAD').decode().strip(),
+    'sources': sources, 'sources_sha256': table_hash,
+    'table_hash_convention': 'sorted-key compact UTF-8 JSON of ordered source array',
+    'prior_108_source_table_sha256': previous['sources_sha256'],
+    'changed_from_diagnostics_delivery': source_changes,
+    'new_source_paths': sorted(names - {row['path'] for row in previous['sources']}),
+    'all_99_original_proof_files_and_3_linux_seals_unchanged': True,
+    'original_input_seals': initial['original_inputs'],
+    'report_bytes_unchanged': True, 'historical_delivery_and_evidence_unchanged': True,
+    'primary_source_readiness': seal(OUT / 'primary-source-ready.asset'),
+    'all_13_ready_primary_file_identities_unchanged': True,
+    'migration_original_definitions': 55, 'published_a67_definitions': 80,
+    'test_bodies': baseline_bodies,
+    'existing_six_bootstrap_controls_unchanged': previous['existing_six_bootstrap_controls_unchanged'],
+    'existing_eight_diagnostic_controls_unchanged': previous['new_diagnostic_test_definitions'],
+    'new_prerequisite_test_definitions': new_tests, 'full_source_test_definition_count': len(all_definitions),
+    'all_existing_test_bodies_unchanged': True,
+    'executed_host_test_count_is_separate_from_full_source_inventory': True,
+    'prior_native_cli_snapshot': seal(cli_snapshot),
+    'shared_index_observation': index_observation, 'shared_index_unchanged': True,
+    'actual_host_qualification': False,
+}
+receipt = save(OUT / (label + '.json'), record)
+print(json.dumps({'receipt': receipt, 'sources': len(sources), 'sources_sha256': table_hash,
+                  'original_definitions': 55, 'a67_definitions': 80, 'new_controls': len(new_tests),
+                  'full_source_test_definitions': len(all_definitions), 'shared_index_unchanged': True}, indent=2))

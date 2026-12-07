@@ -370,6 +370,20 @@ fn installed_tools(root: &Path) -> Result<Value> {
     Ok(report)
 }
 
+fn installed_build(root: &Path, installed: &Value) -> Result<Command> {
+    let node = installed["node"]
+        .as_str()
+        .ok_or("Verified installed Node program is missing")?;
+    let zig = installed["zig"]
+        .as_str()
+        .ok_or("Verified installed Zig program is missing")?;
+    Ok(tools::command(
+        "cargo".as_ref(),
+        &build_arguments(root, "build", Some(Path::new(node)), Some(Path::new(zig))),
+        root,
+    ))
+}
+
 pub fn run(args: &[OsString]) -> Result<i32> {
     if args == [OsString::from("--help")] {
         println!(
@@ -411,12 +425,8 @@ pub fn run(args: &[OsString]) -> Result<i32> {
     let root = fs::canonicalize(source.unwrap_or_else(|| ".".into())).map_err(|e| e.to_string())?;
     let bundle = verify_bundle(&root, &std::env::current_exe().map_err(|e| e.to_string())?)?;
     let installed = installed_tools(&root);
-    if !isolated && installed.is_ok() {
-        let mut command = tools::command(
-            "cargo".as_ref(),
-            &build_arguments(&root, "build", None, None),
-            &root,
-        );
+    if !isolated && let Ok(report) = &installed {
+        let mut command = installed_build(&root, report)?;
         return command
             .status()
             .map(|status| status.code().unwrap_or(1))
@@ -582,6 +592,35 @@ mod tests {
             let _ = fs::remove_dir_all(&self.0);
         }
     }
+    #[cfg(unix)]
+    #[test]
+    fn selected_installed_tools_reach_the_native_producer_without_environment_overrides() {
+        use std::os::unix::fs::PermissionsExt;
+        let f = Fixture::new();
+        let bin = directory(&f.0, "probe-bin").unwrap();
+        let cargo = bin.join("cargo");
+        fs::write(
+            &cargo,
+            b"#!/bin/sh\nwhile [ \"$#\" -gt 0 ]; do\ncase \"$1\" in\n--node) selected_node=$2; shift ;;\n--zig) selected_zig=$2; shift ;;\nesac\nshift\ndone\n[ \"$selected_node\" = \"$PROBE_NODE\" ] || exit 71\n[ \"$selected_zig\" = \"$PROBE_ZIG\" ] || exit 72\nprintf '%s\\n' 'verified tools reached producer'\n",
+        )
+        .unwrap();
+        fs::set_permissions(&cargo, fs::Permissions::from_mode(0o755)).unwrap();
+        let node = f.0.join("selected Node 😀/bin/node");
+        let zig = f.0.join("selected Zig 😀/zig");
+        let mut command = installed_build(&f.0, &json!({"node":node,"zig":zig})).unwrap();
+        let output = command
+            .env("PATH", &bin)
+            .env_remove("KRDS_NODE_BINARY")
+            .env_remove("KRDS_ZIG_BINARY")
+            .env("PROBE_NODE", &node)
+            .env("PROBE_ZIG", &zig)
+            .output()
+            .unwrap();
+        assert!(output.status.success());
+        assert_eq!(output.stdout, b"verified tools reached producer\n");
+        assert!(output.stderr.is_empty());
+    }
+
     #[test]
     fn unchanged_native_bundle_verifies_but_altered_source_and_binary_fail() {
         let f = Fixture::new();

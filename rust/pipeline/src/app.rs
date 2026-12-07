@@ -411,6 +411,10 @@ fn lift_profile_gate(workspace: &Path, runner: &mut Runner) -> Result<Value> {
         "passed":validation.is_ok() && unchanged,
         "complete_host_matrices_remain_separate_required_checks":true});
     files::json(&runner.out.join("lift-linux-profile-gate.json"), &report)?;
+    crate::diagnostics::emit(
+        crate::diagnostics::Kind::ProofSlot,
+        &runner.out.join("lift-linux-profile-gate.json"),
+    );
     files::json(
         &runner.out.join("lift-host-proof-plan-after.json"),
         &json!(plan),
@@ -510,6 +514,7 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
         .env("CARGO_TARGET_DIR", runner.out.join("app-lift-target"))
         .env("RUSTUP_TOOLCHAIN", crate::RUST_VERSION)
         .env("KRDS_ASSET_ROOT", &site);
+    let event_index = runner.events.len();
     let output = runner.observe(
         "pinned automated app lift in exclusively owned original-path view",
         &mut command,
@@ -517,16 +522,21 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
     let bytes = output.stdout.decode()?;
     files::create(&runner.out.join("lift-report.stdout"), &bytes)?;
     let parsed = output_json(&output);
-    if let Ok(report) = &parsed {
+    if parsed.is_ok() {
         // Preserve the authored JSON bytes as well as the numbered stream.
         files::create(&runner.out.join("lift-report.json"), &bytes)?;
-        files::json(
-            &runner.out.join("lift-tool-observation.json"),
-            &json!({"exit_code":output.exit_code,
-            "signal":output.signal,"timed_out":output.timed_out,"report":report,
-            "stdout":output.stdout,"stderr":output.stderr}),
-        )?;
     }
+    let observation = json!({"exit_code":output.exit_code,
+        "signal":output.signal,"timed_out":output.timed_out,"report":parsed.as_ref().ok(),
+        "parse_error":parsed.as_ref().err(),"process":runner.events.get(event_index),
+        "stdout":output.stdout,"stderr":output.stderr});
+    let observation_path = runner.out.join("lift-tool-observation.json");
+    files::json(&observation_path, &observation)?;
+    crate::diagnostics::emit_owned(
+        crate::diagnostics::Kind::LiftTool,
+        &observation_path,
+        &runner.out,
+    );
     verify_protected(workspace, &protected)?;
     if output.exit_code != Some(0) || output.timed_out {
         return Err(format!(
@@ -892,6 +902,10 @@ pub fn run(source: &Path, view: &Path, runner: &mut Runner) -> Result<Value> {
         "all_owned_result_files":output_files,"all_owned_result_files_sha256":files::hash(&files::read(&output_files)?),
         "integration":"reference qualification only; primary reviews/selects production app files; proof rewrites are retained and never applied to live source"});
     files::json(&runner.out.join("app-lift.json"), &report)?;
+    crate::diagnostics::emit(
+        crate::diagnostics::Kind::Validation,
+        &runner.out.join("app-lift.json"),
+    );
     if !passed {
         return Err(format!(
             "app lift did not qualify; unchanged source: {unchanged:?}; diagnostics: {errors:?}"

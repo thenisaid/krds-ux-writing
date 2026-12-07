@@ -249,11 +249,26 @@ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
     let mut reports = Vec::new();
     let mut inputs_unchanged = true;
     let mut matched_cases = 0;
+    let mut owl_native = None;
     for (index, slot) in plan.slots.iter().enumerate() {
         let crate_path = workspace.join(&slot.selected_proof);
         let cache_key =
             files::hash(format!("{}:{}", plan.selection.platform, slot.selected_proof).as_bytes());
         let target = runner.out.join("proof-targets").join(&cache_key[..16]);
+        let needs_native = crate::native_prerequisite::required(slot);
+        let native_before = if needs_native {
+            if owl_native.is_none() {
+                owl_native = Some(crate::native_prerequisite::prepare(workspace, runner));
+            }
+            owl_native
+                .as_ref()
+                .expect("native prerequisite initialized")
+                .as_ref()
+                .map_err(Clone::clone)
+                .and_then(|native| native.verify(workspace, runner))
+        } else {
+            Ok(json!(null))
+        };
         let mut command = runner.command(
             "rust-anything",
             &["gate".into(), files::p(&crate_path)?, "--json".into()],
@@ -264,10 +279,12 @@ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
             .env("RUSTUP_TOOLCHAIN", crate::RUST_VERSION);
         // A failed independent gate retains its native process evidence and
         // does not suppress later slots. Changed source inputs stop execution.
-        let output = runner.observe(
-            &format!("sequential isolated gate {}", slot.selected_proof),
-            &mut command,
-        );
+        let output = native_before.as_ref().map_err(Clone::clone).and_then(|_| {
+            runner.observe(
+                &format!("sequential isolated gate {}", slot.selected_proof),
+                &mut command,
+            )
+        });
         let gate = output.as_ref().map_err(Clone::clone).and_then(output_json);
         let validation = output.as_ref().map_err(Clone::clone).and_then(|output| {
             if output.exit_code != Some(0) || output.timed_out {
@@ -284,12 +301,42 @@ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
                 Ok(raw.clone())
             }
         });
+        let native_after = if needs_native {
+            owl_native
+                .as_ref()
+                .expect("native prerequisite initialized")
+                .as_ref()
+                .map_err(Clone::clone)
+                .and_then(|native| native.verify(workspace, runner))
+        } else {
+            Ok(json!(null))
+        };
+        let validation = validation.and_then(|gate| {
+            native_after.as_ref().map_err(Clone::clone)?;
+            Ok(gate)
+        });
+        if needs_native {
+            let path = runner
+                .out
+                .join(format!("native-owl-slot-{}.json", index + 1));
+            files::json(
+                &path,
+                &json!({"phase":"before-and-after-proof-consumption","required":true,
+                "passed":native_before.is_ok() && native_after.is_ok(),"gate_invocation_attempted":native_before.is_ok(),
+                "before":native_before.as_ref().ok(),"after":native_after.as_ref().ok(),
+                "error":native_before.as_ref().err().or(native_after.as_ref().err())}),
+            )?;
+            crate::diagnostics::emit(crate::diagnostics::Kind::NativePrerequisite, &path);
+        }
         let observed_inputs = proofs::snapshot_proof(workspace, slot);
         let guarded = stage::guarded(workspace);
         inputs_unchanged = observed_inputs
             .as_ref()
             .is_ok_and(|inputs| inputs == &plan.selected_inputs[index])
             && guarded.as_ref().is_ok_and(|inputs| inputs == &before);
+        if needs_native && matches!(owl_native.as_ref(), Some(Ok(_))) {
+            inputs_unchanged = inputs_unchanged && native_before.is_ok() && native_after.is_ok();
+        }
         let passed = validation.is_ok() && inputs_unchanged;
         if passed {
             matched_cases += slot.cases;
@@ -313,10 +360,38 @@ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
             "input_error":observed_inputs.as_ref().err(),"guard_error":guarded.as_ref().err(),
             "inputs_unchanged":inputs_unchanged
         }));
-        files::json(
-            &runner.out.join(format!("gate-{}.json", reports.len())),
-            reports.last().ok_or("missing gate report")?,
-        )?;
+        let report_path = runner.out.join(format!("gate-{}.json", reports.len()));
+        let report = reports.last().ok_or("missing gate report")?;
+        files::json(&report_path, report)?;
+        crate::diagnostics::emit(crate::diagnostics::Kind::ProofSlot, &report_path);
+        if inputs_unchanged
+            && gate
+                .as_ref()
+                .is_ok_and(crate::behavior_diagnostics::failed_behavior)
+        {
+            inputs_unchanged =
+                crate::behavior_diagnostics::capture(workspace, slot, runner, &target, index);
+            if needs_native {
+                let native_after_diff = owl_native
+                    .as_ref()
+                    .expect("native prerequisite initialized")
+                    .as_ref()
+                    .map_err(Clone::clone)
+                    .and_then(|native| native.verify(workspace, runner));
+                if matches!(owl_native.as_ref(), Some(Ok(_))) {
+                    inputs_unchanged = inputs_unchanged && native_after_diff.is_ok();
+                }
+                let path = runner
+                    .out
+                    .join(format!("native-owl-diff-{}.json", index + 1));
+                files::json(
+                    &path,
+                    &json!({"phase":"after-failed-behavior-diagnostics","required":true,
+                    "passed":native_after_diff.is_ok(),"after":native_after_diff.as_ref().ok(),"error":native_after_diff.as_ref().err()}),
+                )?;
+                crate::diagnostics::emit(crate::diagnostics::Kind::NativePrerequisite, &path);
+            }
+        }
         if passed {
             clear_proof_cache(&runner.out.join("proof-targets"), &target)?;
         }
@@ -343,13 +418,13 @@ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
         .as_ref()
         .map_err(Clone::clone)
         .and_then(|inventory| proofs::prepare_plan(workspace, inventory));
-    files::json(
-        &runner.out.join("proof-plan-after.json"),
-        &json!({
-            "plan":plan_after.as_ref().ok(),"error":plan_after.as_ref().err(),
-            "unchanged":plan_after.as_ref().is_ok_and(|after| after == &plan)
-        }),
-    )?;
+    let plan_after_report = json!({
+        "plan":plan_after.as_ref().ok(),"error":plan_after.as_ref().err(),
+        "unchanged":plan_after.as_ref().is_ok_and(|after| after == &plan)
+    });
+    let plan_after_path = runner.out.join("proof-plan-after.json");
+    files::json(&plan_after_path, &plan_after_report)?;
+    crate::diagnostics::emit(crate::diagnostics::Kind::Validation, &plan_after_path);
     let passed = reports.len() == proofs::UNITS
         && matched_cases == proofs::CASES
         && reports.iter().all(|report| report["passed"] == true)
@@ -366,6 +441,10 @@ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
         "complete_matrix_required":true,"independent_failures_retained":true
     });
     files::json(&runner.out.join("gates.json"), &report)?;
+    crate::diagnostics::emit(
+        crate::diagnostics::Kind::Validation,
+        &runner.out.join("gates.json"),
+    );
     if passed {
         Ok(report)
     } else {

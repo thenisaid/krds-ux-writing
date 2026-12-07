@@ -1,0 +1,305 @@
+from pathlib import Path
+import hashlib
+import json
+import os
+import re
+import subprocess
+import tarfile
+
+ROOT = Path.cwd()
+OUT = ROOT / 'rust/pipeline/evidence/hosted-a67-prerequisites-20261207'
+LOCAL = ROOT / 'rust/pipeline/target/a67-diagnostics-local-1'
+BASE = 'a67e1874d29d5ae8fbf019418b5d7af5426e779e'
+ENV = dict(os.environ, GIT_OPTIONAL_LOCKS='0')
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def seal(path):
+    assert path.is_file() and not path.is_symlink(), path
+    raw = path.read_bytes()
+    return {'path': str(path.relative_to(ROOT)), 'bytes': len(raw),
+            'sha256': sha(raw), 'mode': path.stat().st_mode & 0o777}
+
+
+def save(path, raw):
+    with path.open('xb') as stream:
+        stream.write(raw)
+    return seal(path)
+
+
+def save_json(path, value):
+    return save(path, (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode())
+
+
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=ROOT, env=ENV)
+
+
+source_path = OUT / 'consumed-source-2.json'
+source = json.loads(source_path.read_bytes())
+assert source['sources_sha256'] == '35d468a8533ad6d286a0bfc5635395be0eb25724c4804fe51d071758be8bf825'
+source_map = {row['path']: row['sha256'] for row in source['sources']}
+for row in source['sources'] + source['original_input_seals']:
+    assert seal(ROOT / row['path']) == row, row['path']
+assert source['full_source_test_definition_count'] == 110
+assert source['all_existing_test_bodies_unchanged']
+assert sha((OUT / 'primary-source-ready.asset').read_bytes()) == '0844dbc47fd8efb485156c002b8bdf9cbf6e47b53e9efc3f667e2ce175d65453'
+assert sha((ROOT / 'rust/pipeline-report.md').read_bytes()) == '94698ab517d5bf729861d81157ff4bd6c1582278fdab3f289ef6acf9a274f581'
+
+scope = ['rust/pipeline/Cargo.lock', 'rust/pipeline/src', 'rust/pipeline/tests', 'rust/pipeline-report.md']
+tracked_patch = git('diff', '--binary', '--no-ext-diff', BASE, '--', *scope)
+published = set(git('ls-tree', '-r', '--name-only', BASE, '--', 'rust/pipeline/src', 'rust/pipeline/tests').decode().splitlines())
+new_paths = sorted(name for name in source_map
+                   if name.startswith(('rust/pipeline/src/', 'rust/pipeline/tests/')) and name not in published)
+patch = bytearray(tracked_patch)
+for name in new_paths:
+    result = subprocess.run(['git', 'diff', '--no-index', '--binary', '--', '/dev/null', name],
+                            cwd=ROOT, env=ENV, capture_output=True)
+    assert result.returncode == 1 and not result.stderr, name
+    patch.extend(result.stdout)
+patch_path = OUT / 'source.patch'
+patch_seal = save(patch_path, patch)
+checks = []
+for name, command in [
+    ('source-patch-reverse-check', ['git', 'apply', '--reverse', '--check', str(patch_path)]),
+    ('scoped-diff-check', ['git', 'diff', '--check', BASE, '--', *scope]),
+]:
+    result = subprocess.run(command, cwd=ROOT, env=ENV, capture_output=True)
+    streams = {channel: save(OUT / (name + '.' + channel), getattr(result, channel))
+               for channel in ['stdout', 'stderr']}
+    row = {'argv': command, 'exit_code': result.returncode, 'streams': streams,
+           'command_sha256': sha(json.dumps(command, separators=(',', ':')).encode()),
+           'read_only_no_index_mutation': True}
+    checks.append(row)
+    assert result.returncode == 0, row
+patch_checks = save_json(OUT / 'patch-checks.json', checks)
+
+commands = []
+command_files = []
+for path in sorted(LOCAL.glob('[0-9][0-9]-*.json')):
+    number = int(path.name[:2])
+    if not 17 <= number <= 35:
+        continue
+    value = json.loads(path.read_bytes())
+    for row in value['streams'].values():
+        observed = seal(ROOT / row['path'])
+        assert observed['bytes'] == row['bytes'] and observed['sha256'] == row['sha256'], row['path']
+    assert value['command_sha256'] == sha(json.dumps(value['command'], sort_keys=True, separators=(',', ':')).encode())
+    if number in [24, 26, 27, 28, 29, 30, 32, 33, 34, 35]:
+        assert value['exit_code'] == 0 and value['sources_unchanged'], path.name
+        assert all(source_map[name] == digest for name, digest in value['sources_after'].items()), path.name
+    commands.append({'label': path.stem, 'receipt': seal(path), 'command': value['command'],
+                     'command_sha256': value['command_sha256'], 'exit_code': value['exit_code'],
+                     'sources_unchanged': value['sources_unchanged'], 'streams': value['streams']})
+    command_files.extend([path, *(ROOT / row['path'] for row in value['streams'].values())])
+assert len(commands) == 19
+commands_seal = save_json(OUT / 'commands.json', {'schema': 'krds/a67-prerequisite-commands@1',
+    'commands': commands, 'prior_diagnostics_commands_preserved_by_historical_delivery': True})
+
+for name in ['run-command.py', 'prepare-regression-fixtures.py', 'audit-pinned-lift.py',
+             'seal-prerequisite-source.py', 'observe-final.rs', 'finalize-prerequisites.py']:
+    path = LOCAL / name
+    save(OUT / ('utility-' + name + '.asset'), path.read_bytes())
+library = ROOT / 'rust/pipeline/target/release/deps/libkrds_pipeline-eb91eacb76a24189.rlib'
+observer = LOCAL / 'observe-final'
+assert seal(library)['sha256'] == 'cd8d0f31eef95ec394c5034872e1742e11da7fdacf68e91630cfdaf9a4466e45'
+assert seal(observer)['sha256'] == '8461d971fdaf32534347f38fa36c1fe4d6c2c0ff2e1fdcd288ec66ef951d63f6'
+cli = ROOT / 'rust/pipeline/target/release/krds-pipeline'
+assert seal(cli)['sha256'] == '42c8e5b9e887253f35fcb8f8894dc6f4e83cb14ed904d48d5bc05ef025f3b478'
+assert seal(OUT / 'native-cli.asset')['sha256'] == seal(cli)['sha256']
+assert seal(OUT / 'diagnostics-only-cli.asset')['sha256'] == '59866490b9021f32b9ffcc727acb8c7e1cfcde4970cc708c4f58eb2114b36304'
+
+archive_path = OUT / 'local-validation.tar.gz'
+with archive_path.open('xb') as raw:
+    with tarfile.open(fileobj=raw, mode='w:gz') as archive:
+        for path in command_files:
+            archive.add(path, arcname=str(path.relative_to(ROOT)), recursive=False)
+        for path in sorted(OUT.glob('utility-*.asset')):
+            archive.add(path, arcname=str(path.relative_to(ROOT)), recursive=False)
+archive_seal = seal(archive_path)
+with tarfile.open(archive_path) as archive:
+    members = [entry for entry in archive.getmembers() if entry.isfile()]
+    assert len(members) == len(command_files) + 6
+    for entry in members:
+        assert sha(archive.extractfile(entry).read()) == sha((ROOT / entry.name).read_bytes()), entry.name
+
+test_counts = {}
+for number in [23, 27, 28]:
+    path = next(LOCAL.glob(f'{number:02}-*.stdout'))
+    counts = [int(count) for count in re.findall(r'test result: ok\. (\d+) passed', path.read_text())]
+    test_counts[str(number)] = {'groups': counts, 'passed': sum(counts), 'stdout': seal(path)}
+assert test_counts['23']['passed'] == 44
+assert test_counts['27']['passed'] == 9
+assert test_counts['28']['passed'] == 1
+matrix_log = next(LOCAL.glob('34-*.stderr'))
+raw_lines = matrix_log.read_bytes().splitlines()
+rendered = [json.loads(line) for line in raw_lines]
+assert len(rendered) == 34 and all(len(line) + 1 <= 32768 for line in raw_lines)
+assert rendered[-1]['summary']['matched_cases'] == 5190 and rendered[-1]['summary']['passed'] is False
+assert all(row['qualification_unchanged'] is True for row in rendered)
+
+prior = json.loads((OUT / 'before.json').read_bytes())
+initial = json.loads((ROOT / 'rust/pipeline/evidence/hosted-a67-diagnostics-20261207/before.json').read_bytes())
+for row in initial['historical_evidence']:
+    assert seal(ROOT / row['path']) == row, row['path']
+for row in prior['snapshots'] + prior['actual_linux_inputs']:
+    assert seal(ROOT / row['snapshot']['path']) == row['snapshot']
+    if '/evidence/' in row['original']['path'] or row in prior['actual_linux_inputs']:
+        assert seal(ROOT / row['original']['path']) == row['original']
+index = Path(git('rev-parse', '--git-path', 'index').decode().strip())
+if not index.is_absolute():
+    index = ROOT / index
+assert {'bytes': index.stat().st_size, 'sha256': sha(index.read_bytes())} == initial['shared_index']
+
+remaining = [
+    'Primary review and publication of the combined source; no helper staging, commits or pushes occurred',
+    'Fresh actual Mac and Linux complete 33-slot/6239-case matrices with every existing check and immutable-source guard',
+    'Fresh actual Linux two-run original-only coverage captures and strict same-run sidecar consumption in the full matrix and app prerequisite',
+    'Actual source-built native CLI preparation and both genuine OWL process proofs with executable identity before/after consumption',
+    'Fresh actual-host icon/common behavior gates and retained failed-behavior diffs if any check still fails',
+    'Actual pinned Linux app lift and complete lifted native/runtime replay; its own wired-unit checks are separate from the selected Linux switch prerequisite',
+    'Both unchanged outer Vercel checks, actual shipped isolated bootstrap with initial tool absence, and full production runtime verifier (253 fixtures/344 requests/27 routes and all timeout cases)',
+    'Fresh affected Windows infrastructure and GUI qualification, with every existing 20-second GUI deadline unchanged',
+]
+review = {
+    'schema': 'krds/a67-prerequisite-owned-review@1', 'published_parent': BASE,
+    'source_ready_for_review': True, 'actual_new_head_qualification': False,
+    'source_receipt': seal(source_path), 'sources': 130, 'sources_sha256': source['sources_sha256'],
+    'source_patch': patch_seal, 'patch_checks': patch_checks, 'new_owned_source_paths': new_paths,
+    'report': seal(ROOT / 'rust/pipeline-report.md'), 'report_bytes_unchanged_in_this_task': True,
+    'historical_diagnostics_delivery': seal(ROOT / 'rust/pipeline/evidence/hosted-a67-diagnostics-20261207/delivery.json'),
+    'historical_transition_delivery': seal(ROOT / 'rust/pipeline/evidence/hosted-a67-fix-20261207/delivery.json'),
+    'diagnostics': {
+        'source_report_bound': True, 'maximum_json_line_bytes': 32768,
+        'actual_linux_rendered_rows': len(rendered), 'actual_linux_maximum_line_bytes': max(map(len, raw_lines)) + 1,
+        'actual_linux_job_log': seal(matrix_log), 'qualification_unchanged': True,
+        'failed_checks_behavior_counts_and_changed_input_seals': 'faithful fields from the actual saved report; no inference of missing cases',
+        'owned_stderr': 'numbered ordinary streams under the exact canonical caller-owned output; byte count and SHA256 must match before exposing at most 4096 raw bytes',
+        'behavior_diff': 'after an actual failed behavior check, run pinned diff --json in the same exclusive view and Cargo target; retain exact streams and source guards; its result never qualifies the failed gate',
+    },
+    'recorder': {
+        'version': '5.0.2', 'node': '22.23.5',
+        'actual_cli': 'record NEW_CAPTURE_DIR --count 0 --inputs SEALED_INPUTS_JSONL',
+        'removed_rejected_json_flag_only': True,
+        'stdout': 'authored human-readable output retained unchanged, not parsed as JSON',
+        'structured_files': ['cases.jsonl', 'recorded-from.json', '.rust-anything/timed-out.json', '.rust-anything/coverage/*.json'],
+        'all_27_ordered_inputs_26_returns_and_one_error_required': True,
+        'ambiguous_result_channels_nonempty_timeouts_and_partial_output_refused': True,
+        'strict_original_byte_source_repeat_and_independent_coverage_checks_unchanged': True,
+        'fresh_same_run_command_timeout_and_stream_identities_revalidated_before_consumption': True,
+        'all_six_a67_cli_refusals_before_original_execution_retained': True,
+        'new_original_execution_performed_locally': False,
+    },
+    'owl_native_prerequisite': {
+        'source_observation': seal(OUT / 'native-prerequisite-source-inputs.json'),
+        'observed_source_entries': 161, 'observation_was_read_only': True,
+        'declared_manifest': 'rust/native-support/Cargo.toml', 'binary': 'krds-native-support',
+        'declared_location': 'rust/native-support/target/release/krds-native-support',
+        'build': 'cargo +1.99.1 build --locked --release --manifest-path STAGED_MANIFEST --bin krds-native-support --target-dir UNIQUE_OWNED_TARGET',
+        'same_run_successful_source_build_required': True,
+        'only_verified_native_output_bytes_and_modes_installed_into_fresh_declared_location': True,
+        'unknown_collisions_aliases_other_host_images_changed_inputs_events_streams_and_executables_refused': True,
+        'binary_identity_before_after_both_gates_and_failed_behavior_diagnostics': True,
+        'local_inert_controls_are_not_genuine_process_or_replay_qualification': True,
+    },
+    'clock_custody': {
+        'path': 'rust/web-common/tooling/native-rs/src/recording-clock.json',
+        'bytes': 1102, 'sha256': '4cca6fa1220619a367b0a72b41a6e46f200e069c86bdaf030bfa72c102d9fbcb',
+        'actual_staging_selection_and_both_proof_and_global_guard_maps_verified': True,
+        'missing_changed_or_aliased_input_fails_or_changes_the_guard_map': True,
+        'original_recording_instant_unknown': True,
+        'original_corpus_config_and_metadata_not_edited': True,
+    },
+    'pipeline_lock': seal(ROOT / 'rust/pipeline/Cargo.lock'),
+    'pipeline_lock_edge_custody': seal(OUT / 'pipeline-lock-edge.json'),
+    'resolved_locked_metadata': next(row for row in commands if row['label'].startswith('18-')),
+    'lock_packages_versions_checksums_and_other_edges_unchanged': 201,
+    'only_new_lock_edge': 'krds-extension -> libz-sys', 'new_libz_sys_libc_edge': False,
+    'pinned_lift_traversal': seal(OUT / 'pinned-lift-traversal.json'),
+    'pinned_lift_consumption': {
+        'only_wired_units': ['server-rs', 'krds-http-host'],
+        'staged_path_dependencies': ['domain-core', 'generation-core', 'package'],
+        'inactive_mac_switch_linux_switch_and_both_owl_bridges_not_consumed_by_tool': True,
+        'copy_excludes_target': True, 'owl_native_cli_not_a_prerequisite_of_this_lift': True,
+        'explicit_linux_27_case_gate_and_coverage_prerequisite_remains_separate_mandatory_check': True,
+        'precursor_is_not_claimed_as_an_internal_linux_switch_gate_in_pinned_lift': True,
+    },
+    'local_validation': {
+        'test_results': test_counts, 'distinct_focused_tests': 45,
+        'nine_coverage_regressions_rechecked_after_removing_unused_import': True,
+        'affected_library_receipt_control_passed': True,
+        'pinned_fmt_strict_locked_release_all_target_clippy_and_locked_release_cli_passed': True,
+        'original_migration_definitions': 55, 'published_a67_definitions': 80,
+        'unchanged_previous_bootstrap_controls': 6, 'unchanged_previous_diagnostic_controls': 8,
+        'new_controls': 16, 'full_source_definitions': 110,
+        'executed_host_test_counts_are_separate_from_full_source_definitions': True,
+        'all_existing_published_and_previously_consumed_test_bodies_unchanged': True,
+        'source_and_shared_index_guards_passed': True,
+        'commands': commands_seal, 'archive': archive_seal,
+        'retained_nonzero_auxiliary_commands': [
+            {'receipt': next(row for row in commands if row['label'].startswith('19-')),
+             'explanation': 'The first fixture custody utility incorrectly required authorized changed live pipeline sources to equal their prior snapshot; immutable snapshots and original Linux reports stayed exact, and the corrected observation is receipt 20'},
+            {'receipt': next(row for row in commands if row['label'].startswith('25-')),
+             'explanation': 'Integration test receipt 23 rebuilt the live CLI; historical native custody must use the immutable prior diagnostics native-cli.asset, which receipt 26 verifies without rewriting receipt 25'},
+            {'receipt': next(row for row in commands if row['label'].startswith('31-')),
+             'explanation': 'The auxiliary observer could not link the stale top-level library artifact; receipt 32 explicitly binds the current Cargo dependency artifact without changing product sources or repeating the product build'},
+        ],
+        'first_passing_integration_compile_warning': 'receipt 23 retains the unused output_json import warning; only that unused import was removed, then strict Clippy and the affected coverage tests passed',
+    },
+    'current_native_cli': {'live': seal(cli), 'snapshot': seal(OUT / 'native-cli.asset'),
+        'consumed_source_table_sha256': source['sources_sha256'],
+        'actual_locked_build': next(row for row in commands if row['label'].startswith('29-'))},
+    'prior_native_cli_snapshot': seal(OUT / 'diagnostics-only-cli.asset'),
+    'source_observer': {'source': seal(LOCAL / 'observe-final.rs'), 'library': seal(library), 'executable': seal(observer),
+                        'used_only_for_read_only_source_and_retained_report_observations': True},
+    'primary_readiness': seal(OUT / 'verified-primary-source.json'),
+    'ready_bootstrap_manifest_sha256': '3576ab8655195462caa6ae1a3655e59a113e551e7a966e1b1521985637a93841',
+    'ready_bootstrap_executable_sha256': '50bd538dcdc023e61a13e4dd921590bfeb6fbd7758c342bd377dd1d868b964f6',
+    'all_13_primary_readiness_files_and_11_bootstrap_inputs_unchanged': True,
+    'authentic_a67_results': {
+        'run': 47747673441, 'macos_job': 146393134867, 'macos_qualified': 5224,
+        'linux_job': 146393134617, 'linux_qualified': 5190, 'cases': 6239, 'slots_each': 33,
+        'linux_artifact_id': 16031512507, 'linux_zip_bytes': 126545768,
+        'linux_zip_sha256': '498e13897774b53ecf6c0173c24225780f9feeec4017c9491fb6a2f4b317edc7',
+        'linux_entries': 628, 'linux_source_guards_unchanged': True,
+        'linux_failed_slots': seal(OUT / 'linux-failed-slot-summary.json'),
+        'macos_detailed_artifact_available': False,
+        'macos_limitation': 'Upload reported 179 files, then CreateArtifact failed with ENOTFOUND; no detailed ZIP exists, so 1015 unqualified cases and their causes are not invented from totals or Linux results',
+        'all_first_raw_reports_streams_failed_capture_archives_and_download_limitations_retained': True,
+        'new_actual_host_success_claimed': False,
+    },
+    'no_original_recording_expected_hash_assertion_schedule_or_deadline_changed': True,
+    'shared_index_unchanged': True, 'no_staging_commit_push_restore_account_dashboard_or_network_changes': True,
+    'remaining': remaining,
+}
+review_seal = save_json(OUT / 'review.json', review)
+implementation = [seal(ROOT / row['path']) for row in source['sources']
+                  if row['path'].startswith('rust/pipeline/src/') and (
+                      row['path'] in new_paths or row['path'] in {
+                          'rust/pipeline/src/app.rs', 'rust/pipeline/src/bootstrap.rs',
+                          'rust/pipeline/src/checks.rs', 'rust/pipeline/src/coverage.rs',
+                          'rust/pipeline/src/lib.rs', 'rust/pipeline/src/proofs.rs',
+                          'rust/pipeline/src/stage.rs', 'rust/pipeline/src/diagnostics.rs'})]
+delivery = {
+    'schema': 'krds/a67-prerequisite-owned-delivery@1', 'review': review_seal,
+    'source_patch': patch_seal, 'source_receipt': seal(source_path), 'sources_sha256': source['sources_sha256'],
+    'implementation_sources': implementation, 'native_cli': seal(cli),
+    'native_cli_snapshot': seal(OUT / 'native-cli.asset'),
+    'historical_native_cli_snapshot': seal(OUT / 'diagnostics-only-cli.asset'),
+    'prior_delivery_snapshot': seal(OUT / 'before-delivery.json'),
+    'commands': commands_seal, 'local_validation_archive': archive_seal,
+    'focused_tests_passed': 45, 'new_controls': 16, 'full_source_test_definitions': 110,
+    'report_bytes_unchanged': True, 'all_original_test_and_proof_seals_unchanged': True,
+    'primary_ready_sources_and_bootstrap_seals_unchanged': True,
+    'source_ready_for_review': True, 'actual_new_head_qualification': False,
+    'macos_detailed_artifact_available': False, 'linux_artifact_custody_ready': True,
+    'shared_index_unchanged': True, 'remaining': remaining,
+}
+delivery_seal = save_json(OUT / 'delivery.json', delivery)
+print(json.dumps({'delivery': delivery_seal, 'review': review_seal, 'patch': patch_seal,
+                  'source_receipt': seal(source_path), 'sources_sha256': source['sources_sha256'],
+                  'native_cli': seal(cli), 'focused_tests_passed': 45,
+                  'new_controls': 16, 'full_source_definitions': 110}, indent=2))

@@ -159,6 +159,12 @@ pub fn sync_prompt_files(options: &Value, root: &Path) -> Result<(usize, String,
     ))
 }
 pub fn run(root: &Path) -> Result<(String, String, i32), String> {
+    run_with_date(root, None)
+}
+
+/// Execute with an explicit UTC date when a caller controls the clock, such as a recording replay.
+/// Ordinary CLI execution delegates here without a date and uses the current UTC clock.
+pub fn run_with_date(root: &Path, date: Option<&str>) -> Result<(String, String, i32), String> {
     let library = root.join("prompt-library.html");
     if !library.exists() {
         return Ok((
@@ -168,7 +174,11 @@ pub fn run(root: &Path) -> Result<(String, String, i32), String> {
         ));
     }
     let html = js::read(&library)?;
-    let (_, stdout, stderr) = sync_prompt_files(&json!({"libraryHtml":html}), root)?;
+    let mut options = json!({"libraryHtml":html});
+    if let Some(date) = date {
+        options["date"] = json!(date);
+    }
+    let (_, stdout, stderr) = sync_prompt_files(&options, root)?;
     Ok((stdout, stderr, 0))
 }
 
@@ -257,5 +267,62 @@ mod tests {
             result["html"],
             "head<!-- sync:a:start -->\n      <!-- auto-updated: x -->\n      <!-- sync:a:start -->old<!-- sync:a:end --> head tail $ $1\n      <!-- sync:a:end -->tail"
         );
+    }
+
+    fn clock_fixture(label: &str) -> std::path::PathBuf {
+        static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("target/clock-replay-tests")
+            .join(format!(
+                "{}-{label}-{}",
+                std::process::id(),
+                NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+            ));
+        std::fs::create_dir_all(root.join("principles/no-translation")).unwrap();
+        std::fs::write(
+            root.join("prompt-library.html"),
+            "<div data-principle=\"no-translation\">한국😀</div>",
+        )
+        .unwrap();
+        std::fs::write(
+            root.join("principles/no-translation/index.html"),
+            "<!-- sync:no-translation:start -->old<!-- sync:no-translation:end -->",
+        )
+        .unwrap();
+        root
+    }
+
+    #[test]
+    fn explicit_replay_clock_changes_the_generated_date_without_changing_streams() {
+        let mut previous = None;
+        for date in ["2000-02-29", "2031-08-09"] {
+            let root = clock_fixture(date);
+            let result = super::run_with_date(&root, Some(date)).unwrap();
+            let html =
+                std::fs::read_to_string(root.join("principles/no-translation/index.html")).unwrap();
+            assert!(html.contains(&format!("<!-- auto-updated: {date} -->")));
+            assert!(html.contains("한국😀"));
+            if let Some(previous) = &previous {
+                assert_eq!(&result, previous);
+            }
+            previous = Some(result);
+            std::fs::remove_dir_all(root).unwrap();
+        }
+    }
+
+    #[test]
+    fn ordinary_cli_uses_the_current_utc_date() {
+        let root = clock_fixture("current");
+        let before = chrono::Utc::now().format("%Y-%m-%d").to_string();
+        let (_, _, code) = super::run(&root).unwrap();
+        let after = chrono::Utc::now().format("%Y-%m-%d").to_string();
+        let html =
+            std::fs::read_to_string(root.join("principles/no-translation/index.html")).unwrap();
+        assert_eq!(code, 0);
+        assert!(
+            html.contains(&format!("<!-- auto-updated: {before} -->"))
+                || html.contains(&format!("<!-- auto-updated: {after} -->"))
+        );
+        std::fs::remove_dir_all(root).unwrap();
     }
 }

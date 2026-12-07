@@ -1,4 +1,5 @@
 pub mod app;
+pub mod behavior_diagnostics;
 pub mod bootstrap;
 pub mod bytes;
 pub mod checks;
@@ -6,9 +7,11 @@ pub mod cli;
 pub mod coverage;
 pub mod defaults;
 pub mod desktop;
+pub mod diagnostics;
 pub mod files;
 pub mod fixtures;
 pub mod macos_display;
+pub mod native_prerequisite;
 pub mod platform;
 pub mod products;
 pub mod proofs;

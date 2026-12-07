@@ -1,0 +1,168 @@
+{
+  "schema": "krds/pinned-lift-traversal-source-review@1",
+  "pinned_tool_version": "5.0.2",
+  "review_type": "read-only exact pinned source and current authored app state; no lift execution",
+  "pinned_sources": [
+    {
+      "path": "rust/build/pinned-app-lift-source-1/rust-anything-5.0.2/src/lift.rs",
+      "bytes": 38937,
+      "sha256": "f0ccabb852b16eba95d3230734bbf9b8b799144f1bd60185c258e85b32ed8462",
+      "mode": 420
+    },
+    {
+      "path": "rust/build/pinned-app-lift-source-1/rust-anything-5.0.2/src/gate.rs",
+      "bytes": 66061,
+      "sha256": "d796aff03b567584026f17c36b93b02a08ba5552155646777f1bc50a2d6dc185",
+      "mode": 420
+    },
+    {
+      "path": "rust/build/pinned-app-lift-source-1/rust-anything-5.0.2/src/front_door.rs",
+      "bytes": 40624,
+      "sha256": "98f9c8ebf7d0f98d10533bfaa2be0e18cad8ee1bbe60e639cacd450976cc8b3f",
+      "mode": 420
+    },
+    {
+      "path": "rust/build/pinned-app-lift-source-1/rust-anything-5.0.2/src/app.rs",
+      "bytes": 130687,
+      "sha256": "29a1ac70f7bfbd8dec9930ecc4ea5b122bed362d421a56bc207e042c23ef6d41",
+      "mode": 420
+    },
+    {
+      "path": "rust/build/pinned-app-lift-source-1/rust-anything-5.0.2/src/harness.rs",
+      "bytes": 107346,
+      "sha256": "9946674da97d108484c17982dce034e040cefa9e935a5b95745dc50bf8636672",
+      "mode": 420
+    },
+    {
+      "path": "rust/build/pinned-app-lift-source-1/rust-anything-5.0.2/src/cache.rs",
+      "bytes": 12217,
+      "sha256": "9cf0ad8fd44fd95d0e39e1c67320e13915b5e28ef9346f656fd165b87dbdacf0",
+      "mode": 420
+    },
+    {
+      "path": "rust/build/pinned-app-lift-source-1/rust-anything-5.0.2/src/process.rs",
+      "bytes": 17567,
+      "sha256": "0cfdb7dfeebd9d55556054bb67ad2744001ce08c064db7c33a9ac30d8e516840",
+      "mode": 420
+    }
+  ],
+  "app_state": {
+    "path": "rust/app/rust-anything.json",
+    "bytes": 1035,
+    "sha256": "36eb5eae6638e713562e396a896ea3ecd6c8d03ce79b7b4d121ca0b56adf2bf3",
+    "mode": 420
+  },
+  "wired_units": [
+    {
+      "name": "server",
+      "crate": "server-rs",
+      "path": "../server-rs",
+      "commands": [],
+      "routes": [
+        "*"
+      ],
+      "switch": "RUST_ANYTHING_UNIT_SERVER"
+    },
+    {
+      "name": "native-host",
+      "crate": "krds-http-host",
+      "path": "../http-host",
+      "commands": [],
+      "routes": [],
+      "switch": "RUST_ANYTHING_UNIT_NATIVE_HOST"
+    }
+  ],
+  "dependency_manifests": [
+    {
+      "path": "rust/domain-core/Cargo.toml",
+      "bytes": 674,
+      "sha256": "960c53c6b5b82440a7d372c834f01c50540c7fbbcd96b03133e41c63e2004c22",
+      "mode": 420
+    },
+    {
+      "path": "rust/generation-core/Cargo.toml",
+      "bytes": 766,
+      "sha256": "8554a31e93166094d52591e91cced8b183d9e7d001aae5709e6b79bcef0e4ca2",
+      "mode": 420
+    },
+    {
+      "path": "rust/http-host/Cargo.toml",
+      "bytes": 703,
+      "sha256": "3bc276581f5f1956861f7e81b24dd1ea88f02476c9e712aa4bd0c818804e1698",
+      "mode": 420
+    },
+    {
+      "path": "rust/package/Cargo.toml",
+      "bytes": 285,
+      "sha256": "e46a2779073c04299b2467522abce6932bb50fac77f6c00e62513f877b29ae30",
+      "mode": 420
+    },
+    {
+      "path": "rust/server-rs/Cargo.toml",
+      "bytes": 970,
+      "sha256": "12b12fb2aa48d6a1c40e8cbef028676a9f4ec8410d9012bde6fe62b19add89e4",
+      "mode": 420
+    }
+  ],
+  "staged_dependency_directories": [
+    "rust/domain-core",
+    "rust/generation-core",
+    "rust/package"
+  ],
+  "gating": {
+    "wired_unit_resolution": {
+      "path": "rust/build/pinned-app-lift-source-1/rust-anything-5.0.2/src/lift.rs",
+      "lines": [
+        697,
+        726
+      ]
+    },
+    "gate_only_resolved_units": {
+      "path": "rust/build/pinned-app-lift-source-1/rust-anything-5.0.2/src/lift.rs",
+      "lines": [
+        788,
+        810
+      ]
+    },
+    "trial_dependencies": {
+      "path": "rust/build/pinned-app-lift-source-1/rust-anything-5.0.2/src/lift.rs",
+      "lines": [
+        245,
+        278,
+        834,
+        861
+      ]
+    },
+    "copy_excludes_target": {
+      "path": "rust/build/pinned-app-lift-source-1/rust-anything-5.0.2/src/lift.rs",
+      "lines": [
+        134,
+        148
+      ]
+    },
+    "tool_gates_inactive_mac_switch_or_owl_proofs": false,
+    "tool_gates_linux_switch_bridge": false,
+    "trial_contains_native_support": false,
+    "owl_declared_target_copy_is_not_a_consumed_lift_prerequisite": true,
+    "tool_report_consumption_check": "app::validate_native_lift requires exact units [server-rs, krds-http-host] and every existing native/dependency checklist check"
+  },
+  "separate_linux_profile_requirement": {
+    "source": {
+      "path": "rust/pipeline/src/app.rs",
+      "bytes": 38035,
+      "sha256": "0b935286c68edb5e03520224c882c01592dc903c750238d2995c4514b7b01aeb",
+      "mode": 420
+    },
+    "function": "lift_profile_gate",
+    "selected_proof": "rust/native-support/proof/switch-linux-rs",
+    "case_path": "rust/native-support/proof/switch-linux-rs/cases.jsonl",
+    "case_count": 27,
+    "error_cases": 1,
+    "case_sha256": "67f5ae3ef6e75c06d76cc266c490141136dff82b9eff6db03efbf51b57c678fa",
+    "mandatory_raw_gate_and_independent_same_run_original_coverage": true,
+    "full_33_slot_6239_case_host_matrices_are_separate_required_checks": true,
+    "receipt": "lift-linux-profile-gate.json preserves selected_slot, actual raw gate, composite validation, inputs_before/after and guarded changes; the final app-lift report retains it separately from raw pinned LiftOutcome",
+    "not_proof_of_a_linux_switch_gate_inside_the_pinned_lift": true
+  },
+  "actual_host_qualification": false
+}

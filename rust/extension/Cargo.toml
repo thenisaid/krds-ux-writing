@@ -20,6 +20,8 @@ serde_json = { version = "1", features = ["preserve_order"] }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 flate2 = { version = "1", default-features = false, features = ["zlib"] }
+# PNG bytes use the pinned stock compressor rather than a host-specific libz implementation.
+libz-sys = { version = "=1.1.33", default-features = false, features = ["static", "stock-zlib"] }
 crc32fast = "1"
 base64 = "0.22"
 

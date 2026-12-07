@@ -1,0 +1,81 @@
+from pathlib import Path
+import hashlib
+import json
+import tomllib
+
+root = Path.cwd()
+rust = root / 'rust'
+pinned = root / 'rust/build/pinned-app-lift-source-1/rust-anything-5.0.2/src'
+out = root / 'rust/pipeline/evidence/hosted-a67-prerequisites-20261207'
+
+
+def seal(path):
+    raw = path.read_bytes()
+    return {'path': str(path.relative_to(root)), 'bytes': len(raw),
+            'sha256': hashlib.sha256(raw).hexdigest(), 'mode': path.stat().st_mode & 0o777}
+
+
+state_path = root / 'rust/app/rust-anything.json'
+state = json.loads(state_path.read_bytes())
+assert [(u['name'], u['crate'], u['path']) for u in state['units']] == [
+    ('server', 'server-rs', '../server-rs'), ('native-host', 'krds-http-host', '../http-host')]
+units = [(root / 'rust/app' / u['path']).resolve(strict=True) for u in state['units']]
+seen = set(units)
+queue = list(units)
+found = []
+manifests = []
+while queue:
+    directory = queue.pop()
+    manifest = directory / 'Cargo.toml'
+    manifests.append(seal(manifest))
+    doc = tomllib.loads(manifest.read_text())
+    # Exact top-level dependency table traversal used by pinned lift.rs:245-278.
+    for table in ['dependencies', 'dev-dependencies', 'build-dependencies']:
+        for dependency in doc.get(table, {}).values():
+            if isinstance(dependency, dict) and isinstance(dependency.get('path'), str):
+                target = (directory / dependency['path']).resolve(strict=True)
+                if target.is_relative_to(rust) and target not in seen:
+                    seen.add(target)
+                    queue.append(target)
+                    found.append(target)
+assert root / 'rust/native-support' not in seen
+assert not any('/proof/' in str(path) for path in seen)
+source_files = ['lift.rs', 'gate.rs', 'front_door.rs', 'app.rs', 'harness.rs', 'cache.rs', 'process.rs']
+receipt = {
+    'schema': 'krds/pinned-lift-traversal-source-review@1',
+    'pinned_tool_version': '5.0.2',
+    'review_type': 'read-only exact pinned source and current authored app state; no lift execution',
+    'pinned_sources': [seal(pinned / name) for name in source_files],
+    'app_state': seal(state_path), 'wired_units': state['units'],
+    'dependency_manifests': sorted(manifests, key=lambda row: row['path']),
+    'staged_dependency_directories': sorted(str(path.relative_to(root)) for path in found),
+    'gating': {
+        'wired_unit_resolution': {'path': str((pinned / 'lift.rs').relative_to(root)), 'lines': [697, 726]},
+        'gate_only_resolved_units': {'path': str((pinned / 'lift.rs').relative_to(root)), 'lines': [788, 810]},
+        'trial_dependencies': {'path': str((pinned / 'lift.rs').relative_to(root)), 'lines': [245, 278, 834, 861]},
+        'copy_excludes_target': {'path': str((pinned / 'lift.rs').relative_to(root)), 'lines': [134, 148]},
+        'tool_gates_inactive_mac_switch_or_owl_proofs': False,
+        'tool_gates_linux_switch_bridge': False,
+        'trial_contains_native_support': False,
+        'owl_declared_target_copy_is_not_a_consumed_lift_prerequisite': True,
+        'tool_report_consumption_check': 'app::validate_native_lift requires exact units [server-rs, krds-http-host] and every existing native/dependency checklist check',
+    },
+    'separate_linux_profile_requirement': {
+        'source': seal(root / 'rust/pipeline/src/app.rs'), 'function': 'lift_profile_gate',
+        'selected_proof': 'rust/native-support/proof/switch-linux-rs',
+        'case_path': 'rust/native-support/proof/switch-linux-rs/cases.jsonl',
+        'case_count': 27, 'error_cases': 1,
+        'case_sha256': '67f5ae3ef6e75c06d76cc266c490141136dff82b9eff6db03efbf51b57c678fa',
+        'mandatory_raw_gate_and_independent_same_run_original_coverage': True,
+        'full_33_slot_6239_case_host_matrices_are_separate_required_checks': True,
+        'receipt': 'lift-linux-profile-gate.json preserves selected_slot, actual raw gate, composite validation, inputs_before/after and guarded changes; the final app-lift report retains it separately from raw pinned LiftOutcome',
+        'not_proof_of_a_linux_switch_gate_inside_the_pinned_lift': True,
+    },
+    'actual_host_qualification': False,
+}
+path = out / 'pinned-lift-traversal.json'
+with path.open('xb') as stream:
+    stream.write((json.dumps(receipt, ensure_ascii=False, indent=2) + '\n').encode())
+print(json.dumps({'receipt': seal(path), 'wired_units': [u['crate'] for u in state['units']],
+                  'staged_dependencies': receipt['staged_dependency_directories'],
+                  'pinned_lift_source': receipt['pinned_sources'][0]}, indent=2))

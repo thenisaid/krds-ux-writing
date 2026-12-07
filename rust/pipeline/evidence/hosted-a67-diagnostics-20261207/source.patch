@@ -1,0 +1,623 @@
+diff --git a/rust/pipeline/src/checks.rs b/rust/pipeline/src/checks.rs
+--- a/rust/pipeline/src/checks.rs
++++ b/rust/pipeline/src/checks.rs
+@@ -313,10 +313,10 @@
+             "input_error":observed_inputs.as_ref().err(),"guard_error":guarded.as_ref().err(),
+             "inputs_unchanged":inputs_unchanged
+         }));
+-        files::json(
+-            &runner.out.join(format!("gate-{}.json", reports.len())),
+-            reports.last().ok_or("missing gate report")?,
+-        )?;
++        let report_path = runner.out.join(format!("gate-{}.json", reports.len()));
++        let report = reports.last().ok_or("missing gate report")?;
++        files::json(&report_path, report)?;
++        crate::diagnostics::emit(crate::diagnostics::Kind::ProofSlot, &report_path);
+         if passed {
+             clear_proof_cache(&runner.out.join("proof-targets"), &target)?;
+         }
+@@ -343,13 +343,13 @@
+         .as_ref()
+         .map_err(Clone::clone)
+         .and_then(|inventory| proofs::prepare_plan(workspace, inventory));
+-    files::json(
+-        &runner.out.join("proof-plan-after.json"),
+-        &json!({
+-            "plan":plan_after.as_ref().ok(),"error":plan_after.as_ref().err(),
+-            "unchanged":plan_after.as_ref().is_ok_and(|after| after == &plan)
+-        }),
+-    )?;
++    let plan_after_report = json!({
++        "plan":plan_after.as_ref().ok(),"error":plan_after.as_ref().err(),
++        "unchanged":plan_after.as_ref().is_ok_and(|after| after == &plan)
++    });
++    let plan_after_path = runner.out.join("proof-plan-after.json");
++    files::json(&plan_after_path, &plan_after_report)?;
++    crate::diagnostics::emit(crate::diagnostics::Kind::Validation, &plan_after_path);
+     let passed = reports.len() == proofs::UNITS
+         && matched_cases == proofs::CASES
+         && reports.iter().all(|report| report["passed"] == true)
+@@ -366,6 +366,10 @@
+         "complete_matrix_required":true,"independent_failures_retained":true
+     });
+     files::json(&runner.out.join("gates.json"), &report)?;
++    crate::diagnostics::emit(
++        crate::diagnostics::Kind::Validation,
++        &runner.out.join("gates.json"),
++    );
+     if passed {
+         Ok(report)
+     } else {
+diff --git a/rust/pipeline/src/app.rs b/rust/pipeline/src/app.rs
+--- a/rust/pipeline/src/app.rs
++++ b/rust/pipeline/src/app.rs
+@@ -411,6 +411,10 @@
+         "passed":validation.is_ok() && unchanged,
+         "complete_host_matrices_remain_separate_required_checks":true});
+     files::json(&runner.out.join("lift-linux-profile-gate.json"), &report)?;
++    crate::diagnostics::emit(
++        crate::diagnostics::Kind::ProofSlot,
++        &runner.out.join("lift-linux-profile-gate.json"),
++    );
+     files::json(
+         &runner.out.join("lift-host-proof-plan-after.json"),
+         &json!(plan),
+@@ -520,12 +524,12 @@
+     if let Ok(report) = &parsed {
+         // Preserve the authored JSON bytes as well as the numbered stream.
+         files::create(&runner.out.join("lift-report.json"), &bytes)?;
+-        files::json(
+-            &runner.out.join("lift-tool-observation.json"),
+-            &json!({"exit_code":output.exit_code,
++        let observation = json!({"exit_code":output.exit_code,
+             "signal":output.signal,"timed_out":output.timed_out,"report":report,
+-            "stdout":output.stdout,"stderr":output.stderr}),
+-        )?;
++            "stdout":output.stdout,"stderr":output.stderr});
++        let observation_path = runner.out.join("lift-tool-observation.json");
++        files::json(&observation_path, &observation)?;
++        crate::diagnostics::emit(crate::diagnostics::Kind::LiftTool, &observation_path);
+     }
+     verify_protected(workspace, &protected)?;
+     if output.exit_code != Some(0) || output.timed_out {
+@@ -892,6 +896,10 @@
+         "all_owned_result_files":output_files,"all_owned_result_files_sha256":files::hash(&files::read(&output_files)?),
+         "integration":"reference qualification only; primary reviews/selects production app files; proof rewrites are retained and never applied to live source"});
+     files::json(&runner.out.join("app-lift.json"), &report)?;
++    crate::diagnostics::emit(
++        crate::diagnostics::Kind::Validation,
++        &runner.out.join("app-lift.json"),
++    );
+     if !passed {
+         return Err(format!(
+             "app lift did not qualify; unchanged source: {unchanged:?}; diagnostics: {errors:?}"
+diff --git a/rust/pipeline/src/coverage.rs b/rust/pipeline/src/coverage.rs
+--- a/rust/pipeline/src/coverage.rs
++++ b/rust/pipeline/src/coverage.rs
+@@ -617,6 +617,10 @@
+             "source_error":sources_after.as_ref().err(),"inputs_unchanged":unchanged,
+             "passed":validation.is_ok() && archive.is_ok() && unchanged});
+         files::json(&root.join(format!("capture-{number}.json")), &report)?;
++        crate::diagnostics::emit(
++            crate::diagnostics::Kind::CoverageCapture,
++            &root.join(format!("capture-{number}.json")),
++        );
+         results.push(report);
+         if !unchanged {
+             break;
+@@ -646,6 +650,10 @@
+         "coverage":results.first().and_then(|result| result["validation"].get("coverage")),
+         "original_metadata_cases_and_assertions_replaced":false,"gate_qualification":false});
+     files::json(&root.join("capture-report.json"), &report)?;
++    crate::diagnostics::emit(
++        crate::diagnostics::Kind::CoverageSummary,
++        &root.join("capture-report.json"),
++    );
+     require(
+         passed,
+         "independent original Linux coverage did not qualify; all captures, streams and first failures retained",
+@@ -905,6 +913,10 @@
+         "error":captured.as_ref().err(),"retained_view":retained.as_ref().ok(),"retention_error":retained.as_ref().err(),
+         "original_metadata_replaced":false,"both_complete_host_matrices_and_app_lift_remain_required":true});
+     files::json(&runner.out.join("original-coverage.json"), &report)?;
++    crate::diagnostics::emit(
++        crate::diagnostics::Kind::Validation,
++        &runner.out.join("original-coverage.json"),
++    );
+     captured?;
+     retained?;
+     Ok(report)
+diff --git a/rust/pipeline/src/lib.rs b/rust/pipeline/src/lib.rs
+--- a/rust/pipeline/src/lib.rs
++++ b/rust/pipeline/src/lib.rs
+@@ -6,6 +6,7 @@
+ pub mod coverage;
+ pub mod defaults;
+ pub mod desktop;
++pub mod diagnostics;
+ pub mod files;
+ pub mod fixtures;
+ pub mod macos_display;
+diff --git a/rust/pipeline/src/diagnostics.rs b/rust/pipeline/src/diagnostics.rs
+new file mode 100644
+--- /dev/null
++++ b/rust/pipeline/src/diagnostics.rs
+@@ -0,0 +1,233 @@
++//! Bounded job-log views of already retained validation reports.
++//! These observations never participate in a qualification decision.
++
++use crate::{files, proofs};
++use serde_json::{Value, json};
++use std::{io, io::Write, path::Path};
++
++pub const MAX_LINE_BYTES: usize = 32 * 1024;
++
++#[derive(Clone, Copy)]
++pub enum Kind {
++    ProofSlot,
++    CoverageCapture,
++    CoverageSummary,
++    LiftTool,
++    Validation,
++}
++
++fn fields(report: &Value, names: &[&str]) -> Value {
++    let mut selected = serde_json::Map::new();
++    for name in names {
++        if let Some(value) = report.get(*name) {
++            selected.insert((*name).into(), value.clone());
++        }
++    }
++    Value::Object(selected)
++}
++
++fn behavior(gate: &Value) -> Vec<Value> {
++    gate["checks"]
++        .as_array()
++        .into_iter()
++        .flatten()
++        .filter(|check| check["name"] == "behavior")
++        .cloned()
++        .collect()
++}
++
++fn capture_summary(report: &Value) -> Value {
++    let mut summary = fields(
++        report,
++        &[
++            "number",
++            "passed",
++            "inputs_unchanged",
++            "error",
++            "process_error",
++            "archive_error",
++            "proof_inputs_error",
++            "source_guard_error",
++            "source_error",
++        ],
++    );
++    if let Some(process) = report.get("process") {
++        summary["process"] = fields(
++            process,
++            &[
++                "name",
++                "exit_code",
++                "signal",
++                "timed_out",
++                "stdout",
++                "stderr",
++            ],
++        );
++    }
++    if let Some(validation) = report.get("validation").filter(|value| !value.is_null()) {
++        summary["validation"] = fields(
++            validation,
++            &["comparison", "coverage", "cases_sha256", "metadata_sha256"],
++        );
++    }
++    summary
++}
++
++fn summary(kind: Kind, report: &Value) -> Value {
++    match kind {
++        Kind::ProofSlot => {
++            let mut summary = fields(
++                report,
++                &[
++                    "proof",
++                    "original_slot",
++                    "selected_slot",
++                    "cases",
++                    "cases_sha256",
++                    "required_host",
++                    "passed",
++                    "inputs_unchanged",
++                    "gate_error",
++                    "process_error",
++                    "input_error",
++                    "guard_error",
++                    "changed_proof_inputs",
++                    "changed_guarded_inputs",
++                    "gate_diagnostics",
++                ],
++            );
++            if let Some(gate) = report.get("gate").filter(|value| !value.is_null()) {
++                summary["raw_gate_passed"] = gate["passed"].clone();
++                summary["raw_behavior_checks"] = json!(behavior(gate));
++                if summary.get("gate_diagnostics").is_none() {
++                    summary["gate_diagnostics"] = proofs::gate_diagnostics(gate);
++                }
++            }
++            if let Some(gate) = report
++                .get("composite_validation_gate")
++                .filter(|value| !value.is_null())
++            {
++                summary["composite_gate_passed"] = gate["passed"].clone();
++                summary["composite_gate_diagnostics"] = proofs::gate_diagnostics(gate);
++            }
++            summary
++        }
++        Kind::CoverageCapture => capture_summary(report),
++        Kind::CoverageSummary => {
++            let mut summary = fields(
++                report,
++                &[
++                    "schema",
++                    "passed",
++                    "programs_unchanged",
++                    "case_count",
++                    "error_cases",
++                    "cases_sha256",
++                    "initial_metadata_sha256",
++                    "coverage",
++                    "gate_qualification",
++                ],
++            );
++            if let Some(captures) = report["captures"].as_array() {
++                summary["captures"] =
++                    json!(captures.iter().map(capture_summary).collect::<Vec<_>>());
++            }
++            summary
++        }
++        Kind::LiftTool => {
++            let raw = report.get("report").unwrap_or(report);
++            let mut summary = fields(
++                raw,
++                &[
++                    "lifted", "passed", "complete", "error", "errors", "blockers", "blocked",
++                    "units", "http", "binary",
++                ],
++            );
++            for name in ["exit_code", "signal", "timed_out"] {
++                if let Some(value) = report.get(name) {
++                    summary[name] = value.clone();
++                }
++            }
++            for name in ["stdout", "stderr"] {
++                if let Some(value) = report.get(name) {
++                    summary[name] = fields(value, &["path", "bytes", "sha256"]);
++                }
++            }
++            summary
++        }
++        Kind::Validation => fields(
++            report,
++            &[
++                "schema",
++                "passed",
++                "complete",
++                "error",
++                "errors",
++                "unchanged",
++                "source_unchanged",
++                "records_assertions_locks_unchanged",
++                "scheduled_units",
++                "scheduled_cases",
++                "executed_units",
++                "matched_cases",
++                "qualification",
++                "retention_error",
++            ],
++        ),
++    }
++}
++
++fn prefix(text: &str, maximum: usize) -> &str {
++    let mut end = maximum.min(text.len());
++    while !text.is_char_boundary(end) {
++        end -= 1;
++    }
++    &text[..end]
++}
++
++/// Write one escaped JSON line, bound to the bytes of the full saved report.
++/// A truncated view explicitly names its full byte count and hash; it never
++/// changes the saved report or manufactures a check, count or error.
++pub fn write(writer: &mut impl Write, kind: Kind, report_path: &Path) -> io::Result<()> {
++    let raw = files::read(report_path);
++    let consumed = raw.as_ref().map_err(Clone::clone).and_then(|bytes| {
++        serde_json::from_slice::<Value>(bytes).map_err(|error| error.to_string())
++    });
++    let label = match kind {
++        Kind::ProofSlot => "proof-slot",
++        Kind::CoverageCapture => "original-coverage-capture",
++        Kind::CoverageSummary => "original-coverage-summary",
++        Kind::LiftTool => "pinned-app-lift",
++        Kind::Validation => "validation-report",
++    };
++    let selected = consumed.as_ref().ok().map(|report| summary(kind, report));
++    let mut line = json!({
++        "schema":"krds/pipeline-job-diagnostic@1","kind":label,
++        "report_path":report_path.display().to_string(),
++        "report_sha256":raw.as_ref().ok().map(|bytes| files::hash(bytes)),
++        "report_read_error":raw.as_ref().err(),"report_parse_error":consumed.as_ref().err(),
++        "summary":selected,
++        "qualification_unchanged":true
++    });
++    let full = line.to_string();
++    let text = if full.len() < MAX_LINE_BYTES {
++        full
++    } else {
++        // JSON escaping can expand one byte to six. Reserve space for the
++        // envelope, and bound the entire line even for unusual report paths.
++        line = json!({
++            "schema":"krds/pipeline-job-diagnostic@1","kind":label,
++            "truncated":true,"full_diagnostic_bytes":full.len(),
++            "full_diagnostic_sha256":files::hash(full.as_bytes()),
++            "prefix":prefix(&full, (MAX_LINE_BYTES - 1024) / 6),
++            "qualification_unchanged":true
++        });
++        line.to_string()
++    };
++    writeln!(writer, "{text}")
++}
++
++pub fn emit(kind: Kind, report_path: &Path) {
++    // A closed job-output stream does not change the original gate result.
++    let _ = write(&mut io::stderr().lock(), kind, report_path);
++}
+diff --git a/rust/pipeline/tests/job_diagnostics.rs b/rust/pipeline/tests/job_diagnostics.rs
+new file mode 100644
+--- /dev/null
++++ b/rust/pipeline/tests/job_diagnostics.rs
+@@ -0,0 +1,240 @@
++use krds_pipeline::{diagnostics, files, proofs};
++use serde_json::{Value, json};
++use std::{fs, io, path::Path};
++
++const MAC_CI: &[u8] = include_bytes!("fixtures/9d7d9ab-macos-ci-gate.asset");
++const LINUX_CI: &[u8] = include_bytes!("fixtures/9d7d9ab-linux-ci-gate.asset");
++const LINUX_PROFILE: &[u8] = include_bytes!("fixtures/9d7d9ab-linux-lift-profile-gate.asset");
++
++fn rendered(kind: diagnostics::Kind, bytes: &[u8]) -> (Value, Vec<u8>) {
++    let directory = tempfile::tempdir().unwrap();
++    let path = directory.path().join("retained-report.json");
++    fs::write(&path, bytes).unwrap();
++    let report: Value = serde_json::from_slice(bytes).unwrap();
++    let before = report.clone();
++    let mut output = Vec::new();
++    diagnostics::write(&mut output, kind, &path).unwrap();
++    assert_eq!(report, before);
++    assert_eq!(fs::read(&path).unwrap(), bytes);
++    assert!(output.len() <= diagnostics::MAX_LINE_BYTES);
++    assert_eq!(output.iter().filter(|byte| **byte == b'\n').count(), 1);
++    let line: Value = serde_json::from_slice(&output).unwrap();
++    assert_eq!(line["qualification_unchanged"], true);
++    if line["truncated"] != true {
++        assert_eq!(line["report_sha256"], files::hash(bytes));
++    }
++    (line, output)
++}
++
++#[test]
++fn actual_both_host_lock_refusals_keep_exact_behavior_and_failed_qualification() {
++    for (bytes, expected) in [
++        (
++            MAC_CI,
++            "15b9c97442dc2999fc797ba21135f82d754491466c36608101194097fa5e6249",
++        ),
++        (
++            LINUX_CI,
++            "b84e958e3bc0f8a5a523e13e9e7beb25e21e2dfc09717a57973d1c034f386db3",
++        ),
++    ] {
++        assert_eq!(files::hash(bytes), expected);
++        let report: Value = serde_json::from_slice(bytes).unwrap();
++        let (line, _) = rendered(diagnostics::Kind::ProofSlot, bytes);
++        let summary = &line["summary"];
++        assert_eq!(summary["passed"], false);
++        assert_eq!(summary["inputs_unchanged"], false);
++        assert_eq!(summary["cases"], 82);
++        assert_eq!(summary["raw_gate_passed"], true);
++        assert_eq!(
++            summary["raw_behavior_checks"][0]["detail"],
++            "82/82 recorded cases match"
++        );
++        assert_eq!(
++            summary["gate_diagnostics"],
++            proofs::gate_diagnostics(&report["gate"])
++        );
++        assert_ne!(report["inputs_before"], report["inputs_after"]);
++        assert_eq!(summary["selected_slot"], report["selected_slot"]);
++    }
++}
++
++#[test]
++fn actual_linux_profile_exposes_literal_failure_and_missing_coverage_without_qualification() {
++    let report: Value = serde_json::from_slice(LINUX_PROFILE).unwrap();
++    let (line, _) = rendered(diagnostics::Kind::ProofSlot, LINUX_PROFILE);
++    let summary = &line["summary"];
++    assert_eq!(summary["passed"], false);
++    assert_eq!(summary["gate_error"], report["gate_error"]);
++    assert_eq!(
++        summary["raw_behavior_checks"][0]["detail"],
++        "27/27 recorded cases match"
++    );
++    assert_eq!(
++        summary["gate_diagnostics"],
++        proofs::gate_diagnostics(&report["gate"])
++    );
++    assert!(
++        summary["gate_diagnostics"]["failed_checks"]
++            .as_array()
++            .unwrap()
++            .iter()
++            .any(|check| check["name"] == "literals" && check["passed"] == false)
++    );
++    assert!(
++        summary["gate_diagnostics"]["missing_checks"]
++            .as_array()
++            .unwrap()
++            .contains(&json!("coverage"))
++    );
++    assert!(proofs::validate_gate(&report["gate"], 27).is_err());
++}
++
++#[test]
++fn changed_input_paths_modes_and_hashes_are_preserved_without_inventing_behavior() {
++    let before = "1".repeat(64);
++    let after = "2".repeat(64);
++    let report = json!({
++        "proof":"rust/model/rust-anything.json","passed":false,"inputs_unchanged":false,
++        "gate":null,"gate_error":null,"input_error":"sealed ordinary file is missing",
++        "guard_error":"namespace refusal",
++        "changed_proof_inputs":{"rust/model/Cargo.lock":{
++            "before_present":true,"after_present":true,
++            "before":{"bytes":42,"mode":420,"sha256":before},
++            "after":{"bytes":43,"mode":493,"sha256":after}}},
++        "changed_guarded_inputs":{"rust/original.js":{"before_present":true,"after_present":false}}
++    });
++    let bytes = serde_json::to_vec(&report).unwrap();
++    let (line, _) = rendered(diagnostics::Kind::ProofSlot, &bytes);
++    let summary = &line["summary"];
++    for key in [
++        "input_error",
++        "guard_error",
++        "changed_proof_inputs",
++        "changed_guarded_inputs",
++    ] {
++        assert_eq!(summary[key], report[key]);
++    }
++    assert!(summary.get("raw_behavior_checks").is_none());
++    assert!(summary.get("raw_gate_passed").is_none());
++    assert_eq!(summary["passed"], false);
++}
++
++#[test]
++fn coverage_failures_and_process_seals_are_exact_without_manufactured_totals() {
++    let capture = json!({"number":1,"passed":false,"inputs_unchanged":true,
++        "error":"fresh original source/case fingerprint differs from the frozen Linux metadata",
++        "process_error":null,"archive_error":null,
++        "process":{"name":"independent unchanged Linux original coverage run 1",
++            "exit_code":0,"timed_out":false,"stdout":{"path":"001.stdout","bytes":77,"sha256":"a".repeat(64)},
++            "stderr":{"path":"001.stderr","bytes":0,"sha256":files::hash(b"")}},
++        "validation":null});
++    let bytes = serde_json::to_vec(&capture).unwrap();
++    let (line, _) = rendered(diagnostics::Kind::CoverageCapture, &bytes);
++    assert_eq!(line["summary"]["error"], capture["error"]);
++    assert_eq!(line["summary"]["process"], capture["process"]);
++    assert!(line["summary"].get("validation").is_none());
++    let report = json!({"passed":false,"programs_unchanged":true,"case_count":27,
++        "error_cases":1,"captures":[capture.clone(),capture],"coverage":null,"gate_qualification":false});
++    let (line, _) = rendered(
++        diagnostics::Kind::CoverageSummary,
++        &serde_json::to_vec(&report).unwrap(),
++    );
++    assert_eq!(
++        line["summary"]["captures"][0]["error"],
++        line["summary"]["captures"][1]["error"]
++    );
++    assert_eq!(line["summary"]["gate_qualification"], false);
++    assert_eq!(line["summary"]["coverage"], Value::Null);
++    assert!(line["summary"].get("reached").is_none());
++}
++
++#[test]
++fn pinned_lift_blockers_are_visible_while_raw_stream_payloads_remain_retained_only() {
++    let report = json!({"exit_code":1,"timed_out":false,
++        "report":{"lifted":false,"blockers":["the front door does not report its fallbacks"],"units":[]},
++        "stdout":{"bytes":44,"sha256":"a".repeat(64),"utf8":"raw stream marker","base64":"private-stream-marker"},
++        "stderr":{"bytes":33,"sha256":"b".repeat(64),"utf8":"raw stderr marker"}});
++    let (line, output) = rendered(
++        diagnostics::Kind::LiftTool,
++        &serde_json::to_vec(&report).unwrap(),
++    );
++    assert_eq!(line["summary"]["blockers"], report["report"]["blockers"]);
++    assert_eq!(line["summary"]["lifted"], false);
++    assert_eq!(line["summary"]["exit_code"], 1);
++    assert_eq!(line["summary"]["stdout"]["sha256"], "a".repeat(64));
++    let text = String::from_utf8(output).unwrap();
++    assert!(
++        !text.contains("raw stream marker")
++            && !text.contains("private-stream-marker")
++            && !text.contains("raw stderr marker")
++    );
++}
++
++#[test]
++fn oversized_unicode_diagnostics_are_one_bounded_line_with_explicit_truncation() {
++    let report = json!({"passed":false,"error":format!("실패😀\r\n::error::{}", "한😀\u{0001}".repeat(20000))});
++    let (line, output) = rendered(
++        diagnostics::Kind::Validation,
++        &serde_json::to_vec(&report).unwrap(),
++    );
++    assert_eq!(line["truncated"], true);
++    assert!(line["full_diagnostic_bytes"].as_u64().unwrap() > diagnostics::MAX_LINE_BYTES as u64);
++    assert_eq!(line["full_diagnostic_sha256"].as_str().unwrap().len(), 64);
++    assert!(line["prefix"].as_str().unwrap().contains("실패😀"));
++    assert!(!output.contains(&b'\r') && !output.contains(&1));
++}
++
++#[test]
++fn missing_report_and_closed_output_never_mutate_the_existing_refusal() {
++    struct Closed;
++    impl io::Write for Closed {
++        fn write(&mut self, _: &[u8]) -> io::Result<usize> {
++            Err(io::Error::new(
++                io::ErrorKind::BrokenPipe,
++                "closed diagnostic stream",
++            ))
++        }
++        fn flush(&mut self) -> io::Result<()> {
++            Ok(())
++        }
++    }
++    let tmp = tempfile::tempdir().unwrap();
++    let path = tmp.path().join("missing.json");
++    let report = json!({"passed":false,"error":"unchanged original refusal"});
++    let before = report.clone();
++    let mut bytes = Vec::new();
++    diagnostics::write(&mut bytes, diagnostics::Kind::Validation, &path).unwrap();
++    let line: Value = serde_json::from_slice(&bytes).unwrap();
++    assert_eq!(line["report_sha256"], Value::Null);
++    assert!(line["report_read_error"].is_string());
++    assert!(
++        diagnostics::write(&mut Closed, diagnostics::Kind::Validation, Path::new(&path)).is_err()
++    );
++    assert_eq!(report, before);
++    assert!(!path.exists());
++}
++
++#[test]
++fn diagnostics_consume_saved_bytes_and_refuse_to_invent_a_summary_for_malformed_json() {
++    let tmp = tempfile::tempdir().unwrap();
++    let path = tmp.path().join("actual-report.json");
++    let bytes = br#"{"passed":false,"error":"actual saved refusal"}"#;
++    fs::write(&path, bytes).unwrap();
++    let mut output = Vec::new();
++    diagnostics::write(&mut output, diagnostics::Kind::Validation, &path).unwrap();
++    let line: Value = serde_json::from_slice(&output).unwrap();
++    assert_eq!(line["report_sha256"], files::hash(bytes));
++    assert_eq!(line["summary"]["passed"], false);
++    assert_eq!(line["summary"]["error"], "actual saved refusal");
++    assert_eq!(fs::read(&path).unwrap(), bytes);
++    let malformed = b"not a report";
++    fs::write(&path, malformed).unwrap();
++    output.clear();
++    diagnostics::write(&mut output, diagnostics::Kind::Validation, &path).unwrap();
++    let line: Value = serde_json::from_slice(&output).unwrap();
++    assert_eq!(line["report_sha256"], files::hash(malformed));
++    assert!(line["report_parse_error"].is_string());
++    assert_eq!(line["summary"], Value::Null);
++    assert_eq!(fs::read(&path).unwrap(), malformed);
++}

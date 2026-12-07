@@ -70,7 +70,16 @@ fn cli(input: String, name: &str) -> Result<String, String> {
                 .collect::<Vec<_>>()
         })
         .unwrap_or_default();
-    let (stdout, stderr, code) = krds_web_common_tooling::run_tool(name, &args, &root)?;
+    let (stdout, stderr, code) = if name == "sync-prompts" {
+        let clock: Value = serde_json::from_str(include_str!("recording-clock.json"))
+            .map_err(|error| error.to_string())?;
+        let date = clock["utc_date"]
+            .as_str()
+            .ok_or("recording UTC date is missing")?;
+        krds_web_common_tooling::prompts::run_with_date(&root, Some(date))?
+    } else {
+        krds_web_common_tooling::run_tool(name, &args, &root)?
+    };
     serde_json::to_string(
         &json!({"stdout":stdout,"stderr":stderr,"code":code,"files":files(&spec,&root)}),
     )

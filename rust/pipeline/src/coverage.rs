@@ -1,7 +1,7 @@
 //! Same-run original-only coverage, kept separate from every immutable recording.
 use crate::{
     Result, app, files, proofs,
-    runner::{Runner, output_json, require_complete},
+    runner::{Runner, require_complete},
     stage,
 };
 use krds_host_profiles::{LINUX_PROOF, MAC_PROOF};
@@ -20,6 +20,8 @@ pub const MANIFEST_SHA256: &str =
 // Read from the unchanged 5.0.2 src/harness.rs:22-23, not inferred from output.
 pub const WORK_DIR: &str = ".rust-anything";
 pub const COVERAGE_DIR: &str = "coverage";
+// The pinned recorder writes this file even when no input times out.
+pub const TIMED_OUT: &str = "timed-out.json";
 const REFERENCE: &str = "rust/native-support/reference";
 const SOURCE_FILES: &[(&str, &str)] = &[
     (
@@ -89,6 +91,46 @@ pub fn validate_inputs(corpus: &[u8], inputs: &[u8]) -> Result<()> {
     require(
         sealed_inputs(corpus)? == inputs,
         "coverage capture omitted, added, reordered or altered the sealed input table",
+    )
+}
+
+/// The pinned 5.0.2 record subcommand has no JSON-output flag. Its authored
+/// stdout remains a stream; fresh recorded files supply the structured facts.
+pub fn recorder_arguments(directory: &Path, inputs: &Path) -> Result<Vec<String>> {
+    Ok(vec![
+        "record".into(),
+        files::p(directory)?,
+        "--count".into(),
+        "0".into(),
+        "--inputs".into(),
+        files::p(inputs)?,
+    ])
+}
+
+pub fn recorder_file_report(cases: &[u8], metadata: &Value, timed_out: &[u8]) -> Result<Value> {
+    let rows = records(cases)?;
+    let returns = rows.iter().filter(|row| row.get("ok").is_some()).count();
+    let errors = rows.iter().filter(|row| row.get("error").is_some()).count();
+    let timeouts: Value = serde_json::from_slice(timed_out).map_err(|error| error.to_string())?;
+    require(
+        rows.len() == 27
+            && returns == 26
+            && errors == 1
+            && rows.iter().all(|row| {
+                row["fn"] == "switchAi"
+                    && row["args"].is_array()
+                    && (row.get("ok").is_some() != row.get("error").is_some())
+            })
+            && metadata["unit"] == "api-switch.js"
+            && metadata["cases"] == 27
+            && timeouts.as_array().is_some_and(Vec::is_empty),
+        "original recorder files omitted, added, timed out or altered the required 27 cases",
+    )?;
+    Ok(
+        json!({"schema":"krds/pinned-recorder-files@1","cases":rows.len(),
+        "returns":returns,"errors":errors,"per_function":{"switchAi":rows.len()},
+        "timed_out":timeouts,"coverage":metadata["coverage"],
+        "stdout_contract":"authored human-readable 5.0.2 record output, retained without JSON interpretation"}),
     )
 }
 
@@ -471,15 +513,7 @@ fn capture(workspace: &Path, runner: &mut Runner, label: &str) -> Result<Execute
                 && !directory.join("recorded-from.json").exists(),
             "fresh original capture already contains recorded outputs",
         )?;
-        let args = vec![
-            "record".into(),
-            files::p(&directory)?,
-            "--count".into(),
-            "0".into(),
-            "--inputs".into(),
-            files::p(&inputs_path)?,
-            "--json".into(),
-        ];
+        let args = recorder_arguments(&directory, &inputs_path)?;
         let mut command = pinned_command(runner, &tool, &args, &node, workspace)?;
         let event_index = runner.events.len();
         let observed = runner.observe(
@@ -492,24 +526,19 @@ fn capture(workspace: &Path, runner: &mut Runner, label: &str) -> Result<Execute
                 observed.exit_code == Some(0) && !observed.timed_out,
                 "original coverage recorder did not complete successfully",
             )?;
-            let native = output_json(observed)?;
-            require(
-                native["cases"] == 27
-                    && native["errors"] == 1
-                    && native["traps"] == 0
-                    && native["per_function"] == json!({"switchAi":27})
-                    && native
-                        .get("timed_out")
-                        .is_none_or(|value| value.as_array().is_some_and(Vec::is_empty))
-                    && native["path"] == json!(directory.join("cases.jsonl")),
-                "original recorder omitted, added, timed out or altered the required 27 cases",
-            )?;
             let captured = regular(&directory.join("cases.jsonl"))?;
             let comparison = compare_capture(&corpus, &captured)?;
             files::json(&root.join(format!("comparison-{number}.json")), &comparison)?;
+            crate::diagnostics::emit(
+                crate::diagnostics::Kind::CoverageComparison,
+                &root.join(format!("comparison-{number}.json")),
+            );
             let metadata_bytes = regular(&directory.join("recorded-from.json"))?;
             let metadata: Value =
                 serde_json::from_slice(&metadata_bytes).map_err(|error| error.to_string())?;
+            let timeouts_path = directory.join(WORK_DIR).join(TIMED_OUT);
+            let timeouts_bytes = regular(&timeouts_path)?;
+            let file_report = recorder_file_report(&captured, &metadata, &timeouts_bytes)?;
             let raw_dir = directory.join(WORK_DIR).join(COVERAGE_DIR);
             require(
                 fs::symlink_metadata(&raw_dir)
@@ -559,8 +588,8 @@ fn capture(workspace: &Path, runner: &mut Runner, label: &str) -> Result<Execute
                 "fresh original source/case fingerprint differs from the frozen Linux metadata",
             )?;
             require(
-                metadata["coverage"] == measured && native["coverage"] == measured,
-                "independently measured V8 coverage differs from recorder output or fresh metadata",
+                metadata["coverage"] == measured && file_report["coverage"] == measured,
+                "independently measured V8 coverage differs from recorder files or fresh metadata",
             )?;
             validate_inputs(&corpus, &regular(&inputs_path)?)?;
             require(
@@ -568,12 +597,14 @@ fn capture(workspace: &Path, runner: &mut Runner, label: &str) -> Result<Execute
                 "fresh original case bytes or result channels differ from the frozen Linux corpus",
             )?;
             Ok(
-                json!({"native_report":native,"comparison":comparison,"coverage":measured,
+                json!({"recorder_file_report":file_report,"comparison":comparison,"coverage":measured,
                 "cases_path":directory.join("cases.jsonl"),"cases_sha256":files::hash(&captured),
                 "cases_mode":files::mode(&directory.join("cases.jsonl"))?,
                 "metadata_path":directory.join("recorded-from.json"),"metadata":metadata,
                 "metadata_sha256":files::hash(&metadata_bytes),
                 "metadata_mode":files::mode(&directory.join("recorded-from.json"))?,
+                "timeouts_path":timeouts_path,"timeouts_sha256":files::hash(&timeouts_bytes),
+                "timeouts_mode":files::mode(&timeouts_path)?,
                 "manifest_path":directory.join("rust-anything.json"),"manifest_sha256":MANIFEST_SHA256,
                 "raw_v8_directory":raw_dir,"raw_v8_reports":raw_hashes}),
             )
@@ -617,6 +648,11 @@ fn capture(workspace: &Path, runner: &mut Runner, label: &str) -> Result<Execute
             "source_error":sources_after.as_ref().err(),"inputs_unchanged":unchanged,
             "passed":validation.is_ok() && archive.is_ok() && unchanged});
         files::json(&root.join(format!("capture-{number}.json")), &report)?;
+        crate::diagnostics::emit_owned(
+            crate::diagnostics::Kind::CoverageCapture,
+            &root.join(format!("capture-{number}.json")),
+            &runner.out,
+        );
         results.push(report);
         if !unchanged {
             break;
@@ -646,6 +682,11 @@ fn capture(workspace: &Path, runner: &mut Runner, label: &str) -> Result<Execute
         "coverage":results.first().and_then(|result| result["validation"].get("coverage")),
         "original_metadata_cases_and_assertions_replaced":false,"gate_qualification":false});
     files::json(&root.join("capture-report.json"), &report)?;
+    crate::diagnostics::emit_owned(
+        crate::diagnostics::Kind::CoverageSummary,
+        &root.join("capture-report.json"),
+        &runner.out,
+    );
     require(
         passed,
         "independent original Linux coverage did not qualify; all captures, streams and first failures retained",
@@ -753,6 +794,7 @@ impl ExecutedCoverage {
             for (path_field, hash_field, mode_field) in [
                 ("cases_path", "cases_sha256", "cases_mode"),
                 ("metadata_path", "metadata_sha256", "metadata_mode"),
+                ("timeouts_path", "timeouts_sha256", "timeouts_mode"),
             ] {
                 let path = validation[path_field]
                     .as_str()
@@ -839,6 +881,15 @@ impl ExecutedCoverage {
                         ),
                 "coverage sidecar changed its original process identity or command/stream hashes",
             )?;
+            let directory = Path::new(validation_capture_path(capture)?)
+                .parent()
+                .ok_or("executed capture directory missing")?;
+            require(
+                event["program"] == self.value["recorder"]["path"]
+                    && event["args"]
+                        == json!(recorder_arguments(directory, Path::new(inputs_path))?),
+                "executed original recorder command differs from the pinned count-zero CLI contract",
+            )?;
             for name in ["stdout", "stderr"] {
                 let path = event[name]["path"]
                     .as_str()
@@ -851,6 +902,12 @@ impl ExecutedCoverage {
         }
         Ok(())
     }
+}
+
+fn validation_capture_path(capture: &Value) -> Result<&str> {
+    capture["validation"]["cases_path"]
+        .as_str()
+        .ok_or_else(|| "executed case path missing".into())
 }
 
 pub fn qualify(
@@ -905,6 +962,10 @@ pub fn run(source: &Path, view: &Path, runner: &mut Runner) -> Result<Value> {
         "error":captured.as_ref().err(),"retained_view":retained.as_ref().ok(),"retention_error":retained.as_ref().err(),
         "original_metadata_replaced":false,"both_complete_host_matrices_and_app_lift_remain_required":true});
     files::json(&runner.out.join("original-coverage.json"), &report)?;
+    crate::diagnostics::emit(
+        crate::diagnostics::Kind::Validation,
+        &runner.out.join("original-coverage.json"),
+    );
     captured?;
     retained?;
     Ok(report)
@@ -968,18 +1029,21 @@ mod receipt_controls {
                 files::reserve(&directory.join(WORK_DIR).join(COVERAGE_DIR)).unwrap();
             let raw = raw_directory.join("private-model.json");
             files::create(&raw, b"{\"private_integrity_model_only\":true}\n").unwrap();
+            let timeouts = directory.join(WORK_DIR).join(TIMED_OUT);
+            files::create(&timeouts, b"[]").unwrap();
             let stdout = root.join(format!("model-{index}.stdout"));
             let stderr = root.join(format!("model-{index}.stderr"));
             files::create(&stdout, b"private journal control\n").unwrap();
             files::create(&stderr, b"").unwrap();
             let event = json!({"name":"private original-process receipt model only","exit_code":0,"timed_out":false,
-                "program":tool,"args":["private-model"],
+                "program":tool,"args":recorder_arguments(&directory, &inputs).unwrap(),
                 "stdout":{"path":stdout,"sha256":files::hash(&files::read(&stdout).unwrap())},
                 "stderr":{"path":stderr,"sha256":files::hash(b"")}});
             captures.push(json!({"passed":true,"event_index":index,"process":event,
                 "process_sha256":files::hash(&serde_json::to_vec(&event).unwrap()),"validation":{
                     "cases_path":directory.join("cases.jsonl"),"cases_sha256":files::hash(corpus),"cases_mode":files::mode(&directory.join("cases.jsonl")).unwrap(),
                     "metadata_path":directory.join("recorded-from.json"),"metadata_sha256":files::hash(metadata),"metadata_mode":files::mode(&directory.join("recorded-from.json")).unwrap(),
+                    "timeouts_path":timeouts,"timeouts_sha256":files::hash(b"[]"),"timeouts_mode":files::mode(&timeouts).unwrap(),
                     "manifest_path":directory.join("rust-anything.json"),"raw_v8_directory":raw_directory,
                     "raw_v8_reports":[{"path":raw,"sha256":files::hash(&files::read(&raw).unwrap()),"mode":files::mode(&raw).unwrap()}]
                 }}));

@@ -21,3 +21,6 @@
 
 - SSE string concatenation preserves ECMAScript primitive conversion and conversion failures at the original per-event catch boundary, including array element failures; retain the accumulator, empty output and quality state when conversion fails.
 - Native server and preview serve only a manifest-verified Rust site: verify exact asset hashes and inventory, permit only the generated binding and pinned bootstrap, and reject original scripts or inline executable attributes before opening a listener.
+
+- Follow `ADR-007`: require all 33 original proof slots and 6239 records on actual Mac and Linux, selecting only the separately sealed unchanged-original 27-case Linux switch profile on Linux while preserving the immutable Mac corpus, all 26 returns and one error, exact permissions, provenance, assertions and deadlines without normalization or an accepted product difference.
+- An explicit recording clock belongs to the comparison adapter; ordinary native tooling retains the original current `UTC` clock, and immutable expected records and historical false document-hash observations remain unchanged.

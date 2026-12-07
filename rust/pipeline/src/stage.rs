@@ -992,6 +992,8 @@ pub fn guarded(source: &Path) -> Result<BTreeMap<String, Value>> {
             path.ends_with("cases.jsonl")
                 || path.ends_with("Cargo.lock")
                 || path.ends_with(".rs")
+                || path == crate::proofs::RECORDING_CLOCK
+                || (path.starts_with("rust/native-support/") && path.ends_with("Cargo.toml"))
                 || path.contains(".test.")
                 || path.starts_with("tests/")
                 || ((path.contains("/reference/")

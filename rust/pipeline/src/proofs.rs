@@ -16,6 +16,7 @@ pub const LINUX_CASES_SHA256: &str =
 pub const CAPTURE_SHA256: &str = "94ee56496e2f4d789b7385a2a1f13a59651d6d5ba96ceb8233f788d993f50804";
 pub const UNITS: usize = 33;
 pub const CASES: usize = 6239;
+pub const RECORDING_CLOCK: &str = "rust/web-common/tooling/native-rs/src/recording-clock.json";
 const INVENTORY: &[u8] = include_bytes!("../proofs/original-inventory.json");
 pub const GATE_CHECKS: &[&str] = &[
     "fmt",
@@ -457,6 +458,9 @@ pub fn snapshot_proof(root: &Path, slot: &Slot) -> Result<ProofInputs> {
         Path::new(&slot.selected_proof).join("src").as_path(),
         &mut files,
     )?;
+    if slot.selected_proof == "rust/web-common/tooling/native-rs" {
+        add_seal(root, RECORDING_CLOCK, &mut files)?;
+    }
     let tests = Path::new(&slot.selected_proof).join("tests");
     match fs::symlink_metadata(root.join(&tests)) {
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}

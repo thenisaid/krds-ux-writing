@@ -1,0 +1,659 @@
+{
+  "name": "offline-file-korean",
+  "kind": "offline",
+  "options": {
+    "file": true
+  },
+  "original": {
+    "steps": [
+      {
+        "label": "empty",
+        "value": {
+          "result-panel": {
+            "innerHTML": "<p class=\"empty-state\">검사할 문구를 입력하세요.</p>",
+            "textContent": "검사할 문구를 입력하세요."
+          },
+          "rulepack-status": {
+            "innerHTML": ""
+          },
+          "input-text": {
+            "value": ""
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "linted",
+        "value": {
+          "result-panel": {
+            "innerHTML": "<div class=\"summary\"><div class=\"score\">품질 점수 0/100</div><div class=\"counts\">총 1건 (오류 1 · 경고 0 · 안내 0)</div></div><ul class=\"issue-list\"><li class=\"issue issue-error\"><span class=\"badge\">오류</span><span class=\"loc\">1행 3열</span><span class=\"category\">행정 관습어</span><p class=\"message\">행정어/금지어: \"귀하\"</p><p class=\"suggestion\">→ 고객님, 신청인</p></li></ul>",
+            "textContent": "품질 점수 0/100총 1건 (오류 1 · 경고 0 · 안내 0)오류1행 3열행정 관습어행정어/금지어: \"귀하\"→ 고객님, 신청인"
+          },
+          "rulepack-status": {
+            "innerHTML": ""
+          },
+          "input-text": {
+            "value": "😀귀하의 신청이 반려되었습니다."
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "valid-rulepack",
+        "value": {
+          "result-panel": {
+            "innerHTML": "<div class=\"summary\"><div class=\"score\">품질 점수 0/100 (예외 적용 전 원본 값)</div><div class=\"counts\">총 0건 (오류 0 · 경고 0 · 안내 0) · 기관 승인 예외 1건 제외</div></div><ul class=\"issue-list\"><li class=\"issue issue-error issue-exempt\"><span class=\"badge badge-exempt\">기관 승인 예외</span><span class=\"loc\">1행 3열</span><span class=\"category\">행정 관습어</span><p class=\"message\">행정어/금지어: \"귀하\"</p><p class=\"suggestion exempt-note\">승인 근거: 공식 서식에서 사용 (서울😀시 · 김검토, 재검토일 2027-12-31)</p></li></ul>",
+            "textContent": "품질 점수 0/100 (예외 적용 전 원본 값)총 0건 (오류 0 · 경고 0 · 안내 0) · 기관 승인 예외 1건 제외기관 승인 예외1행 3열행정 관습어행정어/금지어: \"귀하\"승인 근거: 공식 서식에서 사용 (서울😀시 · 김검토, 재검토일 2027-12-31)"
+          },
+          "rulepack-status": {
+            "innerHTML": "<p class=\"success\">적용됨: 서울😀시 Rule Pack (버전 1.0, 승인 예외 용어 1건)</p>"
+          },
+          "input-text": {
+            "value": "😀귀하의 신청이 반려되었습니다."
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "invalid-retains-prior",
+        "value": {
+          "result-panel": {
+            "innerHTML": "<div class=\"summary\"><div class=\"score\">품질 점수 0/100 (예외 적용 전 원본 값)</div><div class=\"counts\">총 0건 (오류 0 · 경고 0 · 안내 0) · 기관 승인 예외 1건 제외</div></div><ul class=\"issue-list\"><li class=\"issue issue-error issue-exempt\"><span class=\"badge badge-exempt\">기관 승인 예외</span><span class=\"loc\">1행 3열</span><span class=\"category\">행정 관습어</span><p class=\"message\">행정어/금지어: \"귀하\"</p><p class=\"suggestion exempt-note\">승인 근거: 공식 서식에서 사용 (서울😀시 · 김검토, 재검토일 2027-12-31)</p></li></ul>",
+            "textContent": "품질 점수 0/100 (예외 적용 전 원본 값)총 0건 (오류 0 · 경고 0 · 안내 0) · 기관 승인 예외 1건 제외기관 승인 예외1행 3열행정 관습어행정어/금지어: \"귀하\"승인 근거: 공식 서식에서 사용 (서울😀시 · 김검토, 재검토일 2027-12-31)"
+          },
+          "rulepack-status": {
+            "innerHTML": "<p class=\"error\">Rule Pack 적용 실패:</p><ul><li>유효한 JSON 형식이 아닙니다.</li></ul>"
+          },
+          "input-text": {
+            "value": "😀귀하의 신청이 반려되었습니다."
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "file-import",
+        "value": {
+          "rulepack-input": {
+            "value": "{\"agencyName\":\"서울😀시\",\"version\":\"1.0\",\"entries\":[{\"term\":\"귀하\",\"rationale\":\"공식 서식에서 사용\",\"agencyName\":\"서울😀시\",\"approver\":\"김검토\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2027-12-31\"}]}"
+          },
+          "rulepack-status": {
+            "innerHTML": "<p class=\"error\">Rule Pack 적용 실패:</p><ul><li>유효한 JSON 형식이 아닙니다.</li></ul>"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 1,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "file-100KB",
+        "value": {
+          "rulepack-status": {
+            "innerHTML": "<p class=\"error\">Rule Pack 적용 실패:</p><ul><li>파일 크기가 최대 허용치(100KB)를 초과했습니다.</li></ul>"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 1,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "file-read-failure",
+        "value": {
+          "rulepack-input": {
+            "value": "현재 입력😀"
+          },
+          "rulepack-status": {
+            "innerHTML": "<p class=\"error\">Rule Pack 적용 실패:</p><ul><li>파일 크기가 최대 허용치(100KB)를 초과했습니다.</li></ul>"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 2,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "clear-focus-no-network",
+        "value": {
+          "result-panel": {
+            "innerHTML": "<p class=\"empty-state\">검사 버튼을 누르면 결과가 여기에 표시됩니다.</p>",
+            "textContent": "검사 버튼을 누르면 결과가 여기에 표시됩니다."
+          },
+          "rulepack-status": {
+            "innerHTML": "<p class=\"error\">Rule Pack 적용 실패:</p><ul><li>파일 크기가 최대 허용치(100KB)를 초과했습니다.</li></ul>"
+          },
+          "input-text": {
+            "value": "",
+            "focus": true
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 2,
+            "temporaryTextareas": 0
+          }
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/index.html",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/jargon-dictionary.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/krds-lint.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/rulepack-schema.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/rulepack-validator.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/app.js",
+          "type": "script",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/index.html",
+          "status": 200,
+          "mime": "text/html"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/jargon-dictionary.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/krds-lint.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/rulepack-schema.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/rulepack-validator.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/app.js",
+          "status": 200,
+          "mime": "text/javascript"
+        }
+      ],
+      "consumed": [
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/index.html",
+          "type": "document",
+          "bytes": 6923,
+          "sha256": "2f07382055f2c35bf9b43f58570de59a8577b2f16911da275e183942c45afd80"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/jargon-dictionary.js",
+          "type": "script",
+          "bytes": 50979,
+          "sha256": "54d0ce99e6ab7163bfffc02e7f7f7f6c6427cfad6d4085fc94d42a0e4920f0d6"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/krds-lint.js",
+          "type": "script",
+          "bytes": 57909,
+          "sha256": "34b9046bd69cdfb7c7340c74f2900fd6c5842583ffb47e27422985edd48cef78"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/rulepack-schema.js",
+          "type": "script",
+          "bytes": 1470,
+          "sha256": "f61e0ab3ec1aa1afe897a398074525a2cc1fa32b494085408124f6f735c58242"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/rulepack-validator.js",
+          "type": "script",
+          "bytes": 5801,
+          "sha256": "eab9cf31d5c34f528b19b322c0708e5837e554cd1fcaaeedb5335382cb0c3cf9"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/app.js",
+          "type": "script",
+          "bytes": 8590,
+          "sha256": "c9e403059c226ee9a58e8b5a4ae8efa05548bd3183d9b7c5c3dbd6aca88dd8cb"
+        }
+      ],
+      "blocked": [],
+      "console": [],
+      "pageErrors": [],
+      "valuesReadBack": [
+        {
+          "id": "input-text",
+          "configured": "😀귀하의 신청이 반려되었습니다.",
+          "actual": "😀귀하의 신청이 반려되었습니다."
+        },
+        {
+          "id": "rulepack-input",
+          "configured": "{\"agencyName\":\"서울😀시\",\"version\":\"1.0\",\"entries\":[{\"term\":\"귀하\",\"rationale\":\"공식 서식에서 사용\",\"agencyName\":\"서울😀시\",\"approver\":\"김검토\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2027-12-31\"}]}",
+          "actual": "{\"agencyName\":\"서울😀시\",\"version\":\"1.0\",\"entries\":[{\"term\":\"귀하\",\"rationale\":\"공식 서식에서 사용\",\"agencyName\":\"서울😀시\",\"approver\":\"김검토\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2027-12-31\"}]}"
+        },
+        {
+          "id": "rulepack-input",
+          "configured": "not json😀",
+          "actual": "not json😀"
+        },
+        {
+          "id": "rulepack-input",
+          "configured": "현재 입력😀",
+          "actual": "현재 입력😀"
+        }
+      ],
+      "initializer": {
+        "href": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/index.html",
+        "scripts": [
+          {
+            "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/jargon-dictionary.js",
+            "type": ""
+          },
+          {
+            "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/krds-lint.js",
+            "type": ""
+          },
+          {
+            "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/rulepack-schema.js",
+            "type": ""
+          },
+          {
+            "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/rulepack-validator.js",
+            "type": ""
+          },
+          {
+            "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/app.js",
+            "type": ""
+          }
+        ],
+        "legacy": {
+          "linter": "object",
+          "markdown": "undefined",
+          "sanitizer": "undefined"
+        },
+        "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';",
+        "resources": [],
+        "theme": null
+      }
+    }
+  },
+  "rust": {
+    "steps": [
+      {
+        "label": "empty",
+        "value": {
+          "result-panel": {
+            "innerHTML": "<p class=\"empty-state\">검사할 문구를 입력하세요.</p>",
+            "textContent": "검사할 문구를 입력하세요."
+          },
+          "rulepack-status": {
+            "innerHTML": ""
+          },
+          "input-text": {
+            "value": ""
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "linted",
+        "value": {
+          "result-panel": {
+            "innerHTML": "<div class=\"summary\"><div class=\"score\">품질 점수 0/100</div><div class=\"counts\">총 1건 (오류 1 · 경고 0 · 안내 0)</div></div><ul class=\"issue-list\"><li class=\"issue issue-error\"><span class=\"badge\">오류</span><span class=\"loc\">1행 3열</span><span class=\"category\">행정 관습어</span><p class=\"message\">행정어/금지어: \"귀하\"</p><p class=\"suggestion\">→ 고객님, 신청인</p></li></ul>",
+            "textContent": "품질 점수 0/100총 1건 (오류 1 · 경고 0 · 안내 0)오류1행 3열행정 관습어행정어/금지어: \"귀하\"→ 고객님, 신청인"
+          },
+          "rulepack-status": {
+            "innerHTML": ""
+          },
+          "input-text": {
+            "value": "😀귀하의 신청이 반려되었습니다."
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "valid-rulepack",
+        "value": {
+          "result-panel": {
+            "innerHTML": "<div class=\"summary\"><div class=\"score\">품질 점수 0/100 (예외 적용 전 원본 값)</div><div class=\"counts\">총 0건 (오류 0 · 경고 0 · 안내 0) · 기관 승인 예외 1건 제외</div></div><ul class=\"issue-list\"><li class=\"issue issue-error issue-exempt\"><span class=\"badge badge-exempt\">기관 승인 예외</span><span class=\"loc\">1행 3열</span><span class=\"category\">행정 관습어</span><p class=\"message\">행정어/금지어: \"귀하\"</p><p class=\"suggestion exempt-note\">승인 근거: 공식 서식에서 사용 (서울😀시 · 김검토, 재검토일 2027-12-31)</p></li></ul>",
+            "textContent": "품질 점수 0/100 (예외 적용 전 원본 값)총 0건 (오류 0 · 경고 0 · 안내 0) · 기관 승인 예외 1건 제외기관 승인 예외1행 3열행정 관습어행정어/금지어: \"귀하\"승인 근거: 공식 서식에서 사용 (서울😀시 · 김검토, 재검토일 2027-12-31)"
+          },
+          "rulepack-status": {
+            "innerHTML": "<p class=\"success\">적용됨: 서울😀시 Rule Pack (버전 1.0, 승인 예외 용어 1건)</p>"
+          },
+          "input-text": {
+            "value": "😀귀하의 신청이 반려되었습니다."
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "invalid-retains-prior",
+        "value": {
+          "result-panel": {
+            "innerHTML": "<div class=\"summary\"><div class=\"score\">품질 점수 0/100 (예외 적용 전 원본 값)</div><div class=\"counts\">총 0건 (오류 0 · 경고 0 · 안내 0) · 기관 승인 예외 1건 제외</div></div><ul class=\"issue-list\"><li class=\"issue issue-error issue-exempt\"><span class=\"badge badge-exempt\">기관 승인 예외</span><span class=\"loc\">1행 3열</span><span class=\"category\">행정 관습어</span><p class=\"message\">행정어/금지어: \"귀하\"</p><p class=\"suggestion exempt-note\">승인 근거: 공식 서식에서 사용 (서울😀시 · 김검토, 재검토일 2027-12-31)</p></li></ul>",
+            "textContent": "품질 점수 0/100 (예외 적용 전 원본 값)총 0건 (오류 0 · 경고 0 · 안내 0) · 기관 승인 예외 1건 제외기관 승인 예외1행 3열행정 관습어행정어/금지어: \"귀하\"승인 근거: 공식 서식에서 사용 (서울😀시 · 김검토, 재검토일 2027-12-31)"
+          },
+          "rulepack-status": {
+            "innerHTML": "<p class=\"error\">Rule Pack 적용 실패:</p><ul><li>유효한 JSON 형식이 아닙니다.</li></ul>"
+          },
+          "input-text": {
+            "value": "😀귀하의 신청이 반려되었습니다."
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "file-import",
+        "value": {
+          "rulepack-input": {
+            "value": "{\"agencyName\":\"서울😀시\",\"version\":\"1.0\",\"entries\":[{\"term\":\"귀하\",\"rationale\":\"공식 서식에서 사용\",\"agencyName\":\"서울😀시\",\"approver\":\"김검토\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2027-12-31\"}]}"
+          },
+          "rulepack-status": {
+            "innerHTML": "<p class=\"error\">Rule Pack 적용 실패:</p><ul><li>유효한 JSON 형식이 아닙니다.</li></ul>"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 1,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "file-100KB",
+        "value": {
+          "rulepack-status": {
+            "innerHTML": "<p class=\"error\">Rule Pack 적용 실패:</p><ul><li>파일 크기가 최대 허용치(100KB)를 초과했습니다.</li></ul>"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 1,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "file-read-failure",
+        "value": {
+          "rulepack-input": {
+            "value": "현재 입력😀"
+          },
+          "rulepack-status": {
+            "innerHTML": "<p class=\"error\">Rule Pack 적용 실패:</p><ul><li>파일 크기가 최대 허용치(100KB)를 초과했습니다.</li></ul>"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 2,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "clear-focus-no-network",
+        "value": {
+          "result-panel": {
+            "innerHTML": "<p class=\"empty-state\">검사 버튼을 누르면 결과가 여기에 표시됩니다.</p>",
+            "textContent": "검사 버튼을 누르면 결과가 여기에 표시됩니다."
+          },
+          "rulepack-status": {
+            "innerHTML": "<p class=\"error\">Rule Pack 적용 실패:</p><ul><li>파일 크기가 최대 허용치(100KB)를 초과했습니다.</li></ul>"
+          },
+          "input-text": {
+            "value": "",
+            "focus": true
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 2,
+            "temporaryTextareas": 0
+          }
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/index.html",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/dist/krds_web_product.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/dist/offline-wasm-bytes.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/dist/offline-loader.js",
+          "type": "script",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/index.html",
+          "status": 200,
+          "mime": "text/html"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/dist/krds_web_product.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/dist/offline-wasm-bytes.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/dist/offline-loader.js",
+          "status": 200,
+          "mime": "text/javascript"
+        }
+      ],
+      "consumed": [
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/index.html",
+          "type": "document",
+          "bytes": 6862,
+          "sha256": "5656c6bdbad98cf230defe511a93f81ede5f78803705b44bfcef4f8c65404600"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/dist/krds_web_product.js",
+          "type": "script",
+          "bytes": 49182,
+          "sha256": "5742ddcea3a70c411255397aae05d3b305105daca9da79456b51d41362601b0b"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/dist/offline-wasm-bytes.js",
+          "type": "script",
+          "bytes": 4452260,
+          "sha256": "413599ef840861ae06fac9fc2b58d7f8df098fea1241cae6b44883cff618e421"
+        },
+        {
+          "url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/dist/offline-loader.js",
+          "type": "script",
+          "bytes": 345,
+          "sha256": "4ffd261cc033b8afd62047981fa904becc81a00cfd96ce433eb154c9b4d367b5"
+        }
+      ],
+      "blocked": [],
+      "console": [],
+      "pageErrors": [],
+      "valuesReadBack": [
+        {
+          "id": "input-text",
+          "configured": "😀귀하의 신청이 반려되었습니다.",
+          "actual": "😀귀하의 신청이 반려되었습니다."
+        },
+        {
+          "id": "rulepack-input",
+          "configured": "{\"agencyName\":\"서울😀시\",\"version\":\"1.0\",\"entries\":[{\"term\":\"귀하\",\"rationale\":\"공식 서식에서 사용\",\"agencyName\":\"서울😀시\",\"approver\":\"김검토\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2027-12-31\"}]}",
+          "actual": "{\"agencyName\":\"서울😀시\",\"version\":\"1.0\",\"entries\":[{\"term\":\"귀하\",\"rationale\":\"공식 서식에서 사용\",\"agencyName\":\"서울😀시\",\"approver\":\"김검토\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2027-12-31\"}]}"
+        },
+        {
+          "id": "rulepack-input",
+          "configured": "not json😀",
+          "actual": "not json😀"
+        },
+        {
+          "id": "rulepack-input",
+          "configured": "현재 입력😀",
+          "actual": "현재 입력😀"
+        }
+      ],
+      "initializer": {
+        "href": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/index.html",
+        "scripts": [
+          {
+            "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/dist/krds_web_product.js",
+            "type": ""
+          },
+          {
+            "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/dist/offline-wasm-bytes.js",
+            "type": ""
+          },
+          {
+            "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a67-macos-offline-probe-1/offline/dist/offline-loader.js",
+            "type": ""
+          }
+        ],
+        "legacy": {
+          "linter": "undefined",
+          "markdown": "undefined",
+          "sanitizer": "undefined"
+        },
+        "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';",
+        "resources": [],
+        "theme": null
+      }
+    }
+  },
+  "differences": [],
+  "failures": [],
+  "unexpectedRustScripts": [],
+  "passed": true
+}
