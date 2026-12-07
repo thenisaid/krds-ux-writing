@@ -683,6 +683,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "krds-host-profiles"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "serde",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
 name = "krds-package"
 version = "0.1.0"
 dependencies = [
@@ -698,12 +708,14 @@ version = "0.1.0"
 dependencies = [
  "base64",
  "flate2",
+ "krds-host-profiles",
  "krds-package",
  "krds-platform-assembly",
  "krds-product-tooling",
  "krds-release",
  "objc2",
  "objc2-foundation",
+ "serde",
  "serde_json",
  "sha1",
  "sha2",

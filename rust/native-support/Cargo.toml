@@ -26,8 +26,11 @@ num-bigint = "0.4"
 num-traits = "0.2"
 ryu = "1"
 
+[dev-dependencies]
+krds-host-profiles = { path = "host-profiles" }
+
 [workspace]
-exclude = ["proof/owl-rs", "proof/switch-rs", "proof/chrome-rs", "proof/owl-json-rs", "proof/owl-error-rs"]
+exclude = ["proof/owl-rs", "proof/switch-rs", "proof/switch-linux-rs", "proof/chrome-rs", "proof/owl-json-rs", "proof/owl-error-rs", "host-profiles"]
 
 [lints.clippy]
 all = { level = "warn", priority = -1 }

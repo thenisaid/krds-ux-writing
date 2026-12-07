@@ -1,5 +1,5 @@
 use crate::{
-    Result, app, bytes, checks, defaults, desktop, files, platform, products, reference,
+    Result, app, bytes, checks, defaults, desktop, files, platform, products, proofs, reference,
     runner::Runner, stage,
 };
 use serde_json::{Value, json};
@@ -12,6 +12,7 @@ pub const USAGE: &str = concat!(
     "krds-pipeline <command> --out <new output directory> [--source <workspace>] [--tool-bin <pinned tools>]\n",
     "reference-tests: --out optional; default is a fresh private directory\n",
     "checks: --profile core|platform [--crates <explicit comma-separated subset>]\ngates: sequential isolated immutable proofs\n",
+    "proof-plan: audit the frozen 33-slot/6239-case inventory and actual-host custody without executing gates\n",
     "checks|gates|stage: [--source-view <new disjoint source path>] for original absolute fixture guards\n",
     "app-lift: --source-view <new original absolute path>; ephemeral Linux only, actual anchored Rust site and pinned automated lift\n",
     "release|site|offline|stage: build the actual shared products or private source view\n",
@@ -71,7 +72,7 @@ pub fn run(args: &[String]) -> Result<Value> {
     let specific: &[&str] = match command {
         "checks" => &["--profile", "--source-view", "--crates"],
         "gates" | "stage" | "app-lift" => &["--source-view"],
-        "reference-tests" | "release" | "site" | "offline" | "platform-audit"
+        "reference-tests" | "release" | "site" | "offline" | "platform-audit" | "proof-plan"
         | "default-native" => &[],
         "default-platforms" => &["--zig"],
         "platform" => &["--zig", "--host-vercel"],
@@ -119,6 +120,20 @@ pub fn run(args: &[String]) -> Result<Value> {
     };
     let mut runner = Runner::new(&out, options.get("--tool-bin").map(PathBuf::from))?;
     match command {
+        "proof-plan" => {
+            let original = proofs::observe_original(&source);
+            files::json(
+                &runner.out.join("original-proof-inventory.json"),
+                &json!({
+                    "inventory":original.as_ref().ok(),"error":original.as_ref().err()
+                }),
+            )?;
+            let plan = original.and_then(|original| proofs::prepare_plan(&source, &original));
+            let report = json!({"schema":"krds/pipeline-proof-plan@1","qualification":false,
+                "gate_processes_started":0,"plan":plan.as_ref().ok(),"error":plan.as_ref().err()});
+            files::json(&runner.out.join("proof-plan.json"), &report)?;
+            plan.map(|_| report)
+        }
         "app-lift" => app::run(&source, &required(&options, "--source-view")?, &mut runner),
         "native-runtime" => products::native_runtime(
             &required(&options, "--release")?,

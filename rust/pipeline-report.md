@@ -251,3 +251,123 @@ rust/pipeline/target/release/examples/collect_evidence rust/pipeline/target/app-
 ```
 
 현재 드라이버 검사는 이후 스트리밍 소스의 최종 제품 실행 수락을 대신하지 않는다. 6239개 원본 기록의 전체 같은 경로 증명과 앱 이전은 실제 리눅스에서 실행해야 한다. 리눅스 바이트 경계, 인터프리터 없는 컨테이너와 운영 공식 함수도 그 경계다. 윈도 화면과 호스팅 팔64 맥 검사는 각각 해당 실행기가 수행한다. 주 담당자가 최종 앱 변경을 검토하고 통합 소스와 브라우저를 확인한다. 초안 요청과 호스팅 실행도 주 담당자의 소유 범위다.
+
+
+## 원본 플랫폼 전체 증명 행렬 추가 검증
+
+이 추가 기록의 기준 머리는 `01c8ed86e9f445a41f15f108ae56e7b77da621ad`다. [원본 목록](pipeline/proofs/original-inventory.json)은 33단위, 6239기록, 81570064바이트이며 해시는 `b58a7df9a257fe4042cd2a0ef3c9b988a0316bff18c6c9f0f631c3dc89e9b02f`다. [최초 발견 기록](pipeline/evidence/original-inventory-discovery.json)의 해시는 `b4a09fc6f9d9ddfeff0627c17f8cc7871669779c17744e1e25508589774a0b95`다. 두 파일은 중단 전과 동일하다. 발견 당시 35개 구성 중 실제 원본 bridge 33개를 봉인했고 앱 사례 및 앱 front-door 구성 두 개는 증명 단위가 아니므로 제외했다.
+
+수정 전후의 필수 검사는 다음과 같다. 앞선 호스팅 리눅스의 맥 링크 단언 실패와 모든 초기 증거는 그대로 남긴다. 이 로컬 검증은 그 호스팅 실패를 성공으로 바꾸지 않는다.
+
+| 필수 검사 | 수정 전 | 수정 후 |
+| --- | --- | --- |
+| 네이티브 핵심 검사 | 등록된 기존 22개 구현 | 기존 22개와 `native-support/host-profiles`를 포함한 23개 구현 |
+| 원본 증명 선택 | bridge 구성의 동적 검색 | 봉인된 33개 슬롯과 6239개 기록의 경로, 순서, 메타데이터 및 해시를 정확히 요구 |
+| 실제 맥 전체 증명 | 별도 전체 증명 작업 없음 | 새 `macos-proofs` 작업에서 원본 33개 말뭉치와 원본 저장소 테스트 전체 실행 |
+| 실제 리눅스 전체 증명 | 맥 switch 기대값을 그대로 실행 | 원본 switch 슬롯 하나만 원본 리눅스 관찰의 27개 대응 기록으로 선택하며 전체 33개와 6239개를 실행 |
+| 각 native gate 결과 | 비어 있지 않은 통과 검사와 원본 기록 보호 | 고정된 필수 검사 모두의 유일한 통과, 완전한 행동 기록 수 및 원본·선택 소스의 전후 해시 보호 |
+| 앞선 독립 검사 실패 | 이후 독립 단계가 생략될 수 있음 | 준비 도구가 성공하면 뒤의 독립 증명·앱 이전·릴리스 및 기본 실행 증거도 수집하며 앞선 실패는 실패로 유지 |
+| 제품 의존 바이트 및 컨테이너 검사 | 실제 생성 제품 필요 | 릴리스 단계가 성공한 실제 제품이 있을 때만 실행 |
+| 윈도 및 맥 화면 검사 | 기존 작업과 20초 맥 화면 제한 | 기존 작업 블록과 데스크톱 소스가 기준 머리와 완전히 동일 |
+
+선택은 공유 `krds_host_profiles::select(workspace, std::env::consts::OS)`와 별도 `verify` 결과에서만 얻는다. 실행 호스트를 바꾸는 명령 옵션은 없다. 잘못된 실행 운영체제, 빠진 자료, 잘못된 원본 소스·기록 해시, 원본 입력 순서나 인수의 차이, 누락 또는 추가 원본 슬롯, 중복 검사 및 일부만 통과한 행동 결과는 실패한다. 공유 검증기는 맥과 리눅스의 모든 27개 함수·인수와 순서, 원본 리눅스의 두 번 관찰 및 원본만으로 만든 기대값을 확인한다. 성공 26개와 `argv-too-large`의 `E2BIG` 오류 하나를 모두 유지한다.
+
+| 플랫폼 입력 | 증명 경로 | 말뭉치 해시 |
+| --- | --- | --- |
+| 원본 맥 | `rust/native-support/proof/switch-rs` | `b2c4c68373ef842492cc148251dcbe6f5d8d64ea1e5d31a6171f45cbf1c7d5eb` |
+| 원본 리눅스 대응 | `rust/native-support/proof/switch-linux-rs` | `67f5ae3ef6e75c06d76cc266c490141136dff82b9eff6db03efbf51b57c678fa` |
+
+출처 목록 해시는 `e5992ebb8836a77f610eb464c15cba53de7d8469e5ab420d3508f3c205fd4c26`이고 원본 리눅스 관찰 해시는 `94ee56496e2f4d789b7385a2a1f13a59651d6d5ba96ceb8233f788d993f50804`다. 리눅스 대응 증명의 실행 조건은 실제 리눅스다. 맥에서도 그 대응 소스, 매니페스트, 잠금 파일과 자료 해시는 기록하지만 대응 증명을 실행하지 않는다.
+
+맥은 아래 첫 열의 원본 증명을 모두 실행한다. 리눅스는 마지막 열의 선택으로 전체 같은 슬롯 순서를 실행한다. 같은 경로라는 표시는 첫 열 그대로를 뜻한다. 원본 말뭉치별 전체 해시와 두 선택 행렬의 33개 항목은 [검토 기록](pipeline/evidence/profile-matrix-review.json)에 있다.
+
+| 원본 슬롯과 맥 선택 | 전체 기록 | 오류 기록 | 리눅스 선택 |
+| --- | ---: | ---: | --- |
+| `rust/api-rs` | 257 | 20 | 같은 경로 |
+| `rust/api-shared-rs` | 577 | 50 | 같은 경로 |
+| `rust/ci-ops-rs` | 63 | 16 | 같은 경로 |
+| `rust/ci-rs` | 82 | 22 | 같은 경로 |
+| `rust/ci-shell-rs` | 58 | 2 | 같은 경로 |
+| `rust/cli-bridge` | 43 | 1 | 같은 경로 |
+| `rust/deep-json-rs` | 80 | 2 | 같은 경로 |
+| `rust/desktop/main-check` | 12 | 0 | 같은 경로 |
+| `rust/domain-core` | 1715 | 43 | 같은 경로 |
+| `rust/domain/tooling/extract-files-rs` | 24 | 0 | 같은 경로 |
+| `rust/domain/tooling/extract-rs` | 216 | 33 | 같은 경로 |
+| `rust/extension/content-check` | 25 | 0 | 같은 경로 |
+| `rust/extension/icons-check` | 7 | 0 | 같은 경로 |
+| `rust/extension/popup-check` | 57 | 0 | 같은 경로 |
+| `rust/functions-rs` | 257 | 20 | 같은 경로 |
+| `rust/native-support/proof/chrome-rs` | 15 | 0 | 같은 경로 |
+| `rust/native-support/proof/owl-error-rs` | 8 | 0 | 같은 경로 |
+| `rust/native-support/proof/owl-json-rs` | 350 | 0 | 같은 경로 |
+| `rust/native-support/proof/owl-rs` | 67 | 0 | 같은 경로 |
+| `rust/native-support/proof/switch-rs` | 27 | 1 | `rust/native-support/proof/switch-linux-rs` |
+| `rust/quality-rs` | 286 | 0 | 같은 경로 |
+| `rust/server-rs` | 308 | 12 | 같은 경로 |
+| `rust/tools-rs` | 114 | 14 | 같은 경로 |
+| `rust/web-common/tooling/functional-rs` | 322 | 2 | 같은 경로 |
+| `rust/web-common/tooling/graph-boundary-rs` | 46 | 0 | 같은 경로 |
+| `rust/web-common/tooling/native-rs` | 657 | 0 | 같은 경로 |
+| `rust/web-common/tooling/utf16-rs` | 33 | 1 | 같은 경로 |
+| `rust/web-product/generator-check` | 141 | 0 | 같은 경로 |
+| `rust/web-product/lint-check` | 112 | 0 | 같은 경로 |
+| `rust/web-product/offline-check` | 10 | 0 | 같은 경로 |
+| `rust/web-product/tooling/build-check` | 20 | 0 | 같은 경로 |
+| `rust/web-product/tooling/offline-check` | 46 | 0 | 같은 경로 |
+| `rust/web-product/tooling/release-check` | 204 | 0 | 같은 경로 |
+| 합계 | 6239 | 239 | 두 실제 호스트 각각 33개 필수 슬롯 |
+
+
+각 슬롯의 필수 검사 이름은 `fmt`, `clippy`, `cargo test`, `unsafe`, `lockfile`, `ported`, `size`, `literals`, `tests`, `error cases`, `panics`, `build`, `coverage`, `api`, `behavior`다. 행동 결과의 일치 수와 전체 수는 해당 봉인 기록 수와 모두 같아야 한다. 27개 대응 실행만으로 전체 6239개의 수락을 대신할 수 없다. 각 native gate의 비정상 종료, 시간 제한 및 실패 결과를 보존하고 다음 독립 슬롯을 계속 실행한다. 보호한 입력의 변경은 다음 실행을 중단한다. 최종 성공에는 모든 33개 실행과 6239개 일치, 모든 슬롯 통과 및 전후 입력 일치를 함께 요구한다.
+
+호스팅 실행은 `original-proof-inventory-before.json`, `original-proof-inventory-after.json`, `proof-plan-before.json`, `proof-plan-after.json`, 슬롯별 결과 및 원문 프로세스 스트림을 보존한다. 원본과 선택 증명의 구성, 매니페스트, 잠금 파일, 말뭉치와 모든 러스트 소스 해시를 각각 기록한다. 원본 발견 및 선택 거부도 실행 전에 진단으로 남긴다. 성공 증명 캐시만 증거 수집 후 제거하고 실패 캐시는 유지한다.
+
+실제 맥의 새 `macos-15` 작업과 실제 리눅스 작업은 각각 독점 생성한 `/Users/7457948/orca/workspaces/KRDS/rust-service-migration`에서 실행하고 그 사본을 출력 아래에 보존한다. 현재 맥 작업장, 기존 경로 또는 겹친 경로를 덮어쓰는 기존 거부는 그대로다. 두 작업 모두 정확한 원본 231개 저장소 객체, 전용 색인 및 전체 원본 테스트를 사용한다. 리눅스 앱 이전은 실제 사이트, 실행 파일과 전체 41개 요청 검사를 요구하며 주 담당자의 소스 검토 전에는 참고 산출물이다. 공식 플랫폼과 기존 윈도 및 맥 화면 요구 사항도 그대로다.
+
+주 담당자가 작성한 독립 실패 보존 조건을 유지했다. 리눅스의 독립 단계는 `native_tooling` 성공을, 공식 플랫폼의 독립 단계는 `official_tooling` 성공을 요구한다. 바이트 및 컨테이너 검사는 `payloads` 성공을 요구한다. `continue-on-error`는 없다. 모든 고정 action 참조와 도구 버전은 기존 값 그대로이며 새 맥 증명도 노드 `22.23.5`, 러스트 `1.99.1`, 바인딩 도구 `0.2.130` 및 증명 도구 `5.0.2`를 사용한다. 새 전체 증명 작업은 기존 맥의 필수 20초 화면 검사를 대체하지 않는다.
+
+로컬에서는 전용 기존 release 캐시를 사용해 다음 검사만 수행했다. 실제 절대 대상 경로와 모든 인수는 검토 기록에도 있다.
+
+```sh
+cargo +1.99.1 update --offline --workspace --manifest-path rust/pipeline/Cargo.toml
+cargo +1.99.1 fmt --manifest-path rust/pipeline/Cargo.toml -- --check
+CARGO_TARGET_DIR=rust/pipeline/target cargo +1.99.1 clippy --locked --release --all-targets --manifest-path rust/pipeline/Cargo.toml -- -D warnings
+CARGO_TARGET_DIR=rust/pipeline/target cargo +1.99.1 test --locked --release --manifest-path rust/pipeline/Cargo.toml --test proof_matrix
+CARGO_TARGET_DIR=rust/pipeline/target cargo +1.99.1 test --locked --release --manifest-path rust/pipeline/Cargo.toml
+CARGO_TARGET_DIR=rust/pipeline/target cargo +1.99.1 build --locked --release --manifest-path rust/pipeline/Cargo.toml --bin krds-pipeline
+rust/pipeline/target/actionlint -shellcheck='' -pyflakes='' .github/workflows/rust-validation.yml
+rust/pipeline/target/release/krds-pipeline proof-plan --source . --out rust/pipeline/target/profile-matrix-plan-local-1
+```
+
+모든 최종 호출은 종료 0이다. 새 집중 검사 7개와 전체 파이프라인 검사 43개가 통과했으며 기존 36개 검사를 모두 포함하고 생략은 0이다. 집중 검사는 두 호스트의 전체 선택 모델, 누락·추가·중복·변경 슬롯, 잘못된 해시 및 출처, 실제 호스트 거부, 누락 또는 일부 gate 결과, 빠진 소스 및 말뭉치와 링크 우회, 프로세스를 시작하지 않는 불완전 목록 거부 진단을 검사한다. 기존 세 통합 검사 파일의 바이트는 기준 머리와 동일하다. 잠금 파일에는 로컬 `krds-host-profiles` 및 직접 의존성 연결만 추가했고 외부 패키지 버전은 바꾸지 않았다. 고정 작업 흐름 검사기는 `1.7.7`이다.
+
+현재 맥의 실제 공유 선택 및 출처 검증과 33개 원본 목록 관찰도 성공했다. 최초 발견 목록, 전후 실제 관찰 및 선택 모델의 원본 목록은 정확히 같다. 원본 33개 말뭉치와 구성 파일은 실제 기준 머리 객체와 모두 일치한다. 이 관찰은 읽기 전용 `proof-plan`이며 `qualification:false`, 시작한 gate 프로세스 0이다. 라이브 맥에서 경로가 고정된 원본 증명을 실행하거나 전체 소스를 복사해 빌드하지 않았다.
+
+초기 정적 검사는 사용하지 않는 import 때문에 종료 101이었고 해당 원문을 그대로 보존했다. 수정 뒤의 정적 검사와 최종 검사는 종료 0이다. 이 작업자는 성공 또는 실패 캐시를 삭제하지 않았다. 빌드 전마다 공간과 실행 중인 컴파일러를 확인했다. 검증 뒤 공간이 300메비바이트 아래로 내려갔을 때는 추가 대규모 빌드나 소스 복사를 하지 않았으며 최신 확인에서는 25기비바이트가 남았다.
+
+[검토 기록](pipeline/evidence/profile-matrix-review.json)은 실제 명령, 원문 해시, 선택 목록, 전후 원본 목록 검증, 기존 단언 보호 및 소비한 주 담당자 프로필 소스의 정확한 해시를 포함한다. 80789바이트이며 해시는 `39ccd692ce0770a165ac0e5daf3d1d3909263bcad4ddfd426bf1f3b33d82902a`다. [새 원문 증거 압축](pipeline/evidence/profile-matrix-local-1.tar.gz)은 초기 실패 스트림을 포함해 30개 파일을 보존하며 44807바이트, 해시 `758056793fbb6af922c1d86c70a3e65c59c7139242a128d16df5b729465945b9`다. 기존 목록과 압축은 다시 쓰지 않았다.
+
+| 검증에 소비한 소유 입력 | 해시 |
+| --- | --- |
+| `.github/workflows/rust-validation.yml` | `3a1ff5f36b1bfd57670c6b338f3520791546f0304142a5eaa2e2b1591e928852` |
+| `rust/pipeline/Cargo.toml` | `16194a570e164424ffa83c93dfa7a2553f9e7d3d915368847db56b1e28856a8b` |
+| `rust/pipeline/Cargo.lock` | `d5803c4b5e85bef3755842fd1ba5bb1383974599e2d53689d73ac8d8754e0c9f` |
+| `rust/pipeline/src/checks.rs` | `50d54da2cdbcf9e035dc72936461d7001eba39e9da6d29980a711c5c2e709d76` |
+| `rust/pipeline/src/cli.rs` | `0c945e81b32fe87336995db8febab5f852ee580c24365b3b786ecf88f0aeaac8` |
+| `rust/pipeline/src/lib.rs` | `d50b87f4a1208ee1586cf728d725089c60445c3d91e7caf05994a70667eee299` |
+| `rust/pipeline/src/proofs.rs` | `f90fd75a48ab6635df32ec252417701d3164d086ad3f65198f323eb8f0ed45f9` |
+| `rust/pipeline/tests/proof_matrix.rs` | `34235e38fca10703b8387a0cd5f1088513929f94e1365606d56a189b9f4c218c` |
+| `rust/pipeline/proofs/original-inventory.json` | `b58a7df9a257fe4042cd2a0ef3c9b988a0316bff18c6c9f0f631c3dc89e9b02f` |
+| 실제 네이티브 드라이버 | `6290e6a0515413b246c4c2366ae9da72d223a51a74dd236ba8f53a5d07a7a95e` |
+
+
+앱 이전의 호스트 선택은 별도 미해결 경계다. 실제 고정 도구 `rust-anything 5.0.2 app lift --help`에는 저장소와 `--json`만 있고 실행 프로필 옵션이 없다. 현재 `pipeline/src/app.rs`는 전체 증명의 선택 계획을 그 외부 도구에 전달하지 않는다. 앱 front-door에는 `server-rs`만 명시적으로 연결돼 있으며 switch 증명의 실제 도달성은 이 읽기 전용 목록으로 확정하지 않았다. 따라서 앱 이전이 리눅스 대응 switch를 소비한다고 표시하지 않는다. 도달 가능한 맥 switch gate를 리눅스에서 통과한 것으로 처리해서도 안 된다. 실제 리눅스 앱 이전의 모든 도달 gate가 올바른 호스트 원본 계약으로 통과한 증거가 필요하며 전체 33슬롯 검증은 별도로 계속 필수다.
+
+[앱 이전 호스트 경계 기록](pipeline/evidence/app-lift-host-profile-boundary.json)은 이 도구 도움말, 실제 소스 해시와 미확인 범위를 보존한다. 추가 도구 소스 조회는 원본을 실행하지 않았고 원격 응답 `403`으로 종료 `22`였다. 그 실패 스트림도 [별도 압축](pipeline/evidence/app-lift-host-profile-boundary.tar.gz)에 그대로 있다. 앱 이전이나 원본을 실행하지 않았고 원본 맥 기록·구성·단언을 리눅스 자료로 바꾸지 않았다. 기존 앱 이전은 비정상 종료와 불완전 보고서를 거부하고 실제 실행 파일, 전체 41개 요청, 영 폴백 및 보호 입력을 계속 요구한다.
+
+수정 경로는 `rust/pipeline/Cargo.toml`, `rust/pipeline/Cargo.lock`, `rust/pipeline/src/checks.rs`, `rust/pipeline/src/cli.rs`, `rust/pipeline/src/lib.rs`, 새 `rust/pipeline/src/proofs.rs`, 새 `rust/pipeline/tests/proof_matrix.rs`, 원본 목록과 새 검토 증거, `.github/workflows/rust-validation.yml` 및 이 보고서다. [소유 소스 패치](pipeline/evidence/profile-matrix-source-final.patch)와 [전달 봉인](pipeline/evidence/profile-matrix-delivery.json)도 별도로 제공한다. 공유 색인에 추가하거나 커밋 및 푸시하지 않았다.
+
+아직 실제 새 호스팅 맥과 리눅스 각각의 전체 33단위·6239기록 실행 수락은 남아 있다. 주 담당자가 프로필 라이브러리, 리눅스 대응 증명, 관련 잠금 파일과 이 소유 변경을 함께 검토해 통합하고 실제 전체 작업을 실행해야 한다. 모든 기존 원본 저장소 테스트, 리눅스 인터프리터 없는 제품, 공식 플랫폼, 앱 이전과 윈도 및 맥 화면 검사도 계속 필수다. 호스팅 실행 관찰, 출판 및 이후 통합은 주 담당자 범위다.
+
+최초 전달 검사에서는 공유 색인 바이트 해시의 동일성 단언이 실패했다. 이전 해시는 `4d26e0a2f792019036c9ec01c3b892c4f7ce06bcfc2d8d11b3fcba9ec11c5342`, 관찰한 현재 해시는 `016093ff054f97400bec29f1394d5b994dc006b6024b74a48a8f349531f1d838`다. 색인 크기는 두 번 모두 1796497바이트다. 전체 13104개 색인 항목의 경로·모드·객체는 기준 머리와 정확히 같고 staged 차이는 비어 있다. 바이트 변경의 행위자나 원인은 확정하지 않았으며 색인을 복원하거나 staging 작업을 수행하지 않았다. 이후 읽기 전용 저장소 명령은 `GIT_OPTIONAL_LOCKS=0`을 사용한다. [두 관찰과 최초 실패](pipeline/evidence/profile-matrix-index-observation.json)를 보존했다. 최초 소스 패치와 성공한 역방향 확인 스트림도 덮어쓰지 않고, 이 추가 진단을 포함한 최종 패치를 별도 경로로 제공한다.

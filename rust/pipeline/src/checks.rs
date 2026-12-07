@@ -1,6 +1,6 @@
 use crate::{
-    Result, files,
-    runner::{Runner, output_json, require_complete},
+    Result, files, proofs,
+    runner::{Runner, output_json},
     stage,
 };
 use serde_json::{Value, json};
@@ -19,6 +19,7 @@ pub const CORE_CRATES: &[&str] = &[
     "ci-core",
     "tools",
     "native-support",
+    "native-support/host-profiles",
     "desktop/diagnostic",
     "package",
     "default-build",
@@ -200,8 +201,29 @@ pub fn gates_at(source: &Path, runner: &mut Runner, view: Option<&Path>) -> Resu
 fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
     // These unchanged proofs can write the absolute roots saved in their
     // recordings. A copied source tree alone does not contain those writes.
-    // The Linux job creates the original path in its private runner namespace.
+    // The hosted Mac/Linux jobs exclusively create the original path.
     record_namespace(workspace, runner, true)?;
+    let original = proofs::observe_original(workspace);
+    let inventory_validation = original
+        .as_ref()
+        .map_err(Clone::clone)
+        .and_then(proofs::validate_original);
+    files::json(
+        &runner.out.join("original-proof-inventory-before.json"),
+        &json!({
+            "inventory":original.as_ref().ok(),"error":inventory_validation.as_ref().err(),
+            "matches_frozen_inventory":inventory_validation.is_ok(),
+            "inventory_sha256":proofs::INVENTORY_SHA256
+        }),
+    )?;
+    inventory_validation?;
+    let original = original?;
+    let plan = proofs::prepare_plan(workspace, &original);
+    files::json(
+        &runner.out.join("proof-plan-before.json"),
+        &json!({"plan":plan.as_ref().ok(),"error":plan.as_ref().err()}),
+    )?;
+    let plan = plan?;
     let before = stage::guarded(workspace)?;
     let version = runner.run(
         "pinned rust-anything version",
@@ -225,28 +247,12 @@ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
         workspace,
     )?;
     let mut reports = Vec::new();
-    let inputs = stage::inputs(workspace)?;
-    for relative in inputs.keys().filter(|p| p.ends_with("/rust-anything.json")) {
-        let config: Value = serde_json::from_slice(&files::read(&workspace.join(relative))?)
-            .map_err(|e| e.to_string())?;
-        if config["schema"] != "rust-anything/bridge@1" {
-            continue;
-        }
-        let crate_path = workspace
-            .join(relative)
-            .parent()
-            .ok_or("proof directory missing")?
-            .to_owned();
-        let case_path = crate_path.join("cases.jsonl");
-        let bytes = files::read(&case_path)?;
-        let count = bytes
-            .split(|b| *b == b'\n')
-            .filter(|line| line.iter().any(|b| !b.is_ascii_whitespace()))
-            .count();
-        if count == 0 || config["exports"].as_array().is_none_or(Vec::is_empty) {
-            return Err(format!("empty proof refused: {}", crate_path.display()));
-        }
-        let cache_key = files::hash(relative.as_bytes());
+    let mut inputs_unchanged = true;
+    let mut matched_cases = 0;
+    for (index, slot) in plan.slots.iter().enumerate() {
+        let crate_path = workspace.join(&slot.selected_proof);
+        let cache_key =
+            files::hash(format!("{}:{}", plan.selection.platform, slot.selected_proof).as_bytes());
         let target = runner.out.join("proof-targets").join(&cache_key[..16]);
         let mut command = runner.command(
             "rust-anything",
@@ -256,46 +262,106 @@ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
         command
             .env("CARGO_TARGET_DIR", &target)
             .env("RUSTUP_TOOLCHAIN", crate::RUST_VERSION);
-        let output =
-            runner.run_command(&format!("sequential isolated gate {relative}"), command)?;
-        let gate = output_json(&output)?;
-        require_complete(&gate, relative)?;
-        let checks = gate["checks"].as_array().ok_or("gate omitted its checks")?;
-        if checks.is_empty() || checks.iter().any(|c| c["passed"] != true) {
-            return Err(format!("nonempty passing gate checks required: {relative}"));
-        }
-        if files::read(&case_path)? != bytes {
-            return Err(format!("gate changed immutable recording: {relative}"));
+        // A failed independent gate retains its native process evidence and
+        // does not suppress later slots. Changed source inputs stop execution.
+        let output = runner.observe(
+            &format!("sequential isolated gate {}", slot.selected_proof),
+            &mut command,
+        );
+        let gate = output.as_ref().map_err(Clone::clone).and_then(output_json);
+        let validation = output.as_ref().map_err(Clone::clone).and_then(|output| {
+            if output.exit_code != Some(0) || output.timed_out {
+                return Err(format!(
+                    "required native gate process failed: exit {:?}, timeout {}",
+                    output.exit_code, output.timed_out
+                ));
+            }
+            proofs::validate_gate(gate.as_ref().map_err(Clone::clone)?, slot.cases)
+        });
+        let observed_inputs = proofs::snapshot_proof(workspace, slot);
+        let guarded = stage::guarded(workspace);
+        inputs_unchanged = observed_inputs
+            .as_ref()
+            .is_ok_and(|inputs| inputs == &plan.selected_inputs[index])
+            && guarded.as_ref().is_ok_and(|inputs| inputs == &before);
+        let passed = validation.is_ok() && inputs_unchanged;
+        if passed {
+            matched_cases += slot.cases;
         }
         reports.push(json!({
-            "proof":relative, "cases":count, "cases_sha256":files::hash(&bytes),
-            "cargo_target_dir":target, "gate":gate
+            "proof":format!("{}/rust-anything.json", slot.selected_proof),
+            "original_slot":slot.original, "selected_slot":slot,
+            "cases":slot.cases,"cases_sha256":slot.cases_sha256,
+            "required_host":slot.required_host,"passed":passed,
+            "cargo_target_dir":target, "gate":gate.as_ref().ok(),
+            "gate_error":validation.as_ref().err(),"process_error":output.as_ref().err(),
+            "inputs_before":plan.selected_inputs[index],"inputs_after":observed_inputs.as_ref().ok(),
+            "input_error":observed_inputs.as_ref().err(),"guard_error":guarded.as_ref().err(),
+            "inputs_unchanged":inputs_unchanged
         }));
         files::json(
             &runner.out.join(format!("gate-{}.json", reports.len())),
             reports.last().ok_or("missing gate report")?,
         )?;
-        clear_proof_cache(&runner.out.join("proof-targets"), &target)?;
+        if passed {
+            clear_proof_cache(&runner.out.join("proof-targets"), &target)?;
+        }
         files::json(
             &runner
                 .out
                 .join(format!("gate-cache-{}.json", reports.len())),
-            &json!({"cargo_target_dir":target,"removed_after_success":true,
+            &json!({"cargo_target_dir":target,"removed_after_success":passed,
                 "retained":"exact gate report, command output, case count/hash; failed caches are retained"}),
         )?;
+        if !inputs_unchanged {
+            break;
+        }
     }
-    if reports.is_empty() || before != stage::guarded(workspace)? {
-        return Err(
-            "proof gates were empty or changed sources, locks, assertions or recordings".into(),
-        );
-    }
+    let original_after = proofs::observe_original(workspace);
+    files::json(
+        &runner.out.join("original-proof-inventory-after.json"),
+        &json!({
+            "inventory":original_after.as_ref().ok(),"error":original_after.as_ref().err(),
+            "unchanged":original_after.as_ref().is_ok_and(|after| after == &original)
+        }),
+    )?;
+    let plan_after = original_after
+        .as_ref()
+        .map_err(Clone::clone)
+        .and_then(|inventory| proofs::prepare_plan(workspace, inventory));
+    files::json(
+        &runner.out.join("proof-plan-after.json"),
+        &json!({
+            "plan":plan_after.as_ref().ok(),"error":plan_after.as_ref().err(),
+            "unchanged":plan_after.as_ref().is_ok_and(|after| after == &plan)
+        }),
+    )?;
+    let passed = reports.len() == proofs::UNITS
+        && matched_cases == proofs::CASES
+        && reports.iter().all(|report| report["passed"] == true)
+        && inputs_unchanged
+        && plan_after.as_ref().is_ok_and(|after| after == &plan);
     let report = json!({
-        "schema":"krds/pipeline-gates@1", "passed":true, "proofs":reports,
+        "schema":"krds/pipeline-gates@1", "passed":passed,"complete":passed,
+        "scheduled_units":proofs::UNITS,"scheduled_cases":proofs::CASES,
+        "executed_units":reports.len(),"matched_cases":matched_cases,
+        "platform":plan.selection.platform,"origin_sha256":plan.selection.origin_sha256,
+        "original_inventory_sha256":proofs::INVENTORY_SHA256,"proofs":reports,
         "ordering":"sequential; unique owned Cargo target directory per proof, removed only after successful evidence capture",
-        "records_assertions_locks_unchanged":true
+        "records_assertions_locks_unchanged":inputs_unchanged,
+        "complete_matrix_required":true,"independent_failures_retained":true
     });
     files::json(&runner.out.join("gates.json"), &report)?;
-    Ok(report)
+    if passed {
+        Ok(report)
+    } else {
+        Err(format!(
+            "required original proof matrix failed: {} of {} slots executed, {matched_cases} of {} cases qualified; all native evidence retained",
+            reports.len(),
+            proofs::UNITS,
+            proofs::CASES
+        ))
+    }
 }
 
 /// Refuse tests that could seed an absolute path outside the execution view.

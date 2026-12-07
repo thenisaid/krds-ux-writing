@@ -7,11 +7,13 @@ publish = false
 description = "Native orchestration of actual KRDS validation products and immutable proofs"
 
 [dependencies]
+krds-host-profiles = { path = "../native-support/host-profiles" }
 krds-release = { path = "../release" }
 krds-product-tooling = { path = "../web-product/tooling" }
 krds-platform-assembly = { path = "../research/platform-runner" }
 krds-package = { path = "../package" }
 serde_json = { version = "1", features = ["preserve_order"] }
+serde = { version = "1", features = ["derive"] }
 sha2 = "=0.10.9"
 sha1 = "0.10"
 tar = "0.4"

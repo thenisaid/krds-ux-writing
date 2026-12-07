@@ -1,0 +1,3141 @@
+diff --git a/.github/workflows/rust-validation.yml b/.github/workflows/rust-validation.yml
+index 307cbc3..faf0f01 100644
+--- a/.github/workflows/rust-validation.yml
++++ b/.github/workflows/rust-validation.yml
+@@ -39,6 +39,7 @@ jobs:
+             ~/.cargo/git
+           key: krds-rust-1.99.1-linux-${{ hashFiles('rust/**/Cargo.lock') }}
+       - name: Install exact compiler and validation infrastructure
++        id: native_tooling
+         run: |
+           rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+           rustup target add wasm32-unknown-unknown --toolchain 1.99.1
+@@ -59,21 +60,29 @@ jobs:
+         run: |
+           sudo install -d -o "$(id -un)" -g "$(id -gn)" /Users/7457948/orca/workspaces/KRDS
+           rust/pipeline/target/release/krds-pipeline checks --source . --profile core --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/checks
+-      - name: Exact original 231-file suite and sequential immutable proof gates
++      - name: Exact original Git suite and complete Linux 33-slot and 6239-case proof matrix
++        # Independent qualifications retain their own failures and evidence
++        # even when a preceding check fails. The job still requires every step.
++        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+         run: rust/pipeline/target/release/krds-pipeline gates --source . --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/gates
+       - name: Pinned app lift with an actual anchored Rust site in a fresh canonical view
+         # This separate copy includes the actual app manifest/lock and builds
+         # its own Rust site. Lift blockers fail the step with authored logs.
+         # Resulting app/proof sources are artifacts for primary review only.
++        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+         run: rust/pipeline/target/release/krds-pipeline app-lift --source . --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/app-lift
+       - name: Actual public and internal site, offline, MV3 and native payloads
++        id: payloads
++        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+         run: rust/pipeline/target/release/krds-pipeline release --source . --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/release
+       - name: Root Rust build default and sealed native start and preview
++        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+         run: rust/pipeline/target/release/krds-pipeline default-native --source . --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/default-native
+       - name: Separate Linux original Bash and final native raw-byte path qualification
+         # Existing immutable Mac evidence is never overwritten. The native
+         # driver records 38 summary, 36 operation and 2 executable-error cases
+         # twice in a new private view, then runs each exact native verifier.
++        if: ${{ !cancelled() && steps.payloads.outcome == 'success' }}
+         run: rust/pipeline/target/release/krds-pipeline linux-byte-paths --source . --release-root rust/pipeline/target/ci/release --out rust/pipeline/target/ci/linux-byte-paths
+       - name: Actual native processes in pinned minimal Linux with no Node or Python
+         # Source-language qualification is a separate step above this replay.
+@@ -81,6 +90,7 @@ jobs:
+         # mounts it read-only at the original /Users/7457948/... absolute path.
+         # Both payloads and all other fixture data are read-only, reports are
+         # outside the release, and Docker network none still permits loopback.
++        if: ${{ !cancelled() && steps.payloads.outcome == 'success' }}
+         run: rust/pipeline/target/release/krds-pipeline container --release-root rust/pipeline/target/ci/release --fixtures rust/pipeline/target/ci/release/workspace/rust --out rust/pipeline/target/ci/container
+       - name: Upload actual Linux payloads and byte/process evidence
+         if: always()
+@@ -144,6 +154,7 @@ jobs:
+             ~/.cargo/git
+           key: krds-rust-1.99.1-platform-linux-${{ hashFiles('rust/**/Cargo.lock') }}
+       - name: Install locked official platform tools
++        id: official_tooling
+         run: |
+           rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+           rustup target add wasm32-unknown-unknown x86_64-unknown-linux-gnu --toolchain 1.99.1
+@@ -161,8 +172,10 @@ jobs:
+         # reference drivers and local sink servers are build/test infrastructure.
+         # The Vercel handler is the production ELF; Worker behavior is Rust WASM.
+         # Only Wrangler deploy --dry-run is invoked, with a cleared environment.
++        if: ${{ !cancelled() && steps.official_tooling.outcome == 'success' }}
+         run: rust/pipeline/target/release/krds-pipeline platform --source . --tool-bin rust/pipeline/.tools/bin --zig rust/pipeline/.tools/zig-x86_64-linux-0.15.2/zig --out rust/pipeline/target/ci/platform
+       - name: Root Vercel outer builder and Wrangler default hook with complete native and workerd replay
++        if: ${{ !cancelled() && steps.official_tooling.outcome == 'success' }}
+         run: rust/pipeline/target/release/krds-pipeline default-platforms --source . --tool-bin rust/pipeline/.tools/bin --zig rust/pipeline/.tools/zig-x86_64-linux-0.15.2/zig --out rust/pipeline/target/ci/default-platforms
+       - name: Upload actual platform sources, build outputs and routing/runtime hashes
+         if: always()
+@@ -184,6 +197,51 @@ jobs:
+             rust/pipeline/target/ci/default-platforms/*.stderr
+             rust/pipeline/target/ci/default-platforms/archives/
+ 
++  macos-proofs:
++    name: macOS ARM64 complete original 33-unit and 6239-case proof suite
++    runs-on: macos-15
++    timeout-minutes: 150
++    steps:
++      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++        with:
++          fetch-depth: 0
++          persist-credentials: false
++      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0; unchanged original reference infrastructure
++        with:
++          node-version: 22.23.5
++          check-latest: false
++      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3; dependency archives only
++        with:
++          path: |
++            ~/.cargo/registry
++            ~/.cargo/git
++          key: krds-rust-1.99.1-macos-proof-arm64-${{ hashFiles('rust/**/Cargo.lock') }}
++      - name: Exact compiler and original proof infrastructure
++        run: |
++          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
++          rustup target add wasm32-unknown-unknown aarch64-apple-darwin --toolchain 1.99.1
++          cargo +1.99.1 install wasm-bindgen-cli --version 0.2.130 --locked --root rust/pipeline/.tools
++          cargo +1.99.1 install rust-anything --version 5.0.2 --locked --root rust/pipeline/.tools
++          cargo +1.99.1 build --locked --release --manifest-path rust/pipeline/Cargo.toml --bin krds-pipeline
++      - name: Entire original Git suite and all 33 unchanged Mac proof corpora
++        # This path exists only in this fresh hosted runner. The native guard
++        # rejects existing/overlapping paths and retains only its owned view.
++        # The independent required macOS GUI job keeps its 20-second deadline.
++        run: |
++          sudo install -d -o "$(id -un)" -g "$(id -gn)" /Users/7457948/orca/workspaces/KRDS
++          rust/pipeline/target/release/krds-pipeline gates --source . --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/macos-proofs
++      - name: Upload original inventory, selected source seals and complete native proof evidence
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
++        with:
++          name: krds-macos-proofs-arm64-${{ github.sha }}
++          if-no-files-found: error
++          retention-days: 14
++          path: |
++            rust/pipeline/target/ci/macos-proofs/*.json
++            rust/pipeline/target/ci/macos-proofs/*.stdout
++            rust/pipeline/target/ci/macos-proofs/*.stderr
++
+   windows:
+     name: Windows x64 static MSVC EXE and actual WebView2 smoke
+     runs-on: windows-2022
+diff --git a/rust/pipeline-report.md b/rust/pipeline-report.md
+index a15f63b..1f25b21 100644
+--- a/rust/pipeline-report.md
++++ b/rust/pipeline-report.md
+@@ -251,3 +251,123 @@ rust/pipeline/target/release/examples/collect_evidence rust/pipeline/target/app-
+ ```
+ 
+ 현재 드라이버 검사는 이후 스트리밍 소스의 최종 제품 실행 수락을 대신하지 않는다. 6239개 원본 기록의 전체 같은 경로 증명과 앱 이전은 실제 리눅스에서 실행해야 한다. 리눅스 바이트 경계, 인터프리터 없는 컨테이너와 운영 공식 함수도 그 경계다. 윈도 화면과 호스팅 팔64 맥 검사는 각각 해당 실행기가 수행한다. 주 담당자가 최종 앱 변경을 검토하고 통합 소스와 브라우저를 확인한다. 초안 요청과 호스팅 실행도 주 담당자의 소유 범위다.
++
++
++## 원본 플랫폼 전체 증명 행렬 추가 검증
++
++이 추가 기록의 기준 머리는 `01c8ed86e9f445a41f15f108ae56e7b77da621ad`다. [원본 목록](pipeline/proofs/original-inventory.json)은 33단위, 6239기록, 81570064바이트이며 해시는 `b58a7df9a257fe4042cd2a0ef3c9b988a0316bff18c6c9f0f631c3dc89e9b02f`다. [최초 발견 기록](pipeline/evidence/original-inventory-discovery.json)의 해시는 `b4a09fc6f9d9ddfeff0627c17f8cc7871669779c17744e1e25508589774a0b95`다. 두 파일은 중단 전과 동일하다. 발견 당시 35개 구성 중 실제 원본 bridge 33개를 봉인했고 앱 사례 및 앱 front-door 구성 두 개는 증명 단위가 아니므로 제외했다.
++
++수정 전후의 필수 검사는 다음과 같다. 앞선 호스팅 리눅스의 맥 링크 단언 실패와 모든 초기 증거는 그대로 남긴다. 이 로컬 검증은 그 호스팅 실패를 성공으로 바꾸지 않는다.
++
++| 필수 검사 | 수정 전 | 수정 후 |
++| --- | --- | --- |
++| 네이티브 핵심 검사 | 등록된 기존 22개 구현 | 기존 22개와 `native-support/host-profiles`를 포함한 23개 구현 |
++| 원본 증명 선택 | bridge 구성의 동적 검색 | 봉인된 33개 슬롯과 6239개 기록의 경로, 순서, 메타데이터 및 해시를 정확히 요구 |
++| 실제 맥 전체 증명 | 별도 전체 증명 작업 없음 | 새 `macos-proofs` 작업에서 원본 33개 말뭉치와 원본 저장소 테스트 전체 실행 |
++| 실제 리눅스 전체 증명 | 맥 switch 기대값을 그대로 실행 | 원본 switch 슬롯 하나만 원본 리눅스 관찰의 27개 대응 기록으로 선택하며 전체 33개와 6239개를 실행 |
++| 각 native gate 결과 | 비어 있지 않은 통과 검사와 원본 기록 보호 | 고정된 필수 검사 모두의 유일한 통과, 완전한 행동 기록 수 및 원본·선택 소스의 전후 해시 보호 |
++| 앞선 독립 검사 실패 | 이후 독립 단계가 생략될 수 있음 | 준비 도구가 성공하면 뒤의 독립 증명·앱 이전·릴리스 및 기본 실행 증거도 수집하며 앞선 실패는 실패로 유지 |
++| 제품 의존 바이트 및 컨테이너 검사 | 실제 생성 제품 필요 | 릴리스 단계가 성공한 실제 제품이 있을 때만 실행 |
++| 윈도 및 맥 화면 검사 | 기존 작업과 20초 맥 화면 제한 | 기존 작업 블록과 데스크톱 소스가 기준 머리와 완전히 동일 |
++
++선택은 공유 `krds_host_profiles::select(workspace, std::env::consts::OS)`와 별도 `verify` 결과에서만 얻는다. 실행 호스트를 바꾸는 명령 옵션은 없다. 잘못된 실행 운영체제, 빠진 자료, 잘못된 원본 소스·기록 해시, 원본 입력 순서나 인수의 차이, 누락 또는 추가 원본 슬롯, 중복 검사 및 일부만 통과한 행동 결과는 실패한다. 공유 검증기는 맥과 리눅스의 모든 27개 함수·인수와 순서, 원본 리눅스의 두 번 관찰 및 원본만으로 만든 기대값을 확인한다. 성공 26개와 `argv-too-large`의 `E2BIG` 오류 하나를 모두 유지한다.
++
++| 플랫폼 입력 | 증명 경로 | 말뭉치 해시 |
++| --- | --- | --- |
++| 원본 맥 | `rust/native-support/proof/switch-rs` | `b2c4c68373ef842492cc148251dcbe6f5d8d64ea1e5d31a6171f45cbf1c7d5eb` |
++| 원본 리눅스 대응 | `rust/native-support/proof/switch-linux-rs` | `67f5ae3ef6e75c06d76cc266c490141136dff82b9eff6db03efbf51b57c678fa` |
++
++출처 목록 해시는 `e5992ebb8836a77f610eb464c15cba53de7d8469e5ab420d3508f3c205fd4c26`이고 원본 리눅스 관찰 해시는 `94ee56496e2f4d789b7385a2a1f13a59651d6d5ba96ceb8233f788d993f50804`다. 리눅스 대응 증명의 실행 조건은 실제 리눅스다. 맥에서도 그 대응 소스, 매니페스트, 잠금 파일과 자료 해시는 기록하지만 대응 증명을 실행하지 않는다.
++
++맥은 아래 첫 열의 원본 증명을 모두 실행한다. 리눅스는 마지막 열의 선택으로 전체 같은 슬롯 순서를 실행한다. 같은 경로라는 표시는 첫 열 그대로를 뜻한다. 원본 말뭉치별 전체 해시와 두 선택 행렬의 33개 항목은 [검토 기록](pipeline/evidence/profile-matrix-review.json)에 있다.
++
++| 원본 슬롯과 맥 선택 | 전체 기록 | 오류 기록 | 리눅스 선택 |
++| --- | ---: | ---: | --- |
++| `rust/api-rs` | 257 | 20 | 같은 경로 |
++| `rust/api-shared-rs` | 577 | 50 | 같은 경로 |
++| `rust/ci-ops-rs` | 63 | 16 | 같은 경로 |
++| `rust/ci-rs` | 82 | 22 | 같은 경로 |
++| `rust/ci-shell-rs` | 58 | 2 | 같은 경로 |
++| `rust/cli-bridge` | 43 | 1 | 같은 경로 |
++| `rust/deep-json-rs` | 80 | 2 | 같은 경로 |
++| `rust/desktop/main-check` | 12 | 0 | 같은 경로 |
++| `rust/domain-core` | 1715 | 43 | 같은 경로 |
++| `rust/domain/tooling/extract-files-rs` | 24 | 0 | 같은 경로 |
++| `rust/domain/tooling/extract-rs` | 216 | 33 | 같은 경로 |
++| `rust/extension/content-check` | 25 | 0 | 같은 경로 |
++| `rust/extension/icons-check` | 7 | 0 | 같은 경로 |
++| `rust/extension/popup-check` | 57 | 0 | 같은 경로 |
++| `rust/functions-rs` | 257 | 20 | 같은 경로 |
++| `rust/native-support/proof/chrome-rs` | 15 | 0 | 같은 경로 |
++| `rust/native-support/proof/owl-error-rs` | 8 | 0 | 같은 경로 |
++| `rust/native-support/proof/owl-json-rs` | 350 | 0 | 같은 경로 |
++| `rust/native-support/proof/owl-rs` | 67 | 0 | 같은 경로 |
++| `rust/native-support/proof/switch-rs` | 27 | 1 | `rust/native-support/proof/switch-linux-rs` |
++| `rust/quality-rs` | 286 | 0 | 같은 경로 |
++| `rust/server-rs` | 308 | 12 | 같은 경로 |
++| `rust/tools-rs` | 114 | 14 | 같은 경로 |
++| `rust/web-common/tooling/functional-rs` | 322 | 2 | 같은 경로 |
++| `rust/web-common/tooling/graph-boundary-rs` | 46 | 0 | 같은 경로 |
++| `rust/web-common/tooling/native-rs` | 657 | 0 | 같은 경로 |
++| `rust/web-common/tooling/utf16-rs` | 33 | 1 | 같은 경로 |
++| `rust/web-product/generator-check` | 141 | 0 | 같은 경로 |
++| `rust/web-product/lint-check` | 112 | 0 | 같은 경로 |
++| `rust/web-product/offline-check` | 10 | 0 | 같은 경로 |
++| `rust/web-product/tooling/build-check` | 20 | 0 | 같은 경로 |
++| `rust/web-product/tooling/offline-check` | 46 | 0 | 같은 경로 |
++| `rust/web-product/tooling/release-check` | 204 | 0 | 같은 경로 |
++| 합계 | 6239 | 239 | 두 실제 호스트 각각 33개 필수 슬롯 |
++
++
++각 슬롯의 필수 검사 이름은 `fmt`, `clippy`, `cargo test`, `unsafe`, `lockfile`, `ported`, `size`, `literals`, `tests`, `error cases`, `panics`, `build`, `coverage`, `api`, `behavior`다. 행동 결과의 일치 수와 전체 수는 해당 봉인 기록 수와 모두 같아야 한다. 27개 대응 실행만으로 전체 6239개의 수락을 대신할 수 없다. 각 native gate의 비정상 종료, 시간 제한 및 실패 결과를 보존하고 다음 독립 슬롯을 계속 실행한다. 보호한 입력의 변경은 다음 실행을 중단한다. 최종 성공에는 모든 33개 실행과 6239개 일치, 모든 슬롯 통과 및 전후 입력 일치를 함께 요구한다.
++
++호스팅 실행은 `original-proof-inventory-before.json`, `original-proof-inventory-after.json`, `proof-plan-before.json`, `proof-plan-after.json`, 슬롯별 결과 및 원문 프로세스 스트림을 보존한다. 원본과 선택 증명의 구성, 매니페스트, 잠금 파일, 말뭉치와 모든 러스트 소스 해시를 각각 기록한다. 원본 발견 및 선택 거부도 실행 전에 진단으로 남긴다. 성공 증명 캐시만 증거 수집 후 제거하고 실패 캐시는 유지한다.
++
++실제 맥의 새 `macos-15` 작업과 실제 리눅스 작업은 각각 독점 생성한 `/Users/7457948/orca/workspaces/KRDS/rust-service-migration`에서 실행하고 그 사본을 출력 아래에 보존한다. 현재 맥 작업장, 기존 경로 또는 겹친 경로를 덮어쓰는 기존 거부는 그대로다. 두 작업 모두 정확한 원본 231개 저장소 객체, 전용 색인 및 전체 원본 테스트를 사용한다. 리눅스 앱 이전은 실제 사이트, 실행 파일과 전체 41개 요청 검사를 요구하며 주 담당자의 소스 검토 전에는 참고 산출물이다. 공식 플랫폼과 기존 윈도 및 맥 화면 요구 사항도 그대로다.
++
++주 담당자가 작성한 독립 실패 보존 조건을 유지했다. 리눅스의 독립 단계는 `native_tooling` 성공을, 공식 플랫폼의 독립 단계는 `official_tooling` 성공을 요구한다. 바이트 및 컨테이너 검사는 `payloads` 성공을 요구한다. `continue-on-error`는 없다. 모든 고정 action 참조와 도구 버전은 기존 값 그대로이며 새 맥 증명도 노드 `22.23.5`, 러스트 `1.99.1`, 바인딩 도구 `0.2.130` 및 증명 도구 `5.0.2`를 사용한다. 새 전체 증명 작업은 기존 맥의 필수 20초 화면 검사를 대체하지 않는다.
++
++로컬에서는 전용 기존 release 캐시를 사용해 다음 검사만 수행했다. 실제 절대 대상 경로와 모든 인수는 검토 기록에도 있다.
++
++```sh
++cargo +1.99.1 update --offline --workspace --manifest-path rust/pipeline/Cargo.toml
++cargo +1.99.1 fmt --manifest-path rust/pipeline/Cargo.toml -- --check
++CARGO_TARGET_DIR=rust/pipeline/target cargo +1.99.1 clippy --locked --release --all-targets --manifest-path rust/pipeline/Cargo.toml -- -D warnings
++CARGO_TARGET_DIR=rust/pipeline/target cargo +1.99.1 test --locked --release --manifest-path rust/pipeline/Cargo.toml --test proof_matrix
++CARGO_TARGET_DIR=rust/pipeline/target cargo +1.99.1 test --locked --release --manifest-path rust/pipeline/Cargo.toml
++CARGO_TARGET_DIR=rust/pipeline/target cargo +1.99.1 build --locked --release --manifest-path rust/pipeline/Cargo.toml --bin krds-pipeline
++rust/pipeline/target/actionlint -shellcheck='' -pyflakes='' .github/workflows/rust-validation.yml
++rust/pipeline/target/release/krds-pipeline proof-plan --source . --out rust/pipeline/target/profile-matrix-plan-local-1
++```
++
++모든 최종 호출은 종료 0이다. 새 집중 검사 7개와 전체 파이프라인 검사 43개가 통과했으며 기존 36개 검사를 모두 포함하고 생략은 0이다. 집중 검사는 두 호스트의 전체 선택 모델, 누락·추가·중복·변경 슬롯, 잘못된 해시 및 출처, 실제 호스트 거부, 누락 또는 일부 gate 결과, 빠진 소스 및 말뭉치와 링크 우회, 프로세스를 시작하지 않는 불완전 목록 거부 진단을 검사한다. 기존 세 통합 검사 파일의 바이트는 기준 머리와 동일하다. 잠금 파일에는 로컬 `krds-host-profiles` 및 직접 의존성 연결만 추가했고 외부 패키지 버전은 바꾸지 않았다. 고정 작업 흐름 검사기는 `1.7.7`이다.
++
++현재 맥의 실제 공유 선택 및 출처 검증과 33개 원본 목록 관찰도 성공했다. 최초 발견 목록, 전후 실제 관찰 및 선택 모델의 원본 목록은 정확히 같다. 원본 33개 말뭉치와 구성 파일은 실제 기준 머리 객체와 모두 일치한다. 이 관찰은 읽기 전용 `proof-plan`이며 `qualification:false`, 시작한 gate 프로세스 0이다. 라이브 맥에서 경로가 고정된 원본 증명을 실행하거나 전체 소스를 복사해 빌드하지 않았다.
++
++초기 정적 검사는 사용하지 않는 import 때문에 종료 101이었고 해당 원문을 그대로 보존했다. 수정 뒤의 정적 검사와 최종 검사는 종료 0이다. 이 작업자는 성공 또는 실패 캐시를 삭제하지 않았다. 빌드 전마다 공간과 실행 중인 컴파일러를 확인했다. 검증 뒤 공간이 300메비바이트 아래로 내려갔을 때는 추가 대규모 빌드나 소스 복사를 하지 않았으며 최신 확인에서는 25기비바이트가 남았다.
++
++[검토 기록](pipeline/evidence/profile-matrix-review.json)은 실제 명령, 원문 해시, 선택 목록, 전후 원본 목록 검증, 기존 단언 보호 및 소비한 주 담당자 프로필 소스의 정확한 해시를 포함한다. 80789바이트이며 해시는 `39ccd692ce0770a165ac0e5daf3d1d3909263bcad4ddfd426bf1f3b33d82902a`다. [새 원문 증거 압축](pipeline/evidence/profile-matrix-local-1.tar.gz)은 초기 실패 스트림을 포함해 30개 파일을 보존하며 44807바이트, 해시 `758056793fbb6af922c1d86c70a3e65c59c7139242a128d16df5b729465945b9`다. 기존 목록과 압축은 다시 쓰지 않았다.
++
++| 검증에 소비한 소유 입력 | 해시 |
++| --- | --- |
++| `.github/workflows/rust-validation.yml` | `3a1ff5f36b1bfd57670c6b338f3520791546f0304142a5eaa2e2b1591e928852` |
++| `rust/pipeline/Cargo.toml` | `16194a570e164424ffa83c93dfa7a2553f9e7d3d915368847db56b1e28856a8b` |
++| `rust/pipeline/Cargo.lock` | `d5803c4b5e85bef3755842fd1ba5bb1383974599e2d53689d73ac8d8754e0c9f` |
++| `rust/pipeline/src/checks.rs` | `50d54da2cdbcf9e035dc72936461d7001eba39e9da6d29980a711c5c2e709d76` |
++| `rust/pipeline/src/cli.rs` | `0c945e81b32fe87336995db8febab5f852ee580c24365b3b786ecf88f0aeaac8` |
++| `rust/pipeline/src/lib.rs` | `d50b87f4a1208ee1586cf728d725089c60445c3d91e7caf05994a70667eee299` |
++| `rust/pipeline/src/proofs.rs` | `f90fd75a48ab6635df32ec252417701d3164d086ad3f65198f323eb8f0ed45f9` |
++| `rust/pipeline/tests/proof_matrix.rs` | `34235e38fca10703b8387a0cd5f1088513929f94e1365606d56a189b9f4c218c` |
++| `rust/pipeline/proofs/original-inventory.json` | `b58a7df9a257fe4042cd2a0ef3c9b988a0316bff18c6c9f0f631c3dc89e9b02f` |
++| 실제 네이티브 드라이버 | `6290e6a0515413b246c4c2366ae9da72d223a51a74dd236ba8f53a5d07a7a95e` |
++
++
++앱 이전의 호스트 선택은 별도 미해결 경계다. 실제 고정 도구 `rust-anything 5.0.2 app lift --help`에는 저장소와 `--json`만 있고 실행 프로필 옵션이 없다. 현재 `pipeline/src/app.rs`는 전체 증명의 선택 계획을 그 외부 도구에 전달하지 않는다. 앱 front-door에는 `server-rs`만 명시적으로 연결돼 있으며 switch 증명의 실제 도달성은 이 읽기 전용 목록으로 확정하지 않았다. 따라서 앱 이전이 리눅스 대응 switch를 소비한다고 표시하지 않는다. 도달 가능한 맥 switch gate를 리눅스에서 통과한 것으로 처리해서도 안 된다. 실제 리눅스 앱 이전의 모든 도달 gate가 올바른 호스트 원본 계약으로 통과한 증거가 필요하며 전체 33슬롯 검증은 별도로 계속 필수다.
++
++[앱 이전 호스트 경계 기록](pipeline/evidence/app-lift-host-profile-boundary.json)은 이 도구 도움말, 실제 소스 해시와 미확인 범위를 보존한다. 추가 도구 소스 조회는 원본을 실행하지 않았고 원격 응답 `403`으로 종료 `22`였다. 그 실패 스트림도 [별도 압축](pipeline/evidence/app-lift-host-profile-boundary.tar.gz)에 그대로 있다. 앱 이전이나 원본을 실행하지 않았고 원본 맥 기록·구성·단언을 리눅스 자료로 바꾸지 않았다. 기존 앱 이전은 비정상 종료와 불완전 보고서를 거부하고 실제 실행 파일, 전체 41개 요청, 영 폴백 및 보호 입력을 계속 요구한다.
++
++수정 경로는 `rust/pipeline/Cargo.toml`, `rust/pipeline/Cargo.lock`, `rust/pipeline/src/checks.rs`, `rust/pipeline/src/cli.rs`, `rust/pipeline/src/lib.rs`, 새 `rust/pipeline/src/proofs.rs`, 새 `rust/pipeline/tests/proof_matrix.rs`, 원본 목록과 새 검토 증거, `.github/workflows/rust-validation.yml` 및 이 보고서다. [소유 소스 패치](pipeline/evidence/profile-matrix-source-final.patch)와 [전달 봉인](pipeline/evidence/profile-matrix-delivery.json)도 별도로 제공한다. 공유 색인에 추가하거나 커밋 및 푸시하지 않았다.
++
++아직 실제 새 호스팅 맥과 리눅스 각각의 전체 33단위·6239기록 실행 수락은 남아 있다. 주 담당자가 프로필 라이브러리, 리눅스 대응 증명, 관련 잠금 파일과 이 소유 변경을 함께 검토해 통합하고 실제 전체 작업을 실행해야 한다. 모든 기존 원본 저장소 테스트, 리눅스 인터프리터 없는 제품, 공식 플랫폼, 앱 이전과 윈도 및 맥 화면 검사도 계속 필수다. 호스팅 실행 관찰, 출판 및 이후 통합은 주 담당자 범위다.
++
++최초 전달 검사에서는 공유 색인 바이트 해시의 동일성 단언이 실패했다. 이전 해시는 `4d26e0a2f792019036c9ec01c3b892c4f7ce06bcfc2d8d11b3fcba9ec11c5342`, 관찰한 현재 해시는 `016093ff054f97400bec29f1394d5b994dc006b6024b74a48a8f349531f1d838`다. 색인 크기는 두 번 모두 1796497바이트다. 전체 13104개 색인 항목의 경로·모드·객체는 기준 머리와 정확히 같고 staged 차이는 비어 있다. 바이트 변경의 행위자나 원인은 확정하지 않았으며 색인을 복원하거나 staging 작업을 수행하지 않았다. 이후 읽기 전용 저장소 명령은 `GIT_OPTIONAL_LOCKS=0`을 사용한다. [두 관찰과 최초 실패](pipeline/evidence/profile-matrix-index-observation.json)를 보존했다. 최초 소스 패치와 성공한 역방향 확인 스트림도 덮어쓰지 않고, 이 추가 진단을 포함한 최종 패치를 별도 경로로 제공한다.
+diff --git a/rust/pipeline/Cargo.lock b/rust/pipeline/Cargo.lock
+index fcb0943..e0a7b74 100644
+--- a/rust/pipeline/Cargo.lock
++++ b/rust/pipeline/Cargo.lock
+@@ -682,6 +682,16 @@ dependencies = [
+  "web-sys",
+ ]
+ 
++[[package]]
++name = "krds-host-profiles"
++version = "0.1.0"
++dependencies = [
++ "base64",
++ "serde",
++ "serde_json",
++ "sha2",
++]
++
+ [[package]]
+ name = "krds-package"
+ version = "0.1.0"
+@@ -698,12 +708,14 @@ version = "0.1.0"
+ dependencies = [
+  "base64",
+  "flate2",
++ "krds-host-profiles",
+  "krds-package",
+  "krds-platform-assembly",
+  "krds-product-tooling",
+  "krds-release",
+  "objc2",
+  "objc2-foundation",
++ "serde",
+  "serde_json",
+  "sha1",
+  "sha2",
+diff --git a/rust/pipeline/Cargo.toml b/rust/pipeline/Cargo.toml
+index 16208a0..34cb0e8 100644
+--- a/rust/pipeline/Cargo.toml
++++ b/rust/pipeline/Cargo.toml
+@@ -7,11 +7,13 @@ publish = false
+ description = "Native orchestration of actual KRDS validation products and immutable proofs"
+ 
+ [dependencies]
++krds-host-profiles = { path = "../native-support/host-profiles" }
+ krds-release = { path = "../release" }
+ krds-product-tooling = { path = "../web-product/tooling" }
+ krds-platform-assembly = { path = "../research/platform-runner" }
+ krds-package = { path = "../package" }
+ serde_json = { version = "1", features = ["preserve_order"] }
++serde = { version = "1", features = ["derive"] }
+ sha2 = "=0.10.9"
+ sha1 = "0.10"
+ tar = "0.4"
+diff --git a/rust/pipeline/src/checks.rs b/rust/pipeline/src/checks.rs
+index dc64234..01c9b69 100644
+--- a/rust/pipeline/src/checks.rs
++++ b/rust/pipeline/src/checks.rs
+@@ -1,6 +1,6 @@
+ use crate::{
+-    Result, files,
+-    runner::{Runner, output_json, require_complete},
++    Result, files, proofs,
++    runner::{Runner, output_json},
+     stage,
+ };
+ use serde_json::{Value, json};
+@@ -19,6 +19,7 @@ pub const CORE_CRATES: &[&str] = &[
+     "ci-core",
+     "tools",
+     "native-support",
++    "native-support/host-profiles",
+     "desktop/diagnostic",
+     "package",
+     "default-build",
+@@ -200,8 +201,29 @@ pub fn gates_at(source: &Path, runner: &mut Runner, view: Option<&Path>) -> Resu
+ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
+     // These unchanged proofs can write the absolute roots saved in their
+     // recordings. A copied source tree alone does not contain those writes.
+-    // The Linux job creates the original path in its private runner namespace.
++    // The hosted Mac/Linux jobs exclusively create the original path.
+     record_namespace(workspace, runner, true)?;
++    let original = proofs::observe_original(workspace);
++    let inventory_validation = original
++        .as_ref()
++        .map_err(Clone::clone)
++        .and_then(proofs::validate_original);
++    files::json(
++        &runner.out.join("original-proof-inventory-before.json"),
++        &json!({
++            "inventory":original.as_ref().ok(),"error":inventory_validation.as_ref().err(),
++            "matches_frozen_inventory":inventory_validation.is_ok(),
++            "inventory_sha256":proofs::INVENTORY_SHA256
++        }),
++    )?;
++    inventory_validation?;
++    let original = original?;
++    let plan = proofs::prepare_plan(workspace, &original);
++    files::json(
++        &runner.out.join("proof-plan-before.json"),
++        &json!({"plan":plan.as_ref().ok(),"error":plan.as_ref().err()}),
++    )?;
++    let plan = plan?;
+     let before = stage::guarded(workspace)?;
+     let version = runner.run(
+         "pinned rust-anything version",
+@@ -225,28 +247,12 @@ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
+         workspace,
+     )?;
+     let mut reports = Vec::new();
+-    let inputs = stage::inputs(workspace)?;
+-    for relative in inputs.keys().filter(|p| p.ends_with("/rust-anything.json")) {
+-        let config: Value = serde_json::from_slice(&files::read(&workspace.join(relative))?)
+-            .map_err(|e| e.to_string())?;
+-        if config["schema"] != "rust-anything/bridge@1" {
+-            continue;
+-        }
+-        let crate_path = workspace
+-            .join(relative)
+-            .parent()
+-            .ok_or("proof directory missing")?
+-            .to_owned();
+-        let case_path = crate_path.join("cases.jsonl");
+-        let bytes = files::read(&case_path)?;
+-        let count = bytes
+-            .split(|b| *b == b'\n')
+-            .filter(|line| line.iter().any(|b| !b.is_ascii_whitespace()))
+-            .count();
+-        if count == 0 || config["exports"].as_array().is_none_or(Vec::is_empty) {
+-            return Err(format!("empty proof refused: {}", crate_path.display()));
+-        }
+-        let cache_key = files::hash(relative.as_bytes());
++    let mut inputs_unchanged = true;
++    let mut matched_cases = 0;
++    for (index, slot) in plan.slots.iter().enumerate() {
++        let crate_path = workspace.join(&slot.selected_proof);
++        let cache_key =
++            files::hash(format!("{}:{}", plan.selection.platform, slot.selected_proof).as_bytes());
+         let target = runner.out.join("proof-targets").join(&cache_key[..16]);
+         let mut command = runner.command(
+             "rust-anything",
+@@ -256,46 +262,106 @@ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
+         command
+             .env("CARGO_TARGET_DIR", &target)
+             .env("RUSTUP_TOOLCHAIN", crate::RUST_VERSION);
+-        let output =
+-            runner.run_command(&format!("sequential isolated gate {relative}"), command)?;
+-        let gate = output_json(&output)?;
+-        require_complete(&gate, relative)?;
+-        let checks = gate["checks"].as_array().ok_or("gate omitted its checks")?;
+-        if checks.is_empty() || checks.iter().any(|c| c["passed"] != true) {
+-            return Err(format!("nonempty passing gate checks required: {relative}"));
+-        }
+-        if files::read(&case_path)? != bytes {
+-            return Err(format!("gate changed immutable recording: {relative}"));
++        // A failed independent gate retains its native process evidence and
++        // does not suppress later slots. Changed source inputs stop execution.
++        let output = runner.observe(
++            &format!("sequential isolated gate {}", slot.selected_proof),
++            &mut command,
++        );
++        let gate = output.as_ref().map_err(Clone::clone).and_then(output_json);
++        let validation = output.as_ref().map_err(Clone::clone).and_then(|output| {
++            if output.exit_code != Some(0) || output.timed_out {
++                return Err(format!(
++                    "required native gate process failed: exit {:?}, timeout {}",
++                    output.exit_code, output.timed_out
++                ));
++            }
++            proofs::validate_gate(gate.as_ref().map_err(Clone::clone)?, slot.cases)
++        });
++        let observed_inputs = proofs::snapshot_proof(workspace, slot);
++        let guarded = stage::guarded(workspace);
++        inputs_unchanged = observed_inputs
++            .as_ref()
++            .is_ok_and(|inputs| inputs == &plan.selected_inputs[index])
++            && guarded.as_ref().is_ok_and(|inputs| inputs == &before);
++        let passed = validation.is_ok() && inputs_unchanged;
++        if passed {
++            matched_cases += slot.cases;
+         }
+         reports.push(json!({
+-            "proof":relative, "cases":count, "cases_sha256":files::hash(&bytes),
+-            "cargo_target_dir":target, "gate":gate
++            "proof":format!("{}/rust-anything.json", slot.selected_proof),
++            "original_slot":slot.original, "selected_slot":slot,
++            "cases":slot.cases,"cases_sha256":slot.cases_sha256,
++            "required_host":slot.required_host,"passed":passed,
++            "cargo_target_dir":target, "gate":gate.as_ref().ok(),
++            "gate_error":validation.as_ref().err(),"process_error":output.as_ref().err(),
++            "inputs_before":plan.selected_inputs[index],"inputs_after":observed_inputs.as_ref().ok(),
++            "input_error":observed_inputs.as_ref().err(),"guard_error":guarded.as_ref().err(),
++            "inputs_unchanged":inputs_unchanged
+         }));
+         files::json(
+             &runner.out.join(format!("gate-{}.json", reports.len())),
+             reports.last().ok_or("missing gate report")?,
+         )?;
+-        clear_proof_cache(&runner.out.join("proof-targets"), &target)?;
++        if passed {
++            clear_proof_cache(&runner.out.join("proof-targets"), &target)?;
++        }
+         files::json(
+             &runner
+                 .out
+                 .join(format!("gate-cache-{}.json", reports.len())),
+-            &json!({"cargo_target_dir":target,"removed_after_success":true,
++            &json!({"cargo_target_dir":target,"removed_after_success":passed,
+                 "retained":"exact gate report, command output, case count/hash; failed caches are retained"}),
+         )?;
++        if !inputs_unchanged {
++            break;
++        }
+     }
+-    if reports.is_empty() || before != stage::guarded(workspace)? {
+-        return Err(
+-            "proof gates were empty or changed sources, locks, assertions or recordings".into(),
+-        );
+-    }
++    let original_after = proofs::observe_original(workspace);
++    files::json(
++        &runner.out.join("original-proof-inventory-after.json"),
++        &json!({
++            "inventory":original_after.as_ref().ok(),"error":original_after.as_ref().err(),
++            "unchanged":original_after.as_ref().is_ok_and(|after| after == &original)
++        }),
++    )?;
++    let plan_after = original_after
++        .as_ref()
++        .map_err(Clone::clone)
++        .and_then(|inventory| proofs::prepare_plan(workspace, inventory));
++    files::json(
++        &runner.out.join("proof-plan-after.json"),
++        &json!({
++            "plan":plan_after.as_ref().ok(),"error":plan_after.as_ref().err(),
++            "unchanged":plan_after.as_ref().is_ok_and(|after| after == &plan)
++        }),
++    )?;
++    let passed = reports.len() == proofs::UNITS
++        && matched_cases == proofs::CASES
++        && reports.iter().all(|report| report["passed"] == true)
++        && inputs_unchanged
++        && plan_after.as_ref().is_ok_and(|after| after == &plan);
+     let report = json!({
+-        "schema":"krds/pipeline-gates@1", "passed":true, "proofs":reports,
++        "schema":"krds/pipeline-gates@1", "passed":passed,"complete":passed,
++        "scheduled_units":proofs::UNITS,"scheduled_cases":proofs::CASES,
++        "executed_units":reports.len(),"matched_cases":matched_cases,
++        "platform":plan.selection.platform,"origin_sha256":plan.selection.origin_sha256,
++        "original_inventory_sha256":proofs::INVENTORY_SHA256,"proofs":reports,
+         "ordering":"sequential; unique owned Cargo target directory per proof, removed only after successful evidence capture",
+-        "records_assertions_locks_unchanged":true
++        "records_assertions_locks_unchanged":inputs_unchanged,
++        "complete_matrix_required":true,"independent_failures_retained":true
+     });
+     files::json(&runner.out.join("gates.json"), &report)?;
+-    Ok(report)
++    if passed {
++        Ok(report)
++    } else {
++        Err(format!(
++            "required original proof matrix failed: {} of {} slots executed, {matched_cases} of {} cases qualified; all native evidence retained",
++            reports.len(),
++            proofs::UNITS,
++            proofs::CASES
++        ))
++    }
+ }
+ 
+ /// Refuse tests that could seed an absolute path outside the execution view.
+diff --git a/rust/pipeline/src/cli.rs b/rust/pipeline/src/cli.rs
+index a32c894..37b4811 100644
+--- a/rust/pipeline/src/cli.rs
++++ b/rust/pipeline/src/cli.rs
+@@ -1,5 +1,5 @@
+ use crate::{
+-    Result, app, bytes, checks, defaults, desktop, files, platform, products, reference,
++    Result, app, bytes, checks, defaults, desktop, files, platform, products, proofs, reference,
+     runner::Runner, stage,
+ };
+ use serde_json::{Value, json};
+@@ -12,6 +12,7 @@ pub const USAGE: &str = concat!(
+     "krds-pipeline <command> --out <new output directory> [--source <workspace>] [--tool-bin <pinned tools>]\n",
+     "reference-tests: --out optional; default is a fresh private directory\n",
+     "checks: --profile core|platform [--crates <explicit comma-separated subset>]\ngates: sequential isolated immutable proofs\n",
++    "proof-plan: audit the frozen 33-slot/6239-case inventory and actual-host custody without executing gates\n",
+     "checks|gates|stage: [--source-view <new disjoint source path>] for original absolute fixture guards\n",
+     "app-lift: --source-view <new original absolute path>; ephemeral Linux only, actual anchored Rust site and pinned automated lift\n",
+     "release|site|offline|stage: build the actual shared products or private source view\n",
+@@ -71,7 +72,7 @@ pub fn run(args: &[String]) -> Result<Value> {
+     let specific: &[&str] = match command {
+         "checks" => &["--profile", "--source-view", "--crates"],
+         "gates" | "stage" | "app-lift" => &["--source-view"],
+-        "reference-tests" | "release" | "site" | "offline" | "platform-audit"
++        "reference-tests" | "release" | "site" | "offline" | "platform-audit" | "proof-plan"
+         | "default-native" => &[],
+         "default-platforms" => &["--zig"],
+         "platform" => &["--zig", "--host-vercel"],
+@@ -119,6 +120,20 @@ pub fn run(args: &[String]) -> Result<Value> {
+     };
+     let mut runner = Runner::new(&out, options.get("--tool-bin").map(PathBuf::from))?;
+     match command {
++        "proof-plan" => {
++            let original = proofs::observe_original(&source);
++            files::json(
++                &runner.out.join("original-proof-inventory.json"),
++                &json!({
++                    "inventory":original.as_ref().ok(),"error":original.as_ref().err()
++                }),
++            )?;
++            let plan = original.and_then(|original| proofs::prepare_plan(&source, &original));
++            let report = json!({"schema":"krds/pipeline-proof-plan@1","qualification":false,
++                "gate_processes_started":0,"plan":plan.as_ref().ok(),"error":plan.as_ref().err()});
++            files::json(&runner.out.join("proof-plan.json"), &report)?;
++            plan.map(|_| report)
++        }
+         "app-lift" => app::run(&source, &required(&options, "--source-view")?, &mut runner),
+         "native-runtime" => products::native_runtime(
+             &required(&options, "--release")?,
+diff --git a/rust/pipeline/src/lib.rs b/rust/pipeline/src/lib.rs
+index a3e2435..0edeeb5 100644
+--- a/rust/pipeline/src/lib.rs
++++ b/rust/pipeline/src/lib.rs
+@@ -9,6 +9,7 @@ pub mod fixtures;
+ pub mod macos_display;
+ pub mod platform;
+ pub mod products;
++pub mod proofs;
+ pub mod reference;
+ pub mod runner;
+ pub mod stage;
+diff --git a/rust/pipeline/src/proofs.rs b/rust/pipeline/src/proofs.rs
+new file mode 100644
+index 0000000..120b48c
+--- /dev/null
++++ b/rust/pipeline/src/proofs.rs
+@@ -0,0 +1,548 @@
++use crate::{Result, files, runner::require_complete, stage};
++use krds_host_profiles::{LINUX_PROOF, MAC_PROOF, Selection, Verification};
++use serde::{Deserialize, Serialize};
++use serde_json::Value;
++use std::{
++    collections::{BTreeMap, BTreeSet},
++    fs,
++    path::{Component, Path},
++};
++
++pub const INVENTORY_SHA256: &str =
++    "b58a7df9a257fe4042cd2a0ef3c9b988a0316bff18c6c9f0f631c3dc89e9b02f";
++pub const ORIGIN_SHA256: &str = "e5992ebb8836a77f610eb464c15cba53de7d8469e5ab420d3508f3c205fd4c26";
++pub const LINUX_CASES_SHA256: &str =
++    "67f5ae3ef6e75c06d76cc266c490141136dff82b9eff6db03efbf51b57c678fa";
++pub const CAPTURE_SHA256: &str = "94ee56496e2f4d789b7385a2a1f13a59651d6d5ba96ceb8233f788d993f50804";
++pub const UNITS: usize = 33;
++pub const CASES: usize = 6239;
++const INVENTORY: &[u8] = include_bytes!("../proofs/original-inventory.json");
++pub const GATE_CHECKS: &[&str] = &[
++    "fmt",
++    "clippy",
++    "cargo test",
++    "unsafe",
++    "lockfile",
++    "ported",
++    "size",
++    "literals",
++    "tests",
++    "error cases",
++    "panics",
++    "build",
++    "coverage",
++    "api",
++    "behavior",
++];
++
++#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++pub struct Corpus {
++    pub proof: String,
++    pub case_path: String,
++    pub cases: usize,
++    pub error_cases: usize,
++    pub case_bytes: usize,
++    pub cases_sha256: String,
++    pub unit: String,
++    pub language: String,
++    pub kind: String,
++    pub exports: Vec<String>,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++pub struct Inventory {
++    pub schema: String,
++    pub published_source_head: String,
++    pub units: usize,
++    pub cases: usize,
++    pub proofs: Vec<Corpus>,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
++pub struct Slot {
++    pub original: Corpus,
++    pub selected_proof: String,
++    pub case_path: String,
++    pub cases_sha256: String,
++    pub cases: usize,
++    pub error_cases: usize,
++    pub required_host: String,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
++pub struct FileSeal {
++    pub bytes: usize,
++    pub sha256: String,
++    pub mode: u32,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
++pub struct ProofInputs {
++    pub proof: String,
++    pub files: BTreeMap<String, FileSeal>,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
++pub struct Plan {
++    pub inventory_sha256: String,
++    pub original: Inventory,
++    pub verification: Verification,
++    pub selection: Selection,
++    pub slots: Vec<Slot>,
++    pub original_inputs: Vec<ProofInputs>,
++    pub selected_inputs: Vec<ProofInputs>,
++    pub counterpart_inputs: ProofInputs,
++    pub counterpart_required_host: String,
++    pub gate_processes_started: usize,
++}
++
++fn require(condition: bool, message: &str) -> Result<()> {
++    if condition {
++        Ok(())
++    } else {
++        Err(message.into())
++    }
++}
++
++pub fn expected_inventory() -> Result<Inventory> {
++    require(
++        files::hash(INVENTORY) == INVENTORY_SHA256,
++        "original inventory seal changed",
++    )?;
++    let inventory: Inventory = serde_json::from_slice(INVENTORY).map_err(|e| e.to_string())?;
++    validate_shape(&inventory)?;
++    Ok(inventory)
++}
++
++fn validate_shape(inventory: &Inventory) -> Result<()> {
++    require(
++        inventory.schema == "krds/original-proof-inventory@1"
++            && inventory.units == UNITS
++            && inventory.proofs.len() == UNITS
++            && inventory.cases == CASES
++            && inventory.proofs.iter().map(|p| p.cases).sum::<usize>() == CASES,
++        "the complete original 33-unit/6239-case inventory is required",
++    )?;
++    let mut names = BTreeSet::new();
++    for proof in &inventory.proofs {
++        require(names.insert(&proof.proof), "duplicate original proof slot")?;
++        require(
++            files::safe_relative(Path::new(&proof.proof))
++                && proof.case_path == format!("{}/cases.jsonl", proof.proof)
++                && proof.cases > 0
++                && proof.case_bytes > 0
++                && proof.error_cases <= proof.cases
++                && !proof.exports.is_empty()
++                && proof.proof != LINUX_PROOF,
++            "malformed or supplemental original proof slot",
++        )?;
++    }
++    let original = inventory
++        .proofs
++        .iter()
++        .find(|p| p.proof == MAC_PROOF)
++        .ok_or("the original Mac switch slot is missing")?;
++    require(
++        original.cases == 27 && original.error_cases == 1,
++        "the original switch slot must retain all 26 successful cases and its E2BIG case",
++    )
++}
++
++pub fn validate_original(inventory: &Inventory) -> Result<()> {
++    validate_shape(inventory)?;
++    require(
++        inventory == &expected_inventory()?,
++        "original proof inventory, corpus bytes, source metadata or case counts changed",
++    )
++}
++
++fn regular(root: &Path, relative: &str) -> Result<Vec<u8>> {
++    let relative = Path::new(relative);
++    require(
++        files::safe_relative(relative),
++        "proof input path must be repository-relative",
++    )?;
++    let mut path = root.to_path_buf();
++    for component in relative.components() {
++        let Component::Normal(name) = component else {
++            return Err("unsafe proof path".into());
++        };
++        path.push(name);
++        let metadata =
++            fs::symlink_metadata(&path).map_err(|e| format!("{}: {e}", path.display()))?;
++        require(
++            !metadata.file_type().is_symlink(),
++            "proof source/corpus aliases are refused",
++        )?;
++    }
++    require(
++        path.is_file(),
++        "a required proof input is not a regular file",
++    )?;
++    files::read(&path)
++}
++
++fn config(root: &Path, proof: &str) -> Result<Value> {
++    let bytes = regular(root, &format!("{proof}/rust-anything.json"))?;
++    let config: Value = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
++    require(
++        config["schema"] == "rust-anything/bridge@1",
++        "selected proof is not a real bridge",
++    )?;
++    Ok(config)
++}
++
++fn corpus(root: &Path, proof: &str, config: &Value) -> Result<Corpus> {
++    let case_path = format!("{proof}/cases.jsonl");
++    let bytes = regular(root, &case_path)?;
++    let mut cases = 0;
++    let mut error_cases = 0;
++    for line in bytes
++        .split(|b| *b == b'\n')
++        .filter(|l| l.iter().any(|b| !b.is_ascii_whitespace()))
++    {
++        let case: Value = serde_json::from_slice(line).map_err(|e| e.to_string())?;
++        require(
++            case.is_object() && case["fn"].is_string() && case["args"].is_array(),
++            "malformed immutable proof record",
++        )?;
++        cases += 1;
++        error_cases += usize::from(case.get("error").is_some());
++    }
++    let exports = config["exports"]
++        .as_array()
++        .ok_or("proof exports are missing")?
++        .iter()
++        .map(|e| {
++            e["name"]
++                .as_str()
++                .map(str::to_owned)
++                .ok_or("proof export name is missing".into())
++        })
++        .collect::<Result<Vec<_>>>()?;
++    let text = |key: &str| -> Result<String> {
++        config[key]
++            .as_str()
++            .map(str::to_owned)
++            .ok_or_else(|| format!("proof {key} is missing"))
++    };
++    Ok(Corpus {
++        proof: proof.into(),
++        case_path,
++        cases,
++        error_cases,
++        case_bytes: bytes.len(),
++        cases_sha256: files::hash(&bytes),
++        unit: text("unit")?,
++        language: text("language")?,
++        kind: text("kind")?,
++        exports,
++    })
++}
++
++pub fn observe_original(root: &Path) -> Result<Inventory> {
++    let expected = expected_inventory()?;
++    let mut proofs = Vec::new();
++    let inputs = stage::inputs(root)?;
++    for relative in inputs.keys().filter(|p| p.ends_with("/rust-anything.json")) {
++        let proof = relative
++            .strip_suffix("/rust-anything.json")
++            .ok_or("proof path missing")?;
++        // Only this separately sealed counterpart is outside the original inventory.
++        if proof == LINUX_PROOF {
++            continue;
++        }
++        let bytes = regular(root, relative)?;
++        let config: Value = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
++        if config["schema"] == "rust-anything/bridge@1" {
++            proofs.push(corpus(root, proof, &config)?);
++        }
++    }
++    Ok(Inventory {
++        schema: expected.schema,
++        published_source_head: expected.published_source_head,
++        units: proofs.len(),
++        cases: proofs.iter().map(|p| p.cases).sum(),
++        proofs,
++    })
++}
++
++pub fn discover_original(root: &Path) -> Result<Inventory> {
++    let inventory = observe_original(root)?;
++    validate_original(&inventory)?;
++    Ok(inventory)
++}
++
++// This pure scheduling function does not execute a profile or a proof. The
++// actual runner always obtains Selection through the host-checked shared API.
++pub fn plan_slots(
++    inventory: &Inventory,
++    verified: &Verification,
++    selection: &Selection,
++) -> Result<Vec<Slot>> {
++    validate_original(inventory)?;
++    require(
++        verified.passed
++            && verified.origin_sha256 == ORIGIN_SHA256
++            && verified.linux_cases_sha256 == LINUX_CASES_SHA256
++            && verified.original_capture_sha256 == CAPTURE_SHA256
++            && verified.case_count == 27
++            && verified.ok_cases == 26
++            && verified.error_cases == 1
++            && verified.raw_repeat_matches
++            && verified.fn_args_and_order_match
++            && verified.expectations_from_original_only
++            && selection.origin_sha256 == verified.origin_sha256
++            && selection.case_count == 27
++            && selection.error_cases == 1,
++        "original source/capture custody or the full switch case inventory is incomplete",
++    )?;
++    let mac = inventory
++        .proofs
++        .iter()
++        .find(|p| p.proof == MAC_PROOF)
++        .ok_or("Mac switch slot missing")?;
++    require(
++        mac.cases_sha256 == verified.mac_cases_sha256,
++        "the verified original Mac corpus differs from the frozen inventory",
++    )?;
++    let (proof, hash) = match selection.platform.as_str() {
++        "macos" => (MAC_PROOF, &verified.mac_cases_sha256),
++        "linux" => (LINUX_PROOF, &verified.linux_cases_sha256),
++        _ => return Err("unsupported proof execution host".into()),
++    };
++    require(
++        selection.proof == proof
++            && selection.case_path == format!("{proof}/cases.jsonl")
++            && selection.cases_sha256 == *hash,
++        "selected proof/corpus does not match its verified host profile",
++    )?;
++    let slots = inventory
++        .proofs
++        .iter()
++        .map(|original| {
++            let switch = original.proof == MAC_PROOF;
++            Slot {
++                original: original.clone(),
++                selected_proof: if switch {
++                    selection.proof.clone()
++                } else {
++                    original.proof.clone()
++                },
++                case_path: if switch {
++                    selection.case_path.clone()
++                } else {
++                    original.case_path.clone()
++                },
++                cases_sha256: if switch {
++                    selection.cases_sha256.clone()
++                } else {
++                    original.cases_sha256.clone()
++                },
++                cases: original.cases,
++                error_cases: original.error_cases,
++                required_host: if switch {
++                    selection.platform.clone()
++                } else {
++                    "macos or linux; original unchanged".into()
++                },
++            }
++        })
++        .collect::<Vec<_>>();
++    require(
++        slots.len() == UNITS && slots.iter().map(|s| s.cases).sum::<usize>() == CASES,
++        "a supplemental switch run cannot replace the full original proof suite",
++    )?;
++    Ok(slots)
++}
++
++fn add_seal(root: &Path, relative: &str, seals: &mut BTreeMap<String, FileSeal>) -> Result<()> {
++    let bytes = regular(root, relative)?;
++    seals.insert(
++        relative.into(),
++        FileSeal {
++            bytes: bytes.len(),
++            sha256: files::hash(&bytes),
++            mode: files::mode(&root.join(relative))?,
++        },
++    );
++    Ok(())
++}
++
++fn rust_sources(
++    root: &Path,
++    directory: &Path,
++    seals: &mut BTreeMap<String, FileSeal>,
++) -> Result<()> {
++    let entries = fs::read_dir(root.join(directory)).map_err(|e| e.to_string())?;
++    for entry in entries {
++        let entry = entry.map_err(|e| e.to_string())?;
++        let path = directory.join(entry.file_name());
++        let metadata = fs::symlink_metadata(root.join(&path)).map_err(|e| e.to_string())?;
++        require(
++            !metadata.file_type().is_symlink(),
++            "proof source aliases are refused",
++        )?;
++        if metadata.is_dir() {
++            rust_sources(root, &path, seals)?;
++        } else if path.extension().is_some_and(|e| e == "rs") {
++            add_seal(root, &files::p(&path)?, seals)?;
++        }
++    }
++    Ok(())
++}
++
++pub fn snapshot_proof(root: &Path, slot: &Slot) -> Result<ProofInputs> {
++    let config = config(root, &slot.selected_proof)?;
++    let actual = corpus(root, &slot.selected_proof, &config)?;
++    require(
++        actual.case_path == slot.case_path
++            && actual.cases == slot.cases
++            && actual.error_cases == slot.error_cases
++            && actual.cases_sha256 == slot.cases_sha256
++            && actual.unit == slot.original.unit
++            && actual.language == slot.original.language
++            && actual.kind == slot.original.kind
++            && actual.exports == slot.original.exports,
++        "selected proof source metadata or corpus differs from the scheduled slot",
++    )?;
++    let source = Path::new(
++        config["root"]
++            .as_str()
++            .ok_or("proof original source root is missing")?,
++    );
++    require(
++        fs::canonicalize(source)
++            .map_err(|e| e.to_string())?
++            .starts_with(root),
++        "proof original source is outside the private execution view",
++    )?;
++    let mut files = BTreeMap::new();
++    for name in [
++        "Cargo.toml",
++        "Cargo.lock",
++        "rust-anything.json",
++        "cases.jsonl",
++        "src/lib.rs",
++        "src/port.rs",
++    ] {
++        add_seal(root, &format!("{}/{name}", slot.selected_proof), &mut files)?;
++    }
++    let build = format!("{}/build.rs", slot.selected_proof);
++    if root.join(&build).exists() {
++        add_seal(root, &build, &mut files)?;
++    }
++    let recorded = format!("{}/recorded-from.json", slot.selected_proof);
++    if root.join(&recorded).exists() {
++        add_seal(root, &recorded, &mut files)?;
++    }
++    rust_sources(
++        root,
++        Path::new(&slot.selected_proof).join("src").as_path(),
++        &mut files,
++    )?;
++    Ok(ProofInputs {
++        proof: slot.selected_proof.clone(),
++        files,
++    })
++}
++
++pub fn prepare_plan(root: &Path, original: &Inventory) -> Result<Plan> {
++    validate_original(original)?;
++    let selection = krds_host_profiles::select(root, std::env::consts::OS)?;
++    let verification = krds_host_profiles::verify(root)?;
++    let slots = plan_slots(original, &verification, &selection)?;
++    let original_slots = original
++        .proofs
++        .iter()
++        .map(|original| Slot {
++            original: original.clone(),
++            selected_proof: original.proof.clone(),
++            case_path: original.case_path.clone(),
++            cases_sha256: original.cases_sha256.clone(),
++            cases: original.cases,
++            error_cases: original.error_cases,
++            required_host: "original corpus; switch requires macos".into(),
++        })
++        .collect::<Vec<_>>();
++    let original_inputs = original_slots
++        .iter()
++        .map(|s| snapshot_proof(root, s))
++        .collect::<Result<Vec<_>>>()?;
++    let selected_inputs = slots
++        .iter()
++        .map(|s| snapshot_proof(root, s))
++        .collect::<Result<Vec<_>>>()?;
++    let mac = original
++        .proofs
++        .iter()
++        .find(|p| p.proof == MAC_PROOF)
++        .ok_or("Mac switch slot missing")?;
++    let counterpart = Slot {
++        original: mac.clone(),
++        selected_proof: LINUX_PROOF.into(),
++        case_path: format!("{LINUX_PROOF}/cases.jsonl"),
++        cases_sha256: verification.linux_cases_sha256.clone(),
++        cases: 27,
++        error_cases: 1,
++        required_host: "linux".into(),
++    };
++    let counterpart_inputs = snapshot_proof(root, &counterpart)?;
++    Ok(Plan {
++        inventory_sha256: INVENTORY_SHA256.into(),
++        original: original.clone(),
++        verification,
++        selection,
++        slots,
++        original_inputs,
++        selected_inputs,
++        counterpart_inputs,
++        counterpart_required_host: "linux; execute only through actual-host selection".into(),
++        gate_processes_started: 0,
++    })
++}
++
++pub fn plan(root: &Path) -> Result<Plan> {
++    let original = discover_original(root)?;
++    prepare_plan(root, &original)
++}
++
++pub fn validate_gate(gate: &Value, cases: usize) -> Result<()> {
++    require_complete(gate, "required proof gate")?;
++    require(
++        gate["passed"] == true,
++        "the required proof gate did not pass",
++    )?;
++    let checks = gate["checks"].as_array().ok_or("gate omitted its checks")?;
++    let mut names = BTreeSet::new();
++    for check in checks {
++        let name = check["name"].as_str().ok_or("gate check name is missing")?;
++        require(
++            names.insert(name) && check["passed"] == true,
++            "duplicate or failing required gate check",
++        )?;
++    }
++    require(
++        GATE_CHECKS.iter().all(|n| names.contains(n)),
++        "pinned gate omitted a required check",
++    )?;
++    let behavior = checks
++        .iter()
++        .find(|c| c["name"] == "behavior")
++        .ok_or("gate behavior check missing")?;
++    let detail = behavior["detail"]
++        .as_str()
++        .ok_or("gate behavior case count missing")?;
++    let counts = detail
++        .strip_suffix(" recorded cases match")
++        .ok_or("gate behavior result is incomplete")?;
++    let (matched, total) = counts
++        .split_once('/')
++        .ok_or("gate behavior totals missing")?;
++    require(
++        matched.parse::<usize>().ok() == Some(cases) && total.parse::<usize>().ok() == Some(cases),
++        "gate did not match every case in the selected immutable corpus",
++    )
++}
+diff --git a/rust/pipeline/tests/proof_matrix.rs b/rust/pipeline/tests/proof_matrix.rs
+new file mode 100644
+index 0000000..3bdb076
+--- /dev/null
++++ b/rust/pipeline/tests/proof_matrix.rs
+@@ -0,0 +1,314 @@
++use krds_host_profiles::{LINUX_PROOF, MAC_PROOF, Selection, Verification};
++use krds_pipeline::{files, proofs};
++use serde_json::{Value, json};
++use std::fs;
++
++fn verified() -> Verification {
++    let original = proofs::expected_inventory().unwrap();
++    Verification {
++        passed: true,
++        mac_cases_sha256: original
++            .proofs
++            .iter()
++            .find(|p| p.proof == MAC_PROOF)
++            .unwrap()
++            .cases_sha256
++            .clone(),
++        linux_cases_sha256: proofs::LINUX_CASES_SHA256.into(),
++        original_capture_sha256: proofs::CAPTURE_SHA256.into(),
++        origin_sha256: proofs::ORIGIN_SHA256.into(),
++        case_count: 27,
++        ok_cases: 26,
++        error_cases: 1,
++        raw_repeat_matches: true,
++        fn_args_and_order_match: true,
++        expectations_from_original_only: true,
++    }
++}
++
++fn selection(platform: &str) -> Selection {
++    let verified = verified();
++    let (proof, hash) = if platform == "macos" {
++        (MAC_PROOF, verified.mac_cases_sha256)
++    } else {
++        (LINUX_PROOF, verified.linux_cases_sha256)
++    };
++    Selection {
++        platform: platform.into(),
++        proof: proof.into(),
++        case_path: format!("{proof}/cases.jsonl"),
++        cases_sha256: hash,
++        case_count: 27,
++        error_cases: 1,
++        origin_sha256: proofs::ORIGIN_SHA256.into(),
++    }
++}
++
++#[test]
++fn both_profile_schedules_keep_every_original_slot_and_all_6239_cases() {
++    let original = proofs::expected_inventory().unwrap();
++    for platform in ["macos", "linux"] {
++        // Scheduling models only; no legacy function or cross-host gate runs.
++        let selected = selection(platform);
++        let slots = proofs::plan_slots(&original, &verified(), &selected).unwrap();
++        assert_eq!(slots.len(), 33);
++        assert_eq!(slots.iter().map(|s| s.cases).sum::<usize>(), 6239);
++        let mut replacements = 0;
++        for (old, slot) in original.proofs.iter().zip(&slots) {
++            assert_eq!(&slot.original, old);
++            assert_eq!(slot.cases, old.cases);
++            assert_eq!(slot.error_cases, old.error_cases);
++            if old.proof == MAC_PROOF {
++                assert_eq!(slot.selected_proof, selected.proof);
++                assert_eq!(slot.case_path, selected.case_path);
++                assert_eq!(slot.cases_sha256, selected.cases_sha256);
++                assert_eq!(slot.cases, 27);
++                assert_eq!(slot.error_cases, 1);
++                assert_eq!(slot.required_host, platform);
++                replacements += usize::from(slot.selected_proof != old.proof);
++            } else {
++                assert_eq!(slot.selected_proof, old.proof);
++                assert_eq!(slot.case_path, old.case_path);
++                assert_eq!(slot.cases_sha256, old.cases_sha256);
++            }
++        }
++        assert_eq!(replacements, usize::from(platform == "linux"));
++    }
++}
++
++#[test]
++fn original_inventory_rejects_missing_extra_duplicate_changed_or_supplemental_slots() {
++    let original = proofs::expected_inventory().unwrap();
++    let mut missing = original.clone();
++    missing.proofs.pop();
++    assert!(proofs::validate_original(&missing).is_err());
++    let mut extra = original.clone();
++    extra.proofs.push(original.proofs[0].clone());
++    assert!(proofs::validate_original(&extra).is_err());
++    let mut duplicate = original.clone();
++    duplicate.proofs[1].proof = duplicate.proofs[0].proof.clone();
++    duplicate.proofs[1].case_path = duplicate.proofs[0].case_path.clone();
++    assert!(proofs::validate_original(&duplicate).is_err());
++    for field in ["hash", "count", "source"] {
++        let mut changed = original.clone();
++        match field {
++            "hash" => changed.proofs[0].cases_sha256 = "0".repeat(64),
++            "count" => changed.proofs[0].cases -= 1,
++            _ => changed.proofs[0].unit = "different-original.js".into(),
++        }
++        assert!(proofs::validate_original(&changed).is_err());
++    }
++    let switch = original
++        .proofs
++        .iter()
++        .find(|p| p.proof == MAC_PROOF)
++        .unwrap()
++        .clone();
++    let mut supplemental = original;
++    supplemental.proofs = vec![switch];
++    supplemental.units = 1;
++    supplemental.cases = 27;
++    assert!(proofs::validate_original(&supplemental).is_err());
++}
++
++#[test]
++fn selection_rejects_wrong_proof_hash_profile_count_and_lost_original_custody() {
++    let original = proofs::expected_inventory().unwrap();
++    for field in [
++        "proof", "path", "hash", "count", "error", "origin", "platform",
++    ] {
++        let mut selected = selection("linux");
++        match field {
++            "proof" => selected.proof = MAC_PROOF.into(),
++            "path" => selected.case_path = format!("{MAC_PROOF}/cases.jsonl"),
++            "hash" => selected.cases_sha256 = "0".repeat(64),
++            "count" => selected.case_count = 26,
++            "error" => selected.error_cases = 0,
++            "origin" => selected.origin_sha256 = "0".repeat(64),
++            _ => selected.platform = "windows".into(),
++        }
++        assert!(proofs::plan_slots(&original, &verified(), &selected).is_err());
++    }
++    for field in ["capture", "linux", "repeat", "args", "oracle", "error"] {
++        let mut custody = verified();
++        match field {
++            "capture" => custody.original_capture_sha256 = "0".repeat(64),
++            "linux" => custody.linux_cases_sha256 = "0".repeat(64),
++            "repeat" => custody.raw_repeat_matches = false,
++            "args" => custody.fn_args_and_order_match = false,
++            "oracle" => custody.expectations_from_original_only = false,
++            _ => custody.error_cases = 0,
++        }
++        assert!(proofs::plan_slots(&original, &custody, &selection("linux")).is_err());
++    }
++}
++
++#[test]
++fn actual_host_api_refuses_wrong_os_before_reading_any_profile_input() {
++    let tmp = tempfile::tempdir().unwrap();
++    let absent = tmp.path().join("absent-source");
++    assert!(
++        krds_host_profiles::select(&absent, "windows")
++            .unwrap_err()
++            .contains("unsupported")
++    );
++    let other = if std::env::consts::OS == "linux" {
++        "macos"
++    } else {
++        "linux"
++    };
++    assert!(
++        krds_host_profiles::select(&absent, other)
++            .unwrap_err()
++            .contains("execution OS")
++    );
++    assert!(!absent.exists());
++}
++
++#[test]
++fn read_only_plan_retains_incomplete_inventory_rejection_without_executing_a_proof() {
++    let tmp = tempfile::tempdir().unwrap();
++    let source = tmp.path().join("incomplete-source");
++    let out = tmp.path().join("plan-report");
++    fs::create_dir(&source).unwrap();
++    let error = krds_pipeline::cli::run(&[
++        "proof-plan".into(),
++        "--source".into(),
++        source.to_str().unwrap().into(),
++        "--out".into(),
++        out.to_str().unwrap().into(),
++    ])
++    .unwrap_err();
++    assert!(error.contains("33-unit/6239-case"));
++    let observed: Value =
++        serde_json::from_slice(&files::read(&out.join("original-proof-inventory.json")).unwrap())
++            .unwrap();
++    assert_eq!(observed["inventory"]["units"], 0);
++    assert_eq!(observed["inventory"]["cases"], 0);
++    let report: Value =
++        serde_json::from_slice(&files::read(&out.join("proof-plan.json")).unwrap()).unwrap();
++    assert_eq!(report["qualification"], false);
++    assert_eq!(report["gate_processes_started"], 0);
++    assert!(report["plan"].is_null());
++    assert_eq!(report["error"], error);
++    assert!(!out.join("commands.json").exists());
++    assert_eq!(fs::read_dir(source).unwrap().count(), 0);
++}
++
++fn gate(cases: usize) -> Value {
++    json!({"passed":true,"checks":proofs::GATE_CHECKS.iter().map(|name| {
++        json!({"name":name,"passed":true,"detail":if *name == "behavior" {
++            format!("{cases}/{cases} recorded cases match")
++        } else { "pinned check passes in this validation model".into() }})
++    }).collect::<Vec<_>>()})
++}
++
++#[test]
++fn gate_validation_requires_every_check_and_every_selected_record() {
++    let passing = gate(27);
++    proofs::validate_gate(&passing, 27).unwrap();
++    assert!(proofs::validate_gate(&passing, 6239).is_err());
++    for field in [
++        "missing",
++        "duplicate",
++        "failed",
++        "incomplete",
++        "subset",
++        "total",
++    ] {
++        let mut invalid = passing.clone();
++        match field {
++            "missing" => {
++                invalid["checks"].as_array_mut().unwrap().remove(0);
++            }
++            "duplicate" => {
++                let first = invalid["checks"][0].clone();
++                invalid["checks"].as_array_mut().unwrap().push(first);
++            }
++            "failed" => invalid["checks"][0]["passed"] = json!(false),
++            "incomplete" => invalid["complete"] = json!(false),
++            "subset" => {
++                invalid["checks"]
++                    .as_array_mut()
++                    .unwrap()
++                    .last_mut()
++                    .unwrap()["detail"] = json!("26/27 recorded cases match")
++            }
++            _ => {
++                invalid["checks"]
++                    .as_array_mut()
++                    .unwrap()
++                    .last_mut()
++                    .unwrap()["detail"] = json!("27/26 recorded cases match")
++            }
++        }
++        assert!(proofs::validate_gate(&invalid, 27).is_err());
++    }
++}
++
++#[test]
++fn selected_source_snapshot_rejects_missing_inputs_case_changes_and_aliases() {
++    let tmp = tempfile::tempdir().unwrap();
++    let root = fs::canonicalize(tmp.path()).unwrap();
++    let proof = "rust/private-input-model";
++    let directory = root.join(proof);
++    fs::create_dir_all(directory.join("src")).unwrap();
++    let bytes = b"{\"fn\":\"fixture\",\"args\":[],\"ok\":null}\n";
++    files::create(&directory.join("cases.jsonl"), bytes).unwrap();
++    files::json(&directory.join("rust-anything.json"), &json!({
++        "schema":"rust-anything/bridge@1","root":root,"unit":"fixture.js","language":"ts","kind":"napi",
++        "exports":[{"name":"fixture"}]
++    })).unwrap();
++    for path in ["Cargo.toml", "Cargo.lock", "src/lib.rs", "src/port.rs"] {
++        files::create(&directory.join(path), b"owned source metadata model\n").unwrap();
++    }
++    let original = proofs::Corpus {
++        proof: proof.into(),
++        case_path: format!("{proof}/cases.jsonl"),
++        cases: 1,
++        error_cases: 0,
++        case_bytes: bytes.len(),
++        cases_sha256: files::hash(bytes),
++        unit: "fixture.js".into(),
++        language: "ts".into(),
++        kind: "napi".into(),
++        exports: vec!["fixture".into()],
++    };
++    let slot = proofs::Slot {
++        original: original.clone(),
++        selected_proof: proof.into(),
++        case_path: original.case_path.clone(),
++        cases_sha256: original.cases_sha256.clone(),
++        cases: 1,
++        error_cases: 0,
++        required_host: "metadata model only".into(),
++    };
++    let before = proofs::snapshot_proof(&root, &slot).unwrap();
++    fs::remove_file(directory.join("cases.jsonl")).unwrap();
++    assert!(proofs::snapshot_proof(&root, &slot).is_err());
++    files::create(&directory.join("cases.jsonl"), bytes).unwrap();
++    fs::write(
++        directory.join("cases.jsonl"),
++        b"{\"fn\":\"fixture\",\"args\":[1],\"ok\":null}\n",
++    )
++    .unwrap();
++    assert!(proofs::snapshot_proof(&root, &slot).is_err());
++    fs::write(directory.join("cases.jsonl"), bytes).unwrap();
++    fs::remove_file(directory.join("src/port.rs")).unwrap();
++    assert!(proofs::snapshot_proof(&root, &slot).is_err());
++    files::create(
++        &directory.join("src/port.rs"),
++        b"owned source metadata model\n",
++    )
++    .unwrap();
++    assert_eq!(proofs::snapshot_proof(&root, &slot).unwrap(), before);
++    #[cfg(unix)]
++    {
++        let outside = root.join("outside-case.asset");
++        files::create(&outside, bytes).unwrap();
++        fs::remove_file(directory.join("cases.jsonl")).unwrap();
++        std::os::unix::fs::symlink(&outside, directory.join("cases.jsonl")).unwrap();
++        assert!(proofs::snapshot_proof(&root, &slot).is_err());
++        assert_eq!(fs::read(&outside).unwrap(), bytes);
++    }
++}
+diff --git a/rust/pipeline/proofs/original-inventory.json b/rust/pipeline/proofs/original-inventory.json
+new file mode 100644
+index 0000000..0c5fae5
+--- /dev/null
++++ b/rust/pipeline/proofs/original-inventory.json
+@@ -0,0 +1,500 @@
++{
++  "schema": "krds/original-proof-inventory@1",
++  "published_source_head": "01c8ed86e9f445a41f15f108ae56e7b77da621ad",
++  "units": 33,
++  "cases": 6239,
++  "proofs": [
++    {
++      "proof": "rust/api-rs",
++      "case_path": "rust/api-rs/cases.jsonl",
++      "cases": 257,
++      "error_cases": 20,
++      "case_bytes": 1346081,
++      "cases_sha256": "6a5ed57a2867f54cfdcb98cc0af3c7d98748105e2988fc033a8b755246509e93",
++      "unit": "api/",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "scenario"
++      ]
++    },
++    {
++      "proof": "rust/api-shared-rs",
++      "case_path": "rust/api-shared-rs/cases.jsonl",
++      "cases": 577,
++      "error_cases": 50,
++      "case_bytes": 77706,
++      "cases_sha256": "6ac421da346e6976856e97bae9e78387fd2aa6c8287397757ca8eaf075e249fb",
++      "unit": "api/shared/",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "buildApiEndpoint",
++        "getAnthropicApiKey",
++        "readOptionalStringField",
++        "buildUserMessage",
++        "buildOntologyMessage"
++      ]
++    },
++    {
++      "proof": "rust/ci-ops-rs",
++      "case_path": "rust/ci-ops-rs/cases.jsonl",
++      "cases": 63,
++      "error_cases": 16,
++      "case_bytes": 25048,
++      "cases_sha256": "2c4f273ed1475f2f0071236666cb6978d898b3e64e6299aa364c823ad17475b3",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "scenario"
++      ]
++    },
++    {
++      "proof": "rust/ci-rs",
++      "case_path": "rust/ci-rs/cases.jsonl",
++      "cases": 82,
++      "error_cases": 22,
++      "case_bytes": 704066,
++      "cases_sha256": "f3522a562448244de925d925dd5ba83ae63cda80ff708a6812f2ad902180df14",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "scenario"
++      ]
++    },
++    {
++      "proof": "rust/ci-shell-rs",
++      "case_path": "rust/ci-shell-rs/cases.jsonl",
++      "cases": 58,
++      "error_cases": 2,
++      "case_bytes": 24148,
++      "cases_sha256": "be77a21cd0bf5b38e25559f716d7c59a372f67695135cd2f0620fcbbe749489b",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "scenario"
++      ]
++    },
++    {
++      "proof": "rust/cli-bridge",
++      "case_path": "rust/cli-bridge/cases.jsonl",
++      "cases": 43,
++      "error_cases": 1,
++      "case_bytes": 44674,
++      "cases_sha256": "68c3013949aba6ba136fb663f21b9d3330108f5eb01cab7d2501e03e97454e13",
++      "unit": "api.js",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "runCli"
++      ]
++    },
++    {
++      "proof": "rust/deep-json-rs",
++      "case_path": "rust/deep-json-rs/cases.jsonl",
++      "cases": 80,
++      "error_cases": 2,
++      "case_bytes": 1407830,
++      "cases_sha256": "041e99504109fe7e72d6643c58f029c0961204d2d2ed718c589b9ae5bef501c8",
++      "unit": "reference.mjs",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "deepScenario"
++      ]
++    },
++    {
++      "proof": "rust/desktop/main-check",
++      "case_path": "rust/desktop/main-check/cases.jsonl",
++      "cases": 12,
++      "error_cases": 0,
++      "case_bytes": 2968,
++      "cases_sha256": "0f8828d71729e703d16bb0400066fa7648ea28f3c2810396ed99fcb41a514a60",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "characterize"
++      ]
++    },
++    {
++      "proof": "rust/domain-core",
++      "case_path": "rust/domain-core/cases.jsonl",
++      "cases": 1715,
++      "error_cases": 43,
++      "case_bytes": 8955417,
++      "cases_sha256": "22e6d74ee2b3caf1e72f94047186b2f68c04a7b319cd98ce5167c71c0d44578b",
++      "unit": "api.js",
++      "language": "ts",
++      "kind": "wasm",
++      "exports": [
++        "lint",
++        "formatCLI",
++        "isSimpleReplacement",
++        "lintWithDictionary",
++        "validateRulePack",
++        "isPlainObject",
++        "getJargonDictionary"
++      ]
++    },
++    {
++      "proof": "rust/domain/tooling/extract-files-rs",
++      "case_path": "rust/domain/tooling/extract-files-rs/cases.jsonl",
++      "cases": 24,
++      "error_cases": 0,
++      "case_bytes": 7238075,
++      "cases_sha256": "acde0bb4889ddfccfbf40b1d3ff87cf0ca6dddf184ca52395d56e55d31ef695d",
++      "unit": "file-api.js",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "runExtractFileCase"
++      ]
++    },
++    {
++      "proof": "rust/domain/tooling/extract-rs",
++      "case_path": "rust/domain/tooling/extract-rs/cases.jsonl",
++      "cases": 216,
++      "error_cases": 33,
++      "case_bytes": 2833801,
++      "cases_sha256": "d8371ab2feb6038b1f2fcc127d8bcaf8d716102d4fc8f5318616ae62b0c368e6",
++      "unit": "api.js",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "parse",
++        "mergeEntries",
++        "buildOutput",
++        "buildBrowserBundle",
++        "runExtractCase"
++      ]
++    },
++    {
++      "proof": "rust/extension/content-check",
++      "case_path": "rust/extension/content-check/cases.jsonl",
++      "cases": 25,
++      "error_cases": 0,
++      "case_bytes": 32521,
++      "cases_sha256": "04efd00641cbb8cf3b915471c512e96389b6d3e0fb19900f3c779e1e52ef9324",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "wasm",
++      "exports": [
++        "characterize"
++      ]
++    },
++    {
++      "proof": "rust/extension/icons-check",
++      "case_path": "rust/extension/icons-check/cases.jsonl",
++      "cases": 7,
++      "error_cases": 0,
++      "case_bytes": 2086,
++      "cases_sha256": "ba68ab4cd32a4eb783dabee63022494d38f9cc6073b947f917eb9a1acf910616",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "characterize"
++      ]
++    },
++    {
++      "proof": "rust/extension/popup-check",
++      "case_path": "rust/extension/popup-check/cases.jsonl",
++      "cases": 57,
++      "error_cases": 0,
++      "case_bytes": 12047,
++      "cases_sha256": "a411aac50260c4430b72cedd0beb6a0908962c86549111bed229724603389452",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "characterize"
++      ]
++    },
++    {
++      "proof": "rust/functions-rs",
++      "case_path": "rust/functions-rs/cases.jsonl",
++      "cases": 257,
++      "error_cases": 20,
++      "case_bytes": 1290524,
++      "cases_sha256": "467b5d2ea116f30c361644e240793f6c4a00221710bb9b5dbbf127c56bd08a8a",
++      "unit": "functions/api/",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "scenario"
++      ]
++    },
++    {
++      "proof": "rust/native-support/proof/chrome-rs",
++      "case_path": "rust/native-support/proof/chrome-rs/cases.jsonl",
++      "cases": 15,
++      "error_cases": 0,
++      "case_bytes": 8454,
++      "cases_sha256": "00d951bf21812079751d7559303773b723f241048ac4c92b902deb86d845f087",
++      "unit": "api-chrome.js",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "validateChrome"
++      ]
++    },
++    {
++      "proof": "rust/native-support/proof/owl-error-rs",
++      "case_path": "rust/native-support/proof/owl-error-rs/cases.jsonl",
++      "cases": 8,
++      "error_cases": 0,
++      "case_bytes": 31315,
++      "cases_sha256": "2129ec824997994f95e997afcc33ea83c682288d1c95b632908d8a7fc418bddc",
++      "unit": "api-owl-errors.js",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "exportOwlErrors"
++      ]
++    },
++    {
++      "proof": "rust/native-support/proof/owl-json-rs",
++      "case_path": "rust/native-support/proof/owl-json-rs/cases.jsonl",
++      "cases": 350,
++      "error_cases": 0,
++      "case_bytes": 5489831,
++      "cases_sha256": "69d435652715dd700c26d8a641df56dbcf21974cf006c6ebdd53bb8abdf2ace5",
++      "unit": "api-owl-json.js",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "exportOwlJson"
++      ]
++    },
++    {
++      "proof": "rust/native-support/proof/owl-rs",
++      "case_path": "rust/native-support/proof/owl-rs/cases.jsonl",
++      "cases": 67,
++      "error_cases": 0,
++      "case_bytes": 1233151,
++      "cases_sha256": "9343a27f292bae44ab4a9971f20cd340aaff973082a62ba344e9849368fee42f",
++      "unit": "api-owl.js",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "exportOwl"
++      ]
++    },
++    {
++      "proof": "rust/native-support/proof/switch-rs",
++      "case_path": "rust/native-support/proof/switch-rs/cases.jsonl",
++      "cases": 27,
++      "error_cases": 1,
++      "case_bytes": 4222419,
++      "cases_sha256": "b2c4c68373ef842492cc148251dcbe6f5d8d64ea1e5d31a6171f45cbf1c7d5eb",
++      "unit": "api-switch.js",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "switchAi"
++      ]
++    },
++    {
++      "proof": "rust/quality-rs",
++      "case_path": "rust/quality-rs/cases.jsonl",
++      "cases": 286,
++      "error_cases": 0,
++      "case_bytes": 108672,
++      "cases_sha256": "5c350c52d3df7c275923c4673cf1e5eff1a78d11293883fd6acb58fde0a04b41",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "scenario"
++      ]
++    },
++    {
++      "proof": "rust/server-rs",
++      "case_path": "rust/server-rs/cases.jsonl",
++      "cases": 308,
++      "error_cases": 12,
++      "case_bytes": 1130243,
++      "cases_sha256": "2b20c26729fb493b84991d954411b8c6c480d517d47dffd40e48f8f13f78b524",
++      "unit": "server.js",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "nativeScenario"
++      ]
++    },
++    {
++      "proof": "rust/tools-rs",
++      "case_path": "rust/tools-rs/cases.jsonl",
++      "cases": 114,
++      "error_cases": 14,
++      "case_bytes": 52218,
++      "cases_sha256": "0fc25c2b109f0dc6ea14f3683560a34b078d090b56966c01709c48a4282c4407",
++      "unit": "rust/tools-reference/index.ts",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "scenario"
++      ]
++    },
++    {
++      "proof": "rust/web-common/tooling/functional-rs",
++      "case_path": "rust/web-common/tooling/functional-rs/cases.jsonl",
++      "cases": 322,
++      "error_cases": 2,
++      "case_bytes": 3869381,
++      "cases_sha256": "616157aa8aec5ca579fabc57f13a6eaf53e690a263a2e1d33998389a06fb9e95",
++      "unit": "functional.ts",
++      "language": "ts",
++      "kind": "wasm",
++      "exports": [
++        "normalizePath",
++        "pathForFile",
++        "labelProblems",
++        "activeTabFor",
++        "activeSubFor",
++        "ariaCurrentFor",
++        "basePaths",
++        "parseDerivedGuide",
++        "renderArchive",
++        "buildFullEntries",
++        "renderFullRows",
++        "normalizeDictionary",
++        "buildVisNode",
++        "buildVisEdge"
++      ]
++    },
++    {
++      "proof": "rust/web-common/tooling/graph-boundary-rs",
++      "case_path": "rust/web-common/tooling/graph-boundary-rs/cases.jsonl",
++      "cases": 46,
++      "error_cases": 0,
++      "case_bytes": 16833,
++      "cases_sha256": "12dab91aa9ed2d0eb04a9d04db5540c010ce0f8144ef71ed041686611c493c08",
++      "unit": "graph-boundary.ts",
++      "language": "ts",
++      "kind": "wasm",
++      "exports": [
++        "graphBoundary"
++      ]
++    },
++    {
++      "proof": "rust/web-common/tooling/native-rs",
++      "case_path": "rust/web-common/tooling/native-rs/cases.jsonl",
++      "cases": 657,
++      "error_cases": 0,
++      "case_bytes": 41159400,
++      "cases_sha256": "6d561128e0ab851efb40450e2e9700e0639422441582f7c8c508a956f9302a86",
++      "unit": "native.ts",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "navApi",
++        "promptApi",
++        "navCli",
++        "promptCli"
++      ]
++    },
++    {
++      "proof": "rust/web-common/tooling/utf16-rs",
++      "case_path": "rust/web-common/tooling/utf16-rs/cases.jsonl",
++      "cases": 33,
++      "error_cases": 1,
++      "case_bytes": 10072,
++      "cases_sha256": "f3b1b76e851d3eb14199abeee292bc6ec750b4d9e49f9e0bc9616cc4e38125c7",
++      "unit": "utf16.ts",
++      "language": "ts",
++      "kind": "wasm",
++      "exports": [
++        "utf16Api"
++      ]
++    },
++    {
++      "proof": "rust/web-product/generator-check",
++      "case_path": "rust/web-product/generator-check/cases.jsonl",
++      "cases": 141,
++      "error_cases": 0,
++      "case_bytes": 82059,
++      "cases_sha256": "e2518221bc87653ebe9afd015f28ac5de7fe2a0e82de77e7531fe3c29e5fe3b9",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "characterize"
++      ]
++    },
++    {
++      "proof": "rust/web-product/lint-check",
++      "case_path": "rust/web-product/lint-check/cases.jsonl",
++      "cases": 112,
++      "error_cases": 0,
++      "case_bytes": 19548,
++      "cases_sha256": "29d43454a120d9b1667823cad0ffe0e20058e7a278976f6811f26859762dc1eb",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "characterize"
++      ]
++    },
++    {
++      "proof": "rust/web-product/offline-check",
++      "case_path": "rust/web-product/offline-check/cases.jsonl",
++      "cases": 10,
++      "error_cases": 0,
++      "case_bytes": 11615,
++      "cases_sha256": "631bb2eedc922ef9abfca989aef5fc2622e7f434df1ce278e0c16c146d2ed074",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "characterize"
++      ]
++    },
++    {
++      "proof": "rust/web-product/tooling/build-check",
++      "case_path": "rust/web-product/tooling/build-check/cases.jsonl",
++      "cases": 20,
++      "error_cases": 0,
++      "case_bytes": 13642,
++      "cases_sha256": "961d939750ca9b5afef2a6f8f56336277808ffebfc1c7fcdf2640d1d203b5bda",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "napi",
++      "exports": [
++        "characterize"
++      ]
++    },
++    {
++      "proof": "rust/web-product/tooling/offline-check",
++      "case_path": "rust/web-product/tooling/offline-check/cases.jsonl",
++      "cases": 46,
++      "error_cases": 0,
++      "case_bytes": 45186,
++      "cases_sha256": "381ec23c797be18df046c811afe8c6e3bceb7cd640cb8b4b870c7442ba910c87",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "wasm",
++      "exports": [
++        "characterize"
++      ]
++    },
++    {
++      "proof": "rust/web-product/tooling/release-check",
++      "case_path": "rust/web-product/tooling/release-check/cases.jsonl",
++      "cases": 204,
++      "error_cases": 0,
++      "case_bytes": 69033,
++      "cases_sha256": "5e7feb3217aa324a4bcd5930964b6a1838732d24fe212c5597951ad7a3125e49",
++      "unit": "index.ts",
++      "language": "ts",
++      "kind": "wasm",
++      "exports": [
++        "characterize"
++      ]
++    }
++  ]
++}
+diff --git a/rust/pipeline/evidence/original-inventory-discovery.json b/rust/pipeline/evidence/original-inventory-discovery.json
+new file mode 100644
+index 0000000..5775e0e
+--- /dev/null
++++ b/rust/pipeline/evidence/original-inventory-discovery.json
+@@ -0,0 +1,1174 @@
++{
++  "schema": "krds/original-proof-inventory-discovery@1",
++  "published_source_head": "01c8ed86e9f445a41f15f108ae56e7b77da621ad",
++  "selection_not_performed": true,
++  "gate_processes_started": 0,
++  "configuration_inputs": [
++    {
++      "path": "rust/api-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "api/",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      "hash": {
++        "input": "rust/api-rs/rust-anything.json",
++        "bytes": 677,
++        "sha256": "9b3c3f02160d2618ddae5adf1959211d53acad320bd3343b1e33a0362af6c54e",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/api-shared-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "api/shared/",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "buildApiEndpoint",
++          "getAnthropicApiKey",
++          "readOptionalStringField",
++          "buildUserMessage",
++          "buildOntologyMessage"
++        ]
++      },
++      "hash": {
++        "input": "rust/api-shared-rs/rust-anything.json",
++        "bytes": 2751,
++        "sha256": "e0bcee7d6c9dcb244f6a8af9c0c4415356052a8fa024fa2531f384fcac7017b5",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/app-cases/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/app-cases@1",
++        "unit": null,
++        "language": null,
++        "kind": null,
++        "exports": []
++      },
++      "hash": {
++        "input": "rust/app-cases/rust-anything.json",
++        "bytes": 1691,
++        "sha256": "4780cf0cb0809af5ccf29463c813eee6cdae75cc824c471d0ac05d3b8cf88459",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/app/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/front-door@1",
++        "unit": null,
++        "language": null,
++        "kind": "http",
++        "exports": []
++      },
++      "hash": {
++        "input": "rust/app/rust-anything.json",
++        "bytes": 839,
++        "sha256": "d18911d9ad5e3c1752ab4e8ebb82e3b3f21915baabcbd50bfaf868bb91cebab9",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/ci-ops-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      "hash": {
++        "input": "rust/ci-ops-rs/rust-anything.json",
++        "bytes": 691,
++        "sha256": "9d1f48013bf27f73136fc9db0a045881f95adc1f8068118d909dee216958336c",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/ci-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      "hash": {
++        "input": "rust/ci-rs/rust-anything.json",
++        "bytes": 683,
++        "sha256": "fb9d94fe96c74e03abae08b52e39f2893bcd7f2adb546b7a49f7a28a1c28a547",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/ci-shell-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      "hash": {
++        "input": "rust/ci-shell-rs/rust-anything.json",
++        "bytes": 695,
++        "sha256": "63b2516e729bc0ee2fc1bc9c7fd59d5602d1b17e69a092411b65a76fa8ccf90b",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/cli-bridge/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "api.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "runCli"
++        ]
++      },
++      "hash": {
++        "input": "rust/cli-bridge/rust-anything.json",
++        "bytes": 675,
++        "sha256": "5655824554089a01128e274888ddf2006c76b473c6a9c565103d686e6e68af41",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/deep-json-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "reference.mjs",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "deepScenario"
++        ]
++      },
++      "hash": {
++        "input": "rust/deep-json-rs/rust-anything.json",
++        "bytes": 702,
++        "sha256": "c49b84a9dc6ccf3f91bfb71aa3d8bc69d5a04a4e475e3849fd092f761a5a32f3",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/desktop/main-check/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      "hash": {
++        "input": "rust/desktop/main-check/rust-anything.json",
++        "bytes": 710,
++        "sha256": "3ee6e90ce63cbd6b44a3b6a4fca871f13d82d375f2cb510082fbd20149d2b400",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/domain-core/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "api.js",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "lint",
++          "formatCLI",
++          "isSimpleReplacement",
++          "lintWithDictionary",
++          "validateRulePack",
++          "isPlainObject",
++          "getJargonDictionary"
++        ]
++      },
++      "hash": {
++        "input": "rust/domain-core/rust-anything.json",
++        "bytes": 3277,
++        "sha256": "9ed22895469581e738312006b556f6fd0f0f0a9a9d6c4d186e25d2729d3cc486",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/domain/tooling/extract-files-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "file-api.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "runExtractFileCase"
++        ]
++      },
++      "hash": {
++        "input": "rust/domain/tooling/extract-files-rs/rust-anything.json",
++        "bytes": 718,
++        "sha256": "d1a7352b3790001dca4e15daa40ae356b261d0f8d7e634dbac478eea2532589b",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/domain/tooling/extract-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "api.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "parse",
++          "mergeEntries",
++          "buildOutput",
++          "buildBrowserBundle",
++          "runExtractCase"
++        ]
++      },
++      "hash": {
++        "input": "rust/domain/tooling/extract-rs/rust-anything.json",
++        "bytes": 2226,
++        "sha256": "9e641b52dea4e80d53b11aeed9f0137c1ab779e7e7620e0c1a8b6c70e931b0f5",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/extension/content-check/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "characterize"
++        ]
++      },
++      "hash": {
++        "input": "rust/extension/content-check/rust-anything.json",
++        "bytes": 715,
++        "sha256": "8a9394a7341f97702c3312744d0d8551663f354a47adf4450d622ed0d7a2c05d",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/extension/icons-check/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      "hash": {
++        "input": "rust/extension/icons-check/rust-anything.json",
++        "bytes": 711,
++        "sha256": "f0550d7dd7c3de298b0ff7c26a35e5aac58c7d5562765057d09bfaed959daf7a",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/extension/popup-check/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      "hash": {
++        "input": "rust/extension/popup-check/rust-anything.json",
++        "bytes": 711,
++        "sha256": "d75eee074e2da00a07b29e9ff21b2ba8506ba8bc9b77b2da026d0d5fd8d0cd1d",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/functions-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "functions/api/",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      "hash": {
++        "input": "rust/functions-rs/rust-anything.json",
++        "bytes": 699,
++        "sha256": "b7c3e493763bf0dca705f9ca2b940c32ca4d0a9399d2306123b2ade56c074e2d",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/native-support/proof/chrome-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "api-chrome.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "validateChrome"
++        ]
++      },
++      "hash": {
++        "input": "rust/native-support/proof/chrome-rs/rust-anything.json",
++        "bytes": 717,
++        "sha256": "198bb3b31ceed661b0ffc84296319929f00e46181b5620c989147f5e8f55ce53",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/native-support/proof/owl-error-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "api-owl-errors.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "exportOwlErrors"
++        ]
++      },
++      "hash": {
++        "input": "rust/native-support/proof/owl-error-rs/rust-anything.json",
++        "bytes": 729,
++        "sha256": "b18b47aaf4175294f38353f78bc574b57eb84d5b9cc6389982adcf8461bc1039",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/native-support/proof/owl-json-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "api-owl-json.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "exportOwlJson"
++        ]
++      },
++      "hash": {
++        "input": "rust/native-support/proof/owl-json-rs/rust-anything.json",
++        "bytes": 722,
++        "sha256": "7edd9a1d9f65593fc2a130a53f4efc0c2566bdacfd6b478e68e0179f9e798a95",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/native-support/proof/owl-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "api-owl.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "exportOwl"
++        ]
++      },
++      "hash": {
++        "input": "rust/native-support/proof/owl-rs/rust-anything.json",
++        "bytes": 703,
++        "sha256": "3b936fb99a7308dd9613c214607f0705410e1e6076852483b866e0a2dbb197fc",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/native-support/proof/switch-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "api-switch.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "switchAi"
++        ]
++      },
++      "hash": {
++        "input": "rust/native-support/proof/switch-rs/rust-anything.json",
++        "bytes": 711,
++        "sha256": "208ed3e5915d23d30fbfaf29fcddfb7cfa45517c9c300173ce15b63de6301e34",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/quality-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      "hash": {
++        "input": "rust/quality-rs/rust-anything.json",
++        "bytes": 685,
++        "sha256": "3a939e7dbec01bb3c1442530db72a50adb1a591b5da9589fd6776759d0946391",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/server-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "server.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "nativeScenario"
++        ]
++      },
++      "hash": {
++        "input": "rust/server-rs/rust-anything.json",
++        "bytes": 693,
++        "sha256": "b1c059325caa867f150f0230f6c290d3894441a0a38227c34cb033df10c5716a",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/tools-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "rust/tools-reference/index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      "hash": {
++        "input": "rust/tools-rs/rust-anything.json",
++        "bytes": 710,
++        "sha256": "534cddbd1000fb05638e9e6163ab18e960d082e235bc0899a00de5572757c3ef",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/web-common/tooling/functional-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "functional.ts",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "normalizePath",
++          "pathForFile",
++          "labelProblems",
++          "activeTabFor",
++          "activeSubFor",
++          "ariaCurrentFor",
++          "basePaths",
++          "parseDerivedGuide",
++          "renderArchive",
++          "buildFullEntries",
++          "renderFullRows",
++          "normalizeDictionary",
++          "buildVisNode",
++          "buildVisEdge"
++        ]
++      },
++      "hash": {
++        "input": "rust/web-common/tooling/functional-rs/rust-anything.json",
++        "bytes": 6028,
++        "sha256": "378a4413737e35cef4165be39eb7f721cc405265a686c47f454c0e817407f3ce",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/web-common/tooling/graph-boundary-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "graph-boundary.ts",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "graphBoundary"
++        ]
++      },
++      "hash": {
++        "input": "rust/web-common/tooling/graph-boundary-rs/rust-anything.json",
++        "bytes": 730,
++        "sha256": "f1fe6005baecec1fc34d2a94b9b0b45f1389d753a12cbe8f6e01d41969e691c5",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/web-common/tooling/native-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "native.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "navApi",
++          "promptApi",
++          "navCli",
++          "promptCli"
++        ]
++      },
++      "hash": {
++        "input": "rust/web-common/tooling/native-rs/rust-anything.json",
++        "bytes": 1841,
++        "sha256": "aae13611e2aa6f5d95b25ef3d47112d2b692692c6e4c0fac35876e6a03e67573",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/web-common/tooling/utf16-rs/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "utf16.ts",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "utf16Api"
++        ]
++      },
++      "hash": {
++        "input": "rust/web-common/tooling/utf16-rs/rust-anything.json",
++        "bytes": 708,
++        "sha256": "a67feb68c0cef97fcb9db538acfb2878295f901b56deef8ac692c8422fa9c1b2",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/web-product/generator-check/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      "hash": {
++        "input": "rust/web-product/generator-check/rust-anything.json",
++        "bytes": 721,
++        "sha256": "0d8731555443015aa70fda102c8bed9adfc6aeab1314ffae61a62ad51cbfc81d",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/web-product/lint-check/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      "hash": {
++        "input": "rust/web-product/lint-check/rust-anything.json",
++        "bytes": 711,
++        "sha256": "eec8325b6caa4192f055db0e1fcfa30f8133281940ca46d8fe176a99fb44c8bf",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/web-product/offline-check/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      "hash": {
++        "input": "rust/web-product/offline-check/rust-anything.json",
++        "bytes": 717,
++        "sha256": "59723e7f427ab16ae039adc5a47b3a6ce3042151fe41b3dbb0eb5323f067ceee",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/web-product/tooling/build-check/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      "hash": {
++        "input": "rust/web-product/tooling/build-check/rust-anything.json",
++        "bytes": 721,
++        "sha256": "4c29b68320da384c50e812d77f3e193c7468a41a327f2b3a2d15f2c2e907cb03",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/web-product/tooling/offline-check/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "characterize"
++        ]
++      },
++      "hash": {
++        "input": "rust/web-product/tooling/offline-check/rust-anything.json",
++        "bytes": 725,
++        "sha256": "f74be1b3544bb11f4a2537e3b65a45aa39df058bbaf207021452975d442af2e9",
++        "passed": true
++      }
++    },
++    {
++      "path": "rust/web-product/tooling/release-check/rust-anything.json",
++      "config": {
++        "schema": "rust-anything/bridge@1",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "characterize"
++        ]
++      },
++      "hash": {
++        "input": "rust/web-product/tooling/release-check/rust-anything.json",
++        "bytes": 725,
++        "sha256": "53380310e2902805231cea1ba8433ab054aa615e7efb3810c526f000a7fdb4fe",
++        "passed": true
++      }
++    }
++  ],
++  "inventory": {
++    "schema": "krds/original-proof-inventory@1",
++    "published_source_head": "01c8ed86e9f445a41f15f108ae56e7b77da621ad",
++    "units": 33,
++    "cases": 6239,
++    "proofs": [
++      {
++        "proof": "rust/api-rs",
++        "case_path": "rust/api-rs/cases.jsonl",
++        "cases": 257,
++        "error_cases": 20,
++        "case_bytes": 1346081,
++        "cases_sha256": "6a5ed57a2867f54cfdcb98cc0af3c7d98748105e2988fc033a8b755246509e93",
++        "unit": "api/",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      {
++        "proof": "rust/api-shared-rs",
++        "case_path": "rust/api-shared-rs/cases.jsonl",
++        "cases": 577,
++        "error_cases": 50,
++        "case_bytes": 77706,
++        "cases_sha256": "6ac421da346e6976856e97bae9e78387fd2aa6c8287397757ca8eaf075e249fb",
++        "unit": "api/shared/",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "buildApiEndpoint",
++          "getAnthropicApiKey",
++          "readOptionalStringField",
++          "buildUserMessage",
++          "buildOntologyMessage"
++        ]
++      },
++      {
++        "proof": "rust/ci-ops-rs",
++        "case_path": "rust/ci-ops-rs/cases.jsonl",
++        "cases": 63,
++        "error_cases": 16,
++        "case_bytes": 25048,
++        "cases_sha256": "2c4f273ed1475f2f0071236666cb6978d898b3e64e6299aa364c823ad17475b3",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      {
++        "proof": "rust/ci-rs",
++        "case_path": "rust/ci-rs/cases.jsonl",
++        "cases": 82,
++        "error_cases": 22,
++        "case_bytes": 704066,
++        "cases_sha256": "f3522a562448244de925d925dd5ba83ae63cda80ff708a6812f2ad902180df14",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      {
++        "proof": "rust/ci-shell-rs",
++        "case_path": "rust/ci-shell-rs/cases.jsonl",
++        "cases": 58,
++        "error_cases": 2,
++        "case_bytes": 24148,
++        "cases_sha256": "be77a21cd0bf5b38e25559f716d7c59a372f67695135cd2f0620fcbbe749489b",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      {
++        "proof": "rust/cli-bridge",
++        "case_path": "rust/cli-bridge/cases.jsonl",
++        "cases": 43,
++        "error_cases": 1,
++        "case_bytes": 44674,
++        "cases_sha256": "68c3013949aba6ba136fb663f21b9d3330108f5eb01cab7d2501e03e97454e13",
++        "unit": "api.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "runCli"
++        ]
++      },
++      {
++        "proof": "rust/deep-json-rs",
++        "case_path": "rust/deep-json-rs/cases.jsonl",
++        "cases": 80,
++        "error_cases": 2,
++        "case_bytes": 1407830,
++        "cases_sha256": "041e99504109fe7e72d6643c58f029c0961204d2d2ed718c589b9ae5bef501c8",
++        "unit": "reference.mjs",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "deepScenario"
++        ]
++      },
++      {
++        "proof": "rust/desktop/main-check",
++        "case_path": "rust/desktop/main-check/cases.jsonl",
++        "cases": 12,
++        "error_cases": 0,
++        "case_bytes": 2968,
++        "cases_sha256": "0f8828d71729e703d16bb0400066fa7648ea28f3c2810396ed99fcb41a514a60",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      {
++        "proof": "rust/domain-core",
++        "case_path": "rust/domain-core/cases.jsonl",
++        "cases": 1715,
++        "error_cases": 43,
++        "case_bytes": 8955417,
++        "cases_sha256": "22e6d74ee2b3caf1e72f94047186b2f68c04a7b319cd98ce5167c71c0d44578b",
++        "unit": "api.js",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "lint",
++          "formatCLI",
++          "isSimpleReplacement",
++          "lintWithDictionary",
++          "validateRulePack",
++          "isPlainObject",
++          "getJargonDictionary"
++        ]
++      },
++      {
++        "proof": "rust/domain/tooling/extract-files-rs",
++        "case_path": "rust/domain/tooling/extract-files-rs/cases.jsonl",
++        "cases": 24,
++        "error_cases": 0,
++        "case_bytes": 7238075,
++        "cases_sha256": "acde0bb4889ddfccfbf40b1d3ff87cf0ca6dddf184ca52395d56e55d31ef695d",
++        "unit": "file-api.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "runExtractFileCase"
++        ]
++      },
++      {
++        "proof": "rust/domain/tooling/extract-rs",
++        "case_path": "rust/domain/tooling/extract-rs/cases.jsonl",
++        "cases": 216,
++        "error_cases": 33,
++        "case_bytes": 2833801,
++        "cases_sha256": "d8371ab2feb6038b1f2fcc127d8bcaf8d716102d4fc8f5318616ae62b0c368e6",
++        "unit": "api.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "parse",
++          "mergeEntries",
++          "buildOutput",
++          "buildBrowserBundle",
++          "runExtractCase"
++        ]
++      },
++      {
++        "proof": "rust/extension/content-check",
++        "case_path": "rust/extension/content-check/cases.jsonl",
++        "cases": 25,
++        "error_cases": 0,
++        "case_bytes": 32521,
++        "cases_sha256": "04efd00641cbb8cf3b915471c512e96389b6d3e0fb19900f3c779e1e52ef9324",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "characterize"
++        ]
++      },
++      {
++        "proof": "rust/extension/icons-check",
++        "case_path": "rust/extension/icons-check/cases.jsonl",
++        "cases": 7,
++        "error_cases": 0,
++        "case_bytes": 2086,
++        "cases_sha256": "ba68ab4cd32a4eb783dabee63022494d38f9cc6073b947f917eb9a1acf910616",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      {
++        "proof": "rust/extension/popup-check",
++        "case_path": "rust/extension/popup-check/cases.jsonl",
++        "cases": 57,
++        "error_cases": 0,
++        "case_bytes": 12047,
++        "cases_sha256": "a411aac50260c4430b72cedd0beb6a0908962c86549111bed229724603389452",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      {
++        "proof": "rust/functions-rs",
++        "case_path": "rust/functions-rs/cases.jsonl",
++        "cases": 257,
++        "error_cases": 20,
++        "case_bytes": 1290524,
++        "cases_sha256": "467b5d2ea116f30c361644e240793f6c4a00221710bb9b5dbbf127c56bd08a8a",
++        "unit": "functions/api/",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      {
++        "proof": "rust/native-support/proof/chrome-rs",
++        "case_path": "rust/native-support/proof/chrome-rs/cases.jsonl",
++        "cases": 15,
++        "error_cases": 0,
++        "case_bytes": 8454,
++        "cases_sha256": "00d951bf21812079751d7559303773b723f241048ac4c92b902deb86d845f087",
++        "unit": "api-chrome.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "validateChrome"
++        ]
++      },
++      {
++        "proof": "rust/native-support/proof/owl-error-rs",
++        "case_path": "rust/native-support/proof/owl-error-rs/cases.jsonl",
++        "cases": 8,
++        "error_cases": 0,
++        "case_bytes": 31315,
++        "cases_sha256": "2129ec824997994f95e997afcc33ea83c682288d1c95b632908d8a7fc418bddc",
++        "unit": "api-owl-errors.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "exportOwlErrors"
++        ]
++      },
++      {
++        "proof": "rust/native-support/proof/owl-json-rs",
++        "case_path": "rust/native-support/proof/owl-json-rs/cases.jsonl",
++        "cases": 350,
++        "error_cases": 0,
++        "case_bytes": 5489831,
++        "cases_sha256": "69d435652715dd700c26d8a641df56dbcf21974cf006c6ebdd53bb8abdf2ace5",
++        "unit": "api-owl-json.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "exportOwlJson"
++        ]
++      },
++      {
++        "proof": "rust/native-support/proof/owl-rs",
++        "case_path": "rust/native-support/proof/owl-rs/cases.jsonl",
++        "cases": 67,
++        "error_cases": 0,
++        "case_bytes": 1233151,
++        "cases_sha256": "9343a27f292bae44ab4a9971f20cd340aaff973082a62ba344e9849368fee42f",
++        "unit": "api-owl.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "exportOwl"
++        ]
++      },
++      {
++        "proof": "rust/native-support/proof/switch-rs",
++        "case_path": "rust/native-support/proof/switch-rs/cases.jsonl",
++        "cases": 27,
++        "error_cases": 1,
++        "case_bytes": 4222419,
++        "cases_sha256": "b2c4c68373ef842492cc148251dcbe6f5d8d64ea1e5d31a6171f45cbf1c7d5eb",
++        "unit": "api-switch.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "switchAi"
++        ]
++      },
++      {
++        "proof": "rust/quality-rs",
++        "case_path": "rust/quality-rs/cases.jsonl",
++        "cases": 286,
++        "error_cases": 0,
++        "case_bytes": 108672,
++        "cases_sha256": "5c350c52d3df7c275923c4673cf1e5eff1a78d11293883fd6acb58fde0a04b41",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      {
++        "proof": "rust/server-rs",
++        "case_path": "rust/server-rs/cases.jsonl",
++        "cases": 308,
++        "error_cases": 12,
++        "case_bytes": 1130243,
++        "cases_sha256": "2b20c26729fb493b84991d954411b8c6c480d517d47dffd40e48f8f13f78b524",
++        "unit": "server.js",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "nativeScenario"
++        ]
++      },
++      {
++        "proof": "rust/tools-rs",
++        "case_path": "rust/tools-rs/cases.jsonl",
++        "cases": 114,
++        "error_cases": 14,
++        "case_bytes": 52218,
++        "cases_sha256": "0fc25c2b109f0dc6ea14f3683560a34b078d090b56966c01709c48a4282c4407",
++        "unit": "rust/tools-reference/index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "scenario"
++        ]
++      },
++      {
++        "proof": "rust/web-common/tooling/functional-rs",
++        "case_path": "rust/web-common/tooling/functional-rs/cases.jsonl",
++        "cases": 322,
++        "error_cases": 2,
++        "case_bytes": 3869381,
++        "cases_sha256": "616157aa8aec5ca579fabc57f13a6eaf53e690a263a2e1d33998389a06fb9e95",
++        "unit": "functional.ts",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "normalizePath",
++          "pathForFile",
++          "labelProblems",
++          "activeTabFor",
++          "activeSubFor",
++          "ariaCurrentFor",
++          "basePaths",
++          "parseDerivedGuide",
++          "renderArchive",
++          "buildFullEntries",
++          "renderFullRows",
++          "normalizeDictionary",
++          "buildVisNode",
++          "buildVisEdge"
++        ]
++      },
++      {
++        "proof": "rust/web-common/tooling/graph-boundary-rs",
++        "case_path": "rust/web-common/tooling/graph-boundary-rs/cases.jsonl",
++        "cases": 46,
++        "error_cases": 0,
++        "case_bytes": 16833,
++        "cases_sha256": "12dab91aa9ed2d0eb04a9d04db5540c010ce0f8144ef71ed041686611c493c08",
++        "unit": "graph-boundary.ts",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "graphBoundary"
++        ]
++      },
++      {
++        "proof": "rust/web-common/tooling/native-rs",
++        "case_path": "rust/web-common/tooling/native-rs/cases.jsonl",
++        "cases": 657,
++        "error_cases": 0,
++        "case_bytes": 41159400,
++        "cases_sha256": "6d561128e0ab851efb40450e2e9700e0639422441582f7c8c508a956f9302a86",
++        "unit": "native.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "navApi",
++          "promptApi",
++          "navCli",
++          "promptCli"
++        ]
++      },
++      {
++        "proof": "rust/web-common/tooling/utf16-rs",
++        "case_path": "rust/web-common/tooling/utf16-rs/cases.jsonl",
++        "cases": 33,
++        "error_cases": 1,
++        "case_bytes": 10072,
++        "cases_sha256": "f3b1b76e851d3eb14199abeee292bc6ec750b4d9e49f9e0bc9616cc4e38125c7",
++        "unit": "utf16.ts",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "utf16Api"
++        ]
++      },
++      {
++        "proof": "rust/web-product/generator-check",
++        "case_path": "rust/web-product/generator-check/cases.jsonl",
++        "cases": 141,
++        "error_cases": 0,
++        "case_bytes": 82059,
++        "cases_sha256": "e2518221bc87653ebe9afd015f28ac5de7fe2a0e82de77e7531fe3c29e5fe3b9",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      {
++        "proof": "rust/web-product/lint-check",
++        "case_path": "rust/web-product/lint-check/cases.jsonl",
++        "cases": 112,
++        "error_cases": 0,
++        "case_bytes": 19548,
++        "cases_sha256": "29d43454a120d9b1667823cad0ffe0e20058e7a278976f6811f26859762dc1eb",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      {
++        "proof": "rust/web-product/offline-check",
++        "case_path": "rust/web-product/offline-check/cases.jsonl",
++        "cases": 10,
++        "error_cases": 0,
++        "case_bytes": 11615,
++        "cases_sha256": "631bb2eedc922ef9abfca989aef5fc2622e7f434df1ce278e0c16c146d2ed074",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      {
++        "proof": "rust/web-product/tooling/build-check",
++        "case_path": "rust/web-product/tooling/build-check/cases.jsonl",
++        "cases": 20,
++        "error_cases": 0,
++        "case_bytes": 13642,
++        "cases_sha256": "961d939750ca9b5afef2a6f8f56336277808ffebfc1c7fcdf2640d1d203b5bda",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "napi",
++        "exports": [
++          "characterize"
++        ]
++      },
++      {
++        "proof": "rust/web-product/tooling/offline-check",
++        "case_path": "rust/web-product/tooling/offline-check/cases.jsonl",
++        "cases": 46,
++        "error_cases": 0,
++        "case_bytes": 45186,
++        "cases_sha256": "381ec23c797be18df046c811afe8c6e3bceb7cd640cb8b4b870c7442ba910c87",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "characterize"
++        ]
++      },
++      {
++        "proof": "rust/web-product/tooling/release-check",
++        "case_path": "rust/web-product/tooling/release-check/cases.jsonl",
++        "cases": 204,
++        "error_cases": 0,
++        "case_bytes": 69033,
++        "cases_sha256": "5e7feb3217aa324a4bcd5930964b6a1838732d24fe212c5597951ad7a3125e49",
++        "unit": "index.ts",
++        "language": "ts",
++        "kind": "wasm",
++        "exports": [
++          "characterize"
++        ]
++      }
++    ]
++  },
++  "excluded_non_bridge_configurations": [
++    {
++      "path": "rust/app-cases/rust-anything.json",
++      "schema": "rust-anything/app-cases@1"
++    },
++    {
++      "path": "rust/app/rust-anything.json",
++      "schema": "rust-anything/front-door@1"
++    }
++  ]
++}

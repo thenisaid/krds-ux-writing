@@ -4,10 +4,14 @@ use std::{fs, path::Path, process::Command};
 
 #[test]
 fn actual_switch_cli_argv_stdout_stderr_exit_backup_bytes_and_modes() {
-    let records = fs::read_to_string(
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("proof/switch-rs/cases.jsonl"),
-    )
-    .unwrap();
+    let source_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .ancestors()
+        .nth(2)
+        .unwrap();
+    let profile = krds_host_profiles::select(source_root, std::env::consts::OS).unwrap();
+    assert_eq!(profile.case_count, 27);
+    assert_eq!(profile.error_cases, 1);
+    let records = fs::read_to_string(source_root.join(profile.case_path)).unwrap();
     for line in records.lines() {
         let record: Value = serde_json::from_str(line).unwrap();
         let input = &record["args"][0];

@@ -32,3 +32,10 @@ Context: the migration's `KRDS_ASSET_ROOT` override accepted the original source
 Decision: validate explicit and default roots before opening a listener. Require the emitted `rust-assets.json` schema, complete file inventory, byte lengths and hashes, permitted generated binding, pinned bootstrap and rewritten page entry points. Reject symlink payloads and original executable scripts or inline attributes. Package construction and official source assembly use the same validation.
 Consequences: an original source directory cannot be a production asset root. The shared reference runtime and immutable characterization cases retain their original static-path contracts. The release audit continues to reproduce generated bindings from the retained raw `WASM` inputs.
 
+## ADR-007: Original host profiles and complete proof matrices
+Status: accepted (2026-12-07)
+Context: the unchanged original shell and Rust both create Linux symlinks with mode `0777`; the immutable Mac corpus records `0755`. The user explicitly approved a separate original Linux profile while retaining the Mac corpus and every existing assertion.
+Decision: preserve all 33 original proof corpora and 6239 records. Require the complete suite on actual Mac and actual Linux. Select the switch proof by the execution OS; only Linux uses the separately sealed 27-input Linux corpus, derived from two identical unchanged-original captures. Retain all 26 successful cases and the original `E2BIG` error. Verify original sources, ordered arguments, raw streams, file bytes, modes and metadata before selection. Missing inputs, changed provenance or a wrong host fail.
+Consequences: no expectation edits, permission normalization or accepted product differences. Independent failed checks retain their exit status, logs and artifacts; later independent checks still run. Linux app lift, Windows and Mac GUI packaging, platform runtimes and the existing 20-second GUI deadline remain required.
+Sources: native-support/host-profiles/origins.json; native-support/host-profiles/validation/primary-profile-seal.json; pipeline/proofs/original-inventory.json.
+

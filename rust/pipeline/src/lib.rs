@@ -9,6 +9,7 @@ pub mod fixtures;
 pub mod macos_display;
 pub mod platform;
 pub mod products;
+pub mod proofs;
 pub mod reference;
 pub mod runner;
 pub mod stage;
