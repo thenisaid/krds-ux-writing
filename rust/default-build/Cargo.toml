@@ -4,6 +4,11 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.97"
 publish = false
+default-run = "krds-default-build"
+
+[[bin]]
+name = "krds-build-bootstrap"
+path = "src/bootstrap_main.rs"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

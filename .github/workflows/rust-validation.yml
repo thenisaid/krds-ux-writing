@@ -46,6 +46,9 @@ jobs:
           cargo +1.99.1 install wasm-bindgen-cli --version 0.2.130 --locked --root rust/pipeline/.tools
           cargo +1.99.1 install rust-anything --version 5.0.2 --locked --root rust/pipeline/.tools
           cargo +1.99.1 build --locked --release --manifest-path rust/pipeline/Cargo.toml --bin krds-pipeline
+      - name: Prepare the canonical parent for independent Linux qualifications
+        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+        run: sudo install -d -o "$(id -un)" -g "$(id -gn)" /Users/7457948/orca/workspaces/KRDS
       - name: Validate workflow with pinned actionlint
         run: |
           curl --fail --location --proto '=https' --tlsv1.2 --output rust/pipeline/.tools/actionlint.tar.gz https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz
@@ -58,7 +61,6 @@ jobs:
         # retains it below --out afterwards. Existing paths are never replaced.
         # CLI path diagnostics and all original assertions stay byte-exact.
         run: |
-          sudo install -d -o "$(id -un)" -g "$(id -gn)" /Users/7457948/orca/workspaces/KRDS
           rust/pipeline/target/release/krds-pipeline checks --source . --profile core --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/checks
       - name: Exact original Git suite and complete Linux 33-slot and 6239-case proof matrix
         # Independent qualifications retain their own failures and evidence
@@ -71,6 +73,9 @@ jobs:
         # Resulting app/proof sources are artifacts for primary review only.
         if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
         run: rust/pipeline/target/release/krds-pipeline app-lift --source . --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/app-lift
+      - name: Independent unchanged-original Linux coverage diagnostic after earlier failures
+        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline original-coverage --source . --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/original-coverage
       - name: Actual public and internal site, offline, MV3 and native payloads
         id: payloads
         if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
@@ -112,6 +117,15 @@ jobs:
             rust/pipeline/target/ci/app-lift/*.sha256
             rust/pipeline/target/ci/app-lift/archives/
             rust/pipeline/target/ci/app-lift/lifted-binary/
+            rust/pipeline/target/ci/app-lift/lift-linux-coverage/*.json
+            rust/pipeline/target/ci/app-lift/lift-linux-coverage/archives/
+            rust/pipeline/target/ci/gates/gate-linux-coverage/*.json
+            rust/pipeline/target/ci/gates/gate-linux-coverage/archives/
+            rust/pipeline/target/ci/original-coverage/*.json
+            rust/pipeline/target/ci/original-coverage/*.stdout
+            rust/pipeline/target/ci/original-coverage/*.stderr
+            rust/pipeline/target/ci/original-coverage/original-linux-coverage/*.json
+            rust/pipeline/target/ci/original-coverage/original-linux-coverage/archives/
             rust/pipeline/target/ci/release/*.json
             rust/pipeline/target/ci/release/*.stdout
             rust/pipeline/target/ci/release/*.stderr
@@ -177,6 +191,9 @@ jobs:
       - name: Root Vercel outer builder and Wrangler default hook with complete native and workerd replay
         if: ${{ !cancelled() && steps.official_tooling.outcome == 'success' }}
         run: rust/pipeline/target/release/krds-pipeline default-platforms --source . --tool-bin rust/pipeline/.tools/bin --zig rust/pipeline/.tools/zig-x86_64-linux-0.15.2/zig --out rust/pipeline/target/ci/default-platforms
+      - name: Shipped Vercel bootstrap with initially absent Rust tools and complete production runtime replay
+        if: ${{ !cancelled() && steps.official_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline default-bootstrap --source . --tool-bin rust/pipeline/.tools/bin --node "$(command -v node)" --out rust/pipeline/target/ci/default-bootstrap
       - name: Upload actual platform sources, build outputs and routing/runtime hashes
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -196,6 +213,11 @@ jobs:
             rust/pipeline/target/ci/default-platforms/*.stdout
             rust/pipeline/target/ci/default-platforms/*.stderr
             rust/pipeline/target/ci/default-platforms/archives/
+            rust/pipeline/target/ci/default-bootstrap/*.json
+            rust/pipeline/target/ci/default-bootstrap/*.stdout
+            rust/pipeline/target/ci/default-bootstrap/*.stderr
+            rust/pipeline/target/ci/default-bootstrap/bootstrap-tools-evidence/
+            rust/pipeline/target/ci/default-bootstrap/archives/
 
   macos-proofs:
     name: macOS ARM64 complete original 33-unit and 6239-case proof suite

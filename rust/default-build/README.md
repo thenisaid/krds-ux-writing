@@ -36,6 +36,32 @@ its unchanged committed lockfile. Its builder-internal zeroConfig flag enables
 that installCommand; the root explicit builds list still disables API discovery.
 Manual root builds require the installed pinned dependencies described below.
 
+On Linux x64, both vercel-build and the provider's verciel-build alias first
+launch the shipped static Rust bootstrap through bootstrap-loader.mjs. The
+bootstrap verifies its executable and source manifest before selecting the
+existing producer. If tools or Rust targets are missing, it prepares Rust
+1.99.1, wasm-bindgen 0.2.130, cargo-zigbuild 0.24.1, Node 22.23.5 and native
+Zig 0.15.2 in a fresh private run under rust/build/default-vercel-bootstrap/.
+Supplier archives are checksum-verified. Rustup uses --no-modify-path and
+private Cargo, Rustup and target directories; it does not change shell profiles.
+Other hosts continue using the installed native producer.
+
+The provider installs the unchanged npm lockfile; npm does not supply Cargo,
+the Rust targets or Zig. The bootstrap closes that missing-tool boundary.
+It retains each preparation command's stdout, stderr, exit or launch error in
+numbered files and commands.json. A complete result.json binds the output
+site manifest, executable and routing configuration to the consumed bundle.
+A failed setup retains its evidence and does not write a success result.
+
+For an actual Linux qualification with a new explicit setup directory:
+
+    node rust/default-build/bootstrap-loader.mjs . --isolated --out rust/build/default-vercel-bootstrap/qualification-1
+
+--out requires --isolated, refuses an existing directory and must stay within
+the source root. bootstrap-input.json records the initial missing-tool finding;
+the setup's commands.json and exact streams prove which tools were installed.
+The complete existing Vercel runtime verifier remains required after this build.
+
 Cloudflare's root Workers configuration selects
 rust/build/default-cloudflare/project/build/index.js and that project's
 verified public/ assets. Its custom build runs the native CLI, the existing
@@ -52,8 +78,9 @@ unknown directories.
 
 ## Pinned tools
 
-The CLI reuses installed tools after checking their versions. It performs no
-tool downloads, npm installations, account calls or deployment itself.
+The native producer reuses installed tools after checking their versions.
+Linux Vercel's separate bootstrap prepares missing build tools as described
+above. Neither command links provider accounts or deploys a product.
 Inspect prerequisites without a product build:
 
     cargo +1.99.1 run --locked --manifest-path rust/default-build/Cargo.toml -- check-tools native --source .

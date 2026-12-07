@@ -276,7 +276,13 @@ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
                     output.exit_code, output.timed_out
                 ));
             }
-            proofs::validate_gate(gate.as_ref().map_err(Clone::clone)?, slot.cases)
+            let raw = gate.as_ref().map_err(Clone::clone)?;
+            if slot.selected_proof == krds_host_profiles::LINUX_PROOF {
+                crate::coverage::qualify(workspace, slot, raw, runner, "gate-linux-coverage")
+            } else {
+                proofs::validate_gate(raw, slot.cases)?;
+                Ok(raw.clone())
+            }
         });
         let observed_inputs = proofs::snapshot_proof(workspace, slot);
         let guarded = stage::guarded(workspace);
@@ -294,8 +300,16 @@ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
             "cases":slot.cases,"cases_sha256":slot.cases_sha256,
             "required_host":slot.required_host,"passed":passed,
             "cargo_target_dir":target, "gate":gate.as_ref().ok(),
+            "composite_validation_gate":validation.as_ref().ok(),
+            "gate_diagnostics":gate.as_ref().ok().map(proofs::gate_diagnostics),
             "gate_error":validation.as_ref().err(),"process_error":output.as_ref().err(),
             "inputs_before":plan.selected_inputs[index],"inputs_after":observed_inputs.as_ref().ok(),
+            "changed_proof_inputs":observed_inputs.as_ref().ok().map(|inputs| {
+                proofs::input_changes(&plan.selected_inputs[index].files, &inputs.files)
+            }),
+            "changed_guarded_inputs":guarded.as_ref().ok().map(|inputs| {
+                proofs::input_changes(&before, inputs)
+            }),
             "input_error":observed_inputs.as_ref().err(),"guard_error":guarded.as_ref().err(),
             "inputs_unchanged":inputs_unchanged
         }));
@@ -355,8 +369,13 @@ fn gate_workspace(workspace: &Path, runner: &mut Runner) -> Result<Value> {
     if passed {
         Ok(report)
     } else {
+        let refusal = reports.iter().find(|report| report["inputs_unchanged"] != true)
+            .map(|report| format!(
+                "; staged-input guard failed for {}; exact observations and hashes are in its gate report",
+                report["proof"].as_str().unwrap_or("unknown proof")
+            )).unwrap_or_default();
         Err(format!(
-            "required original proof matrix failed: {} of {} slots executed, {matched_cases} of {} cases qualified; all native evidence retained",
+            "required original proof matrix failed: {} of {} slots executed, {matched_cases} of {} cases qualified; all native evidence retained{refusal}",
             reports.len(),
             proofs::UNITS,
             proofs::CASES

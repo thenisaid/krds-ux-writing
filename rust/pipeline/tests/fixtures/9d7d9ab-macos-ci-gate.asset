@@ -1,0 +1,229 @@
+{
+  "proof": "rust/ci-rs/rust-anything.json",
+  "original_slot": {
+    "proof": "rust/ci-rs",
+    "case_path": "rust/ci-rs/cases.jsonl",
+    "cases": 82,
+    "error_cases": 22,
+    "case_bytes": 704066,
+    "cases_sha256": "f3522a562448244de925d925dd5ba83ae63cda80ff708a6812f2ad902180df14",
+    "unit": "index.ts",
+    "language": "ts",
+    "kind": "napi",
+    "exports": [
+      "scenario"
+    ]
+  },
+  "selected_slot": {
+    "original": {
+      "proof": "rust/ci-rs",
+      "case_path": "rust/ci-rs/cases.jsonl",
+      "cases": 82,
+      "error_cases": 22,
+      "case_bytes": 704066,
+      "cases_sha256": "f3522a562448244de925d925dd5ba83ae63cda80ff708a6812f2ad902180df14",
+      "unit": "index.ts",
+      "language": "ts",
+      "kind": "napi",
+      "exports": [
+        "scenario"
+      ]
+    },
+    "selected_proof": "rust/ci-rs",
+    "case_path": "rust/ci-rs/cases.jsonl",
+    "cases_sha256": "f3522a562448244de925d925dd5ba83ae63cda80ff708a6812f2ad902180df14",
+    "cases": 82,
+    "error_cases": 22,
+    "required_host": "macos or linux; original unchanged"
+  },
+  "cases": 82,
+  "cases_sha256": "f3522a562448244de925d925dd5ba83ae63cda80ff708a6812f2ad902180df14",
+  "required_host": "macos or linux; original unchanged",
+  "passed": false,
+  "cargo_target_dir": "/Users/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/macos-proofs/proof-targets/edd73e4e2fd03175",
+  "gate": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "fmt",
+        "passed": true,
+        "detail": "formatted"
+      },
+      {
+        "name": "clippy",
+        "passed": true,
+        "detail": "no warnings"
+      },
+      {
+        "name": "cargo test",
+        "passed": true,
+        "detail": "passed"
+      },
+      {
+        "name": "unsafe",
+        "passed": true,
+        "detail": "0 unsafe uses, each with a `// SAFETY:` comment"
+      },
+      {
+        "name": "lockfile",
+        "passed": true,
+        "detail": "warning: Cargo.lock is out of date with Cargo.toml; keep the refreshed one the build wrote"
+      },
+      {
+        "name": "ported",
+        "passed": true,
+        "detail": "nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`"
+      },
+      {
+        "name": "size",
+        "passed": true,
+        "detail": "11 lines of Rust for 79 lines of TypeScript/JavaScript (0.1x)"
+      },
+      {
+        "name": "literals",
+        "passed": true,
+        "detail": "no recorded values written into the port"
+      },
+      {
+        "name": "tests",
+        "passed": true,
+        "detail": "1 test, 1 assertion; saved as the baseline once gate passes"
+      },
+      {
+        "name": "error cases",
+        "passed": true,
+        "detail": "the original fails on purpose nowhere"
+      },
+      {
+        "name": "panics",
+        "passed": true,
+        "detail": "no unwrap, expect or panic where the original returns an error"
+      },
+      {
+        "name": "build",
+        "passed": true,
+        "detail": "built /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/ci-rs/ci_rs.node"
+      },
+      {
+        "name": "coverage",
+        "passed": true,
+        "detail": "the recorded cases ran 79 of the original's 80 lines (98%); never ran: reference.cjs: 39 (add inputs that reach them, e.g. `record --from-tests`)"
+      },
+      {
+        "name": "api",
+        "passed": true,
+        "detail": "exports scenario"
+      },
+      {
+        "name": "behavior",
+        "passed": true,
+        "detail": "82/82 recorded cases match"
+      }
+    ]
+  },
+  "gate_error": null,
+  "process_error": null,
+  "inputs_before": {
+    "proof": "rust/ci-rs",
+    "files": {
+      "rust/ci-rs/Cargo.lock": {
+        "bytes": 46331,
+        "sha256": "0d72e2180d6233d815ebff5fee948306b0702f1fb8a14478443069b579210b6e",
+        "mode": 420
+      },
+      "rust/ci-rs/Cargo.toml": {
+        "bytes": 649,
+        "sha256": "5c7889077df7b30a69cec4f76b8cc97b03b68edb4b1d7a172ca31aa665d7b271",
+        "mode": 420
+      },
+      "rust/ci-rs/build.rs": {
+        "bytes": 39,
+        "sha256": "fcbd1ff3f627a7553fa1704dc6f558998daff8bc256015c37aace62cc49ce584",
+        "mode": 420
+      },
+      "rust/ci-rs/cases.jsonl": {
+        "bytes": 704066,
+        "sha256": "f3522a562448244de925d925dd5ba83ae63cda80ff708a6812f2ad902180df14",
+        "mode": 420
+      },
+      "rust/ci-rs/recorded-from.json": {
+        "bytes": 429,
+        "sha256": "4444e455434aa1380deaff5ac75cfdcf1f68adf3cbfb392f2c3b5d3b5c1de2a8",
+        "mode": 420
+      },
+      "rust/ci-rs/rust-anything.json": {
+        "bytes": 683,
+        "sha256": "fb9d94fe96c74e03abae08b52e39f2893bcd7f2adb546b7a49f7a28a1c28a547",
+        "mode": 420
+      },
+      "rust/ci-rs/src/js.rs": {
+        "bytes": 9011,
+        "sha256": "8f794d8b2a512f4e3dbc8c3f1c563d719fc1e9c3fe02695c5544e020a4f9ad2c",
+        "mode": 420
+      },
+      "rust/ci-rs/src/lib.rs": {
+        "bytes": 1569,
+        "sha256": "fa886e3dc3563be6d79b9b0b9429bf39e94d716024c1214d01ce1095e136b27c",
+        "mode": 420
+      },
+      "rust/ci-rs/src/port.rs": {
+        "bytes": 432,
+        "sha256": "1a5bff2aae1e1ccd1201f3fed85e44cc8bce061996747c63a7f194992330de37",
+        "mode": 420
+      }
+    }
+  },
+  "inputs_after": {
+    "proof": "rust/ci-rs",
+    "files": {
+      "rust/ci-rs/Cargo.lock": {
+        "bytes": 46340,
+        "sha256": "30a0bf79ccbe014140c65168e4b4403b55a3666143d3359c631d34c8446a681f",
+        "mode": 420
+      },
+      "rust/ci-rs/Cargo.toml": {
+        "bytes": 649,
+        "sha256": "5c7889077df7b30a69cec4f76b8cc97b03b68edb4b1d7a172ca31aa665d7b271",
+        "mode": 420
+      },
+      "rust/ci-rs/build.rs": {
+        "bytes": 39,
+        "sha256": "fcbd1ff3f627a7553fa1704dc6f558998daff8bc256015c37aace62cc49ce584",
+        "mode": 420
+      },
+      "rust/ci-rs/cases.jsonl": {
+        "bytes": 704066,
+        "sha256": "f3522a562448244de925d925dd5ba83ae63cda80ff708a6812f2ad902180df14",
+        "mode": 420
+      },
+      "rust/ci-rs/recorded-from.json": {
+        "bytes": 429,
+        "sha256": "4444e455434aa1380deaff5ac75cfdcf1f68adf3cbfb392f2c3b5d3b5c1de2a8",
+        "mode": 420
+      },
+      "rust/ci-rs/rust-anything.json": {
+        "bytes": 683,
+        "sha256": "fb9d94fe96c74e03abae08b52e39f2893bcd7f2adb546b7a49f7a28a1c28a547",
+        "mode": 420
+      },
+      "rust/ci-rs/src/js.rs": {
+        "bytes": 9011,
+        "sha256": "8f794d8b2a512f4e3dbc8c3f1c563d719fc1e9c3fe02695c5544e020a4f9ad2c",
+        "mode": 420
+      },
+      "rust/ci-rs/src/lib.rs": {
+        "bytes": 1569,
+        "sha256": "fa886e3dc3563be6d79b9b0b9429bf39e94d716024c1214d01ce1095e136b27c",
+        "mode": 420
+      },
+      "rust/ci-rs/src/port.rs": {
+        "bytes": 432,
+        "sha256": "1a5bff2aae1e1ccd1201f3fed85e44cc8bce061996747c63a7f194992330de37",
+        "mode": 420
+      }
+    }
+  },
+  "input_error": null,
+  "guard_error": null,
+  "inputs_unchanged": false
+}

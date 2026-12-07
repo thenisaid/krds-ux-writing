@@ -9,6 +9,7 @@ use std::{
     process::{Command, Stdio},
 };
 
+pub mod bootstrap;
 mod storage;
 mod tools;
 pub type Result<T> = std::result::Result<T, String>;

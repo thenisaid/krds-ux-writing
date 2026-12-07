@@ -7,7 +7,7 @@ fn every_original_process_record_including_launcher_error_matches() {
         .unwrap();
     let profile = krds_host_profiles::select(root, std::env::consts::OS).unwrap();
     assert_eq!(profile.proof, krds_host_profiles::LINUX_PROOF);
-    let records = include_str!("../cases.jsonl");
+    let records = include_str!("../../cases.jsonl");
     assert!(!records.is_empty());
     for (index, line) in records.lines().enumerate() {
         let record: serde_json::Value = serde_json::from_str(line).unwrap();

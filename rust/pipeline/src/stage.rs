@@ -28,17 +28,23 @@ pub const SEALED_SOURCE_INPUTS: &[(&str, &str)] = &[
         "7520c3f15e9cf034f44998a22586d71e4e3f4b2d567cdf331ebc8c204dbe6a8c",
     ),
 ];
+pub const SEALED_COERCION_REFERENCE: (&str, &str) = (
+    "rust/verification/product-final/evidence/coercion-reference.json",
+    "3125c7567494f05d3ee4376f09bd8df14601f5a5ffbcd0d89556cb74c197586a",
+);
 const BUILD_REFERENCE_ROOT: &str = "rust/web-product/tooling/characterization/build";
 
 fn sealed_source_path(relative: &Path) -> bool {
     SEALED_SOURCE_INPUTS
         .iter()
+        .chain(std::iter::once(&SEALED_COERCION_REFERENCE))
         .any(|(path, _)| Path::new(path).starts_with(relative))
 }
 
 fn sealed_source_hash(relative: &Path) -> Option<&'static str> {
     SEALED_SOURCE_INPUTS
         .iter()
+        .chain(std::iter::once(&SEALED_COERCION_REFERENCE))
         .find(|(path, _)| relative == Path::new(path))
         .map(|(_, hash)| *hash)
 }
@@ -53,7 +59,7 @@ fn ignored(relative: &Path, directory: bool, include_app: bool) -> bool {
     // not source inputs. Zig is supplied explicitly to the platform command.
     if relative.starts_with("rust/final-audit")
         || relative.starts_with("rust/final-integration-audit")
-        || relative.starts_with("rust/verification")
+        || (relative.starts_with("rust/verification") && !sealed_source_path(relative))
         || relative
             .strip_prefix("rust/research")
             .ok()
@@ -202,6 +208,13 @@ pub fn inputs(source: &Path) -> Result<BTreeMap<String, Value>> {
             }
         }
     }
+    let (relative, hash) = SEALED_COERCION_REFERENCE;
+    if rows.contains_key("rust/web-product/tests/json_coercion.rs") && !rows.contains_key(relative)
+    {
+        return Err(format!(
+            "missing sealed staging source input: {relative}; expected SHA-256 {hash}"
+        ));
+    }
     Ok(rows)
 }
 
@@ -298,16 +311,17 @@ fn walk(
             }
             let bytes = files::read(&path)?;
             let hash = files::hash(&bytes);
+            let recorded_path = files::p(relative)?.replace('\\', "/");
             if let Some(expected) = sealed_source_hash(relative)
                 && hash != expected
             {
                 return Err(format!(
-                    "sealed staging source input changed: {}; expected SHA-256 {expected}, consumed SHA-256 {hash}",
-                    relative.display()
+                    "sealed staging source input changed: {}; repository-relative path {recorded_path}; expected SHA-256 {expected}, consumed SHA-256 {hash}",
+                    relative.display(),
                 ));
             }
             rows.insert(
-                files::p(relative)?.replace('\\', "/"),
+                recorded_path,
                 json!({
                     "bytes":bytes.len(), "sha256":hash, "mode":files::mode(&path)?
                 }),

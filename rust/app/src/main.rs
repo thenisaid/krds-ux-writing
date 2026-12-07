@@ -1,3 +1,5 @@
+#[path = "units/native_host.rs"]
+mod native_host;
 mod replay_accounting;
 
 #[tokio::main]
@@ -8,7 +10,7 @@ async fn main() {
         eprintln!("fallback measurement: {error}");
         std::process::exit(1);
     }
-    if let Err(error) = krds_http_host::serve_from_environment().await {
+    if let Err(error) = native_host::serve().await {
         eprintln!("{error}");
         std::process::exit(1);
     }

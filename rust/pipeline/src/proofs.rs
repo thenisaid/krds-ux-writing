@@ -1,7 +1,7 @@
 use crate::{Result, files, runner::require_complete, stage};
 use krds_host_profiles::{LINUX_PROOF, MAC_PROOF, Selection, Verification};
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde_json::{Value, json};
 use std::{
     collections::{BTreeMap, BTreeSet},
     fs,
@@ -457,6 +457,18 @@ pub fn snapshot_proof(root: &Path, slot: &Slot) -> Result<ProofInputs> {
         Path::new(&slot.selected_proof).join("src").as_path(),
         &mut files,
     )?;
+    let tests = Path::new(&slot.selected_proof).join("tests");
+    match fs::symlink_metadata(root.join(&tests)) {
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => return Err(error.to_string()),
+        Ok(metadata) => {
+            require(
+                metadata.is_dir() && !metadata.file_type().is_symlink(),
+                "proof test source aliases or non-directory inputs are refused",
+            )?;
+            rust_sources(root, &tests, &mut files)?;
+        }
+    }
     Ok(ProofInputs {
         proof: slot.selected_proof.clone(),
         files,
@@ -521,6 +533,49 @@ pub fn prepare_plan(root: &Path, original: &Inventory) -> Result<Plan> {
 pub fn plan(root: &Path) -> Result<Plan> {
     let original = discover_original(root)?;
     prepare_plan(root, &original)
+}
+
+pub fn input_changes<T: PartialEq + Serialize>(
+    before: &BTreeMap<String, T>,
+    after: &BTreeMap<String, T>,
+) -> BTreeMap<String, Value> {
+    before
+        .keys()
+        .chain(after.keys())
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .filter(|path| before.get(*path) != after.get(*path))
+        .map(|path| {
+            (
+                path.clone(),
+                json!({
+                    "before_present":before.contains_key(path),
+                    "after_present":after.contains_key(path),
+                    "before":before.get(path),"after":after.get(path)
+                }),
+            )
+        })
+        .collect()
+}
+
+/// Retain the tool's failures and absent mandatory checks without replacing
+/// any process, complete-matrix or immutable-input acceptance requirement.
+pub fn gate_diagnostics(gate: &Value) -> Value {
+    let checks = gate["checks"].as_array().map(Vec::as_slice).unwrap_or(&[]);
+    let names = checks
+        .iter()
+        .filter_map(|check| check["name"].as_str())
+        .collect::<BTreeSet<_>>();
+    let failed = checks
+        .iter()
+        .filter(|check| check["passed"] != true)
+        .collect::<Vec<_>>();
+    let missing = GATE_CHECKS
+        .iter()
+        .copied()
+        .filter(|name| !names.contains(*name))
+        .collect::<Vec<_>>();
+    json!({"failed_checks":failed,"missing_checks":missing})
 }
 
 pub fn validate_gate(gate: &Value, cases: usize) -> Result<()> {

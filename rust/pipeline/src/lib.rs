@@ -1,7 +1,9 @@
 pub mod app;
+pub mod bootstrap;
 pub mod bytes;
 pub mod checks;
 pub mod cli;
+pub mod coverage;
 pub mod defaults;
 pub mod desktop;
 pub mod files;

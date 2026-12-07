@@ -1,6 +1,6 @@
 use crate::{
-    Result, app, bytes, checks, defaults, desktop, files, platform, products, proofs, reference,
-    runner::Runner, stage,
+    Result, app, bootstrap, bytes, checks, coverage, defaults, desktop, files, platform, products,
+    proofs, reference, runner::Runner, stage,
 };
 use serde_json::{Value, json};
 use std::{
@@ -15,9 +15,11 @@ pub const USAGE: &str = concat!(
     "proof-plan: audit the frozen 33-slot/6239-case inventory and actual-host custody without executing gates\n",
     "checks|gates|stage: [--source-view <new disjoint source path>] for original absolute fixture guards\n",
     "app-lift: --source-view <new original absolute path>; ephemeral Linux only, actual anchored Rust site and pinned automated lift\n",
+    "original-coverage: --source-view <new original absolute path>; independent actual-Linux original-only coverage diagnostic\n",
     "release|site|offline|stage: build the actual shared products or private source view\n",
     "platform: --zig <native Zig 0.15.2> [--host-vercel]\nplatform-audit: --source <existing private assembled workspace>\ndesktop: --platform macos|windows\n",
     "default-platforms: --zig <native Zig 0.15.2>; actual root provider entry builds\ndefault-native: actual root build and empty-PATH native launches\n",
+    "default-bootstrap: --node <absolute pinned Node 22.23.5>; isolated shipped Linux ELF, private pinned tools and complete Vercel runtime\n",
     "linux-byte-paths: --release-root <pipeline release outputs>\n",
     "container: --release-root <pipeline release outputs> --fixtures <rust directory>\n",
     "native-runtime|inside-container: --release <payload> --fixtures <recorded data> --anchor <external digest>\n",
@@ -71,10 +73,11 @@ pub fn run(args: &[String]) -> Result<Value> {
     let options = options(&args[1..])?;
     let specific: &[&str] = match command {
         "checks" => &["--profile", "--source-view", "--crates"],
-        "gates" | "stage" | "app-lift" => &["--source-view"],
+        "gates" | "stage" | "app-lift" | "original-coverage" => &["--source-view"],
         "reference-tests" | "release" | "site" | "offline" | "platform-audit" | "proof-plan"
         | "default-native" => &[],
         "default-platforms" => &["--zig"],
+        "default-bootstrap" => &["--node"],
         "platform" => &["--zig", "--host-vercel"],
         "desktop" => &["--platform"],
         "container" => &["--release-root", "--fixtures"],
@@ -135,6 +138,9 @@ pub fn run(args: &[String]) -> Result<Value> {
             plan.map(|_| report)
         }
         "app-lift" => app::run(&source, &required(&options, "--source-view")?, &mut runner),
+        "original-coverage" => {
+            coverage::run(&source, &required(&options, "--source-view")?, &mut runner)
+        }
         "native-runtime" => products::native_runtime(
             &required(&options, "--release")?,
             &required(&options, "--fixtures")?,
@@ -195,6 +201,9 @@ pub fn run(args: &[String]) -> Result<Value> {
             let private = stage::run(&source, &mut runner)?;
             match command {
                 "default-native" => defaults::native(&private, &mut runner),
+                "default-bootstrap" => {
+                    bootstrap::run(&private, &required(&options, "--node")?, &mut runner)
+                }
                 "default-platforms" => {
                     defaults::platforms(&private, &required(&options, "--zig")?, &mut runner)
                 }

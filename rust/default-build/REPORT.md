@@ -1,9 +1,18 @@
 # Default delivery implementation qualification
 
+Current primary checkpoint (2026-12-07): the prepared Linux x64 native tool
+bootstrap and thin Node loader pass twenty native tests, pinned strict checks
+and the locked static ELF cross-build. [The new qualification report](evidence/bootstrap-native-1/qualification.md)
+preserves the four exact-head missing-Cargo controls and separates the unknown
+remote first error. Actual isolated Linux setup and the unchanged complete
+Vercel runtime verifier are mandatory on the next published head. The earlier
+implementation and qualification observations below remain historical.
+
 The new native Rust default-build crate implements root npm build/start/preview,
 the single explicit nested Vercel package producer, and the root Cloudflare
 Workers custom build. All orchestration, output ownership, selection, publication
-and launcher logic is Rust. No new shell, JavaScript or Python controller exists.
+and launcher logic is Rust. A thin Node host loader selects the prepared native
+producer and forwards its streams and exit status.
 
 Vercel manual/provider builds select the unchanged official production helper
 without --dev and publish the complete Build Output API directory at

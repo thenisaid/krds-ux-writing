@@ -68,5 +68,5 @@ pub fn switch_ai(input: serde_json::Value) -> Result<serde_json::Value, String> 
 }
 
 #[cfg(test)]
-#[path = "port_tests.rs"]
+#[path = "../tests/profile/port_tests.rs"]
 mod tests;

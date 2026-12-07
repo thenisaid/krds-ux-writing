@@ -36,6 +36,153 @@ fn verifier_inputs(inputs: &Inputs) -> Inputs {
         .collect()
 }
 
+/// The real nonbridge app unit supplies the native dependency tree to 5.0.2.
+/// These observations include the state that the tool intentionally serializes
+/// with `lifted: true`; source files in that tree remain protected byte for byte.
+pub fn native_lift_inputs(source: &Path) -> Result<Value> {
+    let inputs = source_inputs(source)?;
+    for path in [
+        "rust/app/rust-anything.json",
+        "rust/app/src/main.rs",
+        "rust/app/src/units/native_host.rs",
+        "rust/http-host/Cargo.toml",
+        "rust/http-host/src/lib.rs",
+        "rust/http-host/src/port.rs",
+        "rust/generation-core/Cargo.toml",
+        "rust/package/Cargo.toml",
+    ] {
+        if inputs.get(path).is_none_or(|row| {
+            !matches!(row.get("kind").and_then(Value::as_str), None | Some("file"))
+                || row["sha256"].as_str().is_none()
+        }) {
+            return Err(format!(
+                "native app lift lacks its ordinary source input: {path}"
+            ));
+        }
+    }
+    let state: Value =
+        serde_json::from_slice(&files::read(&source.join("rust/app/rust-anything.json"))?)
+            .map_err(|error| error.to_string())?;
+    let units = state["units"]
+        .as_array()
+        .ok_or("native app state omitted wired units")?;
+    if state["schema"] != "rust-anything/front-door@1"
+        || state["kind"] != "http"
+        || state["name"] != "krds-server"
+        || units.len() != 2
+    {
+        return Err("native app lift requires the actual two-unit HTTP front door".into());
+    }
+    for (unit, (name, crate_name, path, switch, routes)) in units.iter().zip([
+        (
+            "server",
+            "server-rs",
+            "../server-rs",
+            "RUST_ANYTHING_UNIT_SERVER",
+            json!(["*"]),
+        ),
+        (
+            "native-host",
+            "krds-http-host",
+            "../http-host",
+            "RUST_ANYTHING_UNIT_NATIVE_HOST",
+            json!([]),
+        ),
+    ]) {
+        if unit["name"] != name
+            || unit["crate"] != crate_name
+            || unit["path"] != path
+            || unit["switch"] != switch
+            || unit["commands"] != json!([])
+            || unit.get("routes").unwrap_or(&json!([])) != &routes
+        {
+            return Err("native app lift changed or omitted a wired native/server unit".into());
+        }
+    }
+    let inputs: Inputs = inputs
+        .into_iter()
+        .filter(|(path, _)| {
+            path.starts_with("rust/http-host/")
+                || path.starts_with("rust/generation-core/")
+                || path.starts_with("rust/package/")
+                || matches!(
+                    path.as_str(),
+                    "rust/app/rust-anything.json"
+                        | "rust/app/src/main.rs"
+                        | "rust/app/src/units/native_host.rs"
+                )
+        })
+        .collect();
+    Ok(json!({"state":state,"inputs":inputs}))
+}
+
+pub fn validate_native_lift(before: &Value, after: &Value, report: &Value) -> Result<()> {
+    let mut expected = before["state"].clone();
+    if expected.get("lifted").is_some_and(|value| value != false) {
+        return Err("native app lift did not consume an unlifted source state".into());
+    }
+    expected["lifted"] = json!(true);
+    // Exact empty-field omissions from pinned front_door::State/WiredUnit's
+    // serializer, not changes to routes, cases or recorded expectations.
+    for field in ["routes", "api"] {
+        if expected[field].as_array().is_some_and(Vec::is_empty) {
+            expected
+                .as_object_mut()
+                .ok_or("native state is not an object")?
+                .remove(field);
+        }
+    }
+    for unit in expected["units"]
+        .as_array_mut()
+        .ok_or("native state omitted units")?
+    {
+        for field in ["routes", "kept"] {
+            if unit[field].as_array().is_some_and(Vec::is_empty) {
+                unit.as_object_mut()
+                    .ok_or("native unit is not an object")?
+                    .remove(field);
+            }
+        }
+        for field in ["unit", "shadow"] {
+            if unit.get(field) == Some(&Value::Null) {
+                unit.as_object_mut()
+                    .ok_or("native unit is not an object")?
+                    .remove(field);
+            }
+        }
+    }
+    if after["state"] != expected || report["units"] != json!(["server-rs", "krds-http-host"]) {
+        return Err("pinned lift omitted or changed its actual native app state/units".into());
+    }
+    for (path, row) in before["inputs"]
+        .as_object()
+        .ok_or("native lift input seals missing")?
+    {
+        if path.contains("/src/") && after["inputs"].get(path) != Some(row) {
+            return Err(format!(
+                "pinned lift changed protected native app source: {path}"
+            ));
+        }
+    }
+    let checklist = report["checklist"]
+        .as_array()
+        .ok_or("native lift checklist missing")?;
+    // lift::path_dependencies starts from wired units. All four native checks
+    // must be present for the host and both of its actual path dependencies.
+    for prefix in ["server-rs", "krds-http-host", "generation-core", "package"] {
+        for check in ["fmt", "clippy", "cargo test", "unsafe"] {
+            let name = format!("{prefix}: {check}");
+            let rows: Vec<_> = checklist.iter().filter(|row| row["name"] == name).collect();
+            if rows.len() != 1 || rows[0]["mark"] != "pass" {
+                return Err(format!(
+                    "pinned lift lacks its complete native dependency check: {name}"
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
 pub fn validate_view(source: &Path, view: &Path) -> Result<()> {
     if view != Path::new(ORIGINAL_WORKSPACE) {
         return Err("app lift requires the unchanged original absolute source-view path".into());
@@ -61,6 +208,11 @@ pub fn protected_inputs(source: &Path) -> Result<Inputs> {
                 || path.contains("/tests/")
                 || path.contains(".test.")
                 || path.ends_with("/src/port.rs")
+                || path.starts_with("rust/http-host/src/")
+                || path.starts_with("rust/generation-core/src/")
+                || path.starts_with("rust/package/src/")
+                || path == "rust/app/src/main.rs"
+                || path == "rust/app/src/units/native_host.rs"
                 || path == "rust/web/host/boot.asset"
                 || ((path.contains("/reference/")
                     || path.contains("/fixtures/")
@@ -231,7 +383,13 @@ fn lift_profile_gate(workspace: &Path, runner: &mut Runner) -> Result<Value> {
                 output.exit_code, output.timed_out
             ));
         }
-        proofs::validate_gate(gate.as_ref().map_err(Clone::clone)?, slot.cases)
+        crate::coverage::qualify(
+            workspace,
+            &slot,
+            gate.as_ref().map_err(Clone::clone)?,
+            runner,
+            "lift-linux-coverage",
+        )
     });
     let after = proofs::snapshot_proof(workspace, &slot);
     let guarded_after = stage::guarded(workspace);
@@ -243,8 +401,12 @@ fn lift_profile_gate(workspace: &Path, runner: &mut Runner) -> Result<Value> {
         "complete_original_slots":plan.original.units,"complete_original_cases":plan.original.cases,
         "gate_processes_started":plan.gate_processes_started,"cargo_target_dir":target,
         "gate":gate.as_ref().ok(),"gate_error":validation.as_ref().err(),
+        "composite_validation_gate":validation.as_ref().ok(),
+        "gate_diagnostics":gate.as_ref().ok().map(proofs::gate_diagnostics),
         "process_error":observed.as_ref().err(),"inputs_before":before,
         "inputs_after":after.as_ref().ok(),"input_error":after.as_ref().err(),
+        "changed_proof_inputs":after.as_ref().ok().map(|inputs| proofs::input_changes(&before.files, &inputs.files)),
+        "changed_guarded_inputs":guarded_after.as_ref().ok().map(|inputs| proofs::input_changes(&guarded_before, inputs)),
         "guard_error":guarded_after.as_ref().err(),"inputs_unchanged":unchanged,
         "passed":validation.is_ok() && unchanged,
         "complete_host_matrices_remain_separate_required_checks":true});
@@ -270,6 +432,11 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
     if version.stdout.utf8.as_deref().map(str::trim) != Some("rust-anything 5.0.2") {
         return Err("app lift requires rust-anything 5.0.2 exactly".into());
     }
+    let native_before = native_lift_inputs(workspace)?;
+    files::json(
+        &runner.out.join("lift-native-inputs-before.json"),
+        &native_before,
+    )?;
     let protected = protected_inputs(workspace)?;
     let cases: Vec<_> = protected
         .keys()
@@ -369,6 +536,19 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
     }
     let report = parsed?;
     qualify(&report, http_cases)?;
+    let native_after = native_lift_inputs(workspace);
+    let native_validation = native_after
+        .as_ref()
+        .map_err(Clone::clone)
+        .and_then(|after| validate_native_lift(&native_before, after, &report));
+    files::json(
+        &runner.out.join("lift-native-inputs-after.json"),
+        &json!({
+        "before":native_before,"after":native_after.as_ref().ok(),
+        "passed":native_validation.is_ok(),"error":native_validation.as_ref().err(),
+        "unchanged_native_source_required":true,"native_dependency_checks_required":true}),
+    )?;
+    native_validation?;
     let binary = PathBuf::from(report["binary"].as_str().ok_or("lift binary omitted")?);
     let binary = if binary.is_absolute() {
         binary
@@ -406,6 +586,7 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
     Ok(
         json!({"lift":report,"binary":delivered,"binary_sha256":hash_file(&delivered)?.1,
         "host_profile_gate":host_profile_gate,
+        "native_lift_inputs_before":native_before,"native_lift_inputs_after":native_after?,
         "site_manifest_sha256":manifest_sha256,"protected_inputs_unchanged":true,
         "bridge_records":count,"http_cases":http_cases,
         "integration_policy":"reference artifact only; primary selectively reviews production app changes; generated proof bindings/cases/metadata are never integrated automatically"}),
