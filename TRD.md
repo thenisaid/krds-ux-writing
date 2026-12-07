@@ -77,11 +77,11 @@
 
 | 구성 요소 | 위치 | 역할 | 규칙 엔진 | Rule Pack | AI | 네트워크 | 이력 저장 | URL 공유 |
 |---|---|---|---|---|---|---|---|---|
-| 웹 린터 | `lint.html`, `lint-ui.js` | 공개 데모·점검 UI | ✅ | ✅ (`lint-ui.js:887-1018`) | 선택(동의 후). 정적 Pages 배포본에는 `/api`가 없어 로컬 `server.js` 등에서만 동작 — §4.4.5 | 있음 | ✅ 30일 TTL (`lint-ui.js:772`) | ✅ (동의 확인, `lint-ui.js:577`) |
+| 웹 린터 | `lint.html`, `lint-ui.js` | 공개 데모·점검 UI | ✅ | ✅ (`lint-ui.js:887-1018`) | 선택(동의 후). 정적 Pages 배포본에는 `/api`가 없어 로컬 `tools/local-server.js` 등에서만 동작 — §4.4.5 | 있음 | ✅ 30일 TTL (`lint-ui.js:772`) | ✅ (동의 확인, `lint-ui.js:577`) |
 | Chrome 확장 | `krds-extension/` | `lint.html#inputText` 인라인 지적 | ✅ (복사본) | ❌ | ❌ (`permissions: []`) | 없음 | ❌ | ❌ |
 | 오프라인 앱 | `offline-app/` | 기관 PC용 데스크톱 점검기 (Electron 셸) | ✅ (`dist/` 복사본) | ✅ (`offline-app/app.js:197-230`) | **없음** | **없음** (`connect-src 'none'`) | **없음** | **없음** |
 | CLI | `bin/krds-lint` | CI·일괄 점검 | ✅ (`bin/krds-lint:17`) | ❌ (§4.5.5 갭) | ❌ | 없음 | ❌ | ❌ |
-| API | `api/generate.js`, `functions/api/generate.js`, `server.js` | 초안 생성(SSE) | — | — | ✅ | 있음 | — | — |
+| API | `api/generate.js`, `functions/api/generate.js`, `tools/local-server.js` | 초안 생성(SSE) | — | — | ✅ | 있음 | — | — |
 | Rule Pack | `rulepack-schema.js`, `rulepack-validator.js` | 승인 예외 데이터 모델·검증 | — | — | — | — | — | — |
 
 ### 2.2 제품 경계 (확정)
@@ -334,9 +334,9 @@ AI가 담당하는 판정은 현재 근거로 **3종**으로 한정한다: ① 3
 
 **OPEN-1: AI 호출을 누가 어디서 호스팅하고 비용을 내는가**
 
-| 구분 | 선택지 A — 저장소 운영자가 자체 프록시를 운영 | 선택지 B — 호출자가 직접 부담(로컬 `server.js` 한정 + 사용자 제공 키, BYOK) |
+| 구분 | 선택지 A — 저장소 운영자가 자체 프록시를 운영 | 선택지 B — 호출자가 직접 부담(로컬 `tools/local-server.js` 한정 + 사용자 제공 키, BYOK) |
 |---|---|---|
-| 요약 | 저장소 운영자가 서버리스 프록시(예: 기존 `api/generate.js`·`functions/api/generate.js` 계열)를 공개 배포하고 키·비용을 부담 | 공개 서버 없이, 개발자 모드에서 로컬 서버(`server.js`) 또는 사용자 본인 키로만 AI 레이어를 켬 |
+| 요약 | 저장소 운영자가 서버리스 프록시(예: 기존 `api/generate.js`·`functions/api/generate.js` 계열)를 공개 배포하고 키·비용을 부담 | 공개 서버 없이, 개발자 모드에서 로컬 서버(`tools/local-server.js`) 또는 사용자 본인 키로만 AI 레이어를 켬 |
 | 아키텍처 | 확장 → background service worker → 프록시. 신규 `inline-lint/1` 엔드포인트, 확장 origin 허용·인증 설계 필요. `manifest.json`에 `background`·`host_permissions` 추가 | 확장 권한 변화 최소(로컬 호스트만). 호출 경로는 개발자 설정. 공개 배포본에서 AI 레이어는 기본 비활성 |
 | 보안 | 공개 엔드포인트 = 남용 표면. Origin 검증·레이트리밋 영속화(TODO-002)·키 보호·로그 정책 필요. 확장 origin을 허용하면 CORS 표면 확대 | 키가 사용자 환경에 머무름(저장 방식·유출 설계는 사용자 책임으로 안내 필요). 공개 서버 남용 표면 없음 |
 | 비용 | 운영자 상시 비용 + 한도 설정(TODO-011, 현재 보류) + 폭주 방어 필수 | 운영자 비용 0. 호출자별 비용 |
@@ -627,7 +627,7 @@ CSP 변경 시 이웃 페이지 동작(예: `term-graph.html`의 노드 클릭)�
 | 계층 | 대상 | 방식 |
 |---|---|---|
 | 단위 | `krds-lint.js`, `rulepack-validator.js`, 순수 모듈 | vitest, `tests/{module}.test.js` |
-| 통합 | `bin/krds-lint`(자식 프로세스), `api/generate.js`(mock `fetch`), `server.js` | vitest |
+| 통합 | `bin/krds-lint`(자식 프로세스), `api/generate.js`(mock `fetch`), `tools/local-server.js` | vitest |
 | DOM 하니스 | `archive.js`, `script.js`, `lint-ui.js`, `shared/nav.js` | `vm.runInNewContext` 기반 모의 DOM |
 | 계약/정합 | CSS 토큰, 카운트, 링크, 번들 allowlist | vitest |
 | E2E | 확장 인라인 지적(`verify-real-chrome.py`), 오프라인 앱 | Playwright/실제 Chromium — **현재 CI 밖** |

@@ -20,7 +20,10 @@ const rateLimitMap = new Map();
 // 존재). 실제로 Cloudflare Pages 배포를 쓰기 시작하면 그 *.pages.dev
 // 또는 커스텀 도메인을 여기에 반드시 추가해야 한다 — 안 하면 Origin
 // 강제 거부(403)에 배포된 사이트 자신의 요청까지 걸린다.
+// 2026-12-08: 운영 중인 Vercel 도메인을 API 목록과 같이 넣는다(목록이
+// 런타임마다 어긋나면 배포본에 따라 403이 나는 혼란이 생긴다).
 const ALLOWED_ORIGINS = new Set([
+  'https://krds-ux-writing.vercel.app',
   'https://thenisaid.github.io',
   'http://localhost:3000',
   'http://127.0.0.1:3000',

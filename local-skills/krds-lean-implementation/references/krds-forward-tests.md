@@ -54,7 +54,7 @@ Purpose:
 Prompt:
 ```text
 Review the KRDS generation handlers and reduce duplicated logic only if the result stays clear and safe.
-Focus on server.js, api/generate.js, and functions/api/generate.js.
+Focus on tools/local-server.js, api/generate.js, and functions/api/generate.js.
 Keep rate limiting, validation, SSE behavior, and local LLangs gateway support intact.
 Run the right checks afterward.
 ```

@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **운영 도메인 `https://krds-ux-writing.vercel.app` 전 경로 500 (`FUNCTION_INVOCATION_FAILED`) 수정**: 이 Vercel 프로젝트의 Framework Preset이 Node로 잡혀 있어, 빌드가 저장소를 Node 백엔드로 판정하고 정적 산출물 없이 람다 하나만 배포하고 있었다. 그 람다는 `require()`로 로드되어 `server.listen()`을 호출하지 못하는 `server.js`(로컬 개발 서버)였고, 요청마다 실패했다. `vercel.json`에 `"framework": null`("Other")을 넣어 배포 단위로 프리셋을 덮어쓰고 정적 사이트 + `api/` 함수 구조로 빌드되게 고정했다(`/generator` rewrite와 보안 헤더는 그대로). 재발을 줄이려고 로컬 개발 서버를 `tools/local-server.js`로 옮기고(정적 파일 루트는 `PROJECT_ROOT` 기준), npm에 배포되지 않는 `package.json`의 `main` 필드를 제거했으며, 참조하던 테스트·문서·CODEOWNERS를 갱신했다. 재발 방지용 `tests/vercel-deployment-config.test.js`(루트 엔트리포인트 후보·`main` 부재, `framework: null`, `/generator` rewrite·보안 헤더 유지, 운영 도메인 CORS) 추가.
+- **배포본 생성기 호출 403**: `api/generate.js`·`functions/api/generate.js`의 `ALLOWED_ORIGINS`에 운영 도메인을 추가하고, "Vercel에 배포하지 않는다"는 사실과 다른 주석을 실제 배포 상태로 정정했다.
+
 ### Changed
 
 - **PR lint gate now fails only on errors the PR introduces** (`.github/workflows/krds-lint.yml`): previously any error in a changed file failed CI, so editing one line of an old document charged the PR with every pre-existing error in it (e.g. an unrelated PR with 0 new errors failed with 1,353). The gate now lints each changed file at the PR head and at `origin/<base>`, groups errors by `(category, match)` and compares the multisets (line numbers are ignored; a decrease in one key never offsets an increase in another). Any excess is a new error and fails the check. New files count all errors as new. Renamed files are compared against their old path.

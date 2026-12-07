@@ -1,6 +1,13 @@
 // KRDS UX Writing 가이드라인 생성기 — 로컬 서버
-// 실행: node server.js
+// 실행: node tools/local-server.js
 // 접속: http://localhost:3000/generator/
+//
+// 2026-12-08: 루트의 server.js를 tools/로 옮겼다. Vercel zero-config 배포는
+// vercel.json에 builds/buildCommand가 없으면 루트의 app|index|server|main.js를
+// Node 백엔드 엔트리포인트로 오감지해 정적 사이트 전체를 람다 하나로
+// 배포한다(운영 도메인 전 경로 500의 원인). 이 파일은 로컬 개발용이므로
+// 엔트리포인트 후보가 되지 않는 위치에 둔다. 정적 파일 루트는 저장소
+// 루트이므로 아래 PROJECT_ROOT를 기준으로 경로를 계산한다.
 
 const http = require('http');
 const https = require('https');
@@ -8,6 +15,9 @@ const fs = require('fs');
 const path = require('path');
 const url = require('url');
 const { TextDecoder } = require('util');
+
+// 이 파일이 tools/ 아래에 있으므로 저장소 루트(= 정적 파일·.env 위치)는 한 단계 위다.
+const PROJECT_ROOT = path.resolve(__dirname, '..');
 
 // ---------------------------------------------------------------------------
 // .env 로드 (dotenv 없이 직접 파싱)
@@ -25,7 +35,7 @@ function parseEnvValue(rawValue) {
 }
 
 try {
-  const envFile = fs.readFileSync(path.join(__dirname, '.env'), 'utf8');
+  const envFile = fs.readFileSync(path.join(PROJECT_ROOT, '.env'), 'utf8');
   envFile.split('\n').forEach(line => {
     const [key, ...vals] = line.split('=');
     const envKey = key && key.trim();
@@ -221,7 +231,7 @@ function isPublicStaticPath(pathname) {
 
 function resolveStaticFilePath(pathname) {
   const staticPath = normalizeStaticPath(pathname);
-  return path.resolve(__dirname, `.${staticPath}`);
+  return path.resolve(PROJECT_ROOT, `.${staticPath}`);
 }
 
 function isWithinRoot(rootPath, candidatePath) {
@@ -897,7 +907,7 @@ const server = http.createServer((req, res) => {
   const fullPath = resolveStaticFilePath(sitePathname);
 
   // 디렉토리 탐색 방지
-  if (!isWithinRoot(__dirname, fullPath)) {
+  if (!isWithinRoot(PROJECT_ROOT, fullPath)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;
@@ -940,7 +950,7 @@ if (require.main === module) {
       console.log(`  팀 공유: http://${localIp}:${PORT}/generator/`);
       console.log(`  ⚠️  같은 네트워크의 누구나 이 주소로 접속해 AI API 키를 사용할 수 있습니다.`);
     } else if (LOCAL_LAN_IP) {
-      console.log(`  팀 공유: 비활성화됨 — 켜려면 ALLOW_LAN_ACCESS=true node server.js`);
+      console.log(`  팀 공유: 비활성화됨 — 켜려면 ALLOW_LAN_ACCESS=true node tools/local-server.js`);
       console.log(`           (같은 네트워크의 누구나 AI API 키를 쓸 수 있게 되니 신뢰하는 환경에서만 켜세요)`);
     }
     console.log(`  AI 백엔드: ${backend}\n`);

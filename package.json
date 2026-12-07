@@ -6,7 +6,7 @@
     "build:rust": "cargo +1.99.1 run --locked --release --manifest-path rust/default-build/Cargo.toml -- build native --source .",
     "start": "cargo +1.99.1 run --locked --release --manifest-path rust/default-build/Cargo.toml -- start --source .",
     "preview": "cargo +1.99.1 run --locked --release --manifest-path rust/default-build/Cargo.toml -- preview --source .",
-    "start:reference": "node server.js",
+    "start:reference": "node tools/local-server.js",
     "vercel-build": "node rust/default-build/bootstrap-loader.mjs .",
     "verciel-build": "node rust/default-build/bootstrap-loader.mjs .",
     "build:cloudflare": "cargo +1.99.1 run --locked --release --manifest-path rust/default-build/Cargo.toml -- build cloudflare --source .",

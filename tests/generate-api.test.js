@@ -130,14 +130,14 @@ afterEach(() => {
 describe('generator API handlers', () => {
   it('keeps generator prompts and agency-type validation aligned across runtimes', () => {
     const sharedPrompt = extractPrompt('api/shared/generate-shared.js', 'KRDS_SYSTEM_PROMPT');
-    const localServerPrompt = extractPrompt('server.js', 'SYSTEM_PROMPT');
+    const localServerPrompt = extractPrompt('tools/local-server.js', 'SYSTEM_PROMPT');
 
     expect(localServerPrompt).toBe(sharedPrompt);
     expect(sharedPrompt).toContain('[한국어 작성 원칙]');
     expect(sharedPrompt).toContain('완료 화면의 과도한 칭찬·이모지');
 
     const sharedTypes = extractAgencyTypes('api/shared/generate-shared.js');
-    const localServerTypes = extractAgencyTypes('server.js');
+    const localServerTypes = extractAgencyTypes('tools/local-server.js');
 
     expect(localServerTypes).toEqual(sharedTypes);
   });
@@ -165,6 +165,19 @@ describe('generator API handlers', () => {
 
     expect(response.status).toBe(400);
     expect(response.headers.get('access-control-allow-origin')).toBe('http://localhost:8300');
+  });
+
+  it('allows the Vercel production origin so the deployed site can call the generator (2026-12-08 전 경로 500 장애 후속)', async () => {
+    // 배포 도메인을 ALLOWED_ORIGINS에 넣지 않으면, 정적 라우팅이 살아나도
+    // 배포된 사이트 자신의 /api/generate 호출이 403으로 막힌다.
+    const response = await vercelHandler(buildRequest({
+      agencyName: '',
+      agencyType: '',
+      samples: [],
+    }, 'https://krds-ux-writing.vercel.app'));
+
+    expect(response.status).toBe(400);
+    expect(response.headers.get('access-control-allow-origin')).toBe('https://krds-ux-writing.vercel.app');
   });
 
   it('returns CORS headers on Cloudflare validation errors', async () => {

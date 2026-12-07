@@ -70,7 +70,7 @@ tests/
 ### Integration Tests
 - `tests/cli.test.js`: `bin/krds-lint` directory recursion, exit codes, single-file JSON compatibility, aggregate JSON schema
 - `tests/generate-api.test.js`: `api/generate.js` + `functions/api/generate.js` validation, allowed agency types, `CORS` headers, streaming happy path with mocked `fetch`
-- `tests/server-config.test.js`: static path normalization and preview/deploy route handling in `server.js`
+- `tests/server-config.test.js`: static path normalization and preview/deploy route handling in `tools/local-server.js`
 - `tests/content-counts.test.js`: hand-maintained archive/dictionary counters stay aligned with source content
 - `tests/css-token-contracts.test.js`: 모든 HTML이 fallback 없는 CSS 커스텀 속성을 실제 정의 토큰에만 연결하는지 검증
 - `tests/nationality-copy-sync.test.js`: `국적 회복 허가` follow-up wording stays aligned across corpus, principles pages, case studies, and regression tests so stale `2년` copy cannot drift back in

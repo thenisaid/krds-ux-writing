@@ -28,3 +28,4 @@ stop은 이 명령으로 만든 터미널/프로세스만 종료합니다. resta
 
 Rust 서버는 `WASM MIME`, 접두 경로, 공개 자산 목록과 비공개 경로 차단을 검증합니다.
 `python3 -m http.server`, 원본 Node 서버와 Playwright MCP는 운영 미리보기의 실행 경로가 아닙니다.
+원본 Node 개발 서버는 2026-12-08에 `server.js`에서 `tools/local-server.js`로 옮겨졌다(Vercel zero-config 엔트리포인트 오감지 방지). 비교 자료이며 `npm run start:reference`로만 실행한다.
