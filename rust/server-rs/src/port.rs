@@ -523,8 +523,7 @@ pub fn generation_payload(
     generation: &Generation,
 ) -> Result<(String, Value), String> {
     let data: Value =
-        serde_json::from_str(include_str!("../../characterization/generation-data.json"))
-            .map_err(|e| e.to_string())?;
+        serde_json::from_str(include_str!("generation-data.json")).map_err(|e| e.to_string())?;
     if config.platform == Platform::Native && !config.ollama_url.is_empty() {
         let raw = format!(
             "{}/api/generate",
@@ -862,7 +861,7 @@ mod tests {
         );
     }
 }
-#[path = "../../api-shared-rs/src/port.rs"]
+#[path = "shared.rs"]
 pub mod shared;
 
 const CONFIG_ERROR: &str = "AI 서비스 구성이 완료되지 않았습니다. 관리자에게 문의해 주세요.";
@@ -1316,8 +1315,7 @@ fn validate(body: &Value) -> Result<(String, Value, u32), &'static str> {
         return Err("기관명은 1~50자 사이여야 합니다.");
     }
     let data: Value =
-        serde_json::from_str(include_str!("../../characterization/generation-data.json"))
-            .map_err(|_| CONFIG_ERROR)?;
+        serde_json::from_str(include_str!("generation-data.json")).map_err(|_| CONFIG_ERROR)?;
     if !data["agencyTypes"]
         .as_array()
         .is_some_and(|types| types.contains(&get(body, "agencyType")))

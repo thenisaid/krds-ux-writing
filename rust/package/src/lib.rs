@@ -12,7 +12,7 @@ pub use site::verify_site;
 
 // Embed bootstrap data without adding executable JavaScript to standalone
 // server source bundles. Source assembly checks the retained host source bytes.
-const BOOTSTRAP: &[u8] = include_bytes!("../../web/host/boot.asset");
+const BOOTSTRAP: &[u8] = include_bytes!("boot.asset");
 
 fn wasm_csp(value: &str) -> String {
     let mut directives = Vec::new();

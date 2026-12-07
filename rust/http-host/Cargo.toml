@@ -4,6 +4,23 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.97"
 publish = false
+autotests = false
+
+[[test]]
+name = "asset_root"
+path = "tests/asset_root.rs"
+
+[[test]]
+name = "body_order"
+path = "tests/shipped/src/body_order.rs"
+
+[[test]]
+name = "settings"
+path = "tests/shipped/src/settings.rs"
+
+[[test]]
+name = "transport"
+path = "tests/transport.rs"
 
 [dependencies]
 axum = "0.8"

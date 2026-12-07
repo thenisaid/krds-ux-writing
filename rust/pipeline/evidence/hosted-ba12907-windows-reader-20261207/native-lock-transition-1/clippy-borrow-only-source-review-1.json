@@ -1,0 +1,50 @@
+{
+  "schema": "krds/final-clippy-only-borrow-source-review@1",
+  "historical_before": {
+    "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/native-lock-transition-1/api-ready-rust-pipeline-src-lift_fixture_custody.rs.asset",
+    "bytes": 83486,
+    "sha256": "ab9e66039d3dcb3abd346cc12a5a48c1d51bdc7e7fc42d3a8894f37fa05937ee",
+    "mode": 420
+  },
+  "current_after": {
+    "path": "rust/pipeline/src/lift_fixture_custody.rs",
+    "bytes": 83485,
+    "sha256": "e6d85ca573c0a0214fc8af4583990bed97abecf08c5b2760a881cab63b01285c",
+    "mode": 420
+  },
+  "before_expression": "let path = model.root.join(&anchor.directory).join(\"Cargo.lock\");",
+  "after_expression": "let path = model.root.join(anchor.directory).join(\"Cargo.lock\");",
+  "exact_difference_bytes": 1,
+  "all_production_prefix_bytes_unchanged": true,
+  "all_13_test_definitions_retained": true,
+  "unchanged_other_test_bodies": [
+    "complete_private_sources_and_exact_consumed_metadata_are_required",
+    "missing_or_changed_original_shipped_and_fixture_files_refuse",
+    "aliases_escapes_nonordinary_files_and_modes_refuse",
+    "omitted_duplicate_disabled_or_ambiguous_cargo_targets_refuse",
+    "cargo_paths_must_consume_the_exact_contained_source",
+    "complete_recapture_rejects_manifest_contract_and_lock_changes_at_producer_boundaries",
+    "every_metadata_producer_rechecks_both_complete_package_maps",
+    "private_after_lift_model_refuses_missing_producer_changed_receipt_manifest_and_contract",
+    "failed_missing_or_stale_checks_cannot_be_reused_or_overwrite_receipts",
+    "opaque_native_guard_projection_changes_only_the_two_qualified_fixture_rows",
+    "full_resolved_dependency_metadata_refuses_stale_missing_duplicate_or_changed_native_graphs",
+    "copied_native_cases_do_not_replace_or_inflate_original_bridge_accounting"
+  ],
+  "changed_test": "native_fixture_locks_require_exact_one_edge_cleanup_and_all_other_frozen_inputs",
+  "all_assertions_unchanged": true,
+  "affected_control_receipt": {
+    "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/22-clippy-native-lock-focused-control.json",
+    "bytes": 78727,
+    "sha256": "30337837d02b0b013af4ffbca1ec3272d2c8fa0d824ac301cf7b2f2ec15ab5cb",
+    "mode": 420
+  },
+  "command_sha256": "6bf895f4a08f905d4c5d22841f0abf25e353463eca6faff45656ce8e29597d1c",
+  "first_failed_strict_receipt": {
+    "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/21-integrated-final-strict-clippy.json",
+    "bytes": 78621,
+    "sha256": "47585361309cb5d6b6782229e150bdb46a96e3bfc4e69b90cbc4ebee85928824",
+    "mode": 420
+  },
+  "source_ready_receipt_is_historical": true
+}

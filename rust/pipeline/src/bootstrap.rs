@@ -59,15 +59,17 @@ fn regular(root: &Path, relative: &str) -> Result<Vec<u8>> {
             }
             path.push(part);
         }
-        let metadata =
-            fs::symlink_metadata(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        // Keep the declared spelling before the native reader's verbatim error.
+        let read_error = |error| format!("{}: {error}", root.join(relative_path).display());
+        let metadata = fs::symlink_metadata(&path)
+            .map_err(|e| read_error(format!("{}: {e}", path.display())))?;
         if !metadata.is_file() || metadata.file_type().is_symlink() {
             return Err(format!(
                 "bootstrap input must be an ordinary file: {}",
                 path.display()
             ));
         }
-        files::read(&path)
+        files::read(&path).map_err(read_error)
     };
     read().map_err(|error| input_diagnostic(relative, error))
 }
@@ -721,6 +723,31 @@ mod tests {
         fs::remove_file(&path).unwrap();
         let error = regular(&root, declared).unwrap_err();
         assert!(error.starts_with(&path.display().to_string()));
+        assert!(error.contains(declared));
+        assert!(!path.exists());
+    }
+
+    #[test]
+    fn io_errors_keep_declared_spelling_and_verbatim_native_reader_detail() {
+        let temporary = tempfile::tempdir().unwrap();
+        let root = temporary.path().join("사용자😀");
+        let declared = "資料😀//café.json";
+        let path = root.join(declared);
+        let native_path = root.join("資料😀").join("café.json");
+        assert_ne!(path.as_os_str(), native_path.as_os_str());
+        let bytes = b"unchanged declared and native path input\n";
+        files::create(&path, bytes).unwrap();
+        assert_eq!(regular(&root, declared).unwrap(), bytes);
+        fs::remove_file(&path).unwrap();
+        let error = regular(&root, declared).unwrap_err();
+        eprintln!(
+            "{}",
+            json!({"declared_input":declared,"declared_path":path,
+                "native_read_path":native_path,"error":error,
+                "input_bytes_sha256":files::hash(bytes),"input_missing":!path.exists()})
+        );
+        assert!(error.starts_with(&path.display().to_string()));
+        assert!(error.contains(&format!("{}:", native_path.display())));
         assert!(error.contains(declared));
         assert!(!path.exists());
     }

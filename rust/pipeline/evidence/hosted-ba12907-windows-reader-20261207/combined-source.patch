@@ -1,0 +1,1551 @@
+diff --git a/rust/pipeline/src/app.rs b/rust/pipeline/src/app.rs
+index 8f435fc..f72e721 100644
+--- a/rust/pipeline/src/app.rs
++++ b/rust/pipeline/src/app.rs
+@@ -105,6 +105,8 @@ pub fn native_lift_inputs(source: &Path) -> Result<Value> {
+             path.starts_with("rust/http-host/")
+                 || path.starts_with("rust/generation-core/")
+                 || path.starts_with("rust/package/")
++                || path == "rust/server-rs/src/shared.rs"
++                || path == "rust/server-rs/src/generation-data.json"
+                 || matches!(
+                     path.as_str(),
+                     "rust/app/rust-anything.json"
+@@ -208,6 +210,8 @@ pub fn protected_inputs(source: &Path) -> Result<Inputs> {
+                 || path.contains("/tests/")
+                 || path.contains(".test.")
+                 || path.ends_with("/src/port.rs")
++                || path == "rust/server-rs/src/shared.rs"
++                || path == "rust/server-rs/src/generation-data.json"
+                 || path.starts_with("rust/http-host/src/")
+                 || path.starts_with("rust/generation-core/src/")
+                 || path.starts_with("rust/package/src/")
+@@ -442,28 +446,40 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
+         &native_before,
+     )?;
+     let protected = protected_inputs(workspace)?;
+-    let cases: Vec<_> = protected
+-        .keys()
+-        .filter(|p| p.ends_with("cases.jsonl"))
++    let fixture_custody = crate::lift_fixture_custody::run(workspace, runner)?;
++    let proof_plan = proofs::plan(workspace)?;
++    let accounting =
++        crate::lift_fixture_custody::bridge_accounting(workspace, &proof_plan, &protected)?;
++    let cases = accounting.files;
++    let count = accounting.records;
++    let copied_fixture_records: Vec<_> = fixture_custody.report()["packages"]
++        .as_array()
++        .ok_or("required fixture custody omitted package reports")?
++        .iter()
++        .flat_map(|package| {
++            package["sources"]["copied_fixture_records"]
++                .as_array()
++                .into_iter()
++                .flatten()
++        })
++        .cloned()
+         .collect();
+-    let mut count = 0usize;
+-    for path in &cases {
+-        count += files::read(&workspace.join(path))?
+-            .split(|b| *b == b'\n')
+-            .filter(|line| line.iter().any(|b| !b.is_ascii_whitespace()))
+-            .count();
+-    }
++    let other_guarded_case_files = accounting.other_guarded_case_files;
+     let http_cases = protected
+         .keys()
+         .filter(|p| p.starts_with("rust/app-cases/http/") && p.ends_with(".toml"))
+         .count() as u64;
+-    if cases.is_empty() || count == 0 || http_cases == 0 {
++    if cases.len() != proofs::UNITS || count != proofs::CASES || http_cases == 0 {
+         return Err("empty app-lift recording evidence refused".into());
+     }
+     files::json(
+         &runner.out.join("lift-protected-inputs.json"),
+         &json!({"files":protected,
+-        "bridge_record_files":cases.len(),"bridge_records":count,"http_cases":http_cases}),
++        "bridge_record_files":cases.len(),"bridge_records":count,"http_cases":http_cases,
++        "bridge_inventory_sha256":proof_plan.inventory_sha256,"selected_original_slots":proof_plan.slots,
++        "copied_native_fixture_records":copied_fixture_records,
++        "other_guarded_case_files":other_guarded_case_files,
++        "extra_guarded_files_are_qualified_bridge_cases":false}),
+     )?;
+     let site_report = products::site(workspace, runner)?;
+     let site = PathBuf::from(
+@@ -582,6 +598,8 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
+     if magic != *b"\x7fELF" {
+         return Err("actual Linux app-lift binary is not ELF".into());
+     }
++    let fixture_custody_after_lift =
++        crate::lift_fixture_custody::after_lift(workspace, &fixture_custody, runner)?;
+     app_checks(workspace, &site, "after-lift", runner)?;
+     verify_protected(workspace, &protected)?;
+     krds_package::verify_site(&site)?;
+@@ -597,8 +615,12 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
+         json!({"lift":report,"binary":delivered,"binary_sha256":hash_file(&delivered)?.1,
+         "host_profile_gate":host_profile_gate,
+         "native_lift_inputs_before":native_before,"native_lift_inputs_after":native_after?,
++        "lift_fixture_custody":fixture_custody.report(),
++        "lift_fixture_custody_after_lift":fixture_custody_after_lift.report(),
+         "site_manifest_sha256":manifest_sha256,"protected_inputs_unchanged":true,
+-        "bridge_records":count,"http_cases":http_cases,
++        "bridge_record_files":cases.len(),"bridge_records":count,"http_cases":http_cases,
++        "copied_native_fixture_records":copied_fixture_records,
++        "other_guarded_case_files":other_guarded_case_files,
+         "integration_policy":"reference artifact only; primary selectively reviews production app changes; generated proof bindings/cases/metadata are never integrated automatically"}),
+     )
+ }
+diff --git a/rust/pipeline/src/bootstrap.rs b/rust/pipeline/src/bootstrap.rs
+index a351946..348b70a 100644
+--- a/rust/pipeline/src/bootstrap.rs
++++ b/rust/pipeline/src/bootstrap.rs
+@@ -59,15 +59,17 @@ fn regular(root: &Path, relative: &str) -> Result<Vec<u8>> {
+             }
+             path.push(part);
+         }
+-        let metadata =
+-            fs::symlink_metadata(&path).map_err(|e| format!("{}: {e}", path.display()))?;
++        // Keep the declared spelling before the native reader's verbatim error.
++        let read_error = |error| format!("{}: {error}", root.join(relative_path).display());
++        let metadata = fs::symlink_metadata(&path)
++            .map_err(|e| read_error(format!("{}: {e}", path.display())))?;
+         if !metadata.is_file() || metadata.file_type().is_symlink() {
+             return Err(format!(
+                 "bootstrap input must be an ordinary file: {}",
+                 path.display()
+             ));
+         }
+-        files::read(&path)
++        files::read(&path).map_err(read_error)
+     };
+     read().map_err(|error| input_diagnostic(relative, error))
+ }
+@@ -725,6 +727,31 @@ mod tests {
+         assert!(!path.exists());
+     }
+ 
++    #[test]
++    fn io_errors_keep_declared_spelling_and_verbatim_native_reader_detail() {
++        let temporary = tempfile::tempdir().unwrap();
++        let root = temporary.path().join("사용자😀");
++        let declared = "資料😀//café.json";
++        let path = root.join(declared);
++        let native_path = root.join("資料😀").join("café.json");
++        assert_ne!(path.as_os_str(), native_path.as_os_str());
++        let bytes = b"unchanged declared and native path input\n";
++        files::create(&path, bytes).unwrap();
++        assert_eq!(regular(&root, declared).unwrap(), bytes);
++        fs::remove_file(&path).unwrap();
++        let error = regular(&root, declared).unwrap_err();
++        eprintln!(
++            "{}",
++            json!({"declared_input":declared,"declared_path":path,
++                "native_read_path":native_path,"error":error,
++                "input_bytes_sha256":files::hash(bytes),"input_missing":!path.exists()})
++        );
++        assert!(error.starts_with(&path.display().to_string()));
++        assert!(error.contains(&format!("{}:", native_path.display())));
++        assert!(error.contains(declared));
++        assert!(!path.exists());
++    }
++
+     #[test]
+     fn regular_reader_retains_nonordinary_and_escape_refusals_with_input_identity() {
+         let temporary = tempfile::tempdir().unwrap();
+diff --git a/rust/pipeline/src/lib.rs b/rust/pipeline/src/lib.rs
+index a291b5e..4ea5c4d 100644
+--- a/rust/pipeline/src/lib.rs
++++ b/rust/pipeline/src/lib.rs
+@@ -10,6 +10,7 @@ pub mod desktop;
+ pub mod diagnostics;
+ pub mod files;
+ pub mod fixtures;
++pub mod lift_fixture_custody;
+ pub mod macos_display;
+ pub mod native_prerequisite;
+ pub mod platform;
+diff --git a/rust/pipeline/src/lift_fixture_custody.rs b/rust/pipeline/src/lift_fixture_custody.rs
+new file mode 100644
+index 0000000..b02742c
+--- /dev/null
++++ b/rust/pipeline/src/lift_fixture_custody.rs
+@@ -0,0 +1,1378 @@
++//! Required custody of the original native test targets and contained fixtures.
++use crate::{Result, files, runner::Runner, stage};
++use serde::{Deserialize, Serialize};
++use serde_json::{Value, json};
++use std::{
++    collections::{BTreeMap, BTreeSet},
++    fs,
++    io::Write,
++    path::{Component, Path, PathBuf},
++};
++
++const PARENT: &str = "ba129077b9572ee94983487795f2b9e54a6b5ff1";
++const SCHEMA: &str = "krds/retained-rust-test-fixtures@1";
++
++struct Anchor<'a> {
++    directory: &'a str,
++    package: &'a str,
++    contract_sha256: &'a str,
++    manifest_sha256: &'a str,
++    targets: &'a [&'a str],
++    fixtures: usize,
++}
++
++const ANCHORS: &[Anchor<'_>] = &[
++    Anchor {
++        directory: "rust/generation-core",
++        package: "krds-generation-core",
++        contract_sha256: "389c635f1360fdd81fa5a8ac5012d97849250282e847c890fecdafe9e3d427a7",
++        manifest_sha256: "733237c397753fa43639eb909e891913e8fd9c6d0e9516ff7137a1387a8a9722",
++        targets: &["deep_json", "json_records"],
++        fixtures: 5,
++    },
++    Anchor {
++        directory: "rust/http-host",
++        package: "krds-http-host",
++        contract_sha256: "0a2b3d207ab7dd048b897f7bb04168ce329e5c353529a262a37e435fbbcab0ac",
++        manifest_sha256: "550ab526078c4c88289b99e35cc838673148e1e5170183acb45719e302f84dbe",
++        targets: &["asset_root", "body_order", "settings", "transport"],
++        fixtures: 4,
++    },
++];
++
++#[derive(Clone, Debug, Deserialize, Serialize)]
++#[serde(deny_unknown_fields)]
++struct TestTarget {
++    name: String,
++    original: String,
++    shipped: String,
++    cargo_path: String,
++    bytes: u64,
++    sha256: String,
++    mode: u32,
++}
++
++#[derive(Clone, Debug, Deserialize, Serialize)]
++#[serde(deny_unknown_fields)]
++struct Fixture {
++    original: String,
++    shipped: String,
++    bytes: u64,
++    sha256: String,
++    mode: u32,
++}
++
++#[derive(Clone, Debug, Deserialize, Serialize)]
++#[serde(deny_unknown_fields)]
++struct Contract {
++    schema: String,
++    package: String,
++    parent: String,
++    original_test_targets: Vec<TestTarget>,
++    fixtures: Vec<Fixture>,
++    policy: String,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq, Serialize)]
++struct Seal {
++    bytes: u64,
++    sha256: String,
++    mode: u32,
++}
++
++#[derive(Clone, Serialize)]
++struct PackageInputs {
++    package: String,
++    directory: String,
++    contract: Contract,
++    inputs: BTreeMap<String, Seal>,
++    copied_fixture_records: Vec<Value>,
++}
++
++#[derive(Deserialize)]
++struct CargoMetadata {
++    packages: Vec<CargoPackage>,
++    workspace_members: Vec<String>,
++    workspace_root: PathBuf,
++    version: u64,
++}
++
++#[derive(Deserialize)]
++struct CargoPackage {
++    id: String,
++    name: String,
++    manifest_path: PathBuf,
++    targets: Vec<CargoTarget>,
++}
++
++#[derive(Deserialize)]
++struct CargoTarget {
++    name: String,
++    kind: Vec<String>,
++    src_path: PathBuf,
++    test: bool,
++}
++
++fn require(condition: bool, error: impl Into<String>) -> Result<()> {
++    if condition { Ok(()) } else { Err(error.into()) }
++}
++
++fn relative(path: &str) -> Result<&Path> {
++    require(
++        !path.contains('\\')
++            && !path.contains("//")
++            && path
++                .split('/')
++                .all(|part| !part.is_empty() && part != "." && part != "..")
++            && files::safe_relative(Path::new(path)),
++        format!("retained fixture path is not ordinary and confined: {path}"),
++    )?;
++    Ok(Path::new(path))
++}
++
++fn ordinary_root(root: &Path) -> Result<()> {
++    let metadata =
++        fs::symlink_metadata(root).map_err(|error| format!("{}: {error}", root.display()))?;
++    require(
++        root.is_absolute()
++            && metadata.is_dir()
++            && !metadata.file_type().is_symlink()
++            && fs::canonicalize(root)
++                .map_err(|error| error.to_string())?
++                .as_os_str()
++                == root.as_os_str(),
++        "retained fixture source root must be an ordinary canonical directory",
++    )
++}
++
++fn ordinary_file(root: &Path, name: &str) -> Result<(Vec<u8>, Seal)> {
++    ordinary_root(root)?;
++    let declared = relative(name)?;
++    let mut path = root.to_path_buf();
++    let mut components = declared.components().peekable();
++    while let Some(component) = components.next() {
++        let Component::Normal(part) = component else {
++            return Err(format!("retained fixture path escaped: {name}"));
++        };
++        path.push(part);
++        let metadata = fs::symlink_metadata(&path)
++            .map_err(|error| format!("{}: {error}; declared fixture: {name}", path.display()))?;
++        require(
++            !metadata.file_type().is_symlink(),
++            format!("retained fixture alias: {name}"),
++        )?;
++        require(
++            if components.peek().is_some() {
++                metadata.is_dir()
++            } else {
++                metadata.is_file()
++            },
++            format!("retained fixture needs ordinary parents and file: {name}"),
++        )?;
++        #[cfg(unix)]
++        if metadata.is_file() {
++            use std::os::unix::fs::MetadataExt;
++            require(
++                metadata.nlink() == 1,
++                format!("retained fixture hard-link alias: {name}"),
++            )?;
++        }
++    }
++    require(
++        fs::canonicalize(&path)
++            .map_err(|error| error.to_string())?
++            .as_os_str()
++            == path.as_os_str(),
++        format!("retained fixture path aliases another input: {name}"),
++    )?;
++    let bytes = files::read(&path)?;
++    let seal = Seal {
++        bytes: bytes.len() as u64,
++        sha256: files::hash(&bytes),
++        mode: files::mode(&path)?,
++    };
++    Ok((bytes, seal))
++}
++
++fn exact_file(
++    root: &Path,
++    name: &str,
++    bytes: u64,
++    hash: &str,
++    mode: u32,
++    inputs: &mut BTreeMap<String, Seal>,
++) -> Result<Vec<u8>> {
++    let (observed, seal) = ordinary_file(root, name)?;
++    require(
++        seal.bytes == bytes && seal.sha256 == hash && seal.mode == mode,
++        format!(
++            "retained fixture seal changed: {name}; expected {bytes} bytes, SHA256 {hash}, mode {mode:o}; consumed {} bytes, SHA256 {}, mode {:o}",
++            seal.bytes, seal.sha256, seal.mode
++        ),
++    )?;
++    inputs.insert(name.into(), seal);
++    Ok(observed)
++}
++
++fn capture(source: &Path, anchor: &Anchor<'_>) -> Result<PackageInputs> {
++    let contract_path = format!("{}/tests/fixture-contract.json", anchor.directory);
++    let manifest_path = format!("{}/Cargo.toml", anchor.directory);
++    let (bytes, contract_seal) = ordinary_file(source, &contract_path)?;
++    require(
++        contract_seal.sha256 == anchor.contract_sha256 && contract_seal.mode == 0o644,
++        format!("retained fixture contract seal changed: {contract_path}"),
++    )?;
++    let contract: Contract =
++        serde_json::from_slice(&bytes).map_err(|error| format!("{contract_path}: {error}"))?;
++    require(
++        contract.schema == SCHEMA
++            && contract.parent == PARENT
++            && contract.package == anchor.directory
++            && !contract.policy.is_empty(),
++        format!("retained fixture contract identity changed: {contract_path}"),
++    )?;
++    let (manifest_bytes, manifest_seal) = ordinary_file(source, &manifest_path)?;
++    require(
++        manifest_seal.sha256 == anchor.manifest_sha256
++            && manifest_seal.mode == 0o644
++            && !manifest_bytes.is_empty(),
++        format!("retained fixture native manifest seal changed: {manifest_path}"),
++    )?;
++    let lock_path = format!("{}/Cargo.lock", anchor.directory);
++    let (_, lock_seal) = ordinary_file(source, &lock_path)?;
++    require(
++        lock_seal.mode == 0o644,
++        format!("retained Cargo lock mode changed: {lock_path}"),
++    )?;
++    let mut inputs = BTreeMap::from([
++        (contract_path, contract_seal),
++        (manifest_path, manifest_seal),
++        (lock_path, lock_seal),
++    ]);
++    let expected_names: BTreeSet<_> = anchor.targets.iter().copied().collect();
++    let names: BTreeSet<_> = contract
++        .original_test_targets
++        .iter()
++        .map(|row| row.name.as_str())
++        .collect();
++    require(
++        names == expected_names
++            && names.len() == contract.original_test_targets.len()
++            && contract.fixtures.len() == anchor.fixtures,
++        format!(
++            "retained fixture targets or fixture inventory omitted/duplicated: {}",
++            anchor.directory
++        ),
++    )?;
++    let contained = Path::new(anchor.directory).join("tests");
++    let mut declared = BTreeSet::new();
++    let mut fixture_records = Vec::new();
++    for target in &contract.original_test_targets {
++        require(
++            relative(&target.original)?.starts_with(&contained)
++                && relative(&target.shipped)?.starts_with(&contained)
++                && Path::new(anchor.directory).join(relative(&target.cargo_path)?)
++                    == Path::new(&target.shipped),
++            format!(
++                "retained Cargo source is not the declared contained target: {}",
++                target.name
++            ),
++        )?;
++        require(
++            declared.insert(target.original.clone())
++                && (target.shipped == target.original || declared.insert(target.shipped.clone())),
++            format!("duplicate retained test source: {}", target.name),
++        )?;
++        let original = exact_file(
++            source,
++            &target.original,
++            target.bytes,
++            &target.sha256,
++            target.mode,
++            &mut inputs,
++        )?;
++        let shipped = exact_file(
++            source,
++            &target.shipped,
++            target.bytes,
++            &target.sha256,
++            target.mode,
++            &mut inputs,
++        )?;
++        require(
++            original == shipped,
++            format!("retained test bytes differ: {}", target.name),
++        )?;
++    }
++    for fixture in &contract.fixtures {
++        relative(&fixture.original)?;
++        require(
++            relative(&fixture.shipped)?.starts_with(&contained)
++                && fixture.shipped != fixture.original
++                && declared.insert(fixture.original.clone())
++                && declared.insert(fixture.shipped.clone()),
++            format!(
++                "duplicate or unconfined retained fixture: {}",
++                fixture.shipped
++            ),
++        )?;
++        let original = exact_file(
++            source,
++            &fixture.original,
++            fixture.bytes,
++            &fixture.sha256,
++            fixture.mode,
++            &mut inputs,
++        )?;
++        let shipped = exact_file(
++            source,
++            &fixture.shipped,
++            fixture.bytes,
++            &fixture.sha256,
++            fixture.mode,
++            &mut inputs,
++        )?;
++        require(
++            original == shipped,
++            format!("retained fixture bytes differ: {}", fixture.shipped),
++        )?;
++        if fixture.shipped.ends_with("cases.jsonl") {
++            let records = shipped
++                .split(|byte| *byte == b'\n')
++                .filter(|line| line.iter().any(|byte| !byte.is_ascii_whitespace()))
++                .count();
++            fixture_records.push(
++                json!({"original":fixture.original,"shipped":fixture.shipped,
++                "bytes":fixture.bytes,"sha256":fixture.sha256,"mode":fixture.mode,
++                "records":records,"qualified_bridge_cases":false}),
++            );
++        }
++    }
++    Ok(PackageInputs {
++        package: anchor.package.into(),
++        directory: anchor.directory.into(),
++        contract,
++        inputs,
++        copied_fixture_records: fixture_records,
++    })
++}
++
++fn validate_metadata(source: &Path, inputs: &PackageInputs, bytes: &[u8]) -> Result<Value> {
++    let metadata: CargoMetadata = serde_json::from_slice(bytes)
++        .map_err(|error| format!("retained Cargo metadata: {error}"))?;
++    require(
++        metadata.version == 1 && metadata.packages.len() == 1,
++        "retained Cargo metadata omitted or duplicated its exact package",
++    )?;
++    let package = &metadata.packages[0];
++    let package_root = source.join(&inputs.directory);
++    require(
++        package.name == inputs.package
++            && !package.id.is_empty()
++            && metadata.workspace_members == vec![package.id.clone()]
++            && metadata.workspace_root.as_os_str() == package_root.as_os_str()
++            && package.manifest_path.as_os_str() == package_root.join("Cargo.toml").as_os_str(),
++        "retained Cargo metadata consumed a different package, workspace or manifest",
++    )?;
++    let mut seen = BTreeSet::new();
++    let expected: BTreeMap<_, _> = inputs
++        .contract
++        .original_test_targets
++        .iter()
++        .map(|row| (row.name.as_str(), row))
++        .collect();
++    let mut actual = BTreeSet::new();
++    let mut targets = Vec::new();
++    for target in &package.targets {
++        require(
++            seen.insert((target.name.clone(), target.kind.clone())),
++            format!("duplicate retained Cargo target: {}", target.name),
++        )?;
++        require(
++            !target.kind.is_empty()
++                && target.src_path.starts_with(&package_root)
++                && fs::canonicalize(&target.src_path)
++                    .map_err(|error| error.to_string())?
++                    .as_os_str()
++                    == target.src_path.as_os_str(),
++            format!(
++                "retained Cargo target source aliases or escapes its crate: {}",
++                target.name
++            ),
++        )?;
++        let source_name = target
++            .src_path
++            .strip_prefix(source)
++            .map_err(|error| error.to_string())?
++            .components()
++            .map(|part| match part {
++                Component::Normal(name) => name
++                    .to_str()
++                    .map(str::to_owned)
++                    .ok_or_else(|| "non-UTF-8 retained Cargo source path".to_owned()),
++                _ => Err("retained Cargo source path escaped".into()),
++            })
++            .collect::<Result<Vec<_>>>()?
++            .join("/");
++        ordinary_file(source, &source_name)?;
++        if target.kind.iter().any(|kind| kind == "test") {
++            require(
++                target.kind == ["test"] && target.test && actual.insert(target.name.as_str()),
++                format!("ambiguous or disabled retained Cargo test: {}", target.name),
++            )?;
++            let declared = expected
++                .get(target.name.as_str())
++                .ok_or_else(|| format!("unexpected retained Cargo test target: {}", target.name))?;
++            require(
++                target.src_path.as_os_str() == source.join(&declared.shipped).as_os_str(),
++                format!(
++                    "retained Cargo test consumed wrong source: {}; expected {}; consumed {}",
++                    target.name,
++                    source.join(&declared.shipped).display(),
++                    target.src_path.display()
++                ),
++            )?;
++            let (_, observed) = ordinary_file(source, &declared.shipped)?;
++            require(
++                inputs.inputs.get(&declared.shipped) == Some(&observed),
++                format!(
++                    "retained Cargo source changed during metadata: {}",
++                    declared.shipped
++                ),
++            )?;
++            targets.push(json!({"name":target.name,"src_path":target.src_path,"source":observed}));
++        } else {
++            require(
++                !expected.contains_key(target.name.as_str()),
++                format!("ambiguous retained Cargo target kind: {}", target.name),
++            )?;
++        }
++    }
++    require(
++        actual == expected.keys().copied().collect(),
++        format!(
++            "retained Cargo targets omitted: expected {:?}, consumed {:?}",
++            expected.keys().collect::<Vec<_>>(),
++            actual
++        ),
++    )?;
++    Ok(json!({"package":package.name,"manifest_path":package.manifest_path,"test_targets":targets}))
++}
++
++fn checked<T>(checks: &mut Vec<Value>, name: &str, outcome: Result<T>) -> Result<T> {
++    checks.push(json!({"name":name,"passed":outcome.is_ok(),"error":outcome.as_ref().err()}));
++    outcome
++}
++
++#[derive(Serialize)]
++struct Recaptured {
++    inputs: BTreeMap<String, Seal>,
++    errors: BTreeMap<String, String>,
++    changed_inputs: Vec<Value>,
++}
++
++fn recapture(source: &Path, before: &PackageInputs) -> Recaptured {
++    let mut inputs = BTreeMap::new();
++    let mut errors = BTreeMap::new();
++    let mut changed_inputs = Vec::new();
++    for (path, expected) in &before.inputs {
++        match ordinary_file(source, path) {
++            Ok((_, observed)) => {
++                if &observed != expected {
++                    changed_inputs
++                        .push(json!({"path":path,"expected":expected,"consumed":observed}));
++                }
++                inputs.insert(path.clone(), observed);
++            }
++            Err(error) => {
++                changed_inputs
++                    .push(json!({"path":path,"expected":expected,"consumed":null,"error":error}));
++                errors.insert(path.clone(), error);
++            }
++        }
++    }
++    Recaptured {
++        inputs,
++        errors,
++        changed_inputs,
++    }
++}
++
++fn unchanged_package(before: &PackageInputs, after: &Recaptured) -> Result<()> {
++    require(
++        after.errors.is_empty() && before.inputs == after.inputs,
++        format!(
++            "retained package inputs changed: {}",
++            after
++                .changed_inputs
++                .iter()
++                .filter_map(|row| row["path"].as_str())
++                .collect::<Vec<_>>()
++                .join(", ")
++        ),
++    )
++}
++
++fn recapture_packages(source: &Path, before: &[PackageInputs]) -> BTreeMap<String, Recaptured> {
++    before
++        .iter()
++        .map(|package| (package.directory.clone(), recapture(source, package)))
++        .collect()
++}
++
++fn unchanged_packages(
++    before: &[PackageInputs],
++    after: &BTreeMap<String, Recaptured>,
++) -> Result<()> {
++    require(
++        before.len() == after.len(),
++        "retained package recapture omitted or duplicated a package",
++    )?;
++    for package in before {
++        unchanged_package(
++            package,
++            after.get(&package.directory).ok_or_else(|| {
++                format!("retained package recapture missing: {}", package.directory)
++            })?,
++        )?;
++    }
++    Ok(())
++}
++
++pub struct BridgeAccounting {
++    pub files: Vec<String>,
++    pub records: usize,
++    pub other_guarded_case_files: Vec<String>,
++}
++
++/// Counts only the selected sealed original slots, including the Linux counterpart.
++pub fn bridge_accounting(
++    source: &Path,
++    plan: &crate::proofs::Plan,
++    protected: &BTreeMap<String, Value>,
++) -> Result<BridgeAccounting> {
++    crate::app::validate_lift_profile(plan)?;
++    let mut selected = BTreeSet::new();
++    let mut records = 0;
++    for slot in &plan.slots {
++        require(
++            selected.insert(slot.case_path.clone()),
++            "duplicate selected original bridge corpus",
++        )?;
++        let (bytes, observed) = ordinary_file(source, &slot.case_path)?;
++        let count = bytes
++            .split(|byte| *byte == b'\n')
++            .filter(|line| line.iter().any(|byte| !byte.is_ascii_whitespace()))
++            .count();
++        require(
++            count == slot.cases
++                && observed.sha256 == slot.cases_sha256
++                && protected.get(&slot.case_path).is_some_and(|row| {
++                    row["sha256"] == observed.sha256
++                        && row["bytes"] == observed.bytes
++                        && row["mode"] == observed.mode
++                }),
++            format!(
++                "app lift lost its selected original bridge corpus: {}",
++                slot.case_path
++            ),
++        )?;
++        records += count;
++    }
++    require(
++        selected.len() == crate::proofs::UNITS && records == crate::proofs::CASES,
++        "app lift requires all 33 original bridge slots and 6239 cases",
++    )?;
++    let other_guarded_case_files = protected
++        .keys()
++        .filter(|path| path.ends_with("cases.jsonl") && !selected.contains(*path))
++        .cloned()
++        .collect();
++    Ok(BridgeAccounting {
++        files: selected.into_iter().collect(),
++        records,
++        other_guarded_case_files,
++    })
++}
++
++/// Executes new pinned metadata commands; a stored sidecar cannot satisfy it.
++pub struct ExecutedFixtureCustody {
++    report: Value,
++    source: PathBuf,
++    out: PathBuf,
++    inputs: Vec<PackageInputs>,
++    receipt_sha256: String,
++}
++
++impl ExecutedFixtureCustody {
++    pub fn report(&self) -> &Value {
++        &self.report
++    }
++}
++
++pub fn run(source: &Path, runner: &mut Runner) -> Result<ExecutedFixtureCustody> {
++    run_phase(source, runner, "before-lift", None)
++}
++
++pub fn after_lift(
++    source: &Path,
++    before: &ExecutedFixtureCustody,
++    runner: &mut Runner,
++) -> Result<ExecutedFixtureCustody> {
++    run_phase(source, runner, "after-lift", Some(before))
++}
++
++fn previous_run(source: &Path, executed: &ExecutedFixtureCustody, runner: &Runner) -> Result<()> {
++    require(
++        executed.source.as_os_str() == source.as_os_str()
++            && executed.out.as_os_str() == runner.out.as_os_str(),
++        "before-lift fixture proof belongs to another source or runner",
++    )?;
++    let previous = &executed.report;
++    require(
++        previous["schema"] == "krds/lift-fixture-custody@1"
++            && previous["phase"] == "before-lift"
++            && previous["passed"] == true
++            && previous["completed"] == true
++            && previous["source_root"] == json!(source),
++        "after-lift fixture check requires the successful same-run before-lift check",
++    )?;
++    let first = previous["first_event"]
++        .as_u64()
++        .and_then(|value| usize::try_from(value).ok())
++        .ok_or("before-lift fixture event interval missing")?;
++    let next = previous["next_event"]
++        .as_u64()
++        .and_then(|value| usize::try_from(value).ok())
++        .ok_or("before-lift fixture event interval missing")?;
++    require(
++        next == first + ANCHORS.len() && next <= runner.events.len(),
++        "before-lift fixture commands were not executed by this runner",
++    )?;
++    for (index, (anchor, event)) in ANCHORS.iter().zip(&runner.events[first..next]).enumerate() {
++        require(
++            event["name"]
++                == format!(
++                    "required retained Cargo fixture metadata: {}",
++                    anchor.directory
++                )
++                && event["exit_code"] == 0
++                && event["timed_out"] == false
++                && event["signal"].is_null()
++                && previous["attempts"][index]["event"] == *event,
++            "before-lift fixture metadata event was absent or failed",
++        )?;
++    }
++    let lifts: Vec<_> = runner.events[next..]
++        .iter()
++        .filter(|event| {
++            event["name"] == "pinned automated app lift in exclusively owned original-path view"
++        })
++        .collect();
++    require(
++        lifts.len() == 1
++            && lifts[0]["program"] == "rust-anything"
++            && lifts[0]["args"] == json!(["app", "lift", files::p(source)?, "--json"])
++            && lifts[0]["exit_code"] == 0
++            && lifts[0]["timed_out"] == false
++            && lifts[0]["signal"].is_null(),
++        "after-lift fixture metadata requires the successful same-run pinned lift producer",
++    )?;
++    let bytes = ordinary_file(&runner.out, "lift-fixture-custody.json")?.0;
++    let stored: Value = serde_json::from_slice(&bytes).map_err(|error| error.to_string())?;
++    require(
++        &stored == previous && files::hash(&bytes) == executed.receipt_sha256,
++        "before-lift fixture receipt changed or belongs to another run",
++    )
++}
++
++fn run_phase(
++    source: &Path,
++    runner: &mut Runner,
++    phase: &str,
++    previous: Option<&ExecutedFixtureCustody>,
++) -> Result<ExecutedFixtureCustody> {
++    ordinary_root(&runner.out)?;
++    let receipt_path = runner.out.join(if phase == "before-lift" {
++        "lift-fixture-custody.json"
++    } else {
++        "lift-fixture-custody-after-lift.json"
++    });
++    match fs::symlink_metadata(&receipt_path) {
++        Err(error) if error.kind() == std::io::ErrorKind::NotFound => (),
++        _ => return Err("retained fixture receipt collision; prior evidence is preserved".into()),
++    }
++    let first_event = runner.events.len();
++    let before = stage::guarded(source);
++    let mut checks = Vec::new();
++    let mut packages = Vec::new();
++    let mut attempts = Vec::new();
++    let mut captured = Vec::new();
++    let previous_recapture = previous.map(|proof| recapture_packages(source, &proof.inputs));
++    let validation = (|| {
++        if let Some(previous) = previous {
++            checked(
++                &mut checks,
++                "successful same-run before-lift fixture prerequisite",
++                previous_run(source, previous, runner),
++            )?;
++            checked(
++                &mut checks,
++                "complete retained package inputs unchanged after pinned lift",
++                unchanged_packages(
++                    &previous.inputs,
++                    previous_recapture
++                        .as_ref()
++                        .ok_or("missing after-lift recapture")?,
++                ),
++            )?;
++        }
++        before.as_ref().map_err(Clone::clone)?;
++        ordinary_root(source)?;
++        for anchor in ANCHORS {
++            captured.push(checked(
++                &mut checks,
++                &format!("{} exact contracts and files", anchor.directory),
++                capture(source, anchor),
++            )?);
++        }
++        for (anchor, inputs) in ANCHORS.iter().zip(&captured) {
++            let args = vec![
++                format!("+{}", crate::RUST_VERSION),
++                "metadata".into(),
++                "--locked".into(),
++                "--no-deps".into(),
++                "--format-version".into(),
++                "1".into(),
++                "--manifest-path".into(),
++                files::p(&source.join(anchor.directory).join("Cargo.toml"))?,
++            ];
++            let event_index = runner.events.len();
++            let mut target = None;
++            let output = (|| {
++                target = Some(files::reserve(
++                    &runner
++                        .out
++                        .join(format!("lift-fixture-{phase}-target-{}", anchor.package)),
++                )?);
++                let mut command = runner.command("cargo", &args, source)?;
++                command
++                    .env(
++                        "CARGO_TARGET_DIR",
++                        target.as_ref().ok_or("missing fresh fixture target")?,
++                    )
++                    .env("RUSTUP_TOOLCHAIN", crate::RUST_VERSION);
++                runner.observe(
++                    &format!(
++                        "required retained Cargo fixture metadata: {}",
++                        anchor.directory
++                    ),
++                    &mut command,
++                )
++            })();
++            attempts.push(json!({"package":anchor.package,"args":args,"cargo_target_dir":target,
++                "event_index":event_index,"event":runner.events.get(event_index),"process_error":output.as_ref().err()}));
++            // Every producer must preserve both complete maps, including the other package.
++            let inputs_after = recapture_packages(source, &captured);
++            let package_unchanged = checked(
++                &mut checks,
++                &format!(
++                    "complete retained package maps after {} metadata",
++                    anchor.directory
++                ),
++                unchanged_packages(&captured, &inputs_after),
++            );
++            let metadata = output.and_then(|output| {
++                require(
++                    output.exit_code == Some(0) && !output.timed_out && output.signal.is_none(),
++                    format!(
++                        "retained Cargo metadata failed: {}; exit {:?}, timeout {}",
++                        anchor.directory, output.exit_code, output.timed_out
++                    ),
++                )?;
++                validate_metadata(source, inputs, &output.stdout.decode()?)
++            });
++            let metadata = checked(
++                &mut checks,
++                &format!("{} locked Cargo targets", anchor.directory),
++                metadata,
++            );
++            packages.push(
++                json!({"sources":inputs,"complete_recapture_after_metadata":inputs_after,
++                "package_source_error":package_unchanged.as_ref().err(),
++                "metadata":metadata.as_ref().ok(),"metadata_error":metadata.as_ref().err()}),
++            );
++            metadata?;
++            package_unchanged?;
++        }
++        Ok(())
++    })();
++    let after = stage::guarded(source);
++    let final_recapture = recapture_packages(source, &captured);
++    let guarded_unchanged = before
++        .as_ref()
++        .is_ok_and(|inputs| after.as_ref().is_ok_and(|other| inputs == other));
++    let unchanged = guarded_unchanged
++        && captured.len() == ANCHORS.len()
++        && unchanged_packages(&captured, &final_recapture).is_ok();
++    let source_validation = checked(
++        &mut checks,
++        "all retained source inputs unchanged",
++        require(
++            unchanged,
++            "retained fixture metadata changed or lost required source inputs",
++        ),
++    );
++    let validation = validation.and(source_validation);
++    let passed = validation.is_ok()
++        && packages.len() == ANCHORS.len()
++        && checks.len() == 7 + 2 * usize::from(previous.is_some())
++        && checks.iter().all(|row| row["passed"] == true)
++        && runner.events.len() == first_event + ANCHORS.len();
++    let report = json!({"schema":"krds/lift-fixture-custody@1","phase":phase,"source_root":source,
++        "completed":passed,"passed":passed,"error":validation.as_ref().err(),"checks":checks,
++        "required_contracts":2,"required_original_test_targets":6,"required_fixture_inputs":9,
++        "packages":packages,"attempts":attempts,"first_event":first_event,"next_event":runner.events.len(),
++        "complete_package_inputs_before":captured,"complete_package_inputs_after":final_recapture,
++        "complete_package_inputs_after_pinned_lift":previous_recapture,
++        "source_inputs_before":before.as_ref().ok(),"source_inputs_after":after.as_ref().ok(),
++        "source_before_error":before.as_ref().err(),"source_after_error":after.as_ref().err(),
++        "changed_source_inputs":before.as_ref().ok().zip(after.as_ref().ok()).map(|(old,new)| crate::proofs::input_changes(old,new)),
++        "guarded_source_inputs_unchanged":guarded_unchanged,
++        "source_inputs_unchanged":unchanged,"native_checks_and_original_replay_still_required":true});
++    let bytes = serde_json::to_vec_pretty(&report).map_err(|error| error.to_string())?;
++    let mut file = fs::OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .open(&receipt_path)
++        .map_err(|error| format!("{}: {error}", receipt_path.display()))?;
++    file.write_all(&bytes).map_err(|error| error.to_string())?;
++    if !passed {
++        return Err(format!(
++            "required retained lift fixture custody failed: {}; receipt {}",
++            validation
++                .err()
++                .unwrap_or_else(|| "incomplete executed checks".into()),
++            receipt_path.display()
++        ));
++    }
++    Ok(ExecutedFixtureCustody {
++        report,
++        source: source.to_path_buf(),
++        out: runner.out.clone(),
++        inputs: captured,
++        receipt_sha256: files::hash(&bytes),
++    })
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    struct Model {
++        _private: tempfile::TempDir,
++        root: PathBuf,
++        contract: Contract,
++        contract_hash: String,
++        manifest_hash: String,
++    }
++
++    impl Model {
++        fn new() -> Self {
++            let private = tempfile::tempdir().unwrap();
++            let source = private.path().join("source");
++            fs::create_dir(&source).unwrap();
++            let root = fs::canonicalize(&source).unwrap();
++            let directory = ANCHORS[0].directory;
++            let mut targets = Vec::new();
++            for name in ANCHORS[0].targets {
++                let bytes = format!("#[test]\nfn {name}() {{ assert_eq!(1, 1); }}\n").into_bytes();
++                let original = format!("{directory}/tests/{name}.rs");
++                let shipped = format!("{directory}/tests/shipped/src/{name}.rs");
++                for path in [&original, &shipped] {
++                    files::create(&root.join(path), &bytes).unwrap();
++                }
++                targets.push(TestTarget {
++                    name: (*name).into(),
++                    original,
++                    shipped,
++                    cargo_path: format!("tests/shipped/src/{name}.rs"),
++                    bytes: bytes.len() as u64,
++                    sha256: files::hash(&bytes),
++                    mode: 0o644,
++                });
++            }
++            let mut fixtures = Vec::new();
++            for number in 0..5 {
++                let bytes = format!("unchanged private fixture {number}\n").into_bytes();
++                let original = format!("reference/fixture-{number}.json");
++                let shipped = format!("{directory}/tests/fixtures/fixture-{number}.json");
++                for path in [&original, &shipped] {
++                    files::create(&root.join(path), &bytes).unwrap();
++                }
++                fixtures.push(Fixture {
++                    original,
++                    shipped,
++                    bytes: bytes.len() as u64,
++                    sha256: files::hash(&bytes),
++                    mode: 0o644,
++                });
++            }
++            let contract = Contract {
++                schema: SCHEMA.into(),
++                package: directory.into(),
++                parent: PARENT.into(),
++                original_test_targets: targets,
++                fixtures,
++                policy:
++                    "Private rejection model only; no original program or Cargo producer executes"
++                        .into(),
++            };
++            let contract_bytes = serde_json::to_vec_pretty(&contract).unwrap();
++            let manifest = b"[package]\nname='krds-generation-core'\nversion='0.1.0'\nautotests=false\n[workspace]\n";
++            files::create(
++                &root.join(format!("{directory}/tests/fixture-contract.json")),
++                &contract_bytes,
++            )
++            .unwrap();
++            files::create(&root.join(format!("{directory}/Cargo.toml")), manifest).unwrap();
++            files::create(
++                &root.join(format!("{directory}/Cargo.lock")),
++                b"private model lock\n",
++            )
++            .unwrap();
++            Self {
++                _private: private,
++                root,
++                contract,
++                contract_hash: files::hash(&contract_bytes),
++                manifest_hash: files::hash(manifest),
++            }
++        }
++
++        fn anchor(&self) -> Anchor<'_> {
++            Anchor {
++                directory: ANCHORS[0].directory,
++                package: ANCHORS[0].package,
++                contract_sha256: &self.contract_hash,
++                manifest_sha256: &self.manifest_hash,
++                targets: ANCHORS[0].targets,
++                fixtures: 5,
++            }
++        }
++
++        fn inputs(&self) -> PackageInputs {
++            capture(&self.root, &self.anchor()).unwrap()
++        }
++
++        fn metadata(&self) -> Value {
++            json!({"version":1,"workspace_root":self.root.join(ANCHORS[0].directory),
++                "workspace_members":["private-model-package"],"packages":[{"id":"private-model-package",
++                "name":ANCHORS[0].package,"manifest_path":self.root.join(ANCHORS[0].directory).join("Cargo.toml"),
++                "targets":self.contract.original_test_targets.iter().map(|row|
++                    json!({"name":row.name,"kind":["test"],"test":true,"src_path":self.root.join(&row.shipped)}))
++                    .collect::<Vec<_>>() }]})
++        }
++    }
++
++    #[test]
++    fn complete_private_sources_and_exact_consumed_metadata_are_required() {
++        let model = Model::new();
++        let inputs = model.inputs();
++        let metadata = validate_metadata(
++            &model.root,
++            &inputs,
++            &serde_json::to_vec(&model.metadata()).unwrap(),
++        )
++        .unwrap();
++        assert_eq!(metadata["test_targets"].as_array().unwrap().len(), 2);
++        assert!(unchanged_package(&inputs, &recapture(&model.root, &inputs)).is_ok());
++        assert!(capture(&model.root, &ANCHORS[0]).is_err());
++    }
++
++    #[test]
++    fn missing_or_changed_original_shipped_and_fixture_files_refuse() {
++        let model = Model::new();
++        let inputs = model.inputs();
++        for name in inputs.inputs.keys() {
++            let path = model.root.join(name);
++            let bytes = fs::read(&path).unwrap();
++            fs::remove_file(&path).unwrap();
++            assert!(capture(&model.root, &model.anchor()).is_err(), "{name}");
++            assert!(unchanged_package(&inputs, &recapture(&model.root, &inputs)).is_err());
++            fs::write(&path, &bytes).unwrap();
++            if !name.ends_with("Cargo.lock") {
++                fs::write(&path, b"changed private source\n").unwrap();
++                assert!(capture(&model.root, &model.anchor()).is_err(), "{name}");
++                fs::write(&path, &bytes).unwrap();
++            }
++        }
++    }
++
++    #[test]
++    fn aliases_escapes_nonordinary_files_and_modes_refuse() {
++        let model = Model::new();
++        assert!(ordinary_file(&model.root, "../outside").is_err());
++        assert!(ordinary_file(&model.root, "/outside").is_err());
++        assert!(ordinary_file(&model.root, "rust//generation-core/Cargo.toml").is_err());
++        let shipped = model
++            .root
++            .join(&model.contract.original_test_targets[0].shipped);
++        let bytes = fs::read(&shipped).unwrap();
++        fs::remove_file(&shipped).unwrap();
++        fs::create_dir(&shipped).unwrap();
++        assert!(capture(&model.root, &model.anchor()).is_err());
++        fs::remove_dir(&shipped).unwrap();
++        fs::write(&shipped, &bytes).unwrap();
++        #[cfg(unix)]
++        {
++            use std::os::unix::fs::{PermissionsExt, symlink};
++            fs::set_permissions(&shipped, fs::Permissions::from_mode(0o444)).unwrap();
++            assert!(capture(&model.root, &model.anchor()).is_err());
++            fs::set_permissions(&shipped, fs::Permissions::from_mode(0o644)).unwrap();
++            let saved = model.root.join("saved-source");
++            fs::rename(&shipped, &saved).unwrap();
++            symlink(&saved, &shipped).unwrap();
++            assert!(capture(&model.root, &model.anchor()).is_err());
++            fs::remove_file(&shipped).unwrap();
++            fs::rename(&saved, &shipped).unwrap();
++            fs::remove_file(&shipped).unwrap();
++            fs::hard_link(
++                model
++                    .root
++                    .join(&model.contract.original_test_targets[0].original),
++                &shipped,
++            )
++            .unwrap();
++            assert!(capture(&model.root, &model.anchor()).is_err());
++        }
++    }
++
++    #[test]
++    fn omitted_duplicate_disabled_or_ambiguous_cargo_targets_refuse() {
++        let model = Model::new();
++        let inputs = model.inputs();
++        let original = model.metadata();
++        let mut candidates = Vec::new();
++        let mut omitted = original.clone();
++        omitted["packages"][0]["targets"]
++            .as_array_mut()
++            .unwrap()
++            .pop();
++        candidates.push(omitted);
++        let mut duplicate = original.clone();
++        let target = duplicate["packages"][0]["targets"][0].clone();
++        duplicate["packages"][0]["targets"]
++            .as_array_mut()
++            .unwrap()
++            .push(target);
++        candidates.push(duplicate);
++        let mut disabled = original.clone();
++        disabled["packages"][0]["targets"][0]["test"] = json!(false);
++        candidates.push(disabled);
++        let mut ambiguous = original.clone();
++        ambiguous["packages"][0]["targets"][0]["kind"] = json!(["test", "bin"]);
++        candidates.push(ambiguous);
++        let mut duplicate_package = original.clone();
++        let package = duplicate_package["packages"][0].clone();
++        duplicate_package["packages"]
++            .as_array_mut()
++            .unwrap()
++            .push(package);
++        candidates.push(duplicate_package);
++        let mut wrong_package = original;
++        wrong_package["packages"][0]["name"] = json!("different-package");
++        candidates.push(wrong_package);
++        for candidate in candidates {
++            assert!(
++                validate_metadata(
++                    &model.root,
++                    &inputs,
++                    &serde_json::to_vec(&candidate).unwrap()
++                )
++                .is_err()
++            );
++        }
++    }
++
++    #[test]
++    fn cargo_paths_must_consume_the_exact_contained_source() {
++        let model = Model::new();
++        let inputs = model.inputs();
++        for wrong in [
++            model
++                .root
++                .join(&model.contract.original_test_targets[0].original),
++            model.root.join("outside.rs"),
++            model
++                .root
++                .join("rust/generation-core/tests/shipped/src/./deep_json.rs"),
++        ] {
++            let mut metadata = model.metadata();
++            metadata["packages"][0]["targets"][0]["src_path"] = json!(wrong);
++            assert!(
++                validate_metadata(
++                    &model.root,
++                    &inputs,
++                    &serde_json::to_vec(&metadata).unwrap()
++                )
++                .is_err()
++            );
++        }
++    }
++
++    #[test]
++    fn complete_recapture_rejects_manifest_contract_and_lock_changes_at_producer_boundaries() {
++        let model = Model::new();
++        let inputs = model.inputs();
++        for boundary in ["metadata producer", "successful lift producer"] {
++            for name in [
++                "rust/generation-core/Cargo.toml",
++                "rust/generation-core/tests/fixture-contract.json",
++                "rust/generation-core/Cargo.lock",
++            ] {
++                let path = model.root.join(name);
++                let original = fs::read(&path).unwrap();
++                fs::write(&path, format!("changed by private {boundary}\n")).unwrap();
++                let after = recapture(&model.root, &inputs);
++                assert!(unchanged_package(&inputs, &after).is_err());
++                let change = after
++                    .changed_inputs
++                    .iter()
++                    .find(|row| row["path"] == name)
++                    .unwrap();
++                assert_eq!(change["expected"]["sha256"], files::hash(&original));
++                assert_eq!(
++                    change["consumed"]["sha256"],
++                    files::hash(&fs::read(&path).unwrap())
++                );
++                fs::write(&path, original).unwrap();
++            }
++        }
++    }
++
++    #[test]
++    fn every_metadata_producer_rechecks_both_complete_package_maps() {
++        let model = Model::new();
++        let first = model.inputs();
++        // A second private map models inputs deliberately omitted by the unchanged stage guard.
++        let mut second = first.clone();
++        second.directory = ANCHORS[1].directory.into();
++        second.package = ANCHORS[1].package.into();
++        second.inputs.clear();
++        for suffix in ["Cargo.toml", "tests/fixture-contract.json"] {
++            let path = format!("{}/{suffix}", second.directory);
++            files::create(
++                &model.root.join(&path),
++                b"unchanged second private package input\n",
++            )
++            .unwrap();
++            second
++                .inputs
++                .insert(path.clone(), ordinary_file(&model.root, &path).unwrap().1);
++        }
++        let packages = vec![first, second];
++        let guarded = stage::guarded(&model.root).unwrap();
++        for producer in ["first metadata producer", "second metadata producer"] {
++            for package in &packages {
++                for suffix in ["Cargo.toml", "tests/fixture-contract.json"] {
++                    let name = format!("{}/{suffix}", package.directory);
++                    let path = model.root.join(&name);
++                    let original = fs::read(&path).unwrap();
++                    fs::write(&path, format!("private mutation during {producer}\n")).unwrap();
++                    assert_eq!(stage::guarded(&model.root).unwrap(), guarded);
++                    let after = recapture_packages(&model.root, &packages);
++                    assert!(unchanged_packages(&packages, &after).is_err());
++                    let changes = &after[&package.directory].changed_inputs;
++                    assert_eq!(changes.len(), 1);
++                    assert_eq!(changes[0]["path"], name);
++                    assert_eq!(changes[0]["expected"]["sha256"], files::hash(&original));
++                    assert_eq!(
++                        changes[0]["consumed"]["sha256"],
++                        files::hash(&fs::read(&path).unwrap())
++                    );
++                    fs::write(path, original).unwrap();
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn private_after_lift_model_refuses_missing_producer_changed_receipt_manifest_and_contract() {
++        for suffix in ["Cargo.toml", "tests/fixture-contract.json"] {
++            let model = Model::new();
++            let private = tempfile::tempdir().unwrap();
++            let mut runner = Runner::new(&private.path().join("out"), None).unwrap();
++            // Only the private execution-handle boundary is modeled; no lift or Cargo gate executes.
++            for anchor in ANCHORS {
++                runner.events.push(json!({"name":format!("required retained Cargo fixture metadata: {}", anchor.directory),
++                    "exit_code":0,"timed_out":false,"signal":null}));
++            }
++            let report = json!({"schema":"krds/lift-fixture-custody@1","phase":"before-lift",
++                "passed":true,"completed":true,"source_root":model.root,"first_event":0,"next_event":2,
++                "attempts":runner.events.iter().map(|event| json!({"event":event})).collect::<Vec<_>>()});
++            let receipt = runner.out.join("lift-fixture-custody.json");
++            files::json(&receipt, &report).unwrap();
++            let receipt_bytes = fs::read(&receipt).unwrap();
++            let proof = ExecutedFixtureCustody {
++                report,
++                source: model.root.clone(),
++                out: runner.out.clone(),
++                inputs: vec![model.inputs()],
++                receipt_sha256: files::hash(&receipt_bytes),
++            };
++            assert!(previous_run(&model.root, &proof, &runner).is_err());
++            runner.events.push(
++                json!({"name":"pinned automated app lift in exclusively owned original-path view",
++                "program":"rust-anything","args":["app","lift",model.root,"--json"],
++                "exit_code":1,"timed_out":false,"signal":null}),
++            );
++            assert!(previous_run(&model.root, &proof, &runner).is_err());
++            runner.events[2]["exit_code"] = json!(0);
++            assert!(previous_run(&model.root, &proof, &runner).is_ok());
++            let mut rewritten = receipt_bytes.clone();
++            rewritten.push(b'\n');
++            fs::write(&receipt, &rewritten).unwrap();
++            assert!(previous_run(&model.root, &proof, &runner).is_err());
++            fs::write(&receipt, &receipt_bytes).unwrap();
++            let name = format!("{}/{suffix}", ANCHORS[0].directory);
++            fs::write(
++                model.root.join(&name),
++                b"changed during the private lift boundary\n",
++            )
++            .unwrap();
++            assert!(after_lift(&model.root, &proof, &mut runner).is_err());
++            assert_eq!(runner.events.len(), 3);
++            assert_eq!(fs::read(&receipt).unwrap(), receipt_bytes);
++            let after: Value = serde_json::from_slice(
++                &fs::read(runner.out.join("lift-fixture-custody-after-lift.json")).unwrap(),
++            )
++            .unwrap();
++            assert_eq!(after["passed"], false);
++            let changes = after["complete_package_inputs_after_pinned_lift"][ANCHORS[0].directory]
++                ["changed_inputs"]
++                .as_array()
++                .unwrap();
++            assert_eq!(changes.len(), 1);
++            assert_eq!(changes[0]["path"], name);
++            assert_eq!(
++                changes[0]["consumed"]["sha256"],
++                files::hash(&fs::read(model.root.join(name)).unwrap())
++            );
++        }
++    }
++
++    #[test]
++    fn failed_missing_or_stale_checks_cannot_be_reused_or_overwrite_receipts() {
++        let model = Model::new();
++        let private = tempfile::tempdir().unwrap();
++        let mut runner = Runner::new(&private.path().join("out"), None).unwrap();
++        assert!(run(&model.root, &mut runner).is_err());
++        let path = runner.out.join("lift-fixture-custody.json");
++        let bytes = fs::read(&path).unwrap();
++        let report: Value = serde_json::from_slice(&bytes).unwrap();
++        assert_eq!(report["passed"], false);
++        assert_eq!(report["completed"], false);
++        let failed = ExecutedFixtureCustody {
++            report,
++            source: model.root.clone(),
++            out: runner.out.clone(),
++            inputs: Vec::new(),
++            receipt_sha256: files::hash(&bytes),
++        };
++        assert!(after_lift(&model.root, &failed, &mut runner).is_err());
++        let after: Value = serde_json::from_slice(
++            &fs::read(runner.out.join("lift-fixture-custody-after-lift.json")).unwrap(),
++        )
++        .unwrap();
++        assert_eq!(after["passed"], false);
++        assert_eq!(fs::read(&path).unwrap(), bytes);
++        assert!(run(&model.root, &mut runner).is_err());
++        assert_eq!(fs::read(&path).unwrap(), bytes);
++        let another = Runner::new(&private.path().join("another"), None).unwrap();
++        assert!(previous_run(&model.root, &failed, &another).is_err());
++    }
++
++    #[test]
++    fn copied_native_cases_do_not_replace_or_inflate_original_bridge_accounting() {
++        use krds_host_profiles::{LINUX_PROOF, MAC_PROOF, Selection, Verification};
++        let original = crate::proofs::expected_inventory().unwrap();
++        let mac_hash = original
++            .proofs
++            .iter()
++            .find(|row| row.proof == MAC_PROOF)
++            .unwrap()
++            .cases_sha256
++            .clone();
++        let verification = Verification {
++            passed: true,
++            mac_cases_sha256: mac_hash,
++            linux_cases_sha256: crate::proofs::LINUX_CASES_SHA256.into(),
++            original_capture_sha256: crate::proofs::CAPTURE_SHA256.into(),
++            origin_sha256: crate::proofs::ORIGIN_SHA256.into(),
++            case_count: 27,
++            ok_cases: 26,
++            error_cases: 1,
++            raw_repeat_matches: true,
++            fn_args_and_order_match: true,
++            expectations_from_original_only: true,
++        };
++        let selection = Selection {
++            platform: "linux".into(),
++            proof: LINUX_PROOF.into(),
++            case_path: format!("{LINUX_PROOF}/cases.jsonl"),
++            cases_sha256: crate::proofs::LINUX_CASES_SHA256.into(),
++            case_count: 27,
++            error_cases: 1,
++            origin_sha256: crate::proofs::ORIGIN_SHA256.into(),
++        };
++        let slots = crate::proofs::plan_slots(&original, &verification, &selection).unwrap();
++        let plan = crate::proofs::Plan {
++            inventory_sha256: crate::proofs::INVENTORY_SHA256.into(),
++            original,
++            verification,
++            selection,
++            slots,
++            original_inputs: Vec::new(),
++            selected_inputs: Vec::new(),
++            counterpart_inputs: crate::proofs::ProofInputs {
++                proof: LINUX_PROOF.into(),
++                files: BTreeMap::new(),
++            },
++            counterpart_required_host: "linux".into(),
++            gate_processes_started: 0,
++        };
++        let private = tempfile::tempdir().unwrap();
++        let root = fs::canonicalize(private.path()).unwrap();
++        let source = Path::new(env!("CARGO_MANIFEST_DIR"))
++            .parent()
++            .unwrap()
++            .parent()
++            .unwrap();
++        let mut protected = BTreeMap::new();
++        for slot in &plan.slots {
++            let bytes = files::read(&source.join(&slot.case_path)).unwrap();
++            files::create(&root.join(&slot.case_path), &bytes).unwrap();
++            protected.insert(
++                slot.case_path.clone(),
++                json!({"bytes":bytes.len(),"sha256":files::hash(&bytes),"mode":0o644}),
++            );
++        }
++        let extra = "rust/generation-core/tests/copied-fixture/cases.jsonl";
++        let bytes = files::read(&root.join(&plan.slots[0].case_path)).unwrap();
++        files::create(&root.join(extra), &bytes).unwrap();
++        protected.insert(
++            extra.into(),
++            json!({"bytes":bytes.len(),"sha256":files::hash(&bytes),"mode":0o644}),
++        );
++        let accounted = bridge_accounting(&root, &plan, &protected).unwrap();
++        assert_eq!(accounted.files.len(), 33);
++        assert_eq!(accounted.records, 6239);
++        assert_eq!(accounted.other_guarded_case_files, vec![extra]);
++        let mut missing = plan.clone();
++        missing.slots.pop();
++        assert!(bridge_accounting(&root, &missing, &protected).is_err());
++        fs::remove_file(root.join(&plan.slots[0].case_path)).unwrap();
++        assert!(bridge_accounting(&root, &plan, &protected).is_err());
++    }
++}

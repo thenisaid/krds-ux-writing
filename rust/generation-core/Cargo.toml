@@ -4,7 +4,16 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.97"
 publish = false
+autotests = false
 description = "Pure Rust generation behavior shared by native and WASM HTTP adapters"
+
+[[test]]
+name = "deep_json"
+path = "tests/shipped/src/deep_json.rs"
+
+[[test]]
+name = "json_records"
+path = "tests/shipped/src/json_records.rs"
 
 [dependencies]
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }

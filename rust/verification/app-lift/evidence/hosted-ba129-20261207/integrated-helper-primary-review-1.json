@@ -1,0 +1,395 @@
+{
+  "schema": "krds/primary-integrated-helper-review@1",
+  "recorded_utc": "2026-12-07T17:25:43.885180+00:00",
+  "parent": "ba129077b9572ee94983487795f2b9e54a6b5ff1",
+  "passed": true,
+  "delivery": {
+    "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/native-lock-transition-1/integrated-final-delivery.json",
+    "bytes": 183836,
+    "sha256": "ca05ecfd17bcc3c78a8ceb0475507b11cc4e0dad3a516ebb209a1fd3ccf631c6",
+    "mode": 420
+  },
+  "detached_seal": {
+    "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/native-lock-transition-1/integrated-final-delivery-seal.json",
+    "bytes": 2012,
+    "sha256": "a316645239006149a8cd42b69ab780851ac67cce1551a9c21f4ef790b4b1971e",
+    "mode": 420
+  },
+  "consumed_source_count": 201,
+  "consumed_sources_sha256": "5e78a754b0ab6dc434aa7912437e04b889ff39f586d27598d8c598d06cee9495",
+  "consumed_table_hash_verified": true,
+  "owned_artifact_count": 189,
+  "artifact_table_sha256": "03f15e3b3e781efd0eccca97a809e6f0ad0a71f4546223823925e73fae53fda5",
+  "final_required_commands": {
+    "25-integrated-final-locked-cli-build": {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/25-integrated-final-locked-cli-build.json",
+        "bytes": 78616,
+        "sha256": "7491d664a39ecb97e4bbad684a9f8a8965bee60dae9d5fba6e4761c4a8be2862",
+        "mode": 420
+      },
+      "command": {
+        "program": "/Users/7457948/.cargo/bin/cargo",
+        "argv": [
+          "+1.99.1",
+          "build",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml",
+          "--locked",
+          "--release",
+          "--message-format=json-render-diagnostics"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        },
+        "timeout_seconds": 600
+      },
+      "command_sha256": "8f1c118d193d9514a80088d048717dee9b694adf649ac4acca70fc768a37cbbd",
+      "exit_code": 0,
+      "timed_out": false,
+      "sources_unchanged": true,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/25-integrated-final-locked-cli-build.stdout",
+        "bytes": 199854,
+        "sha256": "cd76907f817627371e3cf9fc691edc2c9b52fa1d25d211d76ea955fc3f0214b4",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/25-integrated-final-locked-cli-build.stderr",
+        "bytes": 171,
+        "sha256": "baa897030cf92cc9011c4027922ae0b1ad958371667f60f13b1e38f38a343aa6",
+        "mode": 420
+      }
+    },
+    "23-corrected-integrated-final-fmt": {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/23-corrected-integrated-final-fmt.json",
+        "bytes": 78556,
+        "sha256": "fce75d3339c7974f3b24598bcf02221b45f5f5e734a35a554a792e15cc4f0248",
+        "mode": 420
+      },
+      "command": {
+        "program": "/Users/7457948/.cargo/bin/cargo",
+        "argv": [
+          "+1.99.1",
+          "fmt",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        },
+        "timeout_seconds": 600
+      },
+      "command_sha256": "ae8e45d26750f7ab224b49d7be6a852553234c13875b11eb6ff84cd893050fb4",
+      "exit_code": 0,
+      "timed_out": false,
+      "sources_unchanged": true,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/23-corrected-integrated-final-fmt.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/23-corrected-integrated-final-fmt.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    "24-corrected-integrated-strict-clippy": {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/24-corrected-integrated-strict-clippy.json",
+        "bytes": 78630,
+        "sha256": "18073322c6cd4a856a268d521ba90d258895311c519dc02b55f8a9795629c451",
+        "mode": 420
+      },
+      "command": {
+        "program": "/Users/7457948/.cargo/bin/cargo",
+        "argv": [
+          "+1.99.1",
+          "clippy",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml",
+          "--locked",
+          "--release",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        },
+        "timeout_seconds": 600
+      },
+      "command_sha256": "ccbe969eef4c8409e4a71f8609d6f14777f85a3c08d0c1e9c015a034bba6ceb3",
+      "exit_code": 0,
+      "timed_out": false,
+      "sources_unchanged": true,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/24-corrected-integrated-strict-clippy.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/24-corrected-integrated-strict-clippy.stderr",
+        "bytes": 171,
+        "sha256": "94ff590d2b0cda042bbc8651d00909e6ff6d9df7b96811ae77ce2bf24d8a049a",
+        "mode": 420
+      }
+    },
+    "28-integrated-final-actual-fixture-metadata": {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/28-integrated-final-actual-fixture-metadata.json",
+        "bytes": 78790,
+        "sha256": "6c2dba732e0a6b6a882e0d54781fca1dc9c691c58e35ed8b46d2a55a0897dc94",
+        "mode": 420
+      },
+      "command": {
+        "program": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/native-lock-transition-1/metadata-observer-final",
+        "argv": [
+          "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/native-lock-transition-1/metadata-observation-final-1"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        },
+        "timeout_seconds": 600
+      },
+      "command_sha256": "0486886cc47500f22234c4591da0fdf5b9061385924a41b7c991116d464ecdc7",
+      "exit_code": 0,
+      "timed_out": false,
+      "sources_unchanged": true,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/28-integrated-final-actual-fixture-metadata.stdout",
+        "bytes": 309517,
+        "sha256": "2640fdea0087e8e10c2648d723745fff70eb0ffff9e35730d9d86f0b7e63b814",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/28-integrated-final-actual-fixture-metadata.stderr",
+        "bytes": 144,
+        "sha256": "148abc1813652f522c712418bc4c25c689917339462de8115f415b8a6a0d2fa1",
+        "mode": 420
+      }
+    }
+  },
+  "preservation": {
+    "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/native-lock-transition-1/integrated-final-preservation.json",
+    "bytes": 154689,
+    "sha256": "4652be69dacfdb9551dab92035813d940f69144b69bf34d112155f583d18c5f4",
+    "mode": 420
+  },
+  "original_proof_files": 99,
+  "original_slots": 33,
+  "original_cases": 6239,
+  "canonical_locks": 67,
+  "borrow_only_correction_verified": {
+    "path": "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/native-lock-transition-1/clippy-borrow-only-source-review-1.json",
+    "bytes": 2659,
+    "sha256": "5faf1b7cc9718a438e26afd44ebd1ab946ef96807f6686633a8ec99098bf820d",
+    "mode": 420
+  },
+  "reviewed_implementation_staged": [
+    {
+      "path": "rust/generation-core/Cargo.toml",
+      "bytes": 928,
+      "sha256": "733237c397753fa43639eb909e891913e8fd9c6d0e9516ff7137a1387a8a9722",
+      "mode": 420
+    },
+    {
+      "path": "rust/generation-core/tests/api-rs/cases.jsonl",
+      "bytes": 1346081,
+      "sha256": "6a5ed57a2867f54cfdcb98cc0af3c7d98748105e2988fc033a8b755246509e93",
+      "mode": 420
+    },
+    {
+      "path": "rust/generation-core/tests/characterization/source-root.txt",
+      "bytes": 59,
+      "sha256": "76a25345a5516d3a30fe553e836fb734bee110015108bfd6d221f1fd8756da43",
+      "mode": 420
+    },
+    {
+      "path": "rust/generation-core/tests/deep-json-rs/cases.jsonl",
+      "bytes": 1407830,
+      "sha256": "041e99504109fe7e72d6643c58f029c0961204d2d2ed718c589b9ae5bef501c8",
+      "mode": 420
+    },
+    {
+      "path": "rust/generation-core/tests/fixture-contract.json",
+      "bytes": 2385,
+      "sha256": "389c635f1360fdd81fa5a8ac5012d97849250282e847c890fecdafe9e3d427a7",
+      "mode": 420
+    },
+    {
+      "path": "rust/generation-core/tests/functions-rs/cases.jsonl",
+      "bytes": 1290524,
+      "sha256": "467b5d2ea116f30c361644e240793f6c4a00221710bb9b5dbbf127c56bd08a8a",
+      "mode": 420
+    },
+    {
+      "path": "rust/generation-core/tests/server-rs/cases.jsonl",
+      "bytes": 1130243,
+      "sha256": "2b20c26729fb493b84991d954411b8c6c480d517d47dffd40e48f8f13f78b524",
+      "mode": 420
+    },
+    {
+      "path": "rust/generation-core/tests/shipped/src/deep_json.rs",
+      "bytes": 2822,
+      "sha256": "b0bb6e2bc005f503ac74efdcfa27ba2212d18daac78320d3f31992fb6c7da26d",
+      "mode": 420
+    },
+    {
+      "path": "rust/generation-core/tests/shipped/src/json_records.rs",
+      "bytes": 4008,
+      "sha256": "f09d7e2526048644c43dbedfdf569646f23d78b93d5474352b8f78ee6ae91c46",
+      "mode": 420
+    },
+    {
+      "path": "rust/http-host/Cargo.toml",
+      "bytes": 975,
+      "sha256": "550ab526078c4c88289b99e35cc838673148e1e5170183acb45719e302f84dbe",
+      "mode": 420
+    },
+    {
+      "path": "rust/http-host/tests/characterization/body-order-original.json",
+      "bytes": 2594,
+      "sha256": "a13abdc28e2d1893a1f98827289c88110481aa08b4b2c45e31292cccff167f0d",
+      "mode": 420
+    },
+    {
+      "path": "rust/http-host/tests/config-reference/dotenv.json",
+      "bytes": 4709,
+      "sha256": "fd34a30b814a4a65ae1fe75f5ccbfe1c551e9266e7d48425e02b63357d8b30ff",
+      "mode": 420
+    },
+    {
+      "path": "rust/http-host/tests/config-reference/ports.json",
+      "bytes": 4096,
+      "sha256": "b069a86dee0018ab80f995830720e30d31153206161417b53f52309dd7abdf36",
+      "mode": 420
+    },
+    {
+      "path": "rust/http-host/tests/config-reference/startup.json",
+      "bytes": 2713,
+      "sha256": "60aca486f46b1f525ca47e3e28eb3bef788643964e89a3a27f7252eddb256dde",
+      "mode": 420
+    },
+    {
+      "path": "rust/http-host/tests/fixture-contract.json",
+      "bytes": 2743,
+      "sha256": "0a2b3d207ab7dd048b897f7bb04168ce329e5c353529a262a37e435fbbcab0ac",
+      "mode": 420
+    },
+    {
+      "path": "rust/http-host/tests/shipped/src/body_order.rs",
+      "bytes": 9159,
+      "sha256": "860e7ed81caeaa381b77b1ff73316ff8c1722ed9d7e3ce48fd8160e6b69007da",
+      "mode": 420
+    },
+    {
+      "path": "rust/http-host/tests/shipped/src/settings.rs",
+      "bytes": 2687,
+      "sha256": "496402e0eb690007772863cf99a9f1b0b8e6950328adc99a28280e1967e04034",
+      "mode": 420
+    },
+    {
+      "path": "rust/package/src/boot.asset",
+      "bytes": 125,
+      "sha256": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2",
+      "mode": 420
+    },
+    {
+      "path": "rust/package/src/lib.rs",
+      "bytes": 10766,
+      "sha256": "2dbc22c7607c06f59ae86aa15e559a203606097e82c56375984fb2ad5aa13d9e",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/src/app.rs",
+      "bytes": 40620,
+      "sha256": "d70c4f1d66dc310108e45fcbb8ca3de8346f80325e4f08eb53baa8c8533880ca",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/src/bootstrap.rs",
+      "bytes": 37854,
+      "sha256": "c92298a10c8e64c85d3477b2c81ee80884a7b554f2f4a62ff0452d0f09882c78",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/src/lib.rs",
+      "bytes": 864,
+      "sha256": "3e9839d2e77af40f0b5f868fdf3d7fdabb24d1d3b94edd1f833bbe778c5199df",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/src/lift_fixture_custody.rs",
+      "bytes": 83485,
+      "sha256": "e6d85ca573c0a0214fc8af4583990bed97abecf08c5b2760a881cab63b01285c",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/src/native_lock_sync.rs",
+      "bytes": 16569,
+      "sha256": "d24a4092d210a94b0e30ea14292b459d92338c497821393f4de52447076a30bf",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/tests/lift_module_custody.rs",
+      "bytes": 2777,
+      "sha256": "6629529d69440049a6a8bc686890cd13c8628b6d3574b844446ce3e771ad19e3",
+      "mode": 420
+    },
+    {
+      "path": "rust/server-rs/src/generation-data.json",
+      "bytes": 6830,
+      "sha256": "27319cea5984f0061616043692e8929bc075453cf84723137c131b4bf91b1e5a",
+      "mode": 420
+    },
+    {
+      "path": "rust/server-rs/src/port.rs",
+      "bytes": 62969,
+      "sha256": "29d54fc647a8df375756753d7a360553f9cf75f0e24d680b3f8a4373218c8d72",
+      "mode": 420
+    },
+    {
+      "path": "rust/server-rs/src/shared.rs",
+      "bytes": 12457,
+      "sha256": "7eb08c2c849af3640a46f59eece59ee84787602b142fbe42bc435530acac5bd5",
+      "mode": 420
+    }
+  ],
+  "reverse_patch_exit": 0,
+  "shared_index_before": {
+    "bytes": 1866723,
+    "sha256": "f9de3e251ef18262c65470f8b66560a17a1e9dcad80b6d9eace4de66e0f8e45e"
+  },
+  "shared_index_after": {
+    "bytes": 1866723,
+    "sha256": "f9de3e251ef18262c65470f8b66560a17a1e9dcad80b6d9eace4de66e0f8e45e"
+  },
+  "source_checks_reused_without_rebuild": true,
+  "extra_native_transitions_accepted": false,
+  "actual_linux_lift_qualified": false,
+  "actual_windows_qualified": false,
+  "actual_host_qualifications_remain_required": true
+}

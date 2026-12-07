@@ -1,0 +1,30 @@
+
+running 7 tests
+test unavailable_host_or_missing_bundle_refuses_before_launching_any_provider_program ... ok
+test isolated_command_preserves_absolute_unicode_paths_and_system_only_initial_environment ... ok
+test failed_preparation_retains_all_attempt_streams_without_copying_tools_or_credentials ... ok
+test actual_staged_bootstrap_keeps_all_sealed_source_inputs_and_excludes_credentials ... ok
+test preparation_requires_every_successful_step_and_each_exact_paired_stream ... ok
+test preparation_and_result_reject_nonisolated_incomplete_or_unanchored_reports ... ok
+test bootstrap_missing_or_changed_entry_inputs_fail_with_exact_byte_custody ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 1 test
+test crate_owned_lift_module_and_bootstrap_stay_protected_in_a_private_source_copy ... FAILED
+
+failures:
+
+---- crate_owned_lift_module_and_bootstrap_stay_protected_in_a_private_source_copy stdout ----
+
+thread 'crate_owned_lift_module_and_bootstrap_stay_protected_in_a_private_source_copy' (135509438) panicked at tests/lift_module_custody.rs:30:50:
+called `Result::unwrap()` on an `Err` value: "No such file or directory (os error 2)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    crate_owned_lift_module_and_bootstrap_stay_protected_in_a_private_source_copy
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

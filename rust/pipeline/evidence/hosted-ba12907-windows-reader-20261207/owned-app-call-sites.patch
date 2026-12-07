@@ -1,0 +1,78 @@
+--- a/rust/pipeline/src/app.rs
++++ b/rust/pipeline/src/app.rs
+@@ -446,28 +446,40 @@
+         &native_before,
+     )?;
+     let protected = protected_inputs(workspace)?;
+-    let cases: Vec<_> = protected
+-        .keys()
+-        .filter(|p| p.ends_with("cases.jsonl"))
++    let fixture_custody = crate::lift_fixture_custody::run(workspace, runner)?;
++    let proof_plan = proofs::plan(workspace)?;
++    let accounting =
++        crate::lift_fixture_custody::bridge_accounting(workspace, &proof_plan, &protected)?;
++    let cases = accounting.files;
++    let count = accounting.records;
++    let copied_fixture_records: Vec<_> = fixture_custody.report()["packages"]
++        .as_array()
++        .ok_or("required fixture custody omitted package reports")?
++        .iter()
++        .flat_map(|package| {
++            package["sources"]["copied_fixture_records"]
++                .as_array()
++                .into_iter()
++                .flatten()
++        })
++        .cloned()
+         .collect();
+-    let mut count = 0usize;
+-    for path in &cases {
+-        count += files::read(&workspace.join(path))?
+-            .split(|b| *b == b'\n')
+-            .filter(|line| line.iter().any(|b| !b.is_ascii_whitespace()))
+-            .count();
+-    }
++    let other_guarded_case_files = accounting.other_guarded_case_files;
+     let http_cases = protected
+         .keys()
+         .filter(|p| p.starts_with("rust/app-cases/http/") && p.ends_with(".toml"))
+         .count() as u64;
+-    if cases.is_empty() || count == 0 || http_cases == 0 {
++    if cases.len() != proofs::UNITS || count != proofs::CASES || http_cases == 0 {
+         return Err("empty app-lift recording evidence refused".into());
+     }
+     files::json(
+         &runner.out.join("lift-protected-inputs.json"),
+         &json!({"files":protected,
+-        "bridge_record_files":cases.len(),"bridge_records":count,"http_cases":http_cases}),
++        "bridge_record_files":cases.len(),"bridge_records":count,"http_cases":http_cases,
++        "bridge_inventory_sha256":proof_plan.inventory_sha256,"selected_original_slots":proof_plan.slots,
++        "copied_native_fixture_records":copied_fixture_records,
++        "other_guarded_case_files":other_guarded_case_files,
++        "extra_guarded_files_are_qualified_bridge_cases":false}),
+     )?;
+     let site_report = products::site(workspace, runner)?;
+     let site = PathBuf::from(
+@@ -586,6 +598,8 @@
+     if magic != *b"\x7fELF" {
+         return Err("actual Linux app-lift binary is not ELF".into());
+     }
++    let fixture_custody_after_lift =
++        crate::lift_fixture_custody::after_lift(workspace, &fixture_custody, runner)?;
+     app_checks(workspace, &site, "after-lift", runner)?;
+     verify_protected(workspace, &protected)?;
+     krds_package::verify_site(&site)?;
+@@ -601,8 +615,12 @@
+         json!({"lift":report,"binary":delivered,"binary_sha256":hash_file(&delivered)?.1,
+         "host_profile_gate":host_profile_gate,
+         "native_lift_inputs_before":native_before,"native_lift_inputs_after":native_after?,
++        "lift_fixture_custody":fixture_custody.report(),
++        "lift_fixture_custody_after_lift":fixture_custody_after_lift.report(),
+         "site_manifest_sha256":manifest_sha256,"protected_inputs_unchanged":true,
+-        "bridge_records":count,"http_cases":http_cases,
++        "bridge_record_files":cases.len(),"bridge_records":count,"http_cases":http_cases,
++        "copied_native_fixture_records":copied_fixture_records,
++        "other_guarded_case_files":other_guarded_case_files,
+         "integration_policy":"reference artifact only; primary selectively reviews production app changes; generated proof bindings/cases/metadata are never integrated automatically"}),
+     )
+ }

@@ -105,6 +105,8 @@ pub fn native_lift_inputs(source: &Path) -> Result<Value> {
             path.starts_with("rust/http-host/")
                 || path.starts_with("rust/generation-core/")
                 || path.starts_with("rust/package/")
+                || path == "rust/server-rs/src/shared.rs"
+                || path == "rust/server-rs/src/generation-data.json"
                 || matches!(
                     path.as_str(),
                     "rust/app/rust-anything.json"
@@ -208,6 +210,8 @@ pub fn protected_inputs(source: &Path) -> Result<Inputs> {
                 || path.contains("/tests/")
                 || path.contains(".test.")
                 || path.ends_with("/src/port.rs")
+                || path == "rust/server-rs/src/shared.rs"
+                || path == "rust/server-rs/src/generation-data.json"
                 || path.starts_with("rust/http-host/src/")
                 || path.starts_with("rust/generation-core/src/")
                 || path.starts_with("rust/package/src/")
@@ -441,29 +445,42 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
         &runner.out.join("lift-native-inputs-before.json"),
         &native_before,
     )?;
-    let protected = protected_inputs(workspace)?;
-    let cases: Vec<_> = protected
-        .keys()
-        .filter(|p| p.ends_with("cases.jsonl"))
+    let original_native_locks = crate::native_lock_sync::original(workspace)?;
+    let protected = original_native_locks.protect(&protected_inputs(workspace)?)?;
+    let fixture_custody = crate::lift_fixture_custody::run(workspace, runner)?;
+    let proof_plan = proofs::plan(workspace)?;
+    let accounting =
+        crate::lift_fixture_custody::bridge_accounting(workspace, &proof_plan, &protected)?;
+    let cases = accounting.files;
+    let count = accounting.records;
+    let copied_fixture_records: Vec<_> = fixture_custody.report()["packages"]
+        .as_array()
+        .ok_or("required fixture custody omitted package reports")?
+        .iter()
+        .flat_map(|package| {
+            package["sources"]["copied_fixture_records"]
+                .as_array()
+                .into_iter()
+                .flatten()
+        })
+        .cloned()
         .collect();
-    let mut count = 0usize;
-    for path in &cases {
-        count += files::read(&workspace.join(path))?
-            .split(|b| *b == b'\n')
-            .filter(|line| line.iter().any(|b| !b.is_ascii_whitespace()))
-            .count();
-    }
+    let other_guarded_case_files = accounting.other_guarded_case_files;
     let http_cases = protected
         .keys()
         .filter(|p| p.starts_with("rust/app-cases/http/") && p.ends_with(".toml"))
         .count() as u64;
-    if cases.is_empty() || count == 0 || http_cases == 0 {
+    if cases.len() != proofs::UNITS || count != proofs::CASES || http_cases == 0 {
         return Err("empty app-lift recording evidence refused".into());
     }
     files::json(
         &runner.out.join("lift-protected-inputs.json"),
         &json!({"files":protected,
-        "bridge_record_files":cases.len(),"bridge_records":count,"http_cases":http_cases}),
+        "bridge_record_files":cases.len(),"bridge_records":count,"http_cases":http_cases,
+        "bridge_inventory_sha256":proof_plan.inventory_sha256,"selected_original_slots":proof_plan.slots,
+        "copied_native_fixture_records":copied_fixture_records,
+        "other_guarded_case_files":other_guarded_case_files,
+        "extra_guarded_files_are_qualified_bridge_cases":false}),
     )?;
     let site_report = products::site(workspace, runner)?;
     let site = PathBuf::from(
@@ -537,8 +554,8 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
         &observation_path,
         &runner.out,
     );
-    verify_protected(workspace, &protected)?;
     if output.exit_code != Some(0) || output.timed_out {
+        verify_protected(workspace, &protected)?;
         return Err(format!(
             "app lift failed with exit {:?}, timeout {}; authored diagnostics retained",
             output.exit_code, output.timed_out
@@ -546,6 +563,25 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
     }
     let report = parsed?;
     qualify(&report, http_cases)?;
+    let fixture_custody_after_lift =
+        crate::lift_fixture_custody::after_lift(workspace, &fixture_custody, runner)?;
+    let native_lock_observations = crate::native_lock_sync::observe_after_lift(
+        workspace,
+        &original_native_locks,
+        &fixture_custody_after_lift,
+        runner,
+    )?;
+    let qualified_native_protected =
+        fixture_custody_after_lift.expected_protected_inputs(&protected)?;
+    files::json(
+        &runner
+            .out
+            .join("lift-qualified-native-fixture-protected-inputs.json"),
+        &json!({"original_protected_inputs":protected,"qualified_fixture_native_inputs":qualified_native_protected,
+            "qualification_scope":"only the two sealed fixture lock transitions; every other row is preserved",
+            "original_protected_inputs_unchanged":false,"native_lock_transitions":fixture_custody_after_lift.report()["native_lock_transitions"]}),
+    )?;
+    verify_protected(workspace, &qualified_native_protected)?;
     let native_after = native_lift_inputs(workspace);
     let native_validation = native_after
         .as_ref()
@@ -583,7 +619,7 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
         return Err("actual Linux app-lift binary is not ELF".into());
     }
     app_checks(workspace, &site, "after-lift", runner)?;
-    verify_protected(workspace, &protected)?;
+    verify_protected(workspace, &qualified_native_protected)?;
     krds_package::verify_site(&site)?;
     if json!(files::tree(&site)?) != site_report["files"]
         || files::anchor(&anchor)? != manifest_sha256
@@ -597,8 +633,14 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
         json!({"lift":report,"binary":delivered,"binary_sha256":hash_file(&delivered)?.1,
         "host_profile_gate":host_profile_gate,
         "native_lift_inputs_before":native_before,"native_lift_inputs_after":native_after?,
-        "site_manifest_sha256":manifest_sha256,"protected_inputs_unchanged":true,
-        "bridge_records":count,"http_cases":http_cases,
+        "lift_fixture_custody":fixture_custody.report(),
+        "lift_fixture_custody_after_lift":fixture_custody_after_lift.report(),
+        "native_lock_observations":native_lock_observations,
+        "site_manifest_sha256":manifest_sha256,"original_protected_inputs_unchanged":false,
+        "qualified_native_protected_inputs_unchanged":true,
+        "bridge_record_files":cases.len(),"bridge_records":count,"http_cases":http_cases,
+        "copied_native_fixture_records":copied_fixture_records,
+        "other_guarded_case_files":other_guarded_case_files,
         "integration_policy":"reference artifact only; primary selectively reviews production app changes; generated proof bindings/cases/metadata are never integrated automatically"}),
     )
 }
