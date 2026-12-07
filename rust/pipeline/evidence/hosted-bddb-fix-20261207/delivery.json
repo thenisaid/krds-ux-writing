@@ -1,0 +1,136 @@
+{
+  "schema": "krds/hosted-pipeline-fix-delivery@1",
+  "published_head": "bddb33d4101a442e8de5b1daec23f6eff47f2ee2",
+  "files": [
+    {
+      "path": "rust/pipeline/src/stage.rs",
+      "bytes": 41883,
+      "sha256": "bf2cc620c1feff9dbf14574f588f05a0ae3970eaf81fa2334519d9e80646244d"
+    },
+    {
+      "path": "rust/pipeline/src/proofs.rs",
+      "bytes": 18753,
+      "sha256": "ffcb5e6d0ba68c65883e6b2c41b08209845caea5f1e65adf7f442693bf99374b"
+    },
+    {
+      "path": "rust/pipeline/src/bytes.rs",
+      "bytes": 8252,
+      "sha256": "566ed6a424d0913d22578c685945e2623856c63787eadb4e375ad95341d9bcc9"
+    },
+    {
+      "path": "rust/pipeline/src/products.rs",
+      "bytes": 22561,
+      "sha256": "a636e47dd198a6cb7584a7591b0f5468ea40734bbe9071d065425f0899d8a560"
+    },
+    {
+      "path": "rust/pipeline-report.md",
+      "bytes": 72073,
+      "sha256": "3bcedafdde1e71e4e0b632b6276527113d28074b3db76794fc503bbcefd16854"
+    },
+    {
+      "path": "rust/pipeline/tests/staged_profiles.rs",
+      "bytes": 8045,
+      "sha256": "3b111449d4c74b929a68e72529287b8405767e2a38e92f8fd8883c1416a2f67a"
+    },
+    {
+      "path": "rust/pipeline/tests/linux_boundaries.rs",
+      "bytes": 9579,
+      "sha256": "c32292127c47a8018d3ff6f9b8b51e7e1cdc68be9425f1e549df419fe86538da"
+    },
+    {
+      "path": "rust/pipeline/tests/fixtures/hosted-linux-operations-cases.asset",
+      "bytes": 77426,
+      "sha256": "4a0e3ffb7ffec9af12d347d4d77139bb7a7dc3dd59e4b203b68f84aeb3d71388"
+    },
+    {
+      "path": "rust/pipeline/tests/fixtures/hosted-linux-operations-report.asset",
+      "bytes": 35450,
+      "sha256": "c988ab7f76d2ef8127b02c2201237cae7c683920a8a9f555c683eeb7aa1958cc"
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-bddb-fix-20261207/source.patch",
+      "bytes": 166500,
+      "sha256": "ad8e092b572329d6f73bb5e3ed8d0e73b9fa2d65f2705ec7fc7f96bbb8b22e58"
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-bddb-fix-20261207/review.json",
+      "bytes": 55717,
+      "sha256": "8c5d0605a5651e33396a1c74405f44a400afa1cbcb0f05504318cb6dcdeda621"
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-bddb-fix-20261207/staging-local.tar.gz",
+      "bytes": 160794,
+      "sha256": "f2ed6f6c7867ff4b955e72b80fed922fb890ee420bfb317e03b33949b1ac25f7"
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-bddb-fix-20261207/staging-local.tar.gz.json",
+      "bytes": 6200,
+      "sha256": "9cba6079f6117b2304fa9552d163b982c10aa8b1e1b4f92be375f75e446defba"
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-bddb-fix-20261207/linux-local.tar.gz",
+      "bytes": 15922,
+      "sha256": "f80caaecb241c0eb829121d414a09ca5280d4280242ad06851a5b1acbe3b20dc"
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-bddb-fix-20261207/linux-local.tar.gz.json",
+      "bytes": 5480,
+      "sha256": "45e0fe6bcc31860d7272cba230178392a8a78730b1392e1c69ed62c9732934b3"
+    }
+  ],
+  "archives": [
+    {
+      "path": "rust/pipeline/evidence/hosted-bddb-fix-20261207/staging-local.tar.gz",
+      "bytes": 160794,
+      "sha256": "f2ed6f6c7867ff4b955e72b80fed922fb890ee420bfb317e03b33949b1ac25f7",
+      "files": 36,
+      "all_bytes_and_modes_verified": true
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-bddb-fix-20261207/linux-local.tar.gz",
+      "bytes": 15922,
+      "sha256": "f80caaecb241c0eb829121d414a09ca5280d4280242ad06851a5b1acbe3b20dc",
+      "files": 31,
+      "all_bytes_and_modes_verified": true
+    }
+  ],
+  "patch_reverse_check": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "--reverse",
+      "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-bddb-fix-20261207/source.patch"
+    ],
+    "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+    "env": {
+      "GIT_OPTIONAL_LOCKS": "0"
+    },
+    "exit_code": 0
+  },
+  "source_index_before": {
+    "bytes": 1805002,
+    "sha256": "31e83a7f32e6cd252ed9b0fb9e418c5cec57a36ebd397715d0ee212dd910b36b"
+  },
+  "source_index_after": {
+    "bytes": 1805002,
+    "sha256": "31e83a7f32e6cd252ed9b0fb9e418c5cec57a36ebd397715d0ee212dd910b36b"
+  },
+  "source_index_unchanged": true,
+  "staged_committed_pushed": false,
+  "required_original_slots": 33,
+  "required_original_cases": 6239,
+  "local_pipeline_tests": 51,
+  "local_failed": 0,
+  "local_ignored": 0,
+  "remaining": [
+    "fresh actual Mac 33-slot/6239-case gates and original Git suite",
+    "fresh actual Linux 33-slot/6239-case gates and original Git suite",
+    "actual Windows checkout and all unchanged infrastructure assertions",
+    "Linux 38 summary + 36 operations + 2 command-error comparisons",
+    "actual nonroot interpreter-free Linux public/internal container replay",
+    "Linux app lift and any reachable actual-host proof qualification; initial telemetry blocker is primary-owned",
+    "existing Windows/macOS GUI requirements and unchanged 20-second deadline",
+    "official/default platform and final product qualifications remain mandatory"
+  ]
+}

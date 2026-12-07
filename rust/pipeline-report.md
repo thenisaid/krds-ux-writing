@@ -371,3 +371,44 @@ rust/pipeline/target/release/krds-pipeline proof-plan --source . --out rust/pipe
 아직 실제 새 호스팅 맥과 리눅스 각각의 전체 33단위·6239기록 실행 수락은 남아 있다. 주 담당자가 프로필 라이브러리, 리눅스 대응 증명, 관련 잠금 파일과 이 소유 변경을 함께 검토해 통합하고 실제 전체 작업을 실행해야 한다. 모든 기존 원본 저장소 테스트, 리눅스 인터프리터 없는 제품, 공식 플랫폼, 앱 이전과 윈도 및 맥 화면 검사도 계속 필수다. 호스팅 실행 관찰, 출판 및 이후 통합은 주 담당자 범위다.
 
 최초 전달 검사에서는 공유 색인 바이트 해시의 동일성 단언이 실패했다. 이전 해시는 `4d26e0a2f792019036c9ec01c3b892c4f7ce06bcfc2d8d11b3fcba9ec11c5342`, 관찰한 현재 해시는 `016093ff054f97400bec29f1394d5b994dc006b6024b74a48a8f349531f1d838`다. 색인 크기는 두 번 모두 1796497바이트다. 전체 13104개 색인 항목의 경로·모드·객체는 기준 머리와 정확히 같고 staged 차이는 비어 있다. 바이트 변경의 행위자나 원인은 확정하지 않았으며 색인을 복원하거나 staging 작업을 수행하지 않았다. 이후 읽기 전용 저장소 명령은 `GIT_OPTIONAL_LOCKS=0`을 사용한다. [두 관찰과 최초 실패](pipeline/evidence/profile-matrix-index-observation.json)를 보존했다. 최초 소스 패치와 성공한 역방향 확인 스트림도 덮어쓰지 않고, 이 추가 진단을 포함한 최종 패치를 별도 경로로 제공한다.
+
+## bddb33d 호스팅 실패의 입력·보고서·출력 권한 수정
+
+이번 수정의 기준 머리는 `bddb33d4101a442e8de5b1daec23f6eff47f2ee2`, 실제 실행은 `47722925969`다. 맥 전체 증명은 원본 Git 테스트와 33개 원본 목록, 네 자료 봉인 검증을 통과한 뒤 증명 계획에서 `No such file or directory (os error 2)`로 중단됐다. 소비한 `staging.json`에는 출처 목록이 요구하는 공개 관찰 두 파일이 없었다. 별도로 원본 build-check의 소스 루트인 `rust/web-product/tooling/characterization/build`도 일반 `build` 캐시 제외에 걸려 빠졌다. 그 아래 세 원본 파일 역시 모두 없었고, 증명 계획의 소스 루트 정규 경로 확인이 실패할 수 있는 실제 누락이었다. 공유 프로필 검증기가 공개 압축 파일을 직접 읽어 이 오류를 냈다고 단정하지 않는다.
+
+실제 소스 선택기에 아래 다섯 파일과 그 디렉터리 부모만 봉인 예외로 등록했다. 일반 증거·캐시·자격 증명 제외는 유지한다. 예외 파일의 원문 해시가 다르거나 보통 파일·디렉터리 대신 링크 또는 다른 종류가 있으면 실패한다. 선언된 프로필 또는 build-check 구성에 필요한 파일이 빠지면 출력 생성 전에 실패한다. 이 파일들의 소비 해시와 기존 호스팅 사본에서의 누락은 [검토 기록](pipeline/evidence/hosted-bddb-fix-20261207/review.json)에 각각 남겼다.
+
+| 복원하는 원본 입력 | SHA-256 |
+| --- | --- |
+| `rust/pipeline/evidence/hosted-originals-20261207/index.json` | `c94b37f0586a37916631f661d43dcac723b990bbb50880afe28a7da2c209d9e5` |
+| `rust/pipeline/evidence/hosted-originals-20261207/proofs.asset` | `c8e6f9d7f031bb138e86a1bb19c6017065bea0f07be7eb6fe6a6e3773b3ded25` |
+| `rust/web-product/tooling/characterization/build/index.ts` | `0f97dd0d12fe9bca5b331063bbd8cc688aca330ee2e47fc5eee74b2894abbf26` |
+| `rust/web-product/tooling/characterization/build/reference.cjs` | `7cf62fe8c684341c2cd38bd9fe5f6f0e4ad04360e684a4a2ef1a3900c386ac9b` |
+| `rust/web-product/tooling/characterization/build/inputs.jsonl` | `7520c3f15e9cf034f44998a22586d71e4e3f4b2d567cdf331ebc8c204dbe6a8c` |
+
+윈도 최초 로그는 소비한 목록 해시를 노출하지 않았다. 주 담당자의 별도 색인 체크아웃 재현에서는 원본 14276바이트·500 LF가 14776바이트·500 CRLF로 바뀌며 목록 해시가 `2531691316f02265c6f880afd82bdbaca9dccb5bc8cc54f4cb3c2d1a8ccc845b`가 됐다. 원본 말뭉치와 출처 목록도 바뀌었다. 주 담당자가 소유한 루트 `.gitattributes`의 `* -text`를 적용한 재현은 세 원본 해시를 그대로 보존한다. 파일 내용과 기대값을 정규화하지 않았다. 기존 `original inventory seal changed` 오류 문구는 유지하고 기대 해시, 실제 소비 해시와 바이트 수를 덧붙였다. 실제 새 윈도 실행의 성공은 아직 관찰하지 않았다.
+
+실제 리눅스 압축은 300개 파일·77843320바이트이며 SHA-256은 `fd4b1f97a2fd5d513c9ee185917545278b4c0f282638455179e1b1cf40b70f57`다. `linux-operations-verify.json`은 숫자 `total:36`, `passed:36`과 통과한 36개 행을 기록하지만 `differences` 필드는 내보내지 않는다. 파이프라인의 그 필드 요구를 실제 원본 기록기의 계약으로 수정했다. 숫자 합계, 모든 행의 수·순서·이름·통과 상태, 원본 기대 관찰과 실제 관찰의 코드·표준 출력·표준 오류·파일 바이트, 원문 기록 해시와 실제 실행 파일 해시를 모두 요구한다. 36개 운영 입력과 별도 두 실행 오류 입력은 그대로 필수이고 일부 결과나 요약 플래그만으로 통과할 수 없다. 실제 36개 관찰을 그대로 복사한 새 테스트 자료 두 파일은 각각 `4a0e3ffb7ffec9af12d347d4d77139bb7a7dc3dd59e4b203b68f84aeb3d71388` 및 `c988ab7f76d2ef8127b02c2201237cae7c683920a8a9f555c683eeb7aa1958cc`로 원문과 같다. 두 입력의 집중 검사는 별도 계약 모델이며 새 원본 기대값이 아니다.
+
+컨테이너 최초 오류는 재생 전 `/reports/qualification` 생성의 권한 거부였다. 당시 명령에는 명시적 `--user`가 없고 실제 UID도 기록되지 않았으므로 그 실행의 UID를 추정하지 않는다. 새 출력 디렉터리는 배타적으로 0700 권한으로 만들고 소유자의 숫자 UID:GID를 명시적 비루트 컨테이너 사용자로 설정한다. 루트 UID 또는 GID, 링크·다른 종류의 출력 부모, 기존 출력과 충돌을 거부한다. 실제 컨테이너가 생성한 출력의 소유 UID:GID도 기록해 선언과 일치해야 한다. 자료·제품·원본 CLI·봉인 마운트 다섯 개는 계속 읽기 전용이고 보고서 마운트 하나만 쓰기 가능하다. 읽기 전용 루트, 모든 capability 제거, 권한 상승 금지, 고정 이미지, 네트워크 `none` 및 기존 임시 공간 제한을 유지한다. 자료 파일의 바이트나 권한을 바꾸지 않는다. 이 맥의 검사는 실제 파일 소유자와 쓰기 가능성, 명령 보안 옵션 및 충돌 보존을 검증했으며 실제 Docker 재생 수락을 대신하지 않는다.
+
+새 집중 검사는 총 여덟 개다. 네 개는 최소 원본 모델에 실제 `stage::inputs`와 `copy_inputs`를 적용해 봉인 자료와 build 루트 복원, 관련 없는 증거·자격 증명 제외, 다섯 입력 각각의 누락·변경 거부, 종류·링크 대체 및 CRLF 진단을 검사한다. 전체 소스 복제에 남은 제외 파일로 성공을 얻지 않는다. 나머지 네 개는 실제 리눅스 결과 계약, 빠진·바뀐·뒤바뀐 관찰과 해시 거부, 두 입력 계약, 비루트 사용자와 실제 배타적 출력 선택을 검사한다. 기존 네 파이프라인 검사 파일과 원본 33개 말뭉치·구성·기록 메타데이터는 기준 머리 바이트와 같다.
+
+고정 `cargo +1.99.1` 형식 검사, `clippy --locked --release --all-targets -- -D warnings`, 집중 검사와 전체 검사, 잠긴 실행 파일 빌드가 종료 0이다. 최종 실제 맥 전체 결과는 51개 통과·실패 0·생략 0이며 기존 43개를 모두 포함한다. 이전 47개 성공 소스 관찰과 최초 형식 실패도 별도 원문으로 보존한다. 고정 `actionlint 1.7.7`도 종료 0이며 이번에는 작업 흐름과 도구 버전을 수정하지 않았다. 소스는 검사 전후 16개 소비 입력 봉인과 일치했다.
+
+| 수정한 구현·검사 | 최종 SHA-256 |
+| --- | --- |
+| `rust/pipeline/src/stage.rs` | `bf2cc620c1feff9dbf14574f588f05a0ae3970eaf81fa2334519d9e80646244d` |
+| `rust/pipeline/src/proofs.rs` | `ffcb5e6d0ba68c65883e6b2c41b08209845caea5f1e65adf7f442693bf99374b` |
+| `rust/pipeline/src/bytes.rs` | `566ed6a424d0913d22578c685945e2623856c63787eadb4e375ad95341d9bcc9` |
+| `rust/pipeline/src/products.rs` | `a636e47dd198a6cb7584a7591b0f5468ea40734bbe9071d065425f0899d8a560` |
+| `rust/pipeline/tests/staged_profiles.rs` | `3b111449d4c74b929a68e72529287b8405767e2a38e92f8fd8883c1416a2f67a` |
+| `rust/pipeline/tests/linux_boundaries.rs` | `c32292127c47a8018d3ff6f9b8b51e7e1cdc68be9425f1e549df419fe86538da` |
+
+최종 네이티브 드라이버는 4826672바이트, SHA-256 `657bea8f5f72ee305d1eb5f920911ef46dc9125f1c96ea3c22b4dfe5bf0fb23f`다. 작업 흐름은 기존 21560바이트 및 `3a1ff5f36b1bfd57670c6b338f3520791546f0304142a5eaa2e2b1591e928852`와 같다. 이번 공유 색인 관찰은 전후 1805002바이트 및 `31e83a7f32e6cd252ed9b0fb9e418c5cec57a36ebd397715d0ee212dd910b36b`로 같았다. staging·커밋·푸시·색인 복원을 수행하지 않았고 라이브 맥의 원래 절대 경로에서 원본 재생을 시작하지 않았다.
+
+[검토 기록](pipeline/evidence/hosted-bddb-fix-20261207/review.json)은 55717바이트, SHA-256 `8c5d0605a5651e33396a1c74405f44a400afa1cbcb0f05504318cb6dcdeda621`다. [소유 소스 패치](pipeline/evidence/hosted-bddb-fix-20261207/source.patch), [소스 선택 원문 압축](pipeline/evidence/hosted-bddb-fix-20261207/staging-local.tar.gz), [리눅스 경계 원문 압축](pipeline/evidence/hosted-bddb-fix-20261207/linux-local.tar.gz) 및 [전달 봉인](pipeline/evidence/hosted-bddb-fix-20261207/delivery.json)을 별도로 제공한다. 새 자료만 만들었고 기존 관찰·실패·봉인 압축은 덮어쓰지 않았다.
+
+필수 호스팅 검사는 이전 행렬 그대로다. 실제 새 맥과 리눅스의 배타적인 원래 경로에서 각각 전체 33개 슬롯·6239개 기록과 원본 Git 테스트가 통과해야 한다. 앞선 실패는 실패로 남고 독립 증명·앱 이전·제품·플랫폼 실행은 기존 작업 흐름 조건에 따라 결과를 보존한다. 바이트 및 컨테이너 검사는 성공한 제품 출력이 있어야 실행한다. 실제 윈도 인프라와 GUI, 맥 GUI의 기존 20초 제한, 인터프리터 없는 리눅스 제품, 공식·기본 플랫폼 검사도 모두 계속 필수다. 주 담당자가 루트 바이트 보존 규칙과 실제 호스트를 선택하는 남은 네이티브 원본 독자, 앱 재생 계측 및 이 패치를 함께 검토해 출판하고 실제 실행을 관찰한다.
+
+실제 초기 앱 이전은 `lifted:false`이며 `the front door does not report its fallbacks (src/original.rs changed?)` 차단 사유, 빈 단위 목록과 null 재생을 그대로 남겼다. 따라서 고정 앱 이전 도구가 선택된 리눅스 증명을 소비했다는 증거는 아직 없다. 도달하는 맥 전용 gate를 리눅스 통과로 처리할 수 없고 실제 리눅스 앱 이전에서 모든 도달 gate·실행 파일·전체 41개 HTTP 관찰을 별도로 확인해야 한다. 이번 수정으로 앱 차단 사유나 원래 기대값을 우회하지 않았다.

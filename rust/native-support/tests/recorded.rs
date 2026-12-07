@@ -28,7 +28,15 @@ fn owl_reference_xml_json_stdout_and_errors() {
 
 #[test]
 fn shell_reference_bytes_backups_duplicates_symlinks_and_exit() {
-    replay("proof/switch-rs/cases.jsonl", |input| {
+    let source_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .ancestors()
+        .nth(2)
+        .unwrap();
+    let profile = krds_host_profiles::select(source_root, std::env::consts::OS).unwrap();
+    assert_eq!(profile.case_count, 27);
+    assert_eq!(profile.error_cases, 1);
+    let cases = source_root.join(profile.case_path);
+    replay(cases.to_str().unwrap(), |input| {
         port::switch_ai(input).unwrap()
     });
 }

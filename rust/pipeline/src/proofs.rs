@@ -106,11 +106,19 @@ fn require(condition: bool, message: &str) -> Result<()> {
     }
 }
 
+pub fn verify_inventory_seal(bytes: &[u8]) -> Result<()> {
+    let consumed = files::hash(bytes);
+    if consumed != INVENTORY_SHA256 {
+        return Err(format!(
+            "original inventory seal changed; expected SHA-256 {INVENTORY_SHA256}, consumed SHA-256 {consumed}, consumed bytes {}",
+            bytes.len()
+        ));
+    }
+    Ok(())
+}
+
 pub fn expected_inventory() -> Result<Inventory> {
-    require(
-        files::hash(INVENTORY) == INVENTORY_SHA256,
-        "original inventory seal changed",
-    )?;
+    verify_inventory_seal(INVENTORY)?;
     let inventory: Inventory = serde_json::from_slice(INVENTORY).map_err(|e| e.to_string())?;
     validate_shape(&inventory)?;
     Ok(inventory)
@@ -415,7 +423,13 @@ pub fn snapshot_proof(root: &Path, slot: &Slot) -> Result<ProofInputs> {
     );
     require(
         fs::canonicalize(source)
-            .map_err(|e| e.to_string())?
+            .map_err(|e| {
+                format!(
+                    "proof original source root {} for {}: {e}",
+                    source.display(),
+                    slot.selected_proof
+                )
+            })?
             .starts_with(root),
         "proof original source is outside the private execution view",
     )?;

@@ -335,9 +335,14 @@ pub fn inside_container(
     if std::env::consts::OS != "linux" || std::env::consts::ARCH != "x86_64" {
         return Err("runtime container qualification requires a real Linux x86-64 process".into());
     }
+    let identity = container_identity(&runner.out)?;
+    files::json(&runner.out.join("runtime-user.json"), &identity)?;
     let inventory = interpreter_inventory(Path::new("/"))?;
     files::json(&runner.out.join("interpreter-absence.json"), &inventory)?;
-    native_runtime(release, fixtures, anchor, runner)
+    let mut report = native_runtime(release, fixtures, anchor, runner)?;
+    report["runtime_user"] = identity;
+    files::json(&runner.out.join("container-runtime.json"), &report)?;
+    Ok(report)
 }
 
 pub fn native_runtime(
@@ -386,6 +391,140 @@ pub fn native_runtime(
     Ok(summary)
 }
 
+pub fn container_user(uid: u32, gid: u32) -> Result<String> {
+    if uid == 0 || gid == 0 {
+        return Err("container scratch owner must have a nonroot UID and GID".into());
+    }
+    Ok(format!("{uid}:{gid}"))
+}
+
+pub fn container_identity(directory: &Path) -> Result<Value> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        let metadata = fs::symlink_metadata(directory).map_err(|e| e.to_string())?;
+        if !metadata.is_dir() || metadata.file_type().is_symlink() {
+            return Err("container scratch must be an ordinary directory".into());
+        }
+        let user = container_user(metadata.uid(), metadata.gid())?;
+        Ok(
+            json!({"directory":directory,"uid":metadata.uid(),"gid":metadata.gid(),
+            "user":user,"mode":metadata.mode() & 0o777,"nonroot":true}),
+        )
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = directory;
+        Err("container scratch ownership requires Unix".into())
+    }
+}
+
+/// Build the actual Docker invocation from a newly owned scratch directory.
+/// Its numeric runtime identity matches that directory without changing any
+/// release, fixture, anchor or original-source permission.
+pub fn container_arguments(
+    release_root: &Path,
+    fixture_root: &Path,
+    original_cli: &Path,
+    executable: &Path,
+    output: &Path,
+    name: &str,
+) -> Result<(Vec<String>, Value)> {
+    if !cfg!(unix) {
+        return Err("container scratch ownership requires Unix".into());
+    }
+    if !matches!(name, "public" | "internal") {
+        return Err("container payload must be public or internal".into());
+    }
+    let parent = fs::symlink_metadata(output).map_err(|e| e.to_string())?;
+    if !parent.is_dir() || parent.file_type().is_symlink() {
+        return Err("container output parent must be an ordinary directory".into());
+    }
+    let reports = output.join(name);
+    let directory = fs::DirBuilder::new();
+    #[cfg(unix)]
+    let directory = {
+        use std::os::unix::fs::DirBuilderExt;
+        let mut directory = directory;
+        directory.mode(0o700);
+        directory
+    };
+    directory
+        .create(&reports)
+        .map_err(|e| format!("refusing output collision at {}: {e}", reports.display()))?;
+    let identity = container_identity(&reports)?;
+    if identity["mode"] != 0o700 {
+        return Err("container scratch lacks private owner access".into());
+    }
+    let mut args = vec![
+        "run".into(),
+        "--rm".into(),
+        "--platform".into(),
+        "linux/amd64".into(),
+        "--user".into(),
+        identity["user"]
+            .as_str()
+            .ok_or("container user missing")?
+            .into(),
+        "--network".into(),
+        "none".into(),
+        "--read-only".into(),
+        "--cap-drop".into(),
+        "ALL".into(),
+        "--security-opt".into(),
+        "no-new-privileges".into(),
+        "--pids-limit".into(),
+        "256".into(),
+        "--tmpfs".into(),
+        "/tmp:rw,noexec,nosuid,size=128m".into(),
+        "--env".into(),
+        "PATH=".into(),
+        "--env".into(),
+        "TMPDIR=/tmp".into(),
+        "--entrypoint".into(),
+        "/pipeline/krds-pipeline".into(),
+    ];
+    for (from, to, readonly) in [
+        (
+            executable.to_path_buf(),
+            "/pipeline/krds-pipeline".to_owned(),
+            true,
+        ),
+        (release_root.join(name), "/release".to_owned(), true),
+        (release_root.join("anchors"), "/anchors".to_owned(), true),
+        (fixture_root.to_path_buf(), "/fixtures".to_owned(), true),
+        (
+            original_cli.to_path_buf(),
+            format!("{ORIGINAL_WORKSPACE}/rust/cli/fixtures/input"),
+            true,
+        ),
+        (reports, "/reports".to_owned(), false),
+    ] {
+        let from = fs::canonicalize(from).map_err(|e| e.to_string())?;
+        args.extend([
+            "--mount".into(),
+            format!(
+                "type=bind,source={},target={to}{}",
+                files::p(&from)?,
+                if readonly { ",readonly" } else { "" }
+            ),
+        ]);
+    }
+    args.extend([
+        CONTAINER_IMAGE.into(),
+        "inside-container".into(),
+        "--release".into(),
+        "/release".into(),
+        "--fixtures".into(),
+        "/fixtures".into(),
+        "--anchor".into(),
+        format!("/anchors/{name}.sha256"),
+        "--out".into(),
+        "/reports/qualification".into(),
+    ]);
+    Ok((args, identity))
+}
+
 pub fn container(release_root: &Path, fixtures: &Path, runner: &mut Runner) -> Result<Value> {
     if std::env::consts::OS != "linux" || std::env::consts::ARCH != "x86_64" {
         return Err("Docker runtime qualification must run on the real Linux x86-64 runner".into());
@@ -422,7 +561,7 @@ pub fn container(release_root: &Path, fixtures: &Path, runner: &mut Runner) -> R
     )?;
     let inspect = output_json(&runner.run("actual image provenance without environment dump", "docker", &[
         "image".into(),"inspect".into(),"--format".into(),
-        r#"{"id":{{json .Id}},"repo_digests":{{json .RepoDigests}},"architecture":{{json .Architecture}},"os":{{json .Os}}}"#.into(),
+        r#"{"id":{{json .Id}},"repo_digests":{{json .RepoDigests}},"architecture":{{json .Architecture}},"os":{{json .Os}},"configured_user":{{json .Config.User}}}"#.into(),
         CONTAINER_IMAGE.into()
     ], &runner.out.clone())?)?;
     let digest = CONTAINER_IMAGE
@@ -442,67 +581,18 @@ pub fn container(release_root: &Path, fixtures: &Path, runner: &mut Runner) -> R
     let executable = std::env::current_exe().map_err(|e| e.to_string())?;
     let mut results = Vec::new();
     for name in ["public", "internal"] {
-        let reports = runner.out.join(name);
-        fs::create_dir(&reports).map_err(|e| e.to_string())?;
-        let mut args = vec![
-            "run".into(),
-            "--rm".into(),
-            "--platform".into(),
-            "linux/amd64".into(),
-            "--network".into(),
-            "none".into(),
-            "--read-only".into(),
-            "--cap-drop".into(),
-            "ALL".into(),
-            "--security-opt".into(),
-            "no-new-privileges".into(),
-            "--pids-limit".into(),
-            "256".into(),
-            "--tmpfs".into(),
-            "/tmp:rw,noexec,nosuid,size=128m".into(),
-            "--env".into(),
-            "PATH=".into(),
-            "--env".into(),
-            "TMPDIR=/tmp".into(),
-            "--entrypoint".into(),
-            "/pipeline/krds-pipeline".into(),
-        ];
-        for (from, to, readonly) in [
-            (
-                executable.clone(),
-                "/pipeline/krds-pipeline".to_owned(),
-                true,
-            ),
-            (release_root.join(name), "/release".to_owned(), true),
-            (release_root.join("anchors"), "/anchors".to_owned(), true),
-            (fixture_root.clone(), "/fixtures".to_owned(), true),
-            (
-                original_cli.clone(),
-                format!("{ORIGINAL_WORKSPACE}/rust/cli/fixtures/input"),
-                true,
-            ),
-            (reports.clone(), "/reports".to_owned(), false),
-        ] {
-            let from = fs::canonicalize(from).map_err(|e| e.to_string())?;
-            let mount = format!(
-                "type=bind,source={},target={to}{}",
-                files::p(&from)?,
-                if readonly { ",readonly" } else { "" }
-            );
-            args.extend(["--mount".into(), mount]);
-        }
-        args.extend([
-            CONTAINER_IMAGE.into(),
-            "inside-container".into(),
-            "--release".into(),
-            "/release".into(),
-            "--fixtures".into(),
-            "/fixtures".into(),
-            "--anchor".into(),
-            format!("/anchors/{name}.sha256"),
-            "--out".into(),
-            "/reports/qualification".into(),
-        ]);
+        let (args, identity) = container_arguments(
+            release_root,
+            &fixture_root,
+            &original_cli,
+            &executable,
+            &runner.out,
+            name,
+        )?;
+        files::json(
+            &runner.out.join(format!("container-scratch-{name}.json")),
+            &identity,
+        )?;
         let value = output_json(&runner.run(
             &format!("isolated actual {name} native processes"),
             "docker",
@@ -510,6 +600,14 @@ pub fn container(release_root: &Path, fixtures: &Path, runner: &mut Runner) -> R
             &runner.out.clone(),
         )?)?;
         require_complete(&value, name)?;
+        if value["runtime_user"]["uid"] != identity["uid"]
+            || value["runtime_user"]["gid"] != identity["gid"]
+            || value["runtime_user"]["nonroot"] != true
+        {
+            return Err(
+                "actual container identity differs from its owned scratch directory".into(),
+            );
+        }
         results.push(value);
     }
     if before_cli != crate::fixtures::ordered_snapshot(&original_cli, &cases["filesBefore"])? {

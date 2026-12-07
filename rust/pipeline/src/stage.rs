@@ -4,6 +4,45 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+// These are immutable source dependencies, not a general evidence exception.
+// The build-check adapter is an original source directory named `build`.
+pub const SEALED_SOURCE_INPUTS: &[(&str, &str)] = &[
+    (
+        "rust/pipeline/evidence/hosted-originals-20261207/index.json",
+        "c94b37f0586a37916631f661d43dcac723b990bbb50880afe28a7da2c209d9e5",
+    ),
+    (
+        "rust/pipeline/evidence/hosted-originals-20261207/proofs.asset",
+        "c8e6f9d7f031bb138e86a1bb19c6017065bea0f07be7eb6fe6a6e3773b3ded25",
+    ),
+    (
+        "rust/web-product/tooling/characterization/build/index.ts",
+        "0f97dd0d12fe9bca5b331063bbd8cc688aca330ee2e47fc5eee74b2894abbf26",
+    ),
+    (
+        "rust/web-product/tooling/characterization/build/reference.cjs",
+        "7cf62fe8c684341c2cd38bd9fe5f6f0e4ad04360e684a4a2ef1a3900c386ac9b",
+    ),
+    (
+        "rust/web-product/tooling/characterization/build/inputs.jsonl",
+        "7520c3f15e9cf034f44998a22586d71e4e3f4b2d567cdf331ebc8c204dbe6a8c",
+    ),
+];
+const BUILD_REFERENCE_ROOT: &str = "rust/web-product/tooling/characterization/build";
+
+fn sealed_source_path(relative: &Path) -> bool {
+    SEALED_SOURCE_INPUTS
+        .iter()
+        .any(|(path, _)| Path::new(path).starts_with(relative))
+}
+
+fn sealed_source_hash(relative: &Path) -> Option<&'static str> {
+    SEALED_SOURCE_INPUTS
+        .iter()
+        .find(|(path, _)| relative == Path::new(path))
+        .map(|(_, hash)| *hash)
+}
+
 fn ignored(relative: &Path, directory: bool, include_app: bool) -> bool {
     // The integrated products build http-host/web directly. The primary's
     // separate app-lift scaffold is not an input to this validation unit.
@@ -33,6 +72,9 @@ fn ignored(relative: &Path, directory: bool, include_app: bool) -> bool {
         .any(|p| relative == Path::new(p));
     }
     if relative.starts_with("rust/browser-state") {
+        return true;
+    }
+    if relative.starts_with(BUILD_REFERENCE_ROOT) && !sealed_source_path(relative) {
         return true;
     }
     if relative
@@ -74,6 +116,7 @@ fn ignored(relative: &Path, directory: bool, include_app: bool) -> bool {
         .next()
         .is_some_and(|c| c.as_os_str() == "rust")
         && relative.components().any(|c| c.as_os_str() == "evidence")
+        && !sealed_source_path(relative)
     {
         return true;
     }
@@ -123,6 +166,7 @@ fn ignored(relative: &Path, directory: bool, include_app: bool) -> bool {
         .is_some_and(|c| c.as_os_str() == "rust");
     in_rust
         && directory
+        && !sealed_source_path(relative)
         && [
             "target",
             "build",
@@ -141,6 +185,23 @@ fn ignored(relative: &Path, directory: bool, include_app: bool) -> bool {
 pub fn inputs(source: &Path) -> Result<BTreeMap<String, Value>> {
     let mut rows = BTreeMap::new();
     walk(source, source, &mut rows, false)?;
+    for (declaration, required) in [
+        (krds_host_profiles::ORIGIN_PATH, &SEALED_SOURCE_INPUTS[..2]),
+        (
+            "rust/web-product/tooling/build-check/rust-anything.json",
+            &SEALED_SOURCE_INPUTS[2..],
+        ),
+    ] {
+        if rows.contains_key(declaration) {
+            for (relative, hash) in required {
+                if !rows.contains_key(*relative) {
+                    return Err(format!(
+                        "missing sealed staging source input: {relative}; expected SHA-256 {hash}"
+                    ));
+                }
+            }
+        }
+    }
     Ok(rows)
 }
 
@@ -213,6 +274,15 @@ fn walk(
                 path.display()
             ));
         }
+        if sealed_source_path(relative)
+            && ((sealed_source_hash(relative).is_some() && !metadata.is_file())
+                || (sealed_source_hash(relative).is_none() && !metadata.is_dir()))
+        {
+            return Err(format!(
+                "sealed staging source requires ordinary files and directory parents: {}",
+                path.display()
+            ));
+        }
         if metadata.is_dir() {
             rows.insert(
                 files::p(relative)?.replace('\\', "/"),
@@ -227,10 +297,19 @@ fn walk(
                 continue;
             }
             let bytes = files::read(&path)?;
+            let hash = files::hash(&bytes);
+            if let Some(expected) = sealed_source_hash(relative)
+                && hash != expected
+            {
+                return Err(format!(
+                    "sealed staging source input changed: {}; expected SHA-256 {expected}, consumed SHA-256 {hash}",
+                    relative.display()
+                ));
+            }
             rows.insert(
                 files::p(relative)?.replace('\\', "/"),
                 json!({
-                    "bytes":bytes.len(), "sha256":files::hash(&bytes), "mode":files::mode(&path)?
+                    "bytes":bytes.len(), "sha256":hash, "mode":files::mode(&path)?
                 }),
             );
         } else {

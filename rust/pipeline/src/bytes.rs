@@ -4,7 +4,9 @@ use crate::{
     runner::{Runner, require_complete},
     stage,
 };
+use base64::{Engine, engine::general_purpose::STANDARD};
 use serde_json::{Value, json};
+use std::collections::BTreeSet;
 use std::path::Path;
 
 pub fn run(source: &Path, release_root: &Path, runner: &mut Runner) -> Result<Value> {
@@ -113,13 +115,9 @@ pub fn run(source: &Path, release_root: &Path, runner: &mut Runner) -> Result<Va
         )?;
         let result: Value =
             serde_json::from_slice(&files::read(&verify)?).map_err(|e| e.to_string())?;
-        if result["total"] != count
-            || result["passed"] != count
-            || result["differences"]
-                .as_array()
-                .is_none_or(|a| !a.is_empty())
-            || files::read(&cases)? != bytes
-        {
+        validate_operations_report(&result, &bytes, count, &files::hash(&files::read(&binary)?))
+            .map_err(|error| format!("Linux {label} comparison differs: {error}"))?;
+        if files::read(&cases)? != bytes {
             return Err(format!("Linux {label} comparison differs"));
         }
         operation_reports.push(
@@ -135,4 +133,64 @@ pub fn run(source: &Path, release_root: &Path, runner: &mut Runner) -> Result<Va
         "report":report_path,"manifest_sha256":digest,"originals_records_sources_unchanged":true});
     files::json(&runner.out.join("linux-bytes.json"), &report)?;
     Ok(report)
+}
+
+/// Consume the unchanged operations recorder's numeric totals and ordered
+/// byte observations. Unlike the summary recorder it has no differences list.
+pub fn validate_operations_report(
+    report: &Value,
+    records: &[u8],
+    expected_count: usize,
+    binary_sha256: &str,
+) -> Result<()> {
+    let original: Value = serde_json::from_slice(records).map_err(|e| e.to_string())?;
+    let rows = report["rows"].as_array().ok_or("missing comparison rows")?;
+    let originals = original["rows"].as_array().ok_or("missing original rows")?;
+    if !matches!(expected_count, 36 | 2)
+        || report["platform"] != "linux"
+        || original["platform"] != "linux"
+        || report["total"].as_u64() != Some(expected_count as u64)
+        || report["passed"].as_u64() != Some(expected_count as u64)
+        || rows.len() != expected_count
+        || originals.len() != expected_count
+        || report["records_sha256"] != files::hash(records)
+        || report["binary_sha256"] != binary_sha256
+        || binary_sha256.len() != 64
+        || !binary_sha256.bytes().all(|byte| byte.is_ascii_hexdigit())
+        || report
+            .get("differences")
+            .is_some_and(|differences| differences.as_array().is_none_or(|rows| !rows.is_empty()))
+    {
+        return Err("incomplete or unanchored operations comparison".into());
+    }
+    let mut labels = BTreeSet::new();
+    for (row, original) in rows.iter().zip(originals) {
+        let label = original["label"]
+            .as_str()
+            .filter(|label| !label.is_empty())
+            .ok_or("missing original comparison label")?;
+        let expected = &original["expected"];
+        let encoded = |value: &Value| {
+            value
+                .as_str()
+                .is_some_and(|text| STANDARD.decode(text).is_ok())
+        };
+        if !labels.insert(label)
+            || row["label"] != label
+            || row["passed"] != true
+            || row["expected"] != *expected
+            || row["actual"] != *expected
+            || expected["code"].as_i64().is_none()
+            || !encoded(&expected["stdout"])
+            || !encoded(&expected["stderr"])
+            || expected["files"].as_object().is_none_or(|files| {
+                files
+                    .iter()
+                    .any(|(path, bytes)| STANDARD.decode(path).is_err() || !encoded(bytes))
+            })
+        {
+            return Err(format!("ordered original byte comparison differs: {label}"));
+        }
+    }
+    Ok(())
 }

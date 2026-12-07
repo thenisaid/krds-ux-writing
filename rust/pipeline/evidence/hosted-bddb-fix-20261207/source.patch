@@ -1,0 +1,2898 @@
+diff --git a/rust/pipeline-report.md b/rust/pipeline-report.md
+index 1f25b21..c1cdcc7 100644
+--- a/rust/pipeline-report.md
++++ b/rust/pipeline-report.md
+@@ -371,3 +371,44 @@ rust/pipeline/target/release/krds-pipeline proof-plan --source . --out rust/pipe
+ 아직 실제 새 호스팅 맥과 리눅스 각각의 전체 33단위·6239기록 실행 수락은 남아 있다. 주 담당자가 프로필 라이브러리, 리눅스 대응 증명, 관련 잠금 파일과 이 소유 변경을 함께 검토해 통합하고 실제 전체 작업을 실행해야 한다. 모든 기존 원본 저장소 테스트, 리눅스 인터프리터 없는 제품, 공식 플랫폼, 앱 이전과 윈도 및 맥 화면 검사도 계속 필수다. 호스팅 실행 관찰, 출판 및 이후 통합은 주 담당자 범위다.
+ 
+ 최초 전달 검사에서는 공유 색인 바이트 해시의 동일성 단언이 실패했다. 이전 해시는 `4d26e0a2f792019036c9ec01c3b892c4f7ce06bcfc2d8d11b3fcba9ec11c5342`, 관찰한 현재 해시는 `016093ff054f97400bec29f1394d5b994dc006b6024b74a48a8f349531f1d838`다. 색인 크기는 두 번 모두 1796497바이트다. 전체 13104개 색인 항목의 경로·모드·객체는 기준 머리와 정확히 같고 staged 차이는 비어 있다. 바이트 변경의 행위자나 원인은 확정하지 않았으며 색인을 복원하거나 staging 작업을 수행하지 않았다. 이후 읽기 전용 저장소 명령은 `GIT_OPTIONAL_LOCKS=0`을 사용한다. [두 관찰과 최초 실패](pipeline/evidence/profile-matrix-index-observation.json)를 보존했다. 최초 소스 패치와 성공한 역방향 확인 스트림도 덮어쓰지 않고, 이 추가 진단을 포함한 최종 패치를 별도 경로로 제공한다.
++
++## bddb33d 호스팅 실패의 입력·보고서·출력 권한 수정
++
++이번 수정의 기준 머리는 `bddb33d4101a442e8de5b1daec23f6eff47f2ee2`, 실제 실행은 `47722925969`다. 맥 전체 증명은 원본 Git 테스트와 33개 원본 목록, 네 자료 봉인 검증을 통과한 뒤 증명 계획에서 `No such file or directory (os error 2)`로 중단됐다. 소비한 `staging.json`에는 출처 목록이 요구하는 공개 관찰 두 파일이 없었다. 별도로 원본 build-check의 소스 루트인 `rust/web-product/tooling/characterization/build`도 일반 `build` 캐시 제외에 걸려 빠졌다. 그 아래 세 원본 파일 역시 모두 없었고, 증명 계획의 소스 루트 정규 경로 확인이 실패할 수 있는 실제 누락이었다. 공유 프로필 검증기가 공개 압축 파일을 직접 읽어 이 오류를 냈다고 단정하지 않는다.
++
++실제 소스 선택기에 아래 다섯 파일과 그 디렉터리 부모만 봉인 예외로 등록했다. 일반 증거·캐시·자격 증명 제외는 유지한다. 예외 파일의 원문 해시가 다르거나 보통 파일·디렉터리 대신 링크 또는 다른 종류가 있으면 실패한다. 선언된 프로필 또는 build-check 구성에 필요한 파일이 빠지면 출력 생성 전에 실패한다. 이 파일들의 소비 해시와 기존 호스팅 사본에서의 누락은 [검토 기록](pipeline/evidence/hosted-bddb-fix-20261207/review.json)에 각각 남겼다.
++
++| 복원하는 원본 입력 | SHA-256 |
++| --- | --- |
++| `rust/pipeline/evidence/hosted-originals-20261207/index.json` | `c94b37f0586a37916631f661d43dcac723b990bbb50880afe28a7da2c209d9e5` |
++| `rust/pipeline/evidence/hosted-originals-20261207/proofs.asset` | `c8e6f9d7f031bb138e86a1bb19c6017065bea0f07be7eb6fe6a6e3773b3ded25` |
++| `rust/web-product/tooling/characterization/build/index.ts` | `0f97dd0d12fe9bca5b331063bbd8cc688aca330ee2e47fc5eee74b2894abbf26` |
++| `rust/web-product/tooling/characterization/build/reference.cjs` | `7cf62fe8c684341c2cd38bd9fe5f6f0e4ad04360e684a4a2ef1a3900c386ac9b` |
++| `rust/web-product/tooling/characterization/build/inputs.jsonl` | `7520c3f15e9cf034f44998a22586d71e4e3f4b2d567cdf331ebc8c204dbe6a8c` |
++
++윈도 최초 로그는 소비한 목록 해시를 노출하지 않았다. 주 담당자의 별도 색인 체크아웃 재현에서는 원본 14276바이트·500 LF가 14776바이트·500 CRLF로 바뀌며 목록 해시가 `2531691316f02265c6f880afd82bdbaca9dccb5bc8cc54f4cb3c2d1a8ccc845b`가 됐다. 원본 말뭉치와 출처 목록도 바뀌었다. 주 담당자가 소유한 루트 `.gitattributes`의 `* -text`를 적용한 재현은 세 원본 해시를 그대로 보존한다. 파일 내용과 기대값을 정규화하지 않았다. 기존 `original inventory seal changed` 오류 문구는 유지하고 기대 해시, 실제 소비 해시와 바이트 수를 덧붙였다. 실제 새 윈도 실행의 성공은 아직 관찰하지 않았다.
++
++실제 리눅스 압축은 300개 파일·77843320바이트이며 SHA-256은 `fd4b1f97a2fd5d513c9ee185917545278b4c0f282638455179e1b1cf40b70f57`다. `linux-operations-verify.json`은 숫자 `total:36`, `passed:36`과 통과한 36개 행을 기록하지만 `differences` 필드는 내보내지 않는다. 파이프라인의 그 필드 요구를 실제 원본 기록기의 계약으로 수정했다. 숫자 합계, 모든 행의 수·순서·이름·통과 상태, 원본 기대 관찰과 실제 관찰의 코드·표준 출력·표준 오류·파일 바이트, 원문 기록 해시와 실제 실행 파일 해시를 모두 요구한다. 36개 운영 입력과 별도 두 실행 오류 입력은 그대로 필수이고 일부 결과나 요약 플래그만으로 통과할 수 없다. 실제 36개 관찰을 그대로 복사한 새 테스트 자료 두 파일은 각각 `4a0e3ffb7ffec9af12d347d4d77139bb7a7dc3dd59e4b203b68f84aeb3d71388` 및 `c988ab7f76d2ef8127b02c2201237cae7c683920a8a9f555c683eeb7aa1958cc`로 원문과 같다. 두 입력의 집중 검사는 별도 계약 모델이며 새 원본 기대값이 아니다.
++
++컨테이너 최초 오류는 재생 전 `/reports/qualification` 생성의 권한 거부였다. 당시 명령에는 명시적 `--user`가 없고 실제 UID도 기록되지 않았으므로 그 실행의 UID를 추정하지 않는다. 새 출력 디렉터리는 배타적으로 0700 권한으로 만들고 소유자의 숫자 UID:GID를 명시적 비루트 컨테이너 사용자로 설정한다. 루트 UID 또는 GID, 링크·다른 종류의 출력 부모, 기존 출력과 충돌을 거부한다. 실제 컨테이너가 생성한 출력의 소유 UID:GID도 기록해 선언과 일치해야 한다. 자료·제품·원본 CLI·봉인 마운트 다섯 개는 계속 읽기 전용이고 보고서 마운트 하나만 쓰기 가능하다. 읽기 전용 루트, 모든 capability 제거, 권한 상승 금지, 고정 이미지, 네트워크 `none` 및 기존 임시 공간 제한을 유지한다. 자료 파일의 바이트나 권한을 바꾸지 않는다. 이 맥의 검사는 실제 파일 소유자와 쓰기 가능성, 명령 보안 옵션 및 충돌 보존을 검증했으며 실제 Docker 재생 수락을 대신하지 않는다.
++
++새 집중 검사는 총 여덟 개다. 네 개는 최소 원본 모델에 실제 `stage::inputs`와 `copy_inputs`를 적용해 봉인 자료와 build 루트 복원, 관련 없는 증거·자격 증명 제외, 다섯 입력 각각의 누락·변경 거부, 종류·링크 대체 및 CRLF 진단을 검사한다. 전체 소스 복제에 남은 제외 파일로 성공을 얻지 않는다. 나머지 네 개는 실제 리눅스 결과 계약, 빠진·바뀐·뒤바뀐 관찰과 해시 거부, 두 입력 계약, 비루트 사용자와 실제 배타적 출력 선택을 검사한다. 기존 네 파이프라인 검사 파일과 원본 33개 말뭉치·구성·기록 메타데이터는 기준 머리 바이트와 같다.
++
++고정 `cargo +1.99.1` 형식 검사, `clippy --locked --release --all-targets -- -D warnings`, 집중 검사와 전체 검사, 잠긴 실행 파일 빌드가 종료 0이다. 최종 실제 맥 전체 결과는 51개 통과·실패 0·생략 0이며 기존 43개를 모두 포함한다. 이전 47개 성공 소스 관찰과 최초 형식 실패도 별도 원문으로 보존한다. 고정 `actionlint 1.7.7`도 종료 0이며 이번에는 작업 흐름과 도구 버전을 수정하지 않았다. 소스는 검사 전후 16개 소비 입력 봉인과 일치했다.
++
++| 수정한 구현·검사 | 최종 SHA-256 |
++| --- | --- |
++| `rust/pipeline/src/stage.rs` | `bf2cc620c1feff9dbf14574f588f05a0ae3970eaf81fa2334519d9e80646244d` |
++| `rust/pipeline/src/proofs.rs` | `ffcb5e6d0ba68c65883e6b2c41b08209845caea5f1e65adf7f442693bf99374b` |
++| `rust/pipeline/src/bytes.rs` | `566ed6a424d0913d22578c685945e2623856c63787eadb4e375ad95341d9bcc9` |
++| `rust/pipeline/src/products.rs` | `a636e47dd198a6cb7584a7591b0f5468ea40734bbe9071d065425f0899d8a560` |
++| `rust/pipeline/tests/staged_profiles.rs` | `3b111449d4c74b929a68e72529287b8405767e2a38e92f8fd8883c1416a2f67a` |
++| `rust/pipeline/tests/linux_boundaries.rs` | `c32292127c47a8018d3ff6f9b8b51e7e1cdc68be9425f1e549df419fe86538da` |
++
++최종 네이티브 드라이버는 4826672바이트, SHA-256 `657bea8f5f72ee305d1eb5f920911ef46dc9125f1c96ea3c22b4dfe5bf0fb23f`다. 작업 흐름은 기존 21560바이트 및 `3a1ff5f36b1bfd57670c6b338f3520791546f0304142a5eaa2e2b1591e928852`와 같다. 이번 공유 색인 관찰은 전후 1805002바이트 및 `31e83a7f32e6cd252ed9b0fb9e418c5cec57a36ebd397715d0ee212dd910b36b`로 같았다. staging·커밋·푸시·색인 복원을 수행하지 않았고 라이브 맥의 원래 절대 경로에서 원본 재생을 시작하지 않았다.
++
++[검토 기록](pipeline/evidence/hosted-bddb-fix-20261207/review.json)은 55717바이트, SHA-256 `8c5d0605a5651e33396a1c74405f44a400afa1cbcb0f05504318cb6dcdeda621`다. [소유 소스 패치](pipeline/evidence/hosted-bddb-fix-20261207/source.patch), [소스 선택 원문 압축](pipeline/evidence/hosted-bddb-fix-20261207/staging-local.tar.gz), [리눅스 경계 원문 압축](pipeline/evidence/hosted-bddb-fix-20261207/linux-local.tar.gz) 및 [전달 봉인](pipeline/evidence/hosted-bddb-fix-20261207/delivery.json)을 별도로 제공한다. 새 자료만 만들었고 기존 관찰·실패·봉인 압축은 덮어쓰지 않았다.
++
++필수 호스팅 검사는 이전 행렬 그대로다. 실제 새 맥과 리눅스의 배타적인 원래 경로에서 각각 전체 33개 슬롯·6239개 기록과 원본 Git 테스트가 통과해야 한다. 앞선 실패는 실패로 남고 독립 증명·앱 이전·제품·플랫폼 실행은 기존 작업 흐름 조건에 따라 결과를 보존한다. 바이트 및 컨테이너 검사는 성공한 제품 출력이 있어야 실행한다. 실제 윈도 인프라와 GUI, 맥 GUI의 기존 20초 제한, 인터프리터 없는 리눅스 제품, 공식·기본 플랫폼 검사도 모두 계속 필수다. 주 담당자가 루트 바이트 보존 규칙과 실제 호스트를 선택하는 남은 네이티브 원본 독자, 앱 재생 계측 및 이 패치를 함께 검토해 출판하고 실제 실행을 관찰한다.
++
++실제 초기 앱 이전은 `lifted:false`이며 `the front door does not report its fallbacks (src/original.rs changed?)` 차단 사유, 빈 단위 목록과 null 재생을 그대로 남겼다. 따라서 고정 앱 이전 도구가 선택된 리눅스 증명을 소비했다는 증거는 아직 없다. 도달하는 맥 전용 gate를 리눅스 통과로 처리할 수 없고 실제 리눅스 앱 이전에서 모든 도달 gate·실행 파일·전체 41개 HTTP 관찰을 별도로 확인해야 한다. 이번 수정으로 앱 차단 사유나 원래 기대값을 우회하지 않았다.
+diff --git a/rust/pipeline/src/bytes.rs b/rust/pipeline/src/bytes.rs
+index 46ea7c9..a4dbad8 100644
+--- a/rust/pipeline/src/bytes.rs
++++ b/rust/pipeline/src/bytes.rs
+@@ -4,7 +4,9 @@ use crate::{
+     runner::{Runner, require_complete},
+     stage,
+ };
++use base64::{Engine, engine::general_purpose::STANDARD};
+ use serde_json::{Value, json};
++use std::collections::BTreeSet;
+ use std::path::Path;
+ 
+ pub fn run(source: &Path, release_root: &Path, runner: &mut Runner) -> Result<Value> {
+@@ -113,13 +115,9 @@ pub fn run(source: &Path, release_root: &Path, runner: &mut Runner) -> Result<Va
+         )?;
+         let result: Value =
+             serde_json::from_slice(&files::read(&verify)?).map_err(|e| e.to_string())?;
+-        if result["total"] != count
+-            || result["passed"] != count
+-            || result["differences"]
+-                .as_array()
+-                .is_none_or(|a| !a.is_empty())
+-            || files::read(&cases)? != bytes
+-        {
++        validate_operations_report(&result, &bytes, count, &files::hash(&files::read(&binary)?))
++            .map_err(|error| format!("Linux {label} comparison differs: {error}"))?;
++        if files::read(&cases)? != bytes {
+             return Err(format!("Linux {label} comparison differs"));
+         }
+         operation_reports.push(
+@@ -136,3 +134,63 @@ pub fn run(source: &Path, release_root: &Path, runner: &mut Runner) -> Result<Va
+     files::json(&runner.out.join("linux-bytes.json"), &report)?;
+     Ok(report)
+ }
++
++/// Consume the unchanged operations recorder's numeric totals and ordered
++/// byte observations. Unlike the summary recorder it has no differences list.
++pub fn validate_operations_report(
++    report: &Value,
++    records: &[u8],
++    expected_count: usize,
++    binary_sha256: &str,
++) -> Result<()> {
++    let original: Value = serde_json::from_slice(records).map_err(|e| e.to_string())?;
++    let rows = report["rows"].as_array().ok_or("missing comparison rows")?;
++    let originals = original["rows"].as_array().ok_or("missing original rows")?;
++    if !matches!(expected_count, 36 | 2)
++        || report["platform"] != "linux"
++        || original["platform"] != "linux"
++        || report["total"].as_u64() != Some(expected_count as u64)
++        || report["passed"].as_u64() != Some(expected_count as u64)
++        || rows.len() != expected_count
++        || originals.len() != expected_count
++        || report["records_sha256"] != files::hash(records)
++        || report["binary_sha256"] != binary_sha256
++        || binary_sha256.len() != 64
++        || !binary_sha256.bytes().all(|byte| byte.is_ascii_hexdigit())
++        || report
++            .get("differences")
++            .is_some_and(|differences| differences.as_array().is_none_or(|rows| !rows.is_empty()))
++    {
++        return Err("incomplete or unanchored operations comparison".into());
++    }
++    let mut labels = BTreeSet::new();
++    for (row, original) in rows.iter().zip(originals) {
++        let label = original["label"]
++            .as_str()
++            .filter(|label| !label.is_empty())
++            .ok_or("missing original comparison label")?;
++        let expected = &original["expected"];
++        let encoded = |value: &Value| {
++            value
++                .as_str()
++                .is_some_and(|text| STANDARD.decode(text).is_ok())
++        };
++        if !labels.insert(label)
++            || row["label"] != label
++            || row["passed"] != true
++            || row["expected"] != *expected
++            || row["actual"] != *expected
++            || expected["code"].as_i64().is_none()
++            || !encoded(&expected["stdout"])
++            || !encoded(&expected["stderr"])
++            || expected["files"].as_object().is_none_or(|files| {
++                files
++                    .iter()
++                    .any(|(path, bytes)| STANDARD.decode(path).is_err() || !encoded(bytes))
++            })
++        {
++            return Err(format!("ordered original byte comparison differs: {label}"));
++        }
++    }
++    Ok(())
++}
+diff --git a/rust/pipeline/src/products.rs b/rust/pipeline/src/products.rs
+index 97f3a28..e578022 100644
+--- a/rust/pipeline/src/products.rs
++++ b/rust/pipeline/src/products.rs
+@@ -335,9 +335,14 @@ pub fn inside_container(
+     if std::env::consts::OS != "linux" || std::env::consts::ARCH != "x86_64" {
+         return Err("runtime container qualification requires a real Linux x86-64 process".into());
+     }
++    let identity = container_identity(&runner.out)?;
++    files::json(&runner.out.join("runtime-user.json"), &identity)?;
+     let inventory = interpreter_inventory(Path::new("/"))?;
+     files::json(&runner.out.join("interpreter-absence.json"), &inventory)?;
+-    native_runtime(release, fixtures, anchor, runner)
++    let mut report = native_runtime(release, fixtures, anchor, runner)?;
++    report["runtime_user"] = identity;
++    files::json(&runner.out.join("container-runtime.json"), &report)?;
++    Ok(report)
+ }
+ 
+ pub fn native_runtime(
+@@ -386,6 +391,140 @@ pub fn native_runtime(
+     Ok(summary)
+ }
+ 
++pub fn container_user(uid: u32, gid: u32) -> Result<String> {
++    if uid == 0 || gid == 0 {
++        return Err("container scratch owner must have a nonroot UID and GID".into());
++    }
++    Ok(format!("{uid}:{gid}"))
++}
++
++pub fn container_identity(directory: &Path) -> Result<Value> {
++    #[cfg(unix)]
++    {
++        use std::os::unix::fs::MetadataExt;
++        let metadata = fs::symlink_metadata(directory).map_err(|e| e.to_string())?;
++        if !metadata.is_dir() || metadata.file_type().is_symlink() {
++            return Err("container scratch must be an ordinary directory".into());
++        }
++        let user = container_user(metadata.uid(), metadata.gid())?;
++        Ok(
++            json!({"directory":directory,"uid":metadata.uid(),"gid":metadata.gid(),
++            "user":user,"mode":metadata.mode() & 0o777,"nonroot":true}),
++        )
++    }
++    #[cfg(not(unix))]
++    {
++        let _ = directory;
++        Err("container scratch ownership requires Unix".into())
++    }
++}
++
++/// Build the actual Docker invocation from a newly owned scratch directory.
++/// Its numeric runtime identity matches that directory without changing any
++/// release, fixture, anchor or original-source permission.
++pub fn container_arguments(
++    release_root: &Path,
++    fixture_root: &Path,
++    original_cli: &Path,
++    executable: &Path,
++    output: &Path,
++    name: &str,
++) -> Result<(Vec<String>, Value)> {
++    if !cfg!(unix) {
++        return Err("container scratch ownership requires Unix".into());
++    }
++    if !matches!(name, "public" | "internal") {
++        return Err("container payload must be public or internal".into());
++    }
++    let parent = fs::symlink_metadata(output).map_err(|e| e.to_string())?;
++    if !parent.is_dir() || parent.file_type().is_symlink() {
++        return Err("container output parent must be an ordinary directory".into());
++    }
++    let reports = output.join(name);
++    let directory = fs::DirBuilder::new();
++    #[cfg(unix)]
++    let directory = {
++        use std::os::unix::fs::DirBuilderExt;
++        let mut directory = directory;
++        directory.mode(0o700);
++        directory
++    };
++    directory
++        .create(&reports)
++        .map_err(|e| format!("refusing output collision at {}: {e}", reports.display()))?;
++    let identity = container_identity(&reports)?;
++    if identity["mode"] != 0o700 {
++        return Err("container scratch lacks private owner access".into());
++    }
++    let mut args = vec![
++        "run".into(),
++        "--rm".into(),
++        "--platform".into(),
++        "linux/amd64".into(),
++        "--user".into(),
++        identity["user"]
++            .as_str()
++            .ok_or("container user missing")?
++            .into(),
++        "--network".into(),
++        "none".into(),
++        "--read-only".into(),
++        "--cap-drop".into(),
++        "ALL".into(),
++        "--security-opt".into(),
++        "no-new-privileges".into(),
++        "--pids-limit".into(),
++        "256".into(),
++        "--tmpfs".into(),
++        "/tmp:rw,noexec,nosuid,size=128m".into(),
++        "--env".into(),
++        "PATH=".into(),
++        "--env".into(),
++        "TMPDIR=/tmp".into(),
++        "--entrypoint".into(),
++        "/pipeline/krds-pipeline".into(),
++    ];
++    for (from, to, readonly) in [
++        (
++            executable.to_path_buf(),
++            "/pipeline/krds-pipeline".to_owned(),
++            true,
++        ),
++        (release_root.join(name), "/release".to_owned(), true),
++        (release_root.join("anchors"), "/anchors".to_owned(), true),
++        (fixture_root.to_path_buf(), "/fixtures".to_owned(), true),
++        (
++            original_cli.to_path_buf(),
++            format!("{ORIGINAL_WORKSPACE}/rust/cli/fixtures/input"),
++            true,
++        ),
++        (reports, "/reports".to_owned(), false),
++    ] {
++        let from = fs::canonicalize(from).map_err(|e| e.to_string())?;
++        args.extend([
++            "--mount".into(),
++            format!(
++                "type=bind,source={},target={to}{}",
++                files::p(&from)?,
++                if readonly { ",readonly" } else { "" }
++            ),
++        ]);
++    }
++    args.extend([
++        CONTAINER_IMAGE.into(),
++        "inside-container".into(),
++        "--release".into(),
++        "/release".into(),
++        "--fixtures".into(),
++        "/fixtures".into(),
++        "--anchor".into(),
++        format!("/anchors/{name}.sha256"),
++        "--out".into(),
++        "/reports/qualification".into(),
++    ]);
++    Ok((args, identity))
++}
++
+ pub fn container(release_root: &Path, fixtures: &Path, runner: &mut Runner) -> Result<Value> {
+     if std::env::consts::OS != "linux" || std::env::consts::ARCH != "x86_64" {
+         return Err("Docker runtime qualification must run on the real Linux x86-64 runner".into());
+@@ -422,7 +561,7 @@ pub fn container(release_root: &Path, fixtures: &Path, runner: &mut Runner) -> R
+     )?;
+     let inspect = output_json(&runner.run("actual image provenance without environment dump", "docker", &[
+         "image".into(),"inspect".into(),"--format".into(),
+-        r#"{"id":{{json .Id}},"repo_digests":{{json .RepoDigests}},"architecture":{{json .Architecture}},"os":{{json .Os}}}"#.into(),
++        r#"{"id":{{json .Id}},"repo_digests":{{json .RepoDigests}},"architecture":{{json .Architecture}},"os":{{json .Os}},"configured_user":{{json .Config.User}}}"#.into(),
+         CONTAINER_IMAGE.into()
+     ], &runner.out.clone())?)?;
+     let digest = CONTAINER_IMAGE
+@@ -442,67 +581,18 @@ pub fn container(release_root: &Path, fixtures: &Path, runner: &mut Runner) -> R
+     let executable = std::env::current_exe().map_err(|e| e.to_string())?;
+     let mut results = Vec::new();
+     for name in ["public", "internal"] {
+-        let reports = runner.out.join(name);
+-        fs::create_dir(&reports).map_err(|e| e.to_string())?;
+-        let mut args = vec![
+-            "run".into(),
+-            "--rm".into(),
+-            "--platform".into(),
+-            "linux/amd64".into(),
+-            "--network".into(),
+-            "none".into(),
+-            "--read-only".into(),
+-            "--cap-drop".into(),
+-            "ALL".into(),
+-            "--security-opt".into(),
+-            "no-new-privileges".into(),
+-            "--pids-limit".into(),
+-            "256".into(),
+-            "--tmpfs".into(),
+-            "/tmp:rw,noexec,nosuid,size=128m".into(),
+-            "--env".into(),
+-            "PATH=".into(),
+-            "--env".into(),
+-            "TMPDIR=/tmp".into(),
+-            "--entrypoint".into(),
+-            "/pipeline/krds-pipeline".into(),
+-        ];
+-        for (from, to, readonly) in [
+-            (
+-                executable.clone(),
+-                "/pipeline/krds-pipeline".to_owned(),
+-                true,
+-            ),
+-            (release_root.join(name), "/release".to_owned(), true),
+-            (release_root.join("anchors"), "/anchors".to_owned(), true),
+-            (fixture_root.clone(), "/fixtures".to_owned(), true),
+-            (
+-                original_cli.clone(),
+-                format!("{ORIGINAL_WORKSPACE}/rust/cli/fixtures/input"),
+-                true,
+-            ),
+-            (reports.clone(), "/reports".to_owned(), false),
+-        ] {
+-            let from = fs::canonicalize(from).map_err(|e| e.to_string())?;
+-            let mount = format!(
+-                "type=bind,source={},target={to}{}",
+-                files::p(&from)?,
+-                if readonly { ",readonly" } else { "" }
+-            );
+-            args.extend(["--mount".into(), mount]);
+-        }
+-        args.extend([
+-            CONTAINER_IMAGE.into(),
+-            "inside-container".into(),
+-            "--release".into(),
+-            "/release".into(),
+-            "--fixtures".into(),
+-            "/fixtures".into(),
+-            "--anchor".into(),
+-            format!("/anchors/{name}.sha256"),
+-            "--out".into(),
+-            "/reports/qualification".into(),
+-        ]);
++        let (args, identity) = container_arguments(
++            release_root,
++            &fixture_root,
++            &original_cli,
++            &executable,
++            &runner.out,
++            name,
++        )?;
++        files::json(
++            &runner.out.join(format!("container-scratch-{name}.json")),
++            &identity,
++        )?;
+         let value = output_json(&runner.run(
+             &format!("isolated actual {name} native processes"),
+             "docker",
+@@ -510,6 +600,14 @@ pub fn container(release_root: &Path, fixtures: &Path, runner: &mut Runner) -> R
+             &runner.out.clone(),
+         )?)?;
+         require_complete(&value, name)?;
++        if value["runtime_user"]["uid"] != identity["uid"]
++            || value["runtime_user"]["gid"] != identity["gid"]
++            || value["runtime_user"]["nonroot"] != true
++        {
++            return Err(
++                "actual container identity differs from its owned scratch directory".into(),
++            );
++        }
+         results.push(value);
+     }
+     if before_cli != crate::fixtures::ordered_snapshot(&original_cli, &cases["filesBefore"])? {
+diff --git a/rust/pipeline/src/proofs.rs b/rust/pipeline/src/proofs.rs
+index 120b48c..34ace7e 100644
+--- a/rust/pipeline/src/proofs.rs
++++ b/rust/pipeline/src/proofs.rs
+@@ -106,11 +106,19 @@ fn require(condition: bool, message: &str) -> Result<()> {
+     }
+ }
+ 
++pub fn verify_inventory_seal(bytes: &[u8]) -> Result<()> {
++    let consumed = files::hash(bytes);
++    if consumed != INVENTORY_SHA256 {
++        return Err(format!(
++            "original inventory seal changed; expected SHA-256 {INVENTORY_SHA256}, consumed SHA-256 {consumed}, consumed bytes {}",
++            bytes.len()
++        ));
++    }
++    Ok(())
++}
++
+ pub fn expected_inventory() -> Result<Inventory> {
+-    require(
+-        files::hash(INVENTORY) == INVENTORY_SHA256,
+-        "original inventory seal changed",
+-    )?;
++    verify_inventory_seal(INVENTORY)?;
+     let inventory: Inventory = serde_json::from_slice(INVENTORY).map_err(|e| e.to_string())?;
+     validate_shape(&inventory)?;
+     Ok(inventory)
+@@ -415,7 +423,13 @@ pub fn snapshot_proof(root: &Path, slot: &Slot) -> Result<ProofInputs> {
+     );
+     require(
+         fs::canonicalize(source)
+-            .map_err(|e| e.to_string())?
++            .map_err(|e| {
++                format!(
++                    "proof original source root {} for {}: {e}",
++                    source.display(),
++                    slot.selected_proof
++                )
++            })?
+             .starts_with(root),
+         "proof original source is outside the private execution view",
+     )?;
+diff --git a/rust/pipeline/src/stage.rs b/rust/pipeline/src/stage.rs
+index 051fd40..a9f2b8e 100644
+--- a/rust/pipeline/src/stage.rs
++++ b/rust/pipeline/src/stage.rs
+@@ -4,6 +4,45 @@ use std::collections::BTreeMap;
+ use std::fs;
+ use std::path::{Path, PathBuf};
+ 
++// These are immutable source dependencies, not a general evidence exception.
++// The build-check adapter is an original source directory named `build`.
++pub const SEALED_SOURCE_INPUTS: &[(&str, &str)] = &[
++    (
++        "rust/pipeline/evidence/hosted-originals-20261207/index.json",
++        "c94b37f0586a37916631f661d43dcac723b990bbb50880afe28a7da2c209d9e5",
++    ),
++    (
++        "rust/pipeline/evidence/hosted-originals-20261207/proofs.asset",
++        "c8e6f9d7f031bb138e86a1bb19c6017065bea0f07be7eb6fe6a6e3773b3ded25",
++    ),
++    (
++        "rust/web-product/tooling/characterization/build/index.ts",
++        "0f97dd0d12fe9bca5b331063bbd8cc688aca330ee2e47fc5eee74b2894abbf26",
++    ),
++    (
++        "rust/web-product/tooling/characterization/build/reference.cjs",
++        "7cf62fe8c684341c2cd38bd9fe5f6f0e4ad04360e684a4a2ef1a3900c386ac9b",
++    ),
++    (
++        "rust/web-product/tooling/characterization/build/inputs.jsonl",
++        "7520c3f15e9cf034f44998a22586d71e4e3f4b2d567cdf331ebc8c204dbe6a8c",
++    ),
++];
++const BUILD_REFERENCE_ROOT: &str = "rust/web-product/tooling/characterization/build";
++
++fn sealed_source_path(relative: &Path) -> bool {
++    SEALED_SOURCE_INPUTS
++        .iter()
++        .any(|(path, _)| Path::new(path).starts_with(relative))
++}
++
++fn sealed_source_hash(relative: &Path) -> Option<&'static str> {
++    SEALED_SOURCE_INPUTS
++        .iter()
++        .find(|(path, _)| relative == Path::new(path))
++        .map(|(_, hash)| *hash)
++}
++
+ fn ignored(relative: &Path, directory: bool, include_app: bool) -> bool {
+     // The integrated products build http-host/web directly. The primary's
+     // separate app-lift scaffold is not an input to this validation unit.
+@@ -35,6 +74,9 @@ fn ignored(relative: &Path, directory: bool, include_app: bool) -> bool {
+     if relative.starts_with("rust/browser-state") {
+         return true;
+     }
++    if relative.starts_with(BUILD_REFERENCE_ROOT) && !sealed_source_path(relative) {
++        return true;
++    }
+     if relative
+         .components()
+         .any(|c| c.as_os_str() == "characterization")
+@@ -74,6 +116,7 @@ fn ignored(relative: &Path, directory: bool, include_app: bool) -> bool {
+         .next()
+         .is_some_and(|c| c.as_os_str() == "rust")
+         && relative.components().any(|c| c.as_os_str() == "evidence")
++        && !sealed_source_path(relative)
+     {
+         return true;
+     }
+@@ -123,6 +166,7 @@ fn ignored(relative: &Path, directory: bool, include_app: bool) -> bool {
+         .is_some_and(|c| c.as_os_str() == "rust");
+     in_rust
+         && directory
++        && !sealed_source_path(relative)
+         && [
+             "target",
+             "build",
+@@ -141,6 +185,23 @@ fn ignored(relative: &Path, directory: bool, include_app: bool) -> bool {
+ pub fn inputs(source: &Path) -> Result<BTreeMap<String, Value>> {
+     let mut rows = BTreeMap::new();
+     walk(source, source, &mut rows, false)?;
++    for (declaration, required) in [
++        (krds_host_profiles::ORIGIN_PATH, &SEALED_SOURCE_INPUTS[..2]),
++        (
++            "rust/web-product/tooling/build-check/rust-anything.json",
++            &SEALED_SOURCE_INPUTS[2..],
++        ),
++    ] {
++        if rows.contains_key(declaration) {
++            for (relative, hash) in required {
++                if !rows.contains_key(*relative) {
++                    return Err(format!(
++                        "missing sealed staging source input: {relative}; expected SHA-256 {hash}"
++                    ));
++                }
++            }
++        }
++    }
+     Ok(rows)
+ }
+ 
+@@ -213,6 +274,15 @@ fn walk(
+                 path.display()
+             ));
+         }
++        if sealed_source_path(relative)
++            && ((sealed_source_hash(relative).is_some() && !metadata.is_file())
++                || (sealed_source_hash(relative).is_none() && !metadata.is_dir()))
++        {
++            return Err(format!(
++                "sealed staging source requires ordinary files and directory parents: {}",
++                path.display()
++            ));
++        }
+         if metadata.is_dir() {
+             rows.insert(
+                 files::p(relative)?.replace('\\', "/"),
+@@ -227,10 +297,19 @@ fn walk(
+                 continue;
+             }
+             let bytes = files::read(&path)?;
++            let hash = files::hash(&bytes);
++            if let Some(expected) = sealed_source_hash(relative)
++                && hash != expected
++            {
++                return Err(format!(
++                    "sealed staging source input changed: {}; expected SHA-256 {expected}, consumed SHA-256 {hash}",
++                    relative.display()
++                ));
++            }
+             rows.insert(
+                 files::p(relative)?.replace('\\', "/"),
+                 json!({
+-                    "bytes":bytes.len(), "sha256":files::hash(&bytes), "mode":files::mode(&path)?
++                    "bytes":bytes.len(), "sha256":hash, "mode":files::mode(&path)?
+                 }),
+             );
+         } else {
+diff --git a/rust/pipeline/tests/staged_profiles.rs b/rust/pipeline/tests/staged_profiles.rs
+new file mode 100644
+index 0000000..5a3ce74
+--- /dev/null
++++ b/rust/pipeline/tests/staged_profiles.rs
+@@ -0,0 +1,205 @@
++use krds_pipeline::{files, proofs, stage};
++use serde_json::Value;
++use std::{collections::BTreeSet, fs, path::Path};
++
++const BUILD_CONFIG: &str = "rust/web-product/tooling/build-check/rust-anything.json";
++const BUILD_ROOT: &str = "rust/web-product/tooling/characterization/build";
++const INVENTORY: &[u8] = include_bytes!("../proofs/original-inventory.json");
++
++fn source_model(root: &Path) {
++    // Read immutable data only. No original program, gate or replay runs.
++    let published = Path::new(env!("CARGO_MANIFEST_DIR"))
++        .parent()
++        .unwrap()
++        .parent()
++        .unwrap();
++    let origin: Value = serde_json::from_slice(
++        &files::read(&published.join(krds_host_profiles::ORIGIN_PATH)).unwrap(),
++    )
++    .unwrap();
++    let mut inputs = BTreeSet::from([
++        krds_host_profiles::ORIGIN_PATH.to_owned(),
++        BUILD_CONFIG.to_owned(),
++    ]);
++    for (path, _) in stage::SEALED_SOURCE_INPUTS {
++        inputs.insert((*path).to_owned());
++    }
++    for row in origin["sources"].as_array().unwrap() {
++        inputs.insert(row["path"].as_str().unwrap().to_owned());
++    }
++    for field in ["mac", "linux", "capture", "staging", "metadata"] {
++        inputs.insert(origin[field]["path"].as_str().unwrap().to_owned());
++    }
++    inputs.insert(
++        origin["metadata"]["source_fingerprint_inherited_from"]
++            .as_str()
++            .unwrap()
++            .to_owned(),
++    );
++    for relative in inputs {
++        files::copy(&published.join(&relative), &root.join(relative)).unwrap();
++    }
++}
++
++#[test]
++fn actual_staged_selection_restores_profile_custody_and_recorded_build_source() {
++    let tmp = tempfile::tempdir().unwrap();
++    let source = tmp.path().join("source");
++    source_model(&source);
++    let excluded = [
++        "rust/pipeline/evidence/unrelated/report.json",
++        "rust/pipeline/evidence/hosted-originals-20261207/extra.json",
++        "rust/pipeline/evidence/hosted-originals-20261207/.env",
++        "rust/pipeline/evidence/hosted-originals-20261207/.git-credentials",
++        "rust/pipeline/evidence/hosted-originals-20261207/node_modules/index.js",
++        "rust/web-product/tooling/characterization/build/.env.local",
++        "rust/web-product/tooling/characterization/build/extra.json",
++        "rust/web-product/tooling/characterization/build/target/cache",
++        "rust/web-product/tooling/target/cache",
++        "rust/other/build/index.ts",
++    ];
++    for relative in excluded {
++        files::create(&source.join(relative), b"excluded input marker\n").unwrap();
++    }
++    let selected = stage::inputs(&source).unwrap();
++    for (path, expected) in stage::SEALED_SOURCE_INPUTS {
++        assert_eq!(selected[*path]["sha256"], *expected);
++    }
++    for path in excluded {
++        assert!(
++            !selected.contains_key(path),
++            "unexpected input selected: {path}"
++        );
++    }
++    assert_eq!(selected[BUILD_ROOT]["kind"], "directory");
++    let destination = tmp.path().join("staged");
++    let report = stage::copy_inputs(&source, &destination).unwrap();
++    for (path, expected) in stage::SEALED_SOURCE_INPUTS {
++        assert_eq!(report["source_files"][*path]["sha256"], *expected);
++        assert_eq!(
++            files::hash(&files::read(&destination.join(path)).unwrap()),
++            *expected
++        );
++    }
++    for path in excluded {
++        assert!(!destination.join(path).exists());
++    }
++    let relocated: Value =
++        serde_json::from_slice(&files::read(&destination.join(BUILD_CONFIG)).unwrap()).unwrap();
++    let original_root = fs::canonicalize(relocated["root"].as_str().unwrap()).unwrap();
++    assert_eq!(
++        original_root,
++        fs::canonicalize(destination.join(BUILD_ROOT)).unwrap()
++    );
++    assert!(original_root.join("index.ts").is_file());
++    assert!(original_root.join("reference.cjs").is_file());
++    if matches!(std::env::consts::OS, "macos" | "linux") {
++        let custody = krds_host_profiles::verify(&destination).unwrap();
++        assert!(custody.passed && custody.fn_args_and_order_match && custody.raw_repeat_matches);
++        assert_eq!(custody.case_count, 27);
++        assert_eq!(custody.error_cases, 1);
++    } else {
++        assert!(
++            krds_host_profiles::select(&destination, std::env::consts::OS)
++                .unwrap_err()
++                .contains("unsupported")
++        );
++    }
++    assert!(stage::copy_inputs(&source, &destination).is_err());
++    for (path, expected) in stage::SEALED_SOURCE_INPUTS {
++        assert_eq!(
++            files::hash(&files::read(&destination.join(path)).unwrap()),
++            *expected
++        );
++    }
++}
++
++#[test]
++fn missing_or_changed_sealed_inputs_fail_before_creating_any_output() {
++    let tmp = tempfile::tempdir().unwrap();
++    let source = tmp.path().join("source");
++    source_model(&source);
++    for (path, expected) in stage::SEALED_SOURCE_INPUTS {
++        let input = source.join(path);
++        let bytes = files::read(&input).unwrap();
++        fs::remove_file(&input).unwrap();
++        let output = tmp.path().join("missing-output");
++        let error = stage::copy_inputs(&source, &output).unwrap_err();
++        assert!(error.contains(*path) && error.contains(*expected));
++        assert!(!output.exists());
++        files::create(&input, &bytes).unwrap();
++        fs::write(&input, b"altered source model\n").unwrap();
++        let output = tmp.path().join("changed-output");
++        let error = stage::copy_inputs(&source, &output).unwrap_err();
++        assert!(error.contains(*path) && error.contains(*expected));
++        assert!(error.contains(&files::hash(b"altered source model\n")));
++        assert!(!output.exists());
++        fs::write(input, bytes).unwrap();
++    }
++}
++
++#[test]
++fn required_source_paths_refuse_directory_and_symlink_substitutions() {
++    let tmp = tempfile::tempdir().unwrap();
++    let source = tmp.path().join("source");
++    source_model(&source);
++    let path = stage::SEALED_SOURCE_INPUTS[0].0;
++    let input = source.join(path);
++    let bytes = files::read(&input).unwrap();
++    fs::remove_file(&input).unwrap();
++    fs::create_dir(&input).unwrap();
++    assert!(
++        stage::inputs(&source)
++            .unwrap_err()
++            .contains("ordinary files")
++    );
++    fs::remove_dir(&input).unwrap();
++    files::create(&input, &bytes).unwrap();
++    #[cfg(unix)]
++    {
++        let outside = tmp.path().join("unowned.asset");
++        files::create(&outside, b"unowned marker\n").unwrap();
++        fs::remove_file(&input).unwrap();
++        std::os::unix::fs::symlink(&outside, &input).unwrap();
++        assert!(
++            stage::inputs(&source)
++                .unwrap_err()
++                .contains("source symlink")
++        );
++        assert_eq!(files::read(&outside).unwrap(), b"unowned marker\n");
++        fs::remove_file(&input).unwrap();
++        files::create(&input, &bytes).unwrap();
++        let evidence = source.join("rust/pipeline/evidence");
++        let retained = source.join("rust/pipeline/retained-model");
++        fs::rename(&evidence, &retained).unwrap();
++        std::os::unix::fs::symlink(&retained, &evidence).unwrap();
++        assert!(
++            stage::inputs(&source)
++                .unwrap_err()
++                .contains("source symlink")
++        );
++    }
++}
++
++#[test]
++fn byte_seal_rejection_reports_exact_original_and_consumed_checkout_hashes() {
++    proofs::verify_inventory_seal(INVENTORY).unwrap();
++    let mut converted = Vec::new();
++    for byte in INVENTORY {
++        if *byte == b'\n' {
++            converted.push(b'\r');
++        }
++        converted.push(*byte);
++    }
++    let consumed = files::hash(&converted);
++    assert_eq!(
++        consumed,
++        "2531691316f02265c6f880afd82bdbaca9dccb5bc8cc54f4cb3c2d1a8ccc845b"
++    );
++    let error = proofs::verify_inventory_seal(&converted).unwrap_err();
++    assert!(error.starts_with("original inventory seal changed"));
++    assert!(error.contains(proofs::INVENTORY_SHA256));
++    assert!(error.contains(&consumed));
++    assert!(error.contains(&converted.len().to_string()));
++    assert_eq!(files::hash(INVENTORY), proofs::INVENTORY_SHA256);
++}
+diff --git a/rust/pipeline/tests/linux_boundaries.rs b/rust/pipeline/tests/linux_boundaries.rs
+new file mode 100644
+index 0000000..f357190
+--- /dev/null
++++ b/rust/pipeline/tests/linux_boundaries.rs
+@@ -0,0 +1,256 @@
++use krds_pipeline::{CONTAINER_IMAGE, bytes, files, products, runner::Runner};
++use serde_json::{Value, json};
++use std::fs;
++
++// Byte-identical retained output from run 47722925969; it is never replayed.
++const ORIGINALS: &[u8] = include_bytes!("fixtures/hosted-linux-operations-cases.asset");
++const COMPARISONS: &[u8] = include_bytes!("fixtures/hosted-linux-operations-report.asset");
++const BINARY_SHA256: &str = "0f5ae4da05921b4795d313f4bc1cb2ded5e99ec865fe6d20c65b94dc78262692";
++
++#[test]
++fn retained_linux_report_accepts_all_36_exact_rows_without_a_differences_field() {
++    assert_eq!(
++        files::hash(ORIGINALS),
++        "4a0e3ffb7ffec9af12d347d4d77139bb7a7dc3dd59e4b203b68f84aeb3d71388"
++    );
++    assert_eq!(
++        files::hash(COMPARISONS),
++        "c988ab7f76d2ef8127b02c2201237cae7c683920a8a9f555c683eeb7aa1958cc"
++    );
++    let report: Value = serde_json::from_slice(COMPARISONS).unwrap();
++    assert!(report.get("differences").is_none());
++    bytes::validate_operations_report(&report, ORIGINALS, 36, BINARY_SHA256).unwrap();
++    let mut rejected = Vec::new();
++    for (field, value) in [
++        ("platform", json!("macos")),
++        ("total", json!(35)),
++        ("passed", json!(true)),
++        ("passed", json!(35)),
++        ("records_sha256", json!("0".repeat(64))),
++        ("binary_sha256", json!("0".repeat(64))),
++        ("differences", json!(["concealed mismatch"])),
++    ] {
++        let mut changed = report.clone();
++        changed[field] = value;
++        rejected.push(changed);
++    }
++    let mut missing = report.clone();
++    missing["rows"].as_array_mut().unwrap().pop();
++    rejected.push(missing);
++    let mut swapped = report.clone();
++    swapped["rows"].as_array_mut().unwrap().swap(0, 1);
++    rejected.push(swapped);
++    let mut duplicate = report.clone();
++    duplicate["rows"][1] = duplicate["rows"][0].clone();
++    rejected.push(duplicate);
++    for (field, value) in [
++        ("passed", json!(false)),
++        ("label", json!("different-input")),
++        (
++            "actual",
++            json!({"code": 0, "stdout":"", "stderr":"", "files":{}}),
++        ),
++        (
++            "expected",
++            json!({"code": 0, "stdout":"", "stderr":"", "files":{}}),
++        ),
++    ] {
++        let mut changed = report.clone();
++        changed["rows"][0][field] = value;
++        rejected.push(changed);
++    }
++    for changed in rejected {
++        assert!(bytes::validate_operations_report(&changed, ORIGINALS, 36, BINARY_SHA256).is_err());
++    }
++    assert!(bytes::validate_operations_report(&report, ORIGINALS, 2, BINARY_SHA256).is_err());
++    let mut altered_records = ORIGINALS.to_vec();
++    altered_records.push(b' ');
++    assert!(
++        bytes::validate_operations_report(&report, &altered_records, 36, BINARY_SHA256).is_err()
++    );
++}
++
++#[test]
++fn two_input_contract_cannot_be_satisfied_by_summary_flags_or_missing_byte_results() {
++    // Private contract model only; it is not a new command-error oracle.
++    let originals: Value = serde_json::from_slice(ORIGINALS).unwrap();
++    let report: Value = serde_json::from_slice(COMPARISONS).unwrap();
++    let mut original =
++        json!({"platform":"linux","rows":originals["rows"].as_array().unwrap()[..2]});
++    let mut report = json!({"platform":"linux", "binary_sha256":BINARY_SHA256,
++        "total":2,"passed":2,"rows":report["rows"].as_array().unwrap()[..2]});
++    let records = serde_json::to_vec(&original).unwrap();
++    report["records_sha256"] = json!(files::hash(&records));
++    bytes::validate_operations_report(&report, &records, 2, BINARY_SHA256).unwrap();
++    for count in [0, 1, 3, 27, 36, 38, 76] {
++        assert!(
++            bytes::validate_operations_report(&report, &records, count, BINARY_SHA256).is_err()
++        );
++    }
++    original["rows"][0]["expected"]
++        .as_object_mut()
++        .unwrap()
++        .remove("files");
++    report["rows"][0]["expected"] = original["rows"][0]["expected"].clone();
++    report["rows"][0]["actual"] = original["rows"][0]["expected"].clone();
++    let records = serde_json::to_vec(&original).unwrap();
++    report["records_sha256"] = json!(files::hash(&records));
++    assert!(bytes::validate_operations_report(&report, &records, 2, BINARY_SHA256).is_err());
++}
++
++#[test]
++fn container_identity_requires_an_explicit_nonroot_uid_and_gid() {
++    for (uid, gid) in [(0, 0), (0, 1001), (1001, 0)] {
++        assert!(products::container_user(uid, gid).is_err());
++    }
++    assert_eq!(products::container_user(1001, 128).unwrap(), "1001:128");
++    let tmp = tempfile::tempdir().unwrap();
++    let marker = tmp.path().join("ordinary-file");
++    files::create(&marker, b"untouched marker\n").unwrap();
++    assert!(products::container_identity(&marker).is_err());
++    assert_eq!(files::read(&marker).unwrap(), b"untouched marker\n");
++}
++
++fn flag<'a>(args: &'a [String], name: &str) -> &'a str {
++    &args[args.iter().position(|arg| arg == name).unwrap() + 1]
++}
++
++#[test]
++fn actual_scratch_selection_is_writable_by_its_selected_user_and_keeps_all_input_mounts_readonly() {
++    let tmp = tempfile::tempdir().unwrap();
++    let root = tmp.path();
++    let release = root.join("release");
++    let fixtures = root.join("fixtures");
++    let cli = root.join("cli");
++    let executable = root.join("pipeline");
++    let output = root.join("reports");
++    for directory in [
++        release.join("public"),
++        release.join("internal"),
++        release.join("anchors"),
++        fixtures.clone(),
++        cli.clone(),
++        output.clone(),
++    ] {
++        fs::create_dir_all(directory).unwrap();
++    }
++    for path in [
++        executable.clone(),
++        release.join("public/marker"),
++        release.join("internal/marker"),
++        release.join("anchors/marker"),
++        fixtures.join("marker"),
++        cli.join("marker"),
++    ] {
++        files::create(&path, b"unchanged read-only mount input\n").unwrap();
++    }
++    let before = [
++        files::tree(&release).unwrap(),
++        files::tree(&fixtures).unwrap(),
++        files::tree(&cli).unwrap(),
++    ];
++    if !cfg!(unix) {
++        assert!(
++            products::container_arguments(
++                &release,
++                &fixtures,
++                &cli,
++                &executable,
++                &output,
++                "public"
++            )
++            .unwrap_err()
++            .contains("requires Unix")
++        );
++        assert!(!output.join("public").exists());
++        return;
++    }
++    for name in ["public", "internal"] {
++        let (args, identity) =
++            products::container_arguments(&release, &fixtures, &cli, &executable, &output, name)
++                .unwrap();
++        assert_eq!(identity["mode"], 0o700);
++        assert_eq!(identity["nonroot"], true);
++        assert_eq!(flag(&args, "--user"), identity["user"].as_str().unwrap());
++        assert_ne!(identity["uid"], 0);
++        assert_ne!(identity["gid"], 0);
++        assert_eq!(flag(&args, "--network"), "none");
++        assert_eq!(flag(&args, "--cap-drop"), "ALL");
++        assert_eq!(flag(&args, "--security-opt"), "no-new-privileges");
++        assert_eq!(flag(&args, "--pids-limit"), "256");
++        assert_eq!(flag(&args, "--tmpfs"), "/tmp:rw,noexec,nosuid,size=128m");
++        assert!(args.iter().any(|arg| arg == "--read-only"));
++        assert!(args.iter().any(|arg| arg == CONTAINER_IMAGE));
++        let mounts: Vec<_> = args
++            .windows(2)
++            .filter(|pair| pair[0] == "--mount")
++            .map(|pair| &pair[1])
++            .collect();
++        assert_eq!(mounts.len(), 6);
++        assert_eq!(
++            mounts
++                .iter()
++                .filter(|mount| mount.ends_with(",readonly"))
++                .count(),
++            5
++        );
++        let writable = mounts
++            .iter()
++            .find(|mount| !mount.ends_with(",readonly"))
++            .unwrap();
++        assert_eq!(
++            **writable,
++            format!(
++                "type=bind,source={},target=/reports",
++                files::p(&fs::canonicalize(output.join(name)).unwrap()).unwrap()
++            )
++        );
++        let qualification = output.join(name).join("qualification");
++        let runner = Runner::new(&qualification, None).unwrap();
++        assert_eq!(
++            products::container_identity(&runner.out).unwrap()["user"],
++            identity["user"]
++        );
++        files::create(&runner.out.join("marker"), b"retained scratch evidence\n").unwrap();
++        assert!(Runner::new(&qualification, None).is_err());
++        assert!(
++            products::container_arguments(&release, &fixtures, &cli, &executable, &output, name)
++                .is_err()
++        );
++        assert_eq!(
++            files::read(&runner.out.join("marker")).unwrap(),
++            b"retained scratch evidence\n"
++        );
++    }
++    assert_eq!(
++        before,
++        [
++            files::tree(&release).unwrap(),
++            files::tree(&fixtures).unwrap(),
++            files::tree(&cli).unwrap()
++        ]
++    );
++    assert!(
++        products::container_arguments(
++            &release,
++            &fixtures,
++            &cli,
++            &executable,
++            &output,
++            "../outside"
++        )
++        .is_err()
++    );
++    assert!(!root.join("outside").exists());
++    #[cfg(unix)]
++    {
++        let alias = root.join("output-alias");
++        std::os::unix::fs::symlink(&output, &alias).unwrap();
++        assert!(
++            products::container_arguments(&release, &fixtures, &cli, &executable, &alias, "public")
++                .unwrap_err()
++                .contains("ordinary directory")
++        );
++        assert_eq!(files::tree(&fixtures).unwrap(), before[1]);
++    }
++}
+diff --git a/rust/pipeline/tests/fixtures/hosted-linux-operations-cases.asset b/rust/pipeline/tests/fixtures/hosted-linux-operations-cases.asset
+new file mode 100644
+index 0000000..6d9e2f4
+--- /dev/null
++++ b/rust/pipeline/tests/fixtures/hosted-linux-operations-cases.asset
+@@ -0,0 +1,1075 @@
++{
++  "platform": "linux",
++  "rows": [
++    {
++      "label": "deploy-summary-normal",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-00",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wMC9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wMC9vdXRwdXQ="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-unused-byte",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-01",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wMS9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wMS9vdXRwdXQ=",
++        "S1JEU19BVURJVF9VTlVTRUQ=": "/w=="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-byte-path-ff",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-02",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wMi9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wMi9vdXRwdXQt/w=="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0Lf8=": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-byte-path-overlong",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-03",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wMy9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wMy9vdXRwdXQtwK8="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LcCv": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-unicode-path",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-04",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wNC9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wNC/smpTslb3wn5iA"
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "7JqU7JW98J+YgA==": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-space-path",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-05",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wNS9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wNS9vdXRwdXQgZmlsZQ=="
++      },
++      "seed": {},
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6ICRHSVRIVUJfU1RFUF9TVU1NQVJZOiBhbWJpZ3VvdXMgcmVkaXJlY3QK",
++        "files": {}
++      }
++    },
++    {
++      "label": "deploy-summary-newline-tail",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-06",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wNi9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wNi9vdXRwdXQK"
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-missing-parent",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-07",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wNy9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wNy9taXNzaW5nL291dHB1dA=="
++      },
++      "seed": {},
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6IC9ob21lL3J1bm5lci93b3JrL2tyZHMtdXgtd3JpdGluZy9rcmRzLXV4LXdyaXRpbmcvcnVzdC9waXBlbGluZS90YXJnZXQvY2kvbGludXgtYnl0ZS1wYXRocy93b3Jrc3BhY2UvcnVzdC9idWlsZC9jaS1vcHMtYnl0ZS1ib3VuZGFyaWVzL2ZpeHR1cmUtMDcvbWlzc2luZy9vdXRwdXQ6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkK",
++        "files": {}
++      }
++    },
++    {
++      "label": "deploy-summary-directory-path",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-08",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wOC9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wOC9mb2xkZXI="
++      },
++      "seed": {
++        "Zm9sZGVyL3NlZWQ=": "b3duZWQ="
++      },
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6IC9ob21lL3J1bm5lci93b3JrL2tyZHMtdXgtd3JpdGluZy9rcmRzLXV4LXdyaXRpbmcvcnVzdC9waXBlbGluZS90YXJnZXQvY2kvbGludXgtYnl0ZS1wYXRocy93b3Jrc3BhY2UvcnVzdC9idWlsZC9jaS1vcHMtYnl0ZS1ib3VuZGFyaWVzL2ZpeHR1cmUtMDgvZm9sZGVyOiBJcyBhIGRpcmVjdG9yeQo=",
++        "files": {
++          "Zm9sZGVyL3NlZWQ=": "b3duZWQ="
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-unmatched-glob",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-09",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wOS9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0wOS9vdXRwdXQtKg=="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LSo=": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-single-glob",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-10",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xMC9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xMC9vdXRwdXQtKg=="
++      },
++      "seed": {
++        "b3V0cHV0LW9uZQ==": "YmVmb3JlCg=="
++      },
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LW9uZQ==": "YmVmb3JlCiMjIPCfmoAgVmVyY2VsIOuwsO2PrCDqsrDqs7wKCnwg7ZWt66qpIHwg6rCSIHwKfC0tLS0tLXwtLS18Cnwg67iM656c7LmYIHwgYGZlYXR1cmVgIHwKfCDsu6TrsIsgfCBgYWJjMTIzYCB8Cnwg67Cw7Y+sIFVSTCB8IGh0dHBzOi8vZml4dHVyZS5pbnZhbGlkIHwKCvCfk4wgQUkg7IOd7ISxIOq4sOuKpeydgCBWZXJjZWwgVVJM7JeQ7ISc66eMIOyekeuPme2VqeuLiOuLpCAoR2l0SHViIFBhZ2Vz64qUIOygleyggSDtjIzsnbwg7KCc6rO1IOycoOyngCkuCg=="
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-multiple-glob",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-11",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xMS9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xMS9vdXRwdXQtKg=="
++      },
++      "seed": {
++        "b3V0cHV0LW9uZQ==": "YQ==",
++        "b3V0cHV0LXR3bw==": "Yg=="
++      },
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6ICRHSVRIVUJfU1RFUF9TVU1NQVJZOiBhbWJpZ3VvdXMgcmVkaXJlY3QK",
++        "files": {
++          "b3V0cHV0LW9uZQ==": "YQ==",
++          "b3V0cHV0LXR3bw==": "Yg=="
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-raw-ref",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-12",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xMi9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "YnJhbmNoLf8=",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xMi9vdXRwdXQ="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgYnJhbmNoLf9gIHwKfCDsu6TrsIsgfCBgYWJjMTIzYCB8Cnwg67Cw7Y+sIFVSTCB8IGh0dHBzOi8vZml4dHVyZS5pbnZhbGlkIHwKCvCfk4wgQUkg7IOd7ISxIOq4sOuKpeydgCBWZXJjZWwgVVJM7JeQ7ISc66eMIOyekeuPme2VqeuLiOuLpCAoR2l0SHViIFBhZ2Vz64qUIOygleyggSDtjIzsnbwg7KCc6rO1IOycoOyngCkuCg=="
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-raw-sha",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-13",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xMy9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "c2hhLf8=",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xMy9vdXRwdXQ="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBzaGEt/2AgfAp8IOuwsO2PrCBVUkwgfCBodHRwczovL2ZpeHR1cmUuaW52YWxpZCB8Cgrwn5OMIEFJIOyDneyEsSDquLDriqXsnYAgVmVyY2VsIFVSTOyXkOyEnOunjCDsnpHrj5ntlanri4jri6QgKEdpdEh1YiBQYWdlc+uKlCDsoJXsoIEg7YyM7J28IOygnOqztSDsnKDsp4ApLgo="
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-raw-url",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-14",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xNC9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "dXJsLf8Kc2Vjb25k",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xNC9vdXRwdXQ="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgdXJsLf8Kc2Vjb25kIHwKCvCfk4wgQUkg7IOd7ISxIOq4sOuKpeydgCBWZXJjZWwgVVJM7JeQ7ISc66eMIOyekeuPme2VqeuLiOuLpCAoR2l0SHViIFBhZ2Vz64qUIOygleyggSDtjIzsnbwg7KCc6rO1IOycoOyngCkuCg=="
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-raw-vercel-output",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-15",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xNS9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "VVJMLf8NCgo=",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xNS9vdXRwdXQ="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-vercel-error",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-16",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xNi9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "ZXJyb3It/w==",
++        "S1JEU19TSU5LX0NPREU=": "Nw==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xNi9vdXRwdXQ="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-empty-path",
++      "tool": "deploy-summary",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-17",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-summary.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xNy9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX1NURVBfU1VNTUFSWQ==": ""
++      },
++      "seed": {},
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6ICRHSVRIVUJfU1RFUF9TVU1NQVJZOiBhbWJpZ3VvdXMgcmVkaXJlY3QK",
++        "files": {}
++      }
++    },
++    {
++      "label": "deploy-capture-normal",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-18",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xOC9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xOC9vdXRwdXQ="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-unused-byte",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-19",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xOS9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0xOS9vdXRwdXQ=",
++        "S1JEU19BVURJVF9VTlVTRUQ=": "/w=="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-byte-path-ff",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-20",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yMC9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yMC9vdXRwdXQt/w=="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0Lf8=": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo=",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-byte-path-overlong",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-21",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yMS9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yMS9vdXRwdXQtwK8="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LcCv": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo=",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-unicode-path",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-22",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yMi9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yMi/smpTslb3wn5iA"
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "7JqU7JW98J+YgA==": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo=",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-space-path",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-23",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yMy9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yMy9vdXRwdXQgZmlsZQ=="
++      },
++      "seed": {},
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogJEdJVEhVQl9PVVRQVVQ6IGFtYmlndW91cyByZWRpcmVjdAo=",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-newline-tail",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-24",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNC9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNC9vdXRwdXQK"
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-missing-parent",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-25",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNS9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNS9taXNzaW5nL291dHB1dA=="
++      },
++      "seed": {},
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogL2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNS9taXNzaW5nL291dHB1dDogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQo=",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-directory-path",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-26",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNi9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNi9mb2xkZXI="
++      },
++      "seed": {
++        "Zm9sZGVyL3NlZWQ=": "b3duZWQ="
++      },
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogL2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNi9mb2xkZXI6IElzIGEgZGlyZWN0b3J5Cg==",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "Zm9sZGVyL3NlZWQ=": "b3duZWQ="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-unmatched-glob",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-27",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNy9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNy9vdXRwdXQtKg=="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LSo=": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo=",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-single-glob",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-28",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yOC9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yOC9vdXRwdXQtKg=="
++      },
++      "seed": {
++        "b3V0cHV0LW9uZQ==": "YmVmb3JlCg=="
++      },
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LW9uZQ==": "YmVmb3JlCmRlcGxveV91cmw9aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-multiple-glob",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-29",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yOS9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yOS9vdXRwdXQtKg=="
++      },
++      "seed": {
++        "b3V0cHV0LW9uZQ==": "YQ==",
++        "b3V0cHV0LXR3bw==": "Yg=="
++      },
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogJEdJVEhVQl9PVVRQVVQ6IGFtYmlndW91cyByZWRpcmVjdAo=",
++        "files": {
++          "b3V0cHV0LW9uZQ==": "YQ==",
++          "b3V0cHV0LXR3bw==": "Yg==",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-raw-ref",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-30",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0zMC9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "YnJhbmNoLf8=",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0zMC9vdXRwdXQ="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-raw-sha",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-31",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0zMS9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "c2hhLf8=",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0zMS9vdXRwdXQ="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-raw-url",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-32",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0zMi9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "dXJsLf8Kc2Vjb25k",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0zMi9vdXRwdXQ="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-raw-vercel-output",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-33",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0zMy9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "VVJMLf8NCgo=",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0zMy9vdXRwdXQ="
++      },
++      "seed": {},
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogVVJMLf8NCg==",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1VUkwt/w0K"
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-vercel-error",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-34",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0zNC9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "ZXJyb3It/w==",
++        "S1JEU19TSU5LX0NPREU=": "Nw==",
++        "R0lUSFVCX09VVFBVVA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0zNC9vdXRwdXQ="
++      },
++      "seed": {},
++      "expected": {
++        "code": 7,
++        "stdout": "",
++        "stderr": "ZXJyb3It/w==",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-empty-path",
++      "tool": "deploy-capture",
++      "root": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/fixture-35",
++      "script": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/linux-byte-paths/workspace/rust/build/ci-ops-byte-boundaries/original-deploy-capture.sh",
++      "source_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
++      "env": {
++        "UEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0zNS9zaW5rOi91c3IvYmluOi9iaW4=",
++        "TENfQUxM": "Qw==",
++        "S1JEU19DSV9TQ1JJUFRfUEFUSA==": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g=",
++        "VkVSQ0VMX1RPS0VO": "aW5lcnQtZml4dHVyZS10b2tlbg==",
++        "S1JEU19SRUZfTkFNRQ==": "ZmVhdHVyZQ==",
++        "S1JEU19TSEE=": "YWJjMTIz",
++        "S1JEU19ERVBMT1lfVVJM": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQ=",
++        "S1JEU19TSU5LX0JZVEVT": "aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "S1JEU19TSU5LX0VSUk9S": "",
++        "S1JEU19TSU5LX0NPREU=": "MA==",
++        "R0lUSFVCX09VVFBVVA==": ""
++      },
++      "seed": {},
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogJEdJVEhVQl9PVVRQVVQ6IGFtYmlndW91cyByZWRpcmVjdAo=",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    }
++  ]
++}
+diff --git a/rust/pipeline/tests/fixtures/hosted-linux-operations-report.asset b/rust/pipeline/tests/fixtures/hosted-linux-operations-report.asset
+new file mode 100644
+index 0000000..c6e1c2a
+--- /dev/null
++++ b/rust/pipeline/tests/fixtures/hosted-linux-operations-report.asset
+@@ -0,0 +1,749 @@
++{
++  "platform": "linux",
++  "binary_sha256": "0f5ae4da05921b4795d313f4bc1cb2ded5e99ec865fe6d20c65b94dc78262692",
++  "records_sha256": "4a0e3ffb7ffec9af12d347d4d77139bb7a7dc3dd59e4b203b68f84aeb3d71388",
++  "total": 36,
++  "passed": 36,
++  "rows": [
++    {
++      "label": "deploy-summary-normal",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-unused-byte",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-byte-path-ff",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0Lf8=": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0Lf8=": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-byte-path-overlong",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LcCv": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LcCv": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-unicode-path",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "7JqU7JW98J+YgA==": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "7JqU7JW98J+YgA==": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-space-path",
++      "passed": true,
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6ICRHSVRIVUJfU1RFUF9TVU1NQVJZOiBhbWJpZ3VvdXMgcmVkaXJlY3QK",
++        "files": {}
++      },
++      "actual": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6ICRHSVRIVUJfU1RFUF9TVU1NQVJZOiBhbWJpZ3VvdXMgcmVkaXJlY3QK",
++        "files": {}
++      }
++    },
++    {
++      "label": "deploy-summary-newline-tail",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-missing-parent",
++      "passed": true,
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6IC9ob21lL3J1bm5lci93b3JrL2tyZHMtdXgtd3JpdGluZy9rcmRzLXV4LXdyaXRpbmcvcnVzdC9waXBlbGluZS90YXJnZXQvY2kvbGludXgtYnl0ZS1wYXRocy93b3Jrc3BhY2UvcnVzdC9idWlsZC9jaS1vcHMtYnl0ZS1ib3VuZGFyaWVzL2ZpeHR1cmUtMDcvbWlzc2luZy9vdXRwdXQ6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkK",
++        "files": {}
++      },
++      "actual": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6IC9ob21lL3J1bm5lci93b3JrL2tyZHMtdXgtd3JpdGluZy9rcmRzLXV4LXdyaXRpbmcvcnVzdC9waXBlbGluZS90YXJnZXQvY2kvbGludXgtYnl0ZS1wYXRocy93b3Jrc3BhY2UvcnVzdC9idWlsZC9jaS1vcHMtYnl0ZS1ib3VuZGFyaWVzL2ZpeHR1cmUtMDcvbWlzc2luZy9vdXRwdXQ6IE5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkK",
++        "files": {}
++      }
++    },
++    {
++      "label": "deploy-summary-directory-path",
++      "passed": true,
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6IC9ob21lL3J1bm5lci93b3JrL2tyZHMtdXgtd3JpdGluZy9rcmRzLXV4LXdyaXRpbmcvcnVzdC9waXBlbGluZS90YXJnZXQvY2kvbGludXgtYnl0ZS1wYXRocy93b3Jrc3BhY2UvcnVzdC9idWlsZC9jaS1vcHMtYnl0ZS1ib3VuZGFyaWVzL2ZpeHR1cmUtMDgvZm9sZGVyOiBJcyBhIGRpcmVjdG9yeQo=",
++        "files": {
++          "Zm9sZGVyL3NlZWQ=": "b3duZWQ="
++        }
++      },
++      "actual": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6IC9ob21lL3J1bm5lci93b3JrL2tyZHMtdXgtd3JpdGluZy9rcmRzLXV4LXdyaXRpbmcvcnVzdC9waXBlbGluZS90YXJnZXQvY2kvbGludXgtYnl0ZS1wYXRocy93b3Jrc3BhY2UvcnVzdC9idWlsZC9jaS1vcHMtYnl0ZS1ib3VuZGFyaWVzL2ZpeHR1cmUtMDgvZm9sZGVyOiBJcyBhIGRpcmVjdG9yeQo=",
++        "files": {
++          "Zm9sZGVyL3NlZWQ=": "b3duZWQ="
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-unmatched-glob",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LSo=": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LSo=": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-single-glob",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LW9uZQ==": "YmVmb3JlCiMjIPCfmoAgVmVyY2VsIOuwsO2PrCDqsrDqs7wKCnwg7ZWt66qpIHwg6rCSIHwKfC0tLS0tLXwtLS18Cnwg67iM656c7LmYIHwgYGZlYXR1cmVgIHwKfCDsu6TrsIsgfCBgYWJjMTIzYCB8Cnwg67Cw7Y+sIFVSTCB8IGh0dHBzOi8vZml4dHVyZS5pbnZhbGlkIHwKCvCfk4wgQUkg7IOd7ISxIOq4sOuKpeydgCBWZXJjZWwgVVJM7JeQ7ISc66eMIOyekeuPme2VqeuLiOuLpCAoR2l0SHViIFBhZ2Vz64qUIOygleyggSDtjIzsnbwg7KCc6rO1IOycoOyngCkuCg=="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LW9uZQ==": "YmVmb3JlCiMjIPCfmoAgVmVyY2VsIOuwsO2PrCDqsrDqs7wKCnwg7ZWt66qpIHwg6rCSIHwKfC0tLS0tLXwtLS18Cnwg67iM656c7LmYIHwgYGZlYXR1cmVgIHwKfCDsu6TrsIsgfCBgYWJjMTIzYCB8Cnwg67Cw7Y+sIFVSTCB8IGh0dHBzOi8vZml4dHVyZS5pbnZhbGlkIHwKCvCfk4wgQUkg7IOd7ISxIOq4sOuKpeydgCBWZXJjZWwgVVJM7JeQ7ISc66eMIOyekeuPme2VqeuLiOuLpCAoR2l0SHViIFBhZ2Vz64qUIOygleyggSDtjIzsnbwg7KCc6rO1IOycoOyngCkuCg=="
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-multiple-glob",
++      "passed": true,
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6ICRHSVRIVUJfU1RFUF9TVU1NQVJZOiBhbWJpZ3VvdXMgcmVkaXJlY3QK",
++        "files": {
++          "b3V0cHV0LW9uZQ==": "YQ==",
++          "b3V0cHV0LXR3bw==": "Yg=="
++        }
++      },
++      "actual": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6ICRHSVRIVUJfU1RFUF9TVU1NQVJZOiBhbWJpZ3VvdXMgcmVkaXJlY3QK",
++        "files": {
++          "b3V0cHV0LW9uZQ==": "YQ==",
++          "b3V0cHV0LXR3bw==": "Yg=="
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-raw-ref",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgYnJhbmNoLf9gIHwKfCDsu6TrsIsgfCBgYWJjMTIzYCB8Cnwg67Cw7Y+sIFVSTCB8IGh0dHBzOi8vZml4dHVyZS5pbnZhbGlkIHwKCvCfk4wgQUkg7IOd7ISxIOq4sOuKpeydgCBWZXJjZWwgVVJM7JeQ7ISc66eMIOyekeuPme2VqeuLiOuLpCAoR2l0SHViIFBhZ2Vz64qUIOygleyggSDtjIzsnbwg7KCc6rO1IOycoOyngCkuCg=="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgYnJhbmNoLf9gIHwKfCDsu6TrsIsgfCBgYWJjMTIzYCB8Cnwg67Cw7Y+sIFVSTCB8IGh0dHBzOi8vZml4dHVyZS5pbnZhbGlkIHwKCvCfk4wgQUkg7IOd7ISxIOq4sOuKpeydgCBWZXJjZWwgVVJM7JeQ7ISc66eMIOyekeuPme2VqeuLiOuLpCAoR2l0SHViIFBhZ2Vz64qUIOygleyggSDtjIzsnbwg7KCc6rO1IOycoOyngCkuCg=="
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-raw-sha",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBzaGEt/2AgfAp8IOuwsO2PrCBVUkwgfCBodHRwczovL2ZpeHR1cmUuaW52YWxpZCB8Cgrwn5OMIEFJIOyDneyEsSDquLDriqXsnYAgVmVyY2VsIFVSTOyXkOyEnOunjCDsnpHrj5ntlanri4jri6QgKEdpdEh1YiBQYWdlc+uKlCDsoJXsoIEg7YyM7J28IOygnOqztSDsnKDsp4ApLgo="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBzaGEt/2AgfAp8IOuwsO2PrCBVUkwgfCBodHRwczovL2ZpeHR1cmUuaW52YWxpZCB8Cgrwn5OMIEFJIOyDneyEsSDquLDriqXsnYAgVmVyY2VsIFVSTOyXkOyEnOunjCDsnpHrj5ntlanri4jri6QgKEdpdEh1YiBQYWdlc+uKlCDsoJXsoIEg7YyM7J28IOygnOqztSDsnKDsp4ApLgo="
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-raw-url",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgdXJsLf8Kc2Vjb25kIHwKCvCfk4wgQUkg7IOd7ISxIOq4sOuKpeydgCBWZXJjZWwgVVJM7JeQ7ISc66eMIOyekeuPme2VqeuLiOuLpCAoR2l0SHViIFBhZ2Vz64qUIOygleyggSDtjIzsnbwg7KCc6rO1IOycoOyngCkuCg=="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgdXJsLf8Kc2Vjb25kIHwKCvCfk4wgQUkg7IOd7ISxIOq4sOuKpeydgCBWZXJjZWwgVVJM7JeQ7ISc66eMIOyekeuPme2VqeuLiOuLpCAoR2l0SHViIFBhZ2Vz64qUIOygleyggSDtjIzsnbwg7KCc6rO1IOycoOyngCkuCg=="
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-raw-vercel-output",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-vercel-error",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0": "IyMg8J+agCBWZXJjZWwg67Cw7Y+sIOqysOqzvAoKfCDtla3rqqkgfCDqsJIgfAp8LS0tLS0tfC0tLXwKfCDruIzrnpzsuZggfCBgZmVhdHVyZWAgfAp8IOy7pOuwiyB8IGBhYmMxMjNgIHwKfCDrsLDtj6wgVVJMIHwgaHR0cHM6Ly9maXh0dXJlLmludmFsaWQgfAoK8J+TjCBBSSDsg53shLEg6riw64ql7J2AIFZlcmNlbCBVUkzsl5DshJzrp4wg7J6R64+Z7ZWp64uI64ukIChHaXRIdWIgUGFnZXPripQg7KCV7KCBIO2MjOydvCDsoJzqs7Ug7Jyg7KeAKS4K"
++        }
++      }
++    },
++    {
++      "label": "deploy-summary-empty-path",
++      "passed": true,
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6ICRHSVRIVUJfU1RFUF9TVU1NQVJZOiBhbWJpZ3VvdXMgcmVkaXJlY3QK",
++        "files": {}
++      },
++      "actual": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LXN1bW1hcnkuc2g6IGxpbmUgMTE6ICRHSVRIVUJfU1RFUF9TVU1NQVJZOiBhbWJpZ3VvdXMgcmVkaXJlY3QK",
++        "files": {}
++      }
++    },
++    {
++      "label": "deploy-capture-normal",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-unused-byte",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-byte-path-ff",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0Lf8=": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo=",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0Lf8=": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo=",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-byte-path-overlong",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LcCv": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo=",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LcCv": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo=",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-unicode-path",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "7JqU7JW98J+YgA==": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo=",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "7JqU7JW98J+YgA==": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo=",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-space-path",
++      "passed": true,
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogJEdJVEhVQl9PVVRQVVQ6IGFtYmlndW91cyByZWRpcmVjdAo=",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      },
++      "actual": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogJEdJVEhVQl9PVVRQVVQ6IGFtYmlndW91cyByZWRpcmVjdAo=",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-newline-tail",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-missing-parent",
++      "passed": true,
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogL2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNS9taXNzaW5nL291dHB1dDogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQo=",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      },
++      "actual": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogL2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNS9taXNzaW5nL291dHB1dDogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQo=",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-directory-path",
++      "passed": true,
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogL2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNi9mb2xkZXI6IElzIGEgZGlyZWN0b3J5Cg==",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "Zm9sZGVyL3NlZWQ=": "b3duZWQ="
++        }
++      },
++      "actual": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogL2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvZml4dHVyZS0yNi9mb2xkZXI6IElzIGEgZGlyZWN0b3J5Cg==",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "Zm9sZGVyL3NlZWQ=": "b3duZWQ="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-unmatched-glob",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LSo=": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo=",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LSo=": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo=",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-single-glob",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LW9uZQ==": "YmVmb3JlCmRlcGxveV91cmw9aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "b3V0cHV0LW9uZQ==": "YmVmb3JlCmRlcGxveV91cmw9aHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-multiple-glob",
++      "passed": true,
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogJEdJVEhVQl9PVVRQVVQ6IGFtYmlndW91cyByZWRpcmVjdAo=",
++        "files": {
++          "b3V0cHV0LW9uZQ==": "YQ==",
++          "b3V0cHV0LXR3bw==": "Yg==",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      },
++      "actual": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogJEdJVEhVQl9PVVRQVVQ6IGFtYmlndW91cyByZWRpcmVjdAo=",
++        "files": {
++          "b3V0cHV0LW9uZQ==": "YQ==",
++          "b3V0cHV0LXR3bw==": "Yg==",
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-raw-ref",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-raw-sha",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-raw-url",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogaHR0cHM6Ly9maXh0dXJlLmludmFsaWQK",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1odHRwczovL2ZpeHR1cmUuaW52YWxpZAo="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-raw-vercel-output",
++      "passed": true,
++      "expected": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogVVJMLf8NCg==",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1VUkwt/w0K"
++        }
++      },
++      "actual": {
++        "code": 0,
++        "stdout": "67Cw7Y+sIOyZhOujjDogVVJMLf8NCg==",
++        "stderr": "",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA=",
++          "b3V0cHV0": "ZGVwbG95X3VybD1VUkwt/w0K"
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-vercel-error",
++      "passed": true,
++      "expected": {
++        "code": 7,
++        "stdout": "",
++        "stderr": "ZXJyb3It/w==",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      },
++      "actual": {
++        "code": 7,
++        "stdout": "",
++        "stderr": "ZXJyb3It/w==",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    },
++    {
++      "label": "deploy-capture-empty-path",
++      "passed": true,
++      "expected": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogJEdJVEhVQl9PVVRQVVQ6IGFtYmlndW91cyByZWRpcmVjdAo=",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      },
++      "actual": {
++        "code": 1,
++        "stdout": "",
++        "stderr": "L2hvbWUvcnVubmVyL3dvcmsva3Jkcy11eC13cml0aW5nL2tyZHMtdXgtd3JpdGluZy9ydXN0L3BpcGVsaW5lL3RhcmdldC9jaS9saW51eC1ieXRlLXBhdGhzL3dvcmtzcGFjZS9ydXN0L2J1aWxkL2NpLW9wcy1ieXRlLWJvdW5kYXJpZXMvb3JpZ2luYWwtZGVwbG95LWNhcHR1cmUuc2g6IGxpbmUgMjogJEdJVEhVQl9PVVRQVVQ6IGFtYmlndW91cyByZWRpcmVjdAo=",
++        "files": {
++          "dHJhY2U=": "ZGVwbG95AC0tcHJlYnVpbHQALS1wcm9kAC0tdG9rZW49aW5lcnQtZml4dHVyZS10b2tlbgA="
++        }
++      }
++    }
++  ]
++}

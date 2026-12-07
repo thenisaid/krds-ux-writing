@@ -1,5 +1,5 @@
 use crate::{
-    ORIGINAL_WORKSPACE, Result, files, products,
+    ORIGINAL_WORKSPACE, Result, files, products, proofs,
     runner::{Runner, output_json},
     stage,
 };
@@ -164,6 +164,102 @@ fn app_checks(workspace: &Path, site: &Path, phase: &str, runner: &mut Runner) -
     Ok(())
 }
 
+/// The isolated lift must consume the Linux counterpart in the same source
+/// view, while the separate complete Mac/Linux matrices remain mandatory.
+pub fn validate_lift_profile(plan: &proofs::Plan) -> Result<&proofs::Slot> {
+    if plan.inventory_sha256 != proofs::INVENTORY_SHA256
+        || plan.selection.platform != "linux"
+        || plan.gate_processes_started != 0
+        || plan.slots != proofs::plan_slots(&plan.original, &plan.verification, &plan.selection)?
+    {
+        return Err("app lift requires the untouched complete Linux proof plan".into());
+    }
+    plan.slots
+        .iter()
+        .find(|slot| {
+            slot.original.proof == krds_host_profiles::MAC_PROOF
+                && slot.selected_proof == krds_host_profiles::LINUX_PROOF
+                && slot.required_host == "linux"
+                && slot.cases == 27
+                && slot.error_cases == 1
+                && slot.cases_sha256 == proofs::LINUX_CASES_SHA256
+        })
+        .ok_or_else(|| "app lift lacks the complete original Linux counterpart".into())
+}
+
+fn lift_profile_gate(workspace: &Path, runner: &mut Runner) -> Result<Value> {
+    if std::env::consts::OS != "linux" || workspace != Path::new(ORIGINAL_WORKSPACE) {
+        return Err(
+            "app profile gate requires the exclusive actual Linux original-path view".into(),
+        );
+    }
+    let prepared = proofs::plan(workspace);
+    files::json(
+        &runner.out.join("lift-host-proof-plan-before.json"),
+        &json!({"plan":prepared.as_ref().ok(),"error":prepared.as_ref().err()}),
+    )?;
+    let mut plan = prepared?;
+    let slot = validate_lift_profile(&plan)?.clone();
+    let before = proofs::snapshot_proof(workspace, &slot)?;
+    let guarded_before = stage::guarded(workspace)?;
+    let target = runner.out.join("lift-linux-profile-target");
+    let mut command = runner.command(
+        "rust-anything",
+        &[
+            "gate".into(),
+            files::p(&workspace.join(&slot.selected_proof))?,
+            "--json".into(),
+        ],
+        workspace,
+    )?;
+    command
+        .env("CARGO_TARGET_DIR", &target)
+        .env("RUSTUP_TOOLCHAIN", crate::RUST_VERSION);
+    plan.gate_processes_started = 1;
+    let observed = runner.observe(
+        "required same-view Linux original profile before app lift",
+        &mut command,
+    );
+    let gate = observed
+        .as_ref()
+        .map_err(Clone::clone)
+        .and_then(output_json);
+    let validation = observed.as_ref().map_err(Clone::clone).and_then(|output| {
+        if output.exit_code != Some(0) || output.timed_out {
+            return Err(format!(
+                "app profile gate failed: exit {:?}, timeout {}",
+                output.exit_code, output.timed_out
+            ));
+        }
+        proofs::validate_gate(gate.as_ref().map_err(Clone::clone)?, slot.cases)
+    });
+    let after = proofs::snapshot_proof(workspace, &slot);
+    let guarded_after = stage::guarded(workspace);
+    let unchanged = after.as_ref().is_ok_and(|inputs| inputs == &before)
+        && guarded_after
+            .as_ref()
+            .is_ok_and(|inputs| inputs == &guarded_before);
+    let report = json!({"selected_slot":slot,"complete_inventory_sha256":plan.inventory_sha256,
+        "complete_original_slots":plan.original.units,"complete_original_cases":plan.original.cases,
+        "gate_processes_started":plan.gate_processes_started,"cargo_target_dir":target,
+        "gate":gate.as_ref().ok(),"gate_error":validation.as_ref().err(),
+        "process_error":observed.as_ref().err(),"inputs_before":before,
+        "inputs_after":after.as_ref().ok(),"input_error":after.as_ref().err(),
+        "guard_error":guarded_after.as_ref().err(),"inputs_unchanged":unchanged,
+        "passed":validation.is_ok() && unchanged,
+        "complete_host_matrices_remain_separate_required_checks":true});
+    files::json(&runner.out.join("lift-linux-profile-gate.json"), &report)?;
+    files::json(
+        &runner.out.join("lift-host-proof-plan-after.json"),
+        &json!(plan),
+    )?;
+    if !unchanged {
+        return Err("app profile gate changed sealed source or recording inputs".into());
+    }
+    validation?;
+    Ok(report)
+}
+
 fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
     let version = runner.run(
         "exact app-lift infrastructure version",
@@ -231,6 +327,8 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
         &["ci".into()],
         workspace,
     )?;
+    let host_profile_gate = lift_profile_gate(workspace, runner)?;
+    verify_protected(workspace, &protected)?;
     let mut command = runner.command(
         "rust-anything",
         &[
@@ -307,6 +405,7 @@ fn lift(workspace: &Path, runner: &mut Runner) -> Result<Value> {
     files::copy(&binary, &delivered)?;
     Ok(
         json!({"lift":report,"binary":delivered,"binary_sha256":hash_file(&delivered)?.1,
+        "host_profile_gate":host_profile_gate,
         "site_manifest_sha256":manifest_sha256,"protected_inputs_unchanged":true,
         "bridge_records":count,"http_cases":http_cases,
         "integration_policy":"reference artifact only; primary selectively reviews production app changes; generated proof bindings/cases/metadata are never integrated automatically"}),
