@@ -31,13 +31,14 @@ describe('Vercel 배포 구성 (2026-12-08 전 경로 500 회귀 방지)', () =>
     expect(found).toEqual([]);
   });
 
-  it('package.json main도 백엔드 엔트리포인트 후보 파일명이 아니다', () => {
-    // 최신 @vercel/backends는 package.json main을 먼저 검사한다. 지금은
-    // krds-lint.js(CLI 진입점)라 안전하지만, 이 이름이 후보명으로 바뀌면
-    // Vercel CLI를 올리는 순간 같은 오감지가 다시 시작된다.
+  it('package.json에 Vercel이 백엔드 엔트리포인트로 읽을 main 필드를 두지 않는다', () => {
+    // @vercel/backends는 루트 후보 파일이 없을 때도 package.json main이 실제
+    // 파일이면 그것을 엔트리포인트로 삼는다(2026-12-08 837359a 배포에서
+    // `Using krds-lint.js as the root entrypoint.`로 재현). 이 패키지는
+    // npm에 배포되지 않고 CLI는 bin으로만 노출되므로 main은 필요 없다.
     const pkg = readJson('package.json');
-    const mainBase = pkg.main ? path.basename(pkg.main, path.extname(pkg.main)) : '';
-    expect(['app', 'index', 'server', 'main']).not.toContain(mainBase);
+    expect(pkg.main).toBeUndefined();
+    expect(pkg.bin).toEqual({ 'krds-lint': 'bin/krds-lint' });
   });
 
   it('로컬 개발 서버는 저장소 루트 밖(tools/)에 있고 루트 server.js는 없다', () => {
