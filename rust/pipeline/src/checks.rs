@@ -194,7 +194,8 @@ pub fn gates(source: &Path, runner: &mut Runner) -> Result<Value> {
 pub fn gates_at(source: &Path, runner: &mut Runner, view: Option<&Path>) -> Result<Value> {
     crate::reference::run(source, runner)?;
     let workspace = stage::prepare(source, runner, view)?;
-    let result = gate_workspace(&workspace.root, runner);
+    let result = crate::reference::original_unit_profile(source, &workspace.root, runner)
+        .and_then(|_| gate_workspace(&workspace.root, runner));
     workspace.retain()?;
     result
 }

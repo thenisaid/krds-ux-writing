@@ -1,0 +1,38 @@
+--- rust/default-build/src/tests.rs-before
++++ rust/default-build/src/tests.rs-after
+@@ -230,6 +230,35 @@
+             .is_err()
+     );
+     assert_eq!(fs::read(destination.join("user")).unwrap(), b"retain again");
++}
++
++#[test]
++fn published_files_are_independent_from_the_retained_build_run() {
++    for platform in ["vercel", "cloudflare"] {
++        let f = Fixture::new();
++        let store = storage::Store::open(&f.0, platform).unwrap();
++        let source = store.fresh_run().unwrap().join("payload");
++        fs::create_dir(&source).unwrap();
++        let original = source.join("LICENSE");
++        fs::write(&original, "retained bytes").unwrap();
++        let destination = store.base.join("published");
++        store
++            .publish(&f.0, &source, &destination, "site".into())
++            .unwrap();
++        let published = storage::tree(&destination).unwrap();
++        #[cfg(unix)]
++        {
++            use std::os::unix::fs::MetadataExt;
++            assert_eq!(
++                fs::metadata(destination.join("LICENSE")).unwrap().nlink(),
++                1
++            );
++        }
++        fs::write(&original, "changed build input").unwrap();
++        assert_eq!(storage::tree(&destination).unwrap(), published);
++        fs::write(destination.join("LICENSE"), "changed published output").unwrap();
++        assert_eq!(fs::read(&original).unwrap(), b"changed build input");
++    }
+ }
+ 
+ #[test]

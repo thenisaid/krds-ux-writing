@@ -380,7 +380,9 @@ async fn mock_stream(
     deadline
         .wait("headers", std::future::ready(()))
         .await
-        .map_err(|()| "production callback deadline expired before local mock headers")?;
+        .map_err(|port::ApiDeadlineExpired| {
+            "production callback deadline expired before local mock headers"
+        })?;
     let reply = required(required(step, "mock")?, "api")?;
     let abi = required(step, "mock_abi")?;
     let kind = text(reply, "kind")?;
@@ -425,7 +427,9 @@ async fn mock_stream(
                 deadline
                     .wait("body-read", std::future::ready(()))
                     .await
-                    .map_err(|()| "production callback deadline expired during local mock read")?;
+                    .map_err(|port::ApiDeadlineExpired| {
+                        "production callback deadline expired during local mock read"
+                    })?;
                 effects.push(json!({"kind":"mock-api-stream-pull","next_chunk":read_index}));
                 if reply["read_error_after"].as_u64() == Some(read_index as u64) {
                     effects.push(json!({"kind":"mock-api-stream-error",

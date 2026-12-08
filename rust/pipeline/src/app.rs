@@ -931,6 +931,7 @@ pub fn run(source: &Path, view: &Path, runner: &mut Runner) -> Result<Value> {
     };
     let result = stage::copy_app_inputs(source, &workspace.root).and_then(|inputs| {
         files::json(&runner.out.join("app-lift-copy.json"), &inputs)?;
+        crate::reference::original_unit_profile(source, &workspace.root, runner)?;
         lift(&workspace.root, runner)
     });
     let artifacts = capture(&workspace.root, runner);

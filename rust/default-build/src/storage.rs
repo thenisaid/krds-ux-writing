@@ -297,22 +297,15 @@ impl Store {
                 .map_err(|e| e.to_string())?;
             } else {
                 let from = payload.join(name);
-                match fs::hard_link(&from, &to) {
-                    Ok(()) => {}
-                    Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
-                        return Err(e.to_string());
-                    }
-                    Err(_) => {
-                        create_file(&to, &read(&from)?)?;
-                        fs::set_permissions(
-                            &to,
-                            fs::metadata(&from)
-                                .map_err(|e| e.to_string())?
-                                .permissions(),
-                        )
-                        .map_err(|e| e.to_string())?;
-                    }
-                }
+                // Published files must remain independent of the retained build run.
+                create_file(&to, &read(&from)?)?;
+                fs::set_permissions(
+                    &to,
+                    fs::metadata(&from)
+                        .map_err(|e| e.to_string())?
+                        .permissions(),
+                )
+                .map_err(|e| e.to_string())?;
             }
         }
         if tree(destination)? != inventory {

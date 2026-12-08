@@ -1,0 +1,31 @@
+--- rust/cloudflare/src/assets.rs-before
++++ rust/cloudflare/src/assets.rs-after
+@@ -40,14 +40,26 @@
+ 
+ pub(crate) async fn serve(request: Request, env: &Env) -> Result<Response> {
+     let mut url = request.url()?;
+-    url.set_path(&asset_path(&request.path()));
++    let requested = request.path();
++    let fallback = asset_path(&requested);
++    // The manifest can contain extensionless files. Prefer their actual bytes
++    // before applying the directory-index route to an absent exact asset.
++    let exact = (!requested.ends_with('/') && fallback != "/index.html")
++        .then(|| fallback.strip_suffix("/index.html"))
++        .flatten();
++    url.set_path(exact.unwrap_or(&fallback));
+     let mut init = RequestInit::new();
+     init.with_method(request.method())
+         .with_headers(request.headers().clone());
+     // The ASSETS binding only accepts GET/HEAD; forwarding other methods
+     // preserves its documented status behavior without making network calls.
+     let rewritten = Request::new_with_init(url.as_str(), &init)?;
+-    let response = env.service("ASSETS")?.fetch_request(rewritten).await?;
++    let mut response = env.service("ASSETS")?.fetch_request(rewritten).await?;
++    if response.status_code() == 404 && exact.is_some() {
++        url.set_path(&fallback);
++        let rewritten = Request::new_with_init(url.as_str(), &init)?;
++        response = env.service("ASSETS")?.fetch_request(rewritten).await?;
++    }
+     let headers = Headers::new();
+     for (name, value) in response.headers().entries() {
+         headers.set(&name, &value)?;

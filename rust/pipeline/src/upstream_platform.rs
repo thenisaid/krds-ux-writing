@@ -6,7 +6,7 @@ use std::{collections::BTreeMap, fs, path::Path};
 
 const UPSTREAM: &str = "fd6490132f27a103f29da14e9f5c610231de6669";
 const SOURCE_MANIFEST: &str = "90c6c328b42ce2723922dd90d920aa21786a25f4c38c570ed7134e7b54f6a696";
-const BOOTSTRAP_MANIFEST: &str = "b38787f56c81a9bd82714390533c950517da4eee09393a576242e1e375eefa56";
+const BOOTSTRAP_MANIFEST: &str = "3e7bc92314724778c9587aa209d8beaf9d5aacb7d9994ec7fe547d707324beae";
 const PREFIX: &str = "upstream-fd64901-";
 const ORIGINS: [&str; 6] = [
     "https://krds-ux-writing.vercel.app",

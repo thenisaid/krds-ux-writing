@@ -6,6 +6,157 @@ use sha1::{Digest, Sha1};
 use std::fs;
 use std::{collections::BTreeMap, io::Read, path::Path};
 
+const RECORDED_UNIT_BLOBS: &[(&str, &str)] = &[
+    (
+        "api/generate.js",
+        "3c8f3e563731f065aa1dee96195d31e652b86497",
+    ),
+    (
+        "api/shared/anthropic-edge.js",
+        "d15503c18efa28972b934799b3ff769a20530a7e",
+    ),
+    (
+        "api/shared/generate-shared.js",
+        "3b410761abac578e4f0c03f26dc4c40ccd304fba",
+    ),
+    (
+        "functions/api/generate.js",
+        "64c831b0d2da095fd84f59926edfd90a037593ec",
+    ),
+    ("server.js", "f2ecb0eaeaa1d873555d74cd4274cb3567737560"),
+];
+
+fn recorded_unit_entries() -> BTreeMap<String, (u32, String)> {
+    RECORDED_UNIT_BLOBS
+        .iter()
+        .map(|(name, blob)| ((*name).into(), (0o644, (*blob).into())))
+        .collect()
+}
+
+fn project_units(original: &Path, workspace: &Path) -> Result<Value> {
+    if original.canonicalize().map_err(|error| error.to_string())?
+        == workspace
+            .canonicalize()
+            .map_err(|error| error.to_string())?
+    {
+        return Err("original unit profile must have a separate execution view".into());
+    }
+    let entries = recorded_unit_entries();
+    let mut selected = BTreeMap::new();
+    // Verify every real original blob before replacing any copied reference.
+    for (name, (mode, blob)) in &entries {
+        let path = original.join(name);
+        let metadata = std::fs::symlink_metadata(&path).map_err(|error| error.to_string())?;
+        let bytes = files::read(&path)?;
+        if !metadata.is_file()
+            || metadata.file_type().is_symlink()
+            || git_blob(&bytes) != *blob
+            || files::mode(&path)? != *mode
+        {
+            return Err(format!("recorded original unit input changed: {name}"));
+        }
+        selected.insert(name.clone(), bytes);
+    }
+    let mut before = BTreeMap::new();
+    for name in entries.keys() {
+        let path = workspace.join(name);
+        match std::fs::symlink_metadata(&path) {
+            Ok(metadata) if metadata.is_file() && !metadata.file_type().is_symlink() => {
+                let bytes = files::read(&path)?;
+                before.insert(
+                    name.clone(),
+                    json!({"git_blob":git_blob(&bytes),
+                    "sha256":files::hash(&bytes),"bytes":bytes.len(),"mode":files::mode(&path)?}),
+                );
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound && name == "server.js" => {
+                before.insert(name.clone(), json!(null));
+            }
+            _ => {
+                return Err(format!(
+                    "copied unit reference is not an ordinary file: {name}"
+                ));
+            }
+        }
+    }
+    let mut after = BTreeMap::new();
+    for (name, bytes) in selected {
+        let path = workspace.join(&name);
+        std::fs::copy(original.join(&name), &path).map_err(|error| error.to_string())?;
+        if files::read(&path)? != bytes || files::mode(&path)? != entries[&name].0 {
+            return Err(format!("recorded original unit projection differs: {name}"));
+        }
+        after.insert(
+            name,
+            json!({"git_blob":git_blob(&bytes),"sha256":files::hash(&bytes),
+            "bytes":bytes.len(),"mode":files::mode(&path)?}),
+        );
+    }
+    Ok(
+        json!({"schema":"krds/immutable-original-unit-proof-profile@1", "base":ORIGINAL_BASE,
+        "original_source":original,"execution_view":workspace,"copied_native_sources_before":before,
+        "selected_original_sources_after":after,"original_blobs_verified_before_projection":true,
+        "selected_proofs":["rust/api-rs","rust/functions-rs","rust/server-rs"],
+        "scope":"recorded original proof and app-lift reference inputs only; current source and newer upstream profile untouched"}),
+    )
+}
+
+pub fn original_unit_profile(
+    source: &Path,
+    workspace: &Path,
+    runner: &mut Runner,
+) -> Result<Value> {
+    if source.canonicalize().map_err(|error| error.to_string())?
+        == workspace
+            .canonicalize()
+            .map_err(|error| error.to_string())?
+    {
+        return Err("refusing to project original references over the current source".into());
+    }
+    let tree = runner.run(
+        "exact recorded original unit Git tree",
+        "git",
+        &[
+            "ls-tree".into(),
+            "-r".into(),
+            "-z".into(),
+            "--full-tree".into(),
+            ORIGINAL_BASE.into(),
+            "--".into(),
+            "api".into(),
+            "functions/api".into(),
+            "server.js".into(),
+        ],
+        source,
+    )?;
+    let entries = tracked(&tree.stdout.decode()?)?;
+    if entries != recorded_unit_entries() {
+        return Err("recorded original unit tree differs from the five immutable blobs".into());
+    }
+    let archive = runner.run(
+        "exact recorded original unit Git archive",
+        "git",
+        &[
+            "archive".into(),
+            "--format=tar".into(),
+            ORIGINAL_BASE.into(),
+            "--".into(),
+            "api".into(),
+            "functions/api".into(),
+            "server.js".into(),
+        ],
+        source,
+    )?;
+    let original = runner.out.join("recorded-original-unit-source");
+    let inputs = unpack(&archive.stdout.decode()?, &entries, &original)?;
+    let report = project_units(&original, workspace)?;
+    files::json(
+        &runner.out.join("recorded-original-unit-profile.json"),
+        &json!({"passed":true,"archive_inputs":inputs,"profile":report}),
+    )?;
+    Ok(report)
+}
+
 pub fn git_blob(bytes: &[u8]) -> String {
     let mut hash = Sha1::new();
     hash.update(format!("blob {}\0", bytes.len()).as_bytes());
@@ -234,4 +385,113 @@ pub fn run(source: &Path, runner: &mut Runner) -> Result<Value> {
         return Err("original reference suite failed or changed a tracked original blob".into());
     }
     Ok(report)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::{
+        path::PathBuf,
+        process::Command,
+        sync::atomic::{AtomicUsize, Ordering},
+    };
+
+    static NEXT: AtomicUsize = AtomicUsize::new(0);
+
+    struct Fixture {
+        root: PathBuf,
+        original: PathBuf,
+        workspace: PathBuf,
+        current: PathBuf,
+    }
+
+    impl Fixture {
+        fn new() -> Self {
+            let root = std::env::temp_dir().join(format!(
+                "krds-original-unit-profile-{}-{}",
+                std::process::id(),
+                NEXT.fetch_add(1, Ordering::Relaxed)
+            ));
+            std::fs::create_dir(&root).unwrap();
+            let original = root.join("original");
+            let workspace = root.join("workspace");
+            std::fs::create_dir(&original).unwrap();
+            std::fs::create_dir(&workspace).unwrap();
+            let current = Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../..")
+                .canonicalize()
+                .unwrap();
+            for (name, blob) in RECORDED_UNIT_BLOBS {
+                let output = Command::new("git")
+                    .args(["show", &format!("{ORIGINAL_BASE}:{name}")])
+                    .env("GIT_OPTIONAL_LOCKS", "0")
+                    .current_dir(&current)
+                    .output()
+                    .unwrap();
+                assert!(output.status.success());
+                assert_eq!(git_blob(&output.stdout), *blob);
+                let path = original.join(name);
+                std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+                std::fs::write(path, output.stdout).unwrap();
+                let path = workspace.join(name);
+                std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+                if current.join(name).exists() {
+                    std::fs::copy(current.join(name), path).unwrap();
+                }
+            }
+            Self {
+                root,
+                original,
+                workspace,
+                current,
+            }
+        }
+
+        fn sources(root: &Path) -> BTreeMap<String, Option<Vec<u8>>> {
+            RECORDED_UNIT_BLOBS
+                .iter()
+                .map(|(name, _)| ((*name).into(), std::fs::read(root.join(name)).ok()))
+                .collect()
+        }
+    }
+
+    impl Drop for Fixture {
+        fn drop(&mut self) {
+            std::fs::remove_dir_all(&self.root).unwrap();
+        }
+    }
+
+    #[test]
+    fn original_unit_profile_uses_real_frozen_blobs_and_preserves_current_sources() {
+        let fixture = Fixture::new();
+        let before = Fixture::sources(&fixture.current);
+        let mut runner = Runner::new(&fixture.root.join("commands"), None).unwrap();
+        let report =
+            original_unit_profile(&fixture.current, &fixture.workspace, &mut runner).unwrap();
+        assert_eq!(report["base"], ORIGINAL_BASE);
+        for (name, blob) in RECORDED_UNIT_BLOBS {
+            assert_eq!(
+                git_blob(&files::read(&fixture.workspace.join(name)).unwrap()),
+                *blob
+            );
+        }
+        assert_eq!(Fixture::sources(&fixture.current), before);
+        assert_eq!(
+            Fixture::sources(&fixture.original),
+            Fixture::sources(&fixture.workspace)
+        );
+    }
+
+    #[test]
+    fn one_changed_original_blob_refuses_before_any_execution_input_is_replaced() {
+        let fixture = Fixture::new();
+        let before = Fixture::sources(&fixture.workspace);
+        std::fs::write(fixture.original.join("server.js"), "changed original").unwrap();
+        assert!(
+            project_units(&fixture.original, &fixture.workspace)
+                .unwrap_err()
+                .contains("recorded original unit input changed: server.js")
+        );
+        assert_eq!(Fixture::sources(&fixture.workspace), before);
+    }
 }

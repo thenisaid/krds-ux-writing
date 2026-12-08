@@ -1,0 +1,54 @@
+{
+  "schema": "krds/current-upstream-integration-command@1",
+  "command": [
+    "env",
+    "CARGO_TARGET_DIR=rust/build/hosted-a7623c0-1/current-pipeline-source-target",
+    "cargo",
+    "+1.99.1",
+    "test",
+    "--locked",
+    "--release",
+    "--manifest-path",
+    "rust/pipeline/Cargo.toml",
+    "reference::tests",
+    "--",
+    "--nocapture"
+  ],
+  "command_sha256": "783481715f1e60e3285d721aec2388a1520ec5d6d06c1f45e0127ebaffd3affd",
+  "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+  "started_utc": "2026-12-08T09:16:57.201134+00:00",
+  "elapsed_seconds": 36.31954766693525,
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 600,
+  "streams": {
+    "stdout": {
+      "path": "rust/build/hosted-a7623c0-1/341-complete-original-unit-archive-profile-and-drift-controls.stdout",
+      "bytes": 2470,
+      "sha256": "61a1eef204b4ebaec229a0d21d2d1e715692c44faef074fe9979846e14bd7e0b",
+      "mode": 420
+    },
+    "stderr": {
+      "path": "rust/build/hosted-a7623c0-1/341-complete-original-unit-archive-profile-and-drift-controls.stderr",
+      "bytes": 3330,
+      "sha256": "907bfd11891b03b78ab58761c25c26835c6ee0e1113e5cd08454f76e49bc7d2b",
+      "mode": 420
+    }
+  },
+  "observed_inputs_unchanged": true,
+  "source_observation_scope": "current integration inputs and immediate crate locks; final closure qualification is separate",
+  "source_observations": {
+    "source-before.json": {
+      "path": "rust/build/hosted-a7623c0-1/341-complete-original-unit-archive-profile-and-drift-controls.source-before.json",
+      "bytes": 12189,
+      "sha256": "bd35426f12c650f1a3f5d09f59f34de92f1bbe710f989d8f94658ac74867a931",
+      "mode": 420
+    },
+    "source-after.json": {
+      "path": "rust/build/hosted-a7623c0-1/341-complete-original-unit-archive-profile-and-drift-controls.source-after.json",
+      "bytes": 12189,
+      "sha256": "bd35426f12c650f1a3f5d09f59f34de92f1bbe710f989d8f94658ac74867a931",
+      "mode": 420
+    }
+  }
+}

@@ -42,6 +42,10 @@ fn observe_runtime(observer: &Option<RuntimeObserver>, event: Value) {
 /// absolute deadline across headers and body reads; native HTTP retains its
 /// original inactivity deadline, renewed for each operation.
 #[cfg(not(target_arch = "wasm32"))]
+#[derive(Clone, Copy, Debug)]
+pub struct ApiDeadlineExpired;
+
+#[cfg(not(target_arch = "wasm32"))]
 pub struct ApiDeadline {
     timer: std::pin::Pin<Box<tokio::time::Sleep>>,
     budget: std::time::Duration,
@@ -80,7 +84,7 @@ impl ApiDeadline {
         &mut self,
         phase: &str,
         operation: impl std::future::Future<Output = T>,
-    ) -> Result<T, ()> {
+    ) -> Result<T, ApiDeadlineExpired> {
         if self.platform == Platform::Native {
             self.timer
                 .as_mut()
@@ -109,7 +113,7 @@ impl ApiDeadline {
                     self.expired = true;
                     observe_runtime(&self.observer,
                         json!({"kind":"api-deadline-expired","phase":phase,"milliseconds":self.budget.as_millis()}));
-                    Poll::Ready(Err(()))
+                    Poll::Ready(Err(ApiDeadlineExpired))
                 }
                 Poll::Pending => Poll::Pending,
             }
@@ -213,10 +217,12 @@ impl Runtime {
         let response = match response {
             Ok(response) => response,
             Err(error) => {
-                observe_runtime(&self.observer,
+                observe_runtime(
+                    &self.observer,
                     json!({"kind":"kv-request-failed","route":"kv-incr","request_id":request_id,
                         "actual_transport_failure":true,"connect_error":error.is_connect(),
-                        "timeout_error":error.is_timeout()}));
+                        "timeout_error":error.is_timeout()}),
+                );
                 return None;
             }
         };
@@ -270,10 +276,12 @@ impl Runtime {
             let response = match response {
                 Ok(response) => response,
                 Err(error) => {
-                    observe_runtime(&self.observer,
+                    observe_runtime(
+                        &self.observer,
                         json!({"kind":"kv-request-failed","route":"kv-expire","request_id":request_id,
                             "actual_transport_failure":true,"connect_error":error.is_connect(),
-                            "timeout_error":error.is_timeout()}));
+                            "timeout_error":error.is_timeout()}),
+                    );
                     return None;
                 }
             };

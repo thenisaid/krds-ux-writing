@@ -1,0 +1,10 @@
+--- rust/pipeline/src/app.rs-before
++++ rust/pipeline/src/app.rs-after
+@@ -931,6 +931,7 @@
+     };
+     let result = stage::copy_app_inputs(source, &workspace.root).and_then(|inputs| {
+         files::json(&runner.out.join("app-lift-copy.json"), &inputs)?;
++        crate::reference::original_unit_profile(source, &workspace.root, runner)?;
+         lift(&workspace.root, runner)
+     });
+     let artifacts = capture(&workspace.root, runner);
