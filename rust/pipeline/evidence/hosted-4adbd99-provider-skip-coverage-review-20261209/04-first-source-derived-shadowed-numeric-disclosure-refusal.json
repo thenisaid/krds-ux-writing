@@ -1,0 +1,98 @@
+{
+  "schema": "krds/unpublished-diagnostic-source-disclosure-first-refusal@1",
+  "recorded_utc": "2026-12-08T16:37:23.035168+00:00",
+  "source_epoch": {
+    "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/02-reviewable-source-and-manifest-version.json",
+    "bytes": 5768,
+    "sha256": "614a3130f84895ddcff9510d33af4f5708a1fe770e2922ab5c484b960f0a646e",
+    "mode": 420
+  },
+  "historical_parent": "4adbd99dada0d052ebd3e61919f197ff9800f878",
+  "candidate_is_published_or_hosted_qualified": false,
+  "exact_loader": {
+    "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/02-after-source/rust/default-build/bootstrap-loader.mjs",
+    "bytes": 5656,
+    "sha256": "a5e487c486195a17a0b7606afe57ddef47733f2e3208a2ec8a040f1be56363e2",
+    "mode": 420
+  },
+  "exact_test_driver": {
+    "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/02-after-source/rust/default-build/tests/bootstrap-loader-diagnostics.mjs",
+    "bytes": 9741,
+    "sha256": "6169fd0192d60545aa93976665acc580dc018769af910ea35667efca4cdc52e4",
+    "mode": 420
+  },
+  "unexecuted_controls": [
+    {
+      "name": "shadowed-builds-number",
+      "raw_input": {
+        "path": "rust/pipeline/evidence/hosted-4adbd99-provider-skip-coverage-review-20261209/unexecuted-source-controls/shadowed-builds-number.json.asset",
+        "bytes": 36,
+        "sha256": "3ac1b6c8d53cc65311abeb17e4974bf836d81f737c02ffbce6b41c15d53479ec",
+        "mode": 420
+      },
+      "raw_input_base64": "eyJidWlsZHMiOjg2NzUzMDkwMDEyMywiYnVpbGRzIjpbXX0K",
+      "source_derived_constraint": "The shadowed numeric literal is outside the reviewed boolean/public-value vocabulary but remains in raw bytes.",
+      "actual_loader_or_test_execution": false
+    },
+    {
+      "name": "shadowed-zeroConfig-number",
+      "raw_input": {
+        "path": "rust/pipeline/evidence/hosted-4adbd99-provider-skip-coverage-review-20261209/unexecuted-source-controls/shadowed-zeroConfig-number.json.asset",
+        "bytes": 70,
+        "sha256": "d47f99b4355f67590216476d45e56a94869e7b0cb85750eb8f3a14538c26ee53",
+        "mode": 420
+      },
+      "raw_input_base64": "eyJidWlsZHMiOlt7ImNvbmZpZyI6eyJ6ZXJvQ29uZmlnIjo4Njc1MzA5MDAxMjMsInplcm9Db25maWciOnRydWV9fV19Cg==",
+      "source_derived_constraint": "The shadowed numeric literal is outside the reviewed boolean/public-value vocabulary but remains in raw bytes.",
+      "actual_loader_or_test_execution": false
+    }
+  ],
+  "reached_source_reasoning": [
+    {
+      "lines": [
+        21,
+        25,
+        27
+      ],
+      "finding": "JSON.parse retains only the last builds property, so the first input becomes an object with builds=[]. Empty builds.every passes."
+    },
+    {
+      "lines": [
+        32,
+        33
+      ],
+      "finding": "The second input's last zeroConfig=true satisfies its sole structural type check; the preceding numeric duplicate is no longer in the parsed object."
+    },
+    {
+      "lines": [
+        39,
+        41,
+        42
+      ],
+      "finding": "The lexical pass matches JSON string tokens only. Both controls contain exclusively allowlisted string tokens (builds/config/zeroConfig); it does not inspect numeric, null, boolean or container tokens lost through duplicate properties."
+    },
+    {
+      "lines": [
+        65,
+        68,
+        69
+      ],
+      "finding": "A true publicConfig result selects the original complete raw bytes for base64 disclosure, which still contain the shadowed number."
+    },
+    {
+      "test_lines": [
+        110,
+        111,
+        113
+      ],
+      "finding": "The retained duplicate control covers a shadowed string-valued schema secret. It does not cover shadowed numeric/container values."
+    }
+  ],
+  "proof_status": "source-derived counterexample; candidate loader not executed by this reviewer",
+  "public_raw_disclosure_policy_qualified": false,
+  "required_before_acceptance": "Validate a duplicate-preserving lexical structure/value grammar or withhold disclosure on duplicate properties before parsing loses their values; retain unrecorded numeric/container controls and their real results.",
+  "unchanged_native_manifest_guard_cannot_repair_prior_diagnostic_disclosure": true,
+  "historical_4ad_provider_or_runtime_assertions_changed": false,
+  "first_refusal_preserved": true,
+  "review_completed": true
+}

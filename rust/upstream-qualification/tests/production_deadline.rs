@@ -157,6 +157,7 @@ async fn actual_thirty_second_header_and_body_deadlines_share_the_production_pat
     tokio::join!(
         actual_deadline(Platform::Vercel, false),
         actual_deadline(Platform::Vercel, true),
+        actual_deadline(Platform::Cloudflare, false),
         actual_deadline(Platform::Cloudflare, true)
     );
 }

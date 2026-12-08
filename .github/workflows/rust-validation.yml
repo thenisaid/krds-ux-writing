@@ -220,6 +220,8 @@ jobs:
           curl --fail --location --proto '=https' --tlsv1.2 --output rust/pipeline/.tools/zig.tar.xz https://ziglang.org/download/0.15.2/zig-x86_64-linux-0.15.2.tar.xz
           rust/pipeline/target/release/krds-pipeline verify-hash --input rust/pipeline/.tools/zig.tar.xz --sha256 02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239
           tar -xJf rust/pipeline/.tools/zig.tar.xz -C rust/pipeline/.tools
+      - name: Bootstrap diagnostics disclosure and unchanged native mutation refusal
+        run: node --experimental-vm-modules --test rust/default-build/tests/bootstrap-loader-diagnostics.mjs
       - name: Platform assembler and real Rust target checks
         run: rust/pipeline/target/release/krds-pipeline checks --source . --profile platform --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/platform-checks
       - name: Final assembled sources, official builds, routing and complete local wire comparisons
@@ -259,6 +261,7 @@ jobs:
             rust/pipeline/target/ci/default-bootstrap/*.stderr
             rust/pipeline/target/ci/default-bootstrap/bootstrap-tools-evidence/
             rust/pipeline/target/ci/default-bootstrap/archives/
+            rust/default-build/target/bootstrap-diagnostics/
 
   macos-proofs:
     name: macOS ARM64 complete original 33-unit and 6239-case proof suite

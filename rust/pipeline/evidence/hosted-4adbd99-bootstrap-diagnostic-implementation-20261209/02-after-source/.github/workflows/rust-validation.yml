@@ -1,0 +1,471 @@
+name: Rust product validation
+
+on:
+  pull_request:
+  push:
+    branches: [main, thenisaid/rust-service-migration]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-validation-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  RUSTUP_TOOLCHAIN: 1.99.1
+  CARGO_BUILD_JOBS: '4'
+  CARGO_TERM_COLOR: never
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  linux:
+    name: Linux x64 products and interpreter-free native processes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0; reference infrastructure
+        with:
+          node-version: 22.23.5
+          check-latest: false
+      - name: Freeze Cargo lock identity before generated qualification workspaces
+        id: cargo_lock_identity
+        shell: bash
+        env:
+          CARGO_LOCK_HASH: ${{ hashFiles('rust/**/Cargo.lock') }}
+        run: |
+          test -n "$CARGO_LOCK_HASH"
+          printf 'hash=%s\n' "$CARGO_LOCK_HASH" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3; dependencies only, never proof targets
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: krds-rust-1.99.1-linux-${{ steps.cargo_lock_identity.outputs.hash }}
+      - name: Install exact compiler and validation infrastructure
+        id: native_tooling
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+          rustup target add wasm32-unknown-unknown --toolchain 1.99.1
+          cargo +1.99.1 install wasm-bindgen-cli --version 0.2.130 --locked --root rust/pipeline/.tools
+          cargo +1.99.1 install rust-anything --version 5.0.2 --locked --root rust/pipeline/.tools
+          cargo +1.99.1 build --locked --release --manifest-path rust/pipeline/Cargo.toml --bin krds-pipeline
+      - name: Prepare the canonical parent for independent Linux qualifications
+        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+        run: sudo install -d -o "$(id -un)" -g "$(id -gn)" /Users/7457948/orca/workspaces/KRDS
+      - name: Validate workflow with pinned actionlint
+        run: |
+          curl --fail --location --proto '=https' --tlsv1.2 --output rust/pipeline/.tools/actionlint.tar.gz https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz
+          rust/pipeline/target/release/krds-pipeline verify-hash --input rust/pipeline/.tools/actionlint.tar.gz --sha256 023070a287cd8cccd71515fedc843f1985bf96c436b7effaecce67290e7e0757
+          tar -xzf rust/pipeline/.tools/actionlint.tar.gz -C rust/pipeline/.tools actionlint
+          rust/pipeline/.tools/actionlint -shellcheck= -pyflakes= .github/workflows/rust-validation.yml
+      - name: Native libraries, executable tests and actual WASM target checks
+        # Unchanged extractor tests enforce the original absolute source root.
+        # The driver exclusively creates this new view, runs Cargo there, and
+        # retains it below --out afterwards. Existing paths are never replaced.
+        # CLI path diagnostics and all original assertions stay byte-exact.
+        run: |
+          rust/pipeline/target/release/krds-pipeline checks --source . --profile core --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/checks
+      - name: Exact original Git suite and complete Linux 33-slot and 6239-case proof matrix
+        # Independent qualifications retain their own failures and evidence
+        # even when a preceding check fails. The job still requires every step.
+        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline gates --source . --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/gates
+      - name: Immutable upstream, complete native callbacks, actual deadlines and installed CLI
+        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline upstream --source . --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/evidence/current-ci-upstream
+      - name: Pinned app lift with an actual anchored Rust site in a fresh canonical view
+        # This separate copy includes the actual app manifest/lock and builds
+        # its own Rust site. Lift blockers fail the step with authored logs.
+        # Resulting app/proof sources are artifacts for primary review only.
+        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline app-lift --source . --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/app-lift
+      - name: Independent unchanged-original Linux coverage diagnostic after earlier failures
+        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline original-coverage --source . --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/original-coverage
+      - name: Actual public and internal site, offline, MV3 and native payloads
+        id: payloads
+        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline release --source . --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/release
+      - name: Root Rust build default and sealed native start and preview
+        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline default-native --source . --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/default-native
+      - name: Separate Linux original Bash and final native raw-byte path qualification
+        # Existing immutable Mac evidence is never overwritten. The native
+        # driver records 38 summary, 36 operation and 2 executable-error cases
+        # twice in a new private view, then runs each exact native verifier.
+        if: ${{ !cancelled() && steps.payloads.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline linux-byte-paths --source . --release-root rust/pipeline/target/ci/release --out rust/pipeline/target/ci/linux-byte-paths
+      - name: Actual native processes in pinned minimal Linux with no Node or Python
+        # Source-language qualification is a separate step above this replay.
+        # The native driver reconstructs the unchanged public CLI seed and
+        # mounts it read-only at the original /Users/7457948/... absolute path.
+        # Both payloads and all other fixture data are read-only, reports are
+        # outside the release, and Docker network none still permits loopback.
+        if: ${{ !cancelled() && steps.payloads.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline container --release-root rust/pipeline/target/ci/release --fixtures rust/pipeline/target/ci/release/workspace/rust --out rust/pipeline/target/ci/container
+      - name: Upload actual Linux payloads and byte/process evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: krds-linux-x64-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            rust/pipeline/target/ci/checks/*.json
+            rust/pipeline/target/ci/checks/*.stdout
+            rust/pipeline/target/ci/checks/*.stderr
+            rust/pipeline/target/ci/gates/*.json
+            rust/pipeline/target/ci/gates/*.stdout
+            rust/pipeline/target/ci/gates/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/*.json
+            rust/pipeline/evidence/current-ci-upstream/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/upstream-native.asset
+            rust/pipeline/evidence/current-ci-upstream/upstream-evidence.tar.gz.asset
+            rust/pipeline/evidence/current-ci-upstream/actual-host-callback-reference/
+            rust/pipeline/evidence/current-ci-upstream/host-reference-drift-controls/
+            rust/pipeline/evidence/current-ci-upstream/native-callbacks/
+            rust/pipeline/evidence/current-ci-upstream/actual-original-kv-transport/
+            rust/pipeline/evidence/current-ci-upstream/source-drift-controls/
+            rust/pipeline/evidence/current-ci-upstream/upstream-six-controls/*.json
+            rust/pipeline/evidence/current-ci-upstream/upstream-six-controls/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/upstream-six-controls/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/*.json
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/*.asset
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/packed/
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/negative-packed/
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/workspace/rust/build/npm-cli/runs/
+            rust/pipeline/target/ci/app-lift/*.json
+            rust/pipeline/target/ci/app-lift/*.stdout
+            rust/pipeline/target/ci/app-lift/*.stderr
+            rust/pipeline/target/ci/app-lift/*.sha256
+            rust/pipeline/target/ci/app-lift/archives/
+            rust/pipeline/target/ci/app-lift/lifted-binary/
+            rust/pipeline/target/ci/app-lift/lift-linux-coverage/*.json
+            rust/pipeline/target/ci/app-lift/lift-linux-coverage/archives/
+            rust/pipeline/target/ci/gates/gate-linux-coverage/*.json
+            rust/pipeline/target/ci/gates/gate-linux-coverage/archives/
+            rust/pipeline/target/ci/original-coverage/*.json
+            rust/pipeline/target/ci/original-coverage/*.stdout
+            rust/pipeline/target/ci/original-coverage/*.stderr
+            rust/pipeline/target/ci/original-coverage/original-linux-coverage/*.json
+            rust/pipeline/target/ci/original-coverage/original-linux-coverage/archives/
+            rust/pipeline/target/ci/release/*.json
+            rust/pipeline/target/ci/release/*.stdout
+            rust/pipeline/target/ci/release/*.stderr
+            rust/pipeline/target/ci/release/anchors/
+            rust/pipeline/target/ci/release/reports/
+            rust/pipeline/target/ci/release/archives/
+            rust/pipeline/target/ci/linux-byte-paths/*.json
+            rust/pipeline/target/ci/linux-byte-paths/*.stdout
+            rust/pipeline/target/ci/linux-byte-paths/*.stderr
+            rust/pipeline/target/ci/container/*.json
+            rust/pipeline/target/ci/container/*.stdout
+            rust/pipeline/target/ci/container/*.stderr
+            rust/pipeline/target/ci/container/public/qualification/*.json
+            rust/pipeline/target/ci/container/public/qualification/*.stdout
+            rust/pipeline/target/ci/container/public/qualification/*.stderr
+            rust/pipeline/target/ci/container/internal/qualification/*.json
+            rust/pipeline/target/ci/container/internal/qualification/*.stdout
+            rust/pipeline/target/ci/container/internal/qualification/*.stderr
+            rust/pipeline/target/ci/default-native/*.json
+            rust/pipeline/target/ci/default-native/*.stdout
+            rust/pipeline/target/ci/default-native/*.stderr
+
+  official-platforms:
+    name: Official Vercel Linux ELF and final Wrangler WASM in workerd
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0; official build/reference infrastructure
+        with:
+          node-version: 22.23.5
+          check-latest: false
+      - name: Freeze Cargo lock identity before generated qualification workspaces
+        id: cargo_lock_identity
+        shell: bash
+        env:
+          CARGO_LOCK_HASH: ${{ hashFiles('rust/**/Cargo.lock') }}
+        run: |
+          test -n "$CARGO_LOCK_HASH"
+          printf 'hash=%s\n' "$CARGO_LOCK_HASH" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: krds-rust-1.99.1-platform-linux-${{ steps.cargo_lock_identity.outputs.hash }}
+      - name: Install locked official platform tools
+        id: official_tooling
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+          rustup target add wasm32-unknown-unknown x86_64-unknown-linux-gnu --toolchain 1.99.1
+          cargo +1.99.1 install wasm-bindgen-cli --version 0.2.130 --locked --root rust/pipeline/.tools
+          cargo +1.99.1 install worker-build --version 0.9.0 --locked --root rust/pipeline/.tools
+          cargo +1.99.1 install cargo-zigbuild --version 0.24.1 --locked --root rust/pipeline/.tools
+          cargo +1.99.1 build --locked --release --manifest-path rust/pipeline/Cargo.toml --bin krds-pipeline
+          curl --fail --location --proto '=https' --tlsv1.2 --output rust/pipeline/.tools/zig.tar.xz https://ziglang.org/download/0.15.2/zig-x86_64-linux-0.15.2.tar.xz
+          rust/pipeline/target/release/krds-pipeline verify-hash --input rust/pipeline/.tools/zig.tar.xz --sha256 02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239
+          tar -xJf rust/pipeline/.tools/zig.tar.xz -C rust/pipeline/.tools
+      - name: Bootstrap diagnostics disclosure and unchanged native mutation refusal
+        run: node --experimental-vm-modules --test rust/default-build/tests/bootstrap-loader-diagnostics.mjs
+      - name: Platform assembler and real Rust target checks
+        run: rust/pipeline/target/release/krds-pipeline checks --source . --profile platform --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/platform-checks
+      - name: Final assembled sources, official builds, routing and complete local wire comparisons
+        # npm ci consumes platform-runner/package-lock.json. All authored
+        # reference drivers and local sink servers are build/test infrastructure.
+        # The Vercel handler is the production ELF; Worker behavior is Rust WASM.
+        # Only Wrangler deploy --dry-run is invoked, with a cleared environment.
+        if: ${{ !cancelled() && steps.official_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline platform --source . --tool-bin rust/pipeline/.tools/bin --zig rust/pipeline/.tools/zig-x86_64-linux-0.15.2/zig --out rust/pipeline/target/ci/platform
+      - name: Root Vercel outer builder and Wrangler default hook with complete native and workerd replay
+        if: ${{ !cancelled() && steps.official_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline default-platforms --source . --tool-bin rust/pipeline/.tools/bin --zig rust/pipeline/.tools/zig-x86_64-linux-0.15.2/zig --out rust/pipeline/target/ci/default-platforms
+      - name: Shipped Vercel bootstrap with initially absent Rust tools and complete production runtime replay
+        if: ${{ !cancelled() && steps.official_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline default-bootstrap --source . --tool-bin rust/pipeline/.tools/bin --node "$(command -v node)" --out rust/pipeline/target/ci/default-bootstrap
+      - name: Upload actual platform sources, build outputs and routing/runtime hashes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: krds-official-platforms-linux-x64-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            rust/pipeline/target/ci/platform-checks/*.json
+            rust/pipeline/target/ci/platform-checks/*.stdout
+            rust/pipeline/target/ci/platform-checks/*.stderr
+            rust/pipeline/target/ci/platform/*.json
+            rust/pipeline/target/ci/platform/*.stdout
+            rust/pipeline/target/ci/platform/*.stderr
+            rust/pipeline/target/ci/platform/archives/
+            rust/pipeline/target/ci/default-platforms/*.json
+            rust/pipeline/target/ci/default-platforms/*.stdout
+            rust/pipeline/target/ci/default-platforms/*.stderr
+            rust/pipeline/target/ci/default-platforms/archives/
+            rust/pipeline/target/ci/default-bootstrap/*.json
+            rust/pipeline/target/ci/default-bootstrap/*.stdout
+            rust/pipeline/target/ci/default-bootstrap/*.stderr
+            rust/pipeline/target/ci/default-bootstrap/bootstrap-tools-evidence/
+            rust/pipeline/target/ci/default-bootstrap/archives/
+            rust/default-build/target/bootstrap-diagnostics/
+
+  macos-proofs:
+    name: macOS ARM64 complete original 33-unit and 6239-case proof suite
+    runs-on: macos-15
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0; unchanged original reference infrastructure
+        with:
+          node-version: 22.23.5
+          check-latest: false
+      - name: Freeze Cargo lock identity before generated qualification workspaces
+        id: cargo_lock_identity
+        shell: bash
+        env:
+          CARGO_LOCK_HASH: ${{ hashFiles('rust/**/Cargo.lock') }}
+        run: |
+          test -n "$CARGO_LOCK_HASH"
+          printf 'hash=%s\n' "$CARGO_LOCK_HASH" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3; dependency archives only
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: krds-rust-1.99.1-macos-proof-arm64-${{ steps.cargo_lock_identity.outputs.hash }}
+      - name: Exact compiler and original proof infrastructure
+        id: macos_proof_tooling
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+          rustup target add wasm32-unknown-unknown aarch64-apple-darwin --toolchain 1.99.1
+          cargo +1.99.1 install wasm-bindgen-cli --version 0.2.130 --locked --root rust/pipeline/.tools
+          cargo +1.99.1 install rust-anything --version 5.0.2 --locked --root rust/pipeline/.tools
+          cargo +1.99.1 build --locked --release --manifest-path rust/pipeline/Cargo.toml --bin krds-pipeline
+      - name: Entire original Git suite and all 33 unchanged Mac proof corpora
+        # This path exists only in this fresh hosted runner. The native guard
+        # rejects existing/overlapping paths and retains only its owned view.
+        # The independent required macOS GUI job keeps its 20-second deadline.
+        run: |
+          sudo install -d -o "$(id -un)" -g "$(id -gn)" /Users/7457948/orca/workspaces/KRDS
+          rust/pipeline/target/release/krds-pipeline gates --source . --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/macos-proofs
+      - name: Immutable upstream, complete native callbacks, actual deadlines and installed CLI
+        if: ${{ !cancelled() && steps.macos_proof_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline upstream --source . --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/evidence/current-ci-upstream
+      - name: Upload original inventory, selected source seals and complete native proof evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: krds-macos-proofs-arm64-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            rust/pipeline/target/ci/macos-proofs/*.json
+            rust/pipeline/target/ci/macos-proofs/*.stdout
+            rust/pipeline/target/ci/macos-proofs/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/*.json
+            rust/pipeline/evidence/current-ci-upstream/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/upstream-native.asset
+            rust/pipeline/evidence/current-ci-upstream/upstream-evidence.tar.gz.asset
+            rust/pipeline/evidence/current-ci-upstream/actual-host-callback-reference/
+            rust/pipeline/evidence/current-ci-upstream/host-reference-drift-controls/
+            rust/pipeline/evidence/current-ci-upstream/native-callbacks/
+            rust/pipeline/evidence/current-ci-upstream/actual-original-kv-transport/
+            rust/pipeline/evidence/current-ci-upstream/source-drift-controls/
+            rust/pipeline/evidence/current-ci-upstream/upstream-six-controls/*.json
+            rust/pipeline/evidence/current-ci-upstream/upstream-six-controls/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/upstream-six-controls/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/*.json
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/*.asset
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/packed/
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/negative-packed/
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/workspace/rust/build/npm-cli/runs/
+
+  windows:
+    name: Windows x64 static MSVC EXE and actual WebView2 smoke
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        # Retained callback evidence contains paths beyond Windows MAX_PATH.
+        # Apply long-path support to this checkout's Git processes.
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.longpaths
+          GIT_CONFIG_VALUE_0: 'true'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Freeze Cargo lock identity before generated qualification workspaces
+        id: cargo_lock_identity
+        shell: bash
+        env:
+          CARGO_LOCK_HASH: ${{ hashFiles('rust/**/Cargo.lock') }}
+        run: |
+          test -n "$CARGO_LOCK_HASH"
+          printf 'hash=%s\n' "$CARGO_LOCK_HASH" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: krds-rust-1.99.1-windows-msvc-${{ steps.cargo_lock_identity.outputs.hash }}
+      - name: Exact MSVC and WASM build infrastructure
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustup target add wasm32-unknown-unknown x86_64-pc-windows-msvc --toolchain 1.99.1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +1.99.1 install wasm-bindgen-cli --version 0.2.130 --locked --root rust/pipeline/.tools
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +1.99.1 build --locked --release --manifest-path rust/pipeline/Cargo.toml --bin krds-pipeline
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +1.99.1 fmt --manifest-path rust/pipeline/Cargo.toml -- --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +1.99.1 clippy --locked --all-targets --manifest-path rust/pipeline/Cargo.toml -- -D warnings
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +1.99.1 test --locked --manifest-path rust/pipeline/Cargo.toml -- --nocapture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Final offline WASM, strict desktop checks, static CRT packaging and real Windows GUI
+        # Native driver installs Microsoft's signed official Evergreen runtime
+        # only when registry version checks show it is absent. The supported
+        # package-windows.ps1 and smoke-windows.ps1 inspect the actual EXE/GUI.
+        run: rust/pipeline/target/release/krds-pipeline.exe desktop --source . --platform windows --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/windows
+      - name: Upload actual Windows EXE ZIP, native tests and GUI report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: krds-windows-x64-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            rust/pipeline/target/ci/windows/*.json
+            rust/pipeline/target/ci/windows/*.stdout
+            rust/pipeline/target/ci/windows/*.stderr
+            rust/pipeline/target/ci/windows/archives/
+            rust/pipeline/target/ci/windows/windows-package/
+            rust/pipeline/target/ci/windows/windows-smoke/
+
+  macos:
+    name: macOS ARM64 app and actual WKWebView smoke
+    # Official runner-images documents macos-15 as ARM64; macos-15-intel is
+    # separate. Native driver rejects a different OS/architecture.
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Freeze Cargo lock identity before generated qualification workspaces
+        id: cargo_lock_identity
+        shell: bash
+        env:
+          CARGO_LOCK_HASH: ${{ hashFiles('rust/**/Cargo.lock') }}
+        run: |
+          test -n "$CARGO_LOCK_HASH"
+          printf 'hash=%s\n' "$CARGO_LOCK_HASH" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: krds-rust-1.99.1-macos-arm64-${{ steps.cargo_lock_identity.outputs.hash }}
+      - name: Exact ARM64 and WASM build infrastructure
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+          rustup target add wasm32-unknown-unknown aarch64-apple-darwin --toolchain 1.99.1
+          cargo +1.99.1 install wasm-bindgen-cli --version 0.2.130 --locked --root rust/pipeline/.tools
+          cargo +1.99.1 build --locked --release --manifest-path rust/pipeline/Cargo.toml --bin krds-pipeline
+          cargo +1.99.1 fmt --manifest-path rust/pipeline/Cargo.toml -- --check
+          cargo +1.99.1 clippy --locked --all-targets --manifest-path rust/pipeline/Cargo.toml -- -D warnings
+          cargo +1.99.1 test --locked --manifest-path rust/pipeline/Cargo.toml
+      - name: Final offline WASM, locked ARM64 app package and actual WKWebView GUI
+        run: rust/pipeline/target/release/krds-pipeline desktop --source . --platform macos --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/macos
+      - name: Retain bounded same-binary macOS launch diagnostics after a GUI failure
+        if: failure() && hashFiles('rust/pipeline/target/ci/macos/desktop-package.json') != ''
+        # Supplemental evidence only: the required 20-second GUI smoke above
+        # retains its failure. Every condition uses that same sealed executable,
+        # raw streams, and explicitly selected noncredential launch fields.
+        run: |
+          CARGO_TARGET_DIR="$GITHUB_WORKSPACE/rust/pipeline/target/ci/macos-diagnostic-build" cargo +1.99.1 run --locked --release --manifest-path rust/desktop/diagnostic/Cargo.toml -- --binary 'rust/pipeline/target/ci/macos/KRDS Offline.app/Contents/MacOS/krds-offline' --cwd rust/pipeline/target/ci/macos/workspace --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/macos-launch-diagnostics
+      - name: Upload actual ARM64 app archive, native tests and GUI report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: krds-macos-arm64-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            rust/pipeline/target/ci/macos/*.json
+            rust/pipeline/target/ci/macos/*.stdout
+            rust/pipeline/target/ci/macos/*.stderr
+            rust/pipeline/target/ci/macos/archives/
+            rust/pipeline/target/ci/macos-launch-diagnostics/report.json
+            rust/pipeline/target/ci/macos-launch-diagnostics/*/condition.json
+            rust/pipeline/target/ci/macos-launch-diagnostics/*/stdout.bin
+            rust/pipeline/target/ci/macos-launch-diagnostics/*/stderr.bin
