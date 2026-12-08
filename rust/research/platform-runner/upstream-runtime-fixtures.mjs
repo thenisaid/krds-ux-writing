@@ -6,7 +6,7 @@ import { validBody, sha, compareResponse, responseEvidence } from './runtime-fix
 
 export const upstreamCommit = 'fd6490132f27a103f29da14e9f5c610231de6669';
 const sourceManifestSha = '90c6c328b42ce2723922dd90d920aa21786a25f4c38c570ed7134e7b54f6a696';
-const selectedBootstrapSha = '3e7bc92314724778c9587aa209d8beaf9d5aacb7d9994ec7fe547d707324beae';
+const selectedBootstrapSha = '7e727f17249d73fd018ef4e790844951816f0e751ef371d76813f0dc6297dec0';
 export const upstreamPrefix = 'upstream-fd64901-';
 export const productionInputs = [
   'rust/generation-core/src/lib.rs', 'rust/server-rs/src/port.rs',

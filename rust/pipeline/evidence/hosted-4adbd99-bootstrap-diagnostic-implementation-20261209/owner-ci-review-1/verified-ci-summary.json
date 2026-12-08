@@ -1,0 +1,661 @@
+{
+  "run": "https://github.com/thenisaid/krds-ux-writing/actions/runs/48055097531",
+  "head": "4adbd99dada0d052ebd3e61919f197ff9800f878",
+  "five_job_conclusions": "success",
+  "logs": {
+    "mac-proof-api.log": {
+      "bytes": 396448,
+      "sha256": "2c91db6918564740d94ede964bbaeb2a0071db7da69e64dd994afe637102859f"
+    },
+    "platform-api.log": {
+      "bytes": 679460,
+      "sha256": "6a98885a58dbc700bf475ecf325cad2ff1f4f4351d23edc199b1c36ab70babd3"
+    },
+    "linux-api.log": {
+      "bytes": 4495296,
+      "sha256": "171c7b6c1f054a007f234b0e348558c9344ddde6c723aefb00a52d278bf8bd28"
+    }
+  },
+  "records": [
+    {
+      "file": "mac-proof-api.log",
+      "line": 907,
+      "schema": "krds/pipeline-gates@1",
+      "passed": true,
+      "complete": true,
+      "proofs": {
+        "scheduled_units": 33,
+        "scheduled_cases": 6239,
+        "executed_units": 33,
+        "matched_cases": 6239,
+        "records_assertions_locks_unchanged": true
+      }
+    },
+    {
+      "file": "platform-api.log",
+      "line": 1012,
+      "schema": "krds/pipeline-official-platforms@1",
+      "passed": true,
+      "complete": null,
+      "runtime": {
+        "schema": "krds/pipeline-official-platforms@1",
+        "passed": true,
+        "qualification": "actual production Linux ELF plus actual final workerd",
+        "host": {
+          "os": "linux",
+          "architecture": "x86_64"
+        },
+        "zig_sha256": "2858dc89dbbfdd08cceda1b841e7fd0a793a1a67b49f150bc3d0d1de44ed7f51",
+        "vercel": {
+          "platform": "vercel",
+          "passed": true,
+          "original": {
+            "platform": "vercel",
+            "passed": true,
+            "fixtures": 253,
+            "requests": 344,
+            "routes": 27,
+            "explicit_skips": {
+              "count": 24
+            },
+            "recording": {
+              "path": "rust/api-rs/cases.jsonl",
+              "sha256": "6a5ed57a2867f54cfdcb98cc0af3c7d98748105e2988fc033a8b755246509e93",
+              "total": 257
+            }
+          },
+          "upstream": {
+            "upstream": "fd6490132f27a103f29da14e9f5c610231de6669",
+            "passed": true,
+            "fixtures": 70,
+            "requests": 106,
+            "manifest_routes": 144,
+            "source_and_verifier_inputs_unchanged": true,
+            "direct_callback_oracle_requires_separate_complete_qualification": true,
+            "native_installation_requires_separate_complete_qualification": true
+          }
+        },
+        "cloudflare": {
+          "platform": "cloudflare",
+          "passed": true,
+          "original": {
+            "platform": "cloudflare",
+            "passed": true,
+            "fixtures": 253,
+            "requests": 344,
+            "routes": 25,
+            "explicit_skips": {
+              "count": 24
+            },
+            "recording": {
+              "path": "rust/functions-rs/cases.jsonl",
+              "sha256": "467b5d2ea116f30c361644e240793f6c4a00221710bb9b5dbbf127c56bd08a8a",
+              "total": 257
+            }
+          },
+          "upstream": {
+            "upstream": "fd6490132f27a103f29da14e9f5c610231de6669",
+            "passed": true,
+            "fixtures": 70,
+            "requests": 106,
+            "manifest_routes": 144,
+            "source_and_verifier_inputs_unchanged": true,
+            "direct_callback_oracle_requires_separate_complete_qualification": true,
+            "native_installation_requires_separate_complete_qualification": true
+          }
+        },
+        "audit": {
+          "schema": "krds/platform-artifacts@1",
+          "originalRuntimeFallbacks": 0,
+          "platforms": {
+            "vercel": {
+              "project": "rust/vercel/dist/project-final",
+              "reproducedProject": "rust/vercel/dist/project-repro",
+              "sourceFiles": 119,
+              "sourceJavascriptFiles": 2,
+              "provenanceSha256": "4757e1baa8adea976a703fea74e69a24046b90c0a6a8ceff70fde151cebbc817",
+              "siteManifestSha256": "42031068d383ae659b800ed338e766a4fd76b8182841cfe8896a7e9e40aff840",
+              "copiedInputs": 116,
+              "localCrates": {
+                "count": 5
+              },
+              "assemblyByteReproducible": true,
+              "htmlScriptInventory": {
+                "keys": [
+                  "externalJavascriptDependencies",
+                  "executableInlineScripts",
+                  "scripts"
+                ]
+              },
+              "build": {
+                "keys": [
+                  "officialBuilder",
+                  "runtime",
+                  "mode",
+                  "deployable",
+                  "resultVersion",
+                  "functionConfig",
+                  "executable",
+                  "bytes",
+                  "sha256",
+                  "fileType",
+                  "lockfileSha256",
+                  "functionFiles",
+                  "generatedJavascript",
+                  "originalRuntimeFallbacks",
+                  "config",
+                  "officialFunctionZip"
+                ]
+              },
+              "runtimeJavascript": {
+                "count": 2
+              },
+              "outputConfig": {
+                "keys": [
+                  "path",
+                  "sha256"
+                ]
+              }
+            },
+            "cloudflare": {
+              "project": "rust/cloudflare/dist/project-final",
+              "reproducedProject": "rust/cloudflare/dist/project-repro",
+              "sourceFiles": 108,
+              "sourceJavascriptFiles": 2,
+              "provenanceSha256": "070c00b6db1833b0bdcc54296751279f4aefe39f60f9add5a9b8ca5c94e5d75f",
+              "siteManifestSha256": "42031068d383ae659b800ed338e766a4fd76b8182841cfe8896a7e9e40aff840",
+              "copiedInputs": 105,
+              "localCrates": {
+                "count": 3
+              },
+              "assemblyByteReproducible": true,
+              "htmlScriptInventory": {
+                "keys": [
+                  "externalJavascriptDependencies",
+                  "executableInlineScripts",
+                  "scripts"
+                ]
+              },
+              "upload": {
+                "keys": [
+                  "path",
+                  "bytes",
+                  "sha256",
+                  "metadata",
+                  "parts"
+                ]
+              },
+              "runtimeJavascript": {
+                "count": 3
+              },
+              "wasm": {
+                "keys": [
+                  "path",
+                  "bytes",
+                  "sha256",
+                  "fileType"
+                ]
+              }
+            }
+          }
+        },
+        "sources_records_and_locks_unchanged": true
+      }
+    },
+    {
+      "file": "platform-api.log",
+      "line": 1036,
+      "schema": "krds/default-provider-qualification@1",
+      "passed": true,
+      "complete": null,
+      "runtime": {
+        "schema": "krds/default-provider-qualification@1",
+        "passed": true,
+        "outer": {
+          "schema": "krds/default-vercel-outer-build@1",
+          "passed": true,
+          "builder": "@vercel/static-build@2.12.8",
+          "fileReferences": "@vercel/build-utils@14.2.0",
+          "entrypoint": "rust/default-build/package.json",
+          "production": true,
+          "result": {
+            "buildOutputVersion": 3,
+            "buildOutputPath": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/default-vercel-source/rust/default-build/.vercel/output"
+          },
+          "executable": {
+            "bytes": 6003872,
+            "sha256": "3ac67dde90df0aec0738eecc59856ceb029ad99688603e0637d1fd54210efc48",
+            "runtime": {
+              "runtime": "executable",
+              "handler": "executable",
+              "architecture": "x86_64",
+              "runtimeLanguage": "rust",
+              "supportsResponseStreaming": true
+            }
+          },
+          "buildInfo": {
+            "path": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/default-vercel-source/rust/build/default-vercel/runs/1796732344412928948-33113-0/vercel-output/build-info.json",
+            "bytes": 1516,
+            "sha256": "1d77afa5bb7c297219186e24ecb47bf3a424e9586bb2836065651d01c7606fda",
+            "exactInnerBuilderBytes": true
+          },
+          "qualification": "real nested outer builder plus inner production Rust builder; no project linking or deployment"
+        },
+        "vercel": {
+          "platform": "vercel",
+          "passed": true,
+          "original": {
+            "platform": "vercel",
+            "passed": true,
+            "fixtures": 253,
+            "requests": 344,
+            "routes": 27,
+            "explicit_skips": {
+              "count": 24
+            },
+            "recording": {
+              "path": "rust/api-rs/cases.jsonl",
+              "sha256": "6a5ed57a2867f54cfdcb98cc0af3c7d98748105e2988fc033a8b755246509e93",
+              "total": 257
+            }
+          },
+          "upstream": {
+            "upstream": "fd6490132f27a103f29da14e9f5c610231de6669",
+            "passed": true,
+            "fixtures": 70,
+            "requests": 106,
+            "manifest_routes": 144,
+            "source_and_verifier_inputs_unchanged": true,
+            "direct_callback_oracle_requires_separate_complete_qualification": true,
+            "native_installation_requires_separate_complete_qualification": true
+          }
+        },
+        "cloudflare": {
+          "platform": "cloudflare",
+          "passed": true,
+          "original": {
+            "platform": "cloudflare",
+            "passed": true,
+            "fixtures": 253,
+            "requests": 344,
+            "routes": 25,
+            "explicit_skips": {
+              "count": 24
+            },
+            "recording": {
+              "path": "rust/functions-rs/cases.jsonl",
+              "sha256": "467b5d2ea116f30c361644e240793f6c4a00221710bb9b5dbbf127c56bd08a8a",
+              "total": 257
+            }
+          },
+          "upstream": {
+            "upstream": "fd6490132f27a103f29da14e9f5c610231de6669",
+            "passed": true,
+            "fixtures": 70,
+            "requests": 106,
+            "manifest_routes": 144,
+            "source_and_verifier_inputs_unchanged": true,
+            "direct_callback_oracle_requires_separate_complete_qualification": true,
+            "native_installation_requires_separate_complete_qualification": true
+          }
+        },
+        "sources_locks_records_assertions_unchanged": true
+      }
+    },
+    {
+      "file": "platform-api.log",
+      "line": 1062,
+      "schema": "krds/isolated-provider-bootstrap-qualification@1",
+      "passed": true,
+      "complete": null,
+      "isolated": {
+        "schema": "krds/isolated-provider-bootstrap-qualification@1",
+        "passed": true,
+        "initial_path": "/usr/bin:/bin",
+        "setup": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1",
+        "bundle_after_error": null,
+        "qualification": {
+          "prepared": {
+            "input": {
+              "schema": "krds/vercel-private-tools@1",
+              "isolated": true,
+              "initial_tools": null,
+              "initial_tools_error": "Missing pinned tool cargo: No such file or directory (os error 2); see rust/default-build/README.md",
+              "account_calls": 0
+            },
+            "streams": {
+              "count": 22
+            },
+            "result": {
+              "schema": "krds/vercel-bootstrap-result@1",
+              "completed": true,
+              "account_calls": 0,
+              "setup_directory": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1",
+              "bundle_manifest_sha256": "3e7bc92314724778c9587aa209d8beaf9d5aacb7d9994ec7fe547d707324beae",
+              "payload_directory": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/default-build/.vercel/output",
+              "site_manifest_sha256": "46a2874f4f3a18502900c4cc8c3180923a180ad190cd14e699e60e2d3d32f606",
+              "executable_sha256": "c8df4fd0f0119facf50878d0b728463ed4051fa0f73dc8890690a74ba3005ee0",
+              "routing_config_sha256": "134fcec24056a1321dba33680b96ddaf4c64115a27bc1d84f467ce7fd3136804"
+            },
+            "independent_output_anchors": {
+              "count": 3
+            },
+            "full_runtime_qualification_still_required": true
+          },
+          "runtime_metadata": {
+            "schema": "krds/bootstrap-runtime-metadata@1",
+            "source": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace",
+            "fresh_before_actual_producer": true,
+            "guarded_source_sha256": "d8e8fe6fcf06d6fd1fcb30b41bd2aaefc4273eb5f52f70a5c1aee0cc0fd01d03",
+            "prepared_report": {
+              "path": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/bootstrap-prepared.json",
+              "sha256": "3fb3acb32ec721415c371400222c9e65587a0bca69e444b5d373c8739d9dfff5"
+            },
+            "inner": {
+              "path": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel/runs/1796733118383045929-50612-0/vercel-output/build-info.json",
+              "bytes": 1516,
+              "sha256": "fa05d02ca650b58b5666bc75fb7fcf134adf970de455945f9d420d2d6ce09e2e",
+              "mode": 420
+            },
+            "verifier_input": {
+              "path": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/default-build/build-info.json",
+              "bytes": 1516,
+              "sha256": "fa05d02ca650b58b5666bc75fb7fcf134adf970de455945f9d420d2d6ce09e2e",
+              "mode": 420
+            },
+            "retained_bytes": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/runtime-inner-build-info.json",
+            "executable": {
+              "path": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/default-build/.vercel/output/functions/api/generate.func/executable",
+              "bytes": 6091552,
+              "sha256": "c8df4fd0f0119facf50878d0b728463ed4051fa0f73dc8890690a74ba3005ee0"
+            },
+            "exact_inner_builder_bytes": true,
+            "full_runtime_qualification_still_required": true
+          },
+          "runtime": {
+            "platform": "vercel",
+            "passed": true,
+            "original": {
+              "platform": "vercel",
+              "passed": true,
+              "fixtures": 253,
+              "requests": 344,
+              "routes": 27,
+              "explicit_skips": {
+                "count": 24
+              },
+              "recording": {
+                "keys": [
+                  "path",
+                  "sha256",
+                  "total"
+                ]
+              }
+            },
+            "upstream": {
+              "upstream": "fd6490132f27a103f29da14e9f5c610231de6669",
+              "passed": true,
+              "fixtures": 70,
+              "requests": 106,
+              "manifest_routes": 144,
+              "source_and_verifier_inputs_unchanged": true,
+              "direct_callback_oracle_requires_separate_complete_qualification": true,
+              "native_installation_requires_separate_complete_qualification": true
+            }
+          },
+          "payload_archive": {
+            "source": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/default-build/.vercel/output",
+            "archive": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/archives/isolated-vercel-output.tar.gz",
+            "bytes": 4888280,
+            "sha256": "459ee37eaa258b1643347245565223836211c6ed7deadf9424bc54aaed2c6e94",
+            "format": "tar.gz; sorted entries, mtime 0, original Unix executable modes"
+          }
+        },
+        "error": null,
+        "retention_error": null,
+        "changed_guarded_inputs": {},
+        "source_guard_error": null,
+        "sources_locks_records_assertions_unchanged": true,
+        "required_vercel_fixtures": 253,
+        "required_vercel_requests": 344,
+        "required_vercel_routes": 27,
+        "explicit_authored_skips": 24,
+        "full_runtime_timeouts_required": true
+      }
+    },
+    {
+      "file": "linux-api.log",
+      "line": 1357,
+      "schema": "krds/pipeline-gates@1",
+      "passed": true,
+      "complete": true,
+      "proofs": {
+        "scheduled_units": 33,
+        "scheduled_cases": 6239,
+        "executed_units": 33,
+        "matched_cases": 6239,
+        "records_assertions_locks_unchanged": true
+      }
+    },
+    {
+      "file": "linux-api.log",
+      "line": 1438,
+      "schema": "krds/pipeline-app-lift@1",
+      "passed": true,
+      "complete": true,
+      "lift": {
+        "lift": {
+          "lifted": true,
+          "blockers": [],
+          "checklist": [
+            {
+              "name": "server-rs: fmt",
+              "mark": "pass",
+              "detail": "formatted"
+            },
+            {
+              "name": "server-rs: clippy",
+              "mark": "pass",
+              "detail": "no warnings"
+            },
+            {
+              "name": "server-rs: cargo test",
+              "mark": "pass",
+              "detail": "passed"
+            },
+            {
+              "name": "server-rs: unsafe",
+              "mark": "pass",
+              "detail": "0 unsafe uses, each with a `// SAFETY:` comment"
+            },
+            {
+              "name": "krds-http-host: fmt",
+              "mark": "pass",
+              "detail": "formatted"
+            },
+            {
+              "name": "krds-http-host: clippy",
+              "mark": "pass",
+              "detail": "no warnings"
+            },
+            {
+              "name": "krds-http-host: cargo test",
+              "mark": "pass",
+              "detail": "passed"
+            },
+            {
+              "name": "krds-http-host: unsafe",
+              "mark": "pass",
+              "detail": "0 unsafe uses, each with a `// SAFETY:` comment"
+            },
+            {
+              "name": "domain-core: fmt",
+              "mark": "pass",
+              "detail": "formatted"
+            },
+            {
+              "name": "domain-core: clippy",
+              "mark": "pass",
+              "detail": "no warnings"
+            },
+            {
+              "name": "domain-core: cargo test",
+              "mark": "pass",
+              "detail": "passed"
+            },
+            {
+              "name": "domain-core: unsafe",
+              "mark": "pass",
+              "detail": "0 unsafe uses, each with a `// SAFETY:` comment"
+            },
+            {
+              "name": "generation-core: fmt",
+              "mark": "pass",
+              "detail": "formatted"
+            },
+            {
+              "name": "generation-core: clippy",
+              "mark": "pass",
+              "detail": "no warnings"
+            },
+            {
+              "name": "generation-core: cargo test",
+              "mark": "pass",
+              "detail": "passed"
+            },
+            {
+              "name": "generation-core: unsafe",
+              "mark": "pass",
+              "detail": "0 unsafe uses, each with a `// SAFETY:` comment"
+            },
+            {
+              "name": "package: fmt",
+              "mark": "pass",
+              "detail": "formatted"
+            },
+            {
+              "name": "package: clippy",
+              "mark": "pass",
+              "detail": "no warnings"
+            },
+            {
+              "name": "package: cargo test",
+              "mark": "pass",
+              "detail": "passed"
+            },
+            {
+              "name": "package: unsafe",
+              "mark": "pass",
+              "detail": "0 unsafe uses, each with a `// SAFETY:` comment"
+            },
+            {
+              "name": "rust/app: fmt",
+              "mark": "pass",
+              "detail": "formatted"
+            },
+            {
+              "name": "rust/app: clippy",
+              "mark": "pass",
+              "detail": "no warnings"
+            },
+            {
+              "name": "rust/app: cargo test",
+              "mark": "pass",
+              "detail": "passed"
+            },
+            {
+              "name": "rust/app: unsafe",
+              "mark": "pass",
+              "detail": "0 unsafe uses, each with a `// SAFETY:` comment"
+            },
+            {
+              "name": "replay in CI",
+              "mark": "warn",
+              "detail": "trycmd runs command lines only: run `rust-anything app replay <repo> --build <the binary>` in CI for the HTTP cases"
+            },
+            {
+              "name": "targets",
+              "mark": "skip",
+              "detail": "rust/DECISIONS.md names no target triple: only the host target was built"
+            },
+            {
+              "name": "assets",
+              "mark": "pass",
+              "detail": "no file read at run time from a fixed path, and no asset folder in the original"
+            },
+            {
+              "name": "replay",
+              "mark": "pass",
+              "detail": "41/41 cases pass against the lifted binary, fallback rate 0 (no fallback path left)"
+            }
+          ],
+          "units": [
+            "server-rs",
+            "krds-http-host"
+          ],
+          "removed": [
+            "rust/app/src/original.rs",
+            "rust/server-rs/build.rs",
+            "rust/server-rs/index.cjs",
+            "rust/server-rs/server_rs.node",
+            "rust/server-rs/shadow/server.shadow.ts",
+            "rust/server-rs/src/utf16.rs",
+            "rust/server-rs/src/wire.rs",
+            "rust/domain-core/index.cjs",
+            "rust/domain-core/shadow/domain-core.shadow.ts",
+            "rust/domain-core/src/utf16.rs",
+            "rust/domain-core/src/wire.rs"
+          ],
+          "binary": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/app/target/debug/krds-server",
+          "replay": {
+            "build": [
+              "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/app/target/debug/krds-server"
+            ],
+            "passed": 41,
+            "total": 41,
+            "skipped": 0,
+            "failures": [],
+            "fallback": {
+              "cases": 0,
+              "total": 41,
+              "rate": 0.0,
+              "names": []
+            },
+            "report": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/app-cases/replay-report.md"
+          },
+          "stage": null
+        },
+        "binary_sha256": "1ff80b52c1148f4f2ee94ec7fc30f7750874c327cf50fc3cc707a78d5f24449c",
+        "original_protected_inputs_unchanged": false,
+        "qualified_native_protected_inputs_unchanged": true,
+        "integration_policy": "reference artifact only; primary selectively reviews production app changes; generated proof bindings/cases/metadata are never integrated automatically"
+      },
+      "integration": "reference qualification only; primary reviews/selects production app files; proof rewrites are retained and never applied to live source"
+    },
+    {
+      "file": "linux-api.log",
+      "line": 1549,
+      "schema": "krds/pipeline-container@1",
+      "passed": true,
+      "complete": null,
+      "container": {
+        "schema": "krds/pipeline-container@1",
+        "passed": true,
+        "image": {
+          "id": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+          "repo_digests": {
+            "count": 1
+          },
+          "architecture": "amd64",
+          "os": "linux",
+          "configured_user": ""
+        },
+        "results": {
+          "count": 2
+        },
+        "public_cli_fixture_readonly_unchanged": true,
+        "network": "none; only owned namespace loopback mocks"
+      }
+    }
+  ]
+}

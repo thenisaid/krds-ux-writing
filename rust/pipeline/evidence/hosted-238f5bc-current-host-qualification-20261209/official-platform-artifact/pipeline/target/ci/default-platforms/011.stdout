@@ -1,0 +1,654 @@
+Running "install" command: `npm ci --prefix ../research/platform-runner --no-audit --no-fund`...
+
+added 113 packages in 6s
+Running "npm run vercel-build"
+
+> krds-rust-vercel-build@0.1.0 vercel-build
+> node bootstrap-loader.mjs ../..
+
+Vercel bootstrap input diagnostic: {"schema":"krds/vercel-bootstrap-input-diagnostic@1","root":"/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/default-vercel-source","config":{"path":"/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/default-vercel-source/vercel.json","bytes":327,"sha256":"38531a84249e653db4d3bb6d22c90af845685995015e9f10ee666b00ee4bcec3","rawBase64":"ewogICIkc2NoZW1hIjogImh0dHBzOi8vb3BlbmFwaS52ZXJjZWwuc2gvdmVyY2VsLmpzb24iLAogICJidWlsZHMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAicnVzdC9kZWZhdWx0LWJ1aWxkL3BhY2thZ2UuanNvbiIsCiAgICAgICJ1c2UiOiAiQHZlcmNlbC9zdGF0aWMtYnVpbGRAMi4xMi44IiwKICAgICAgImNvbmZpZyI6IHsKICAgICAgICAiemVyb0NvbmZpZyI6IHRydWUsCiAgICAgICAgImluc3RhbGxDb21tYW5kIjogIm5wbSBjaSAtLXByZWZpeCAuLi9yZXNlYXJjaC9wbGF0Zm9ybS1ydW5uZXIgLS1uby1hdWRpdCAtLW5vLWZ1bmQiCiAgICAgIH0KICAgIH0KICBdCn0K","rawDisclosure":"reviewed-public-values"},"manifest":{"path":"/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/default-vercel-source/rust/default-build/bootstrap/bootstrap-manifest.json","bytes":1991,"sha256":"7e727f17249d73fd018ef4e790844951816f0e751ef371d76813f0dc6297dec0","declaredConfigSeal":{"bytes":327,"sha256":"38531a84249e653db4d3bb6d22c90af845685995015e9f10ee666b00ee4bcec3"}},"expectedManifest":{"source":"/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/default-vercel-source/rust/pipeline/src/bootstrap.rs","sourceSha256":"69066f863e365bd528916a0417f4a2a13920663e7bd73193e9f57eabe2cf930f","sha256":"7e727f17249d73fd018ef4e790844951816f0e751ef371d76813f0dc6297dec0"}}
+{
+  "officialBuilder": "@vercel/rust@24.0.0",
+  "runtime": "vercel_runtime=2.4.1",
+  "mode": "official builder Linux production artifact",
+  "deployable": true,
+  "resultVersion": 3,
+  "functionConfig": {
+    "runtime": "executable",
+    "handler": "executable",
+    "architecture": "x86_64",
+    "runtimeLanguage": "rust",
+    "supportsResponseStreaming": true
+  },
+  "executable": ".vercel/output/functions/api/generate.func/executable",
+  "bytes": 6003872,
+  "sha256": "2972d5703d0e84f024e2a79252796d7a4d7017d7f42d06efb81d50198c8c2dd8",
+  "fileType": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped",
+  "lockfileSha256": "a2dfbbef359c1f2d59b7a90c3d5567a960e980ea847e78908206f6f010479676",
+  "functionFiles": [
+    "executable"
+  ],
+  "generatedJavascript": [
+    {
+      "path": "static/public/wasm/boot.js",
+      "bytes": 125,
+      "sha256": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2",
+      "reason": "Rust WASM initialization host glue"
+    },
+    {
+      "path": "static/public/wasm/krds_web.js",
+      "bytes": 78403,
+      "sha256": "947c06796804faa513bdb2c9eb74ac8ee6a61b324e2904105f97fadf22a2e291",
+      "reason": "generated wasm-bindgen Web API imports"
+    }
+  ],
+  "originalRuntimeFallbacks": 0,
+  "config": ".vercel/output/config.json",
+  "officialFunctionZip": {
+    "bytes": 2716409,
+    "sha256": "0159f284ce200892460f3dadfc63311e94807cd6821c7e47ba70a7ef8f4aa074"
+  }
+}
+{
+  "schema": "krds/default-build-receipt@1",
+  "platform": "vercel",
+  "payload": "rust/default-build/.vercel/output",
+  "site_manifest_sha256": "d8b854e6e7fd70c20da12da07c91aa34d37d42d69f6bbb93b7d9159e8a10a215",
+  "files": {
+    "config.json": {
+      "directory": false,
+      "bytes": 2629,
+      "sha256": "134fcec24056a1321dba33680b96ddaf4c64115a27bc1d84f467ce7fd3136804",
+      "mode": 420
+    },
+    "functions": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "functions/api": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "functions/api/generate.func": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "functions/api/generate.func/.vc-config.json": {
+      "directory": false,
+      "bytes": 151,
+      "sha256": "48a5a397548fd648890903bc0396b9813137be8f6b0f0cc0555f8211dde7067e",
+      "mode": 420
+    },
+    "functions/api/generate.func/executable": {
+      "directory": false,
+      "bytes": 6003872,
+      "sha256": "2972d5703d0e84f024e2a79252796d7a4d7017d7f42d06efb81d50198c8c2dd8",
+      "mode": 493
+    },
+    "static": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/.nojekyll": {
+      "directory": false,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    "static/public/CHANGELOG.md": {
+      "directory": false,
+      "bytes": 6673,
+      "sha256": "df43eff08661f92658f54b82101b34fd90d3b21dc166bb2d793e0cdaca4ea1e3",
+      "mode": 420
+    },
+    "static/public/CLAUDE.md": {
+      "directory": false,
+      "bytes": 11777,
+      "sha256": "ddc62ded688766847b257135726f702298bf2e2b37801d2530b99d9f32766629",
+      "mode": 420
+    },
+    "static/public/DESIGN.md": {
+      "directory": false,
+      "bytes": 47446,
+      "sha256": "30d13ee10380bf530417a08c05addd827a3c33cd7fb53a3b0721de522e67c74f",
+      "mode": 420
+    },
+    "static/public/LICENSE": {
+      "directory": false,
+      "bytes": 1083,
+      "sha256": "f247f2659ce53f3d2c884e524f44379431930aca2516020a6d32e0eadff64358",
+      "mode": 420
+    },
+    "static/public/NOTICE": {
+      "directory": false,
+      "bytes": 2719,
+      "sha256": "bf7ea16bedf7cae1cc2b278efbd12da594584044255cdcf8d1483d2b79bdcf63",
+      "mode": 420
+    },
+    "static/public/README.md": {
+      "directory": false,
+      "bytes": 3370,
+      "sha256": "56a1abdf56017da57078b81354baf5cdfe555381e25c57fe2140362e1c8ed33b",
+      "mode": 420
+    },
+    "static/public/SECURITY.md": {
+      "directory": false,
+      "bytes": 2088,
+      "sha256": "74b5654f55c96d5026a5f51e9d67cecc660da010d509116c2a9f9685d9fd0e84",
+      "mode": 420
+    },
+    "static/public/TESTING.md": {
+      "directory": false,
+      "bytes": 8071,
+      "sha256": "2ae74e57efd751b892af1686b58734bcf347003ccbdfc0be2e16a123fbea418e",
+      "mode": 420
+    },
+    "static/public/TODOS.md": {
+      "directory": false,
+      "bytes": 34161,
+      "sha256": "8a9760e328b3e05a04c597b98627e8a3d8236cef4908a7bcdaae8a9170295f82",
+      "mode": 420
+    },
+    "static/public/TRD.md": {
+      "directory": false,
+      "bytes": 76973,
+      "sha256": "c07083090905a2c28bd75215b4378bd35e686757a249e626c33734dda9ef349e",
+      "mode": 420
+    },
+    "static/public/VERSION": {
+      "directory": false,
+      "bytes": 6,
+      "sha256": "297b50f08386d3521f8fdaf2f78eb8d9d0acdf452d2e61596905fba37208c792",
+      "mode": 420
+    },
+    "static/public/agency-behavior.json": {
+      "directory": false,
+      "bytes": 3917,
+      "sha256": "7634a8907bca7d27d9649a524743c4a64326adf21e9c787bd470ac8cfc661daf",
+      "mode": 420
+    },
+    "static/public/agency-derivative-guides.md": {
+      "directory": false,
+      "bytes": 31556,
+      "sha256": "2e5b970894dcfd2c453289402bbf7fc373666db2f0ea6b44033f15c689378239",
+      "mode": 420
+    },
+    "static/public/agency-graph-data.json": {
+      "directory": false,
+      "bytes": 175340,
+      "sha256": "ab9a43e966bf20948ac47cca4711dde2c670090043f4ebd1fc9e35a71d734463",
+      "mode": 420
+    },
+    "static/public/agency-issues.json": {
+      "directory": false,
+      "bytes": 266695,
+      "sha256": "99e10430359524cc8b80673496392ba5f4bc7a4c86b545a578cc83c3f2e0b7c4",
+      "mode": 420
+    },
+    "static/public/archive.html": {
+      "directory": false,
+      "bytes": 25750,
+      "sha256": "5744fcfd1a811eb36a71c4214a3d3d1bc822abd40abb21b7db36fcdb5e9c6398",
+      "mode": 420
+    },
+    "static/public/before-after.html": {
+      "directory": false,
+      "bytes": 44363,
+      "sha256": "4f93e1f778022f82ee50138899429a00835bf97e5a742fb5957a93cf8b033c69",
+      "mode": 420
+    },
+    "static/public/case-studies": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/case-studies/index.html": {
+      "directory": false,
+      "bytes": 525523,
+      "sha256": "7671b0cf3141a012ce64bec243ebb7c00ae6f9c931e56cf782f00eb8db2927e7",
+      "mode": 420
+    },
+    "static/public/corpus": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/corpus/index.html": {
+      "directory": false,
+      "bytes": 31991,
+      "sha256": "5b26c59857b9f6a5f914a919bb228fb40a87f0da86e7777ef366072f64246a50",
+      "mode": 420
+    },
+    "static/public/demo-slides.html": {
+      "directory": false,
+      "bytes": 13032,
+      "sha256": "a17a168fe48e926386a8efa98872c64f61866c34d203a98ff790334704211709",
+      "mode": 420
+    },
+    "static/public/derived": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/derived/efamily-court-guide.md": {
+      "directory": false,
+      "bytes": 321639,
+      "sha256": "5575b84a11e5cc92f281aa022edc8f51c8cf2b0bc476160d9eb4607fb9db1c60",
+      "mode": 420
+    },
+    "static/public/derived/hometax-guide.md": {
+      "directory": false,
+      "bytes": 304995,
+      "sha256": "69a15730eba426d3747cd0588b6ff8223c00ef6a1a65eafbb71e7f5970b181a6",
+      "mode": 420
+    },
+    "static/public/derived/jeongbu24-guide.md": {
+      "directory": false,
+      "bytes": 331017,
+      "sha256": "f6ea62890d059b4b710f406b39f644f993ed39541d22523aac68ef1b8bc740d5",
+      "mode": 420
+    },
+    "static/public/design-guide.md": {
+      "directory": false,
+      "bytes": 26824,
+      "sha256": "20567da8b17999b5559403700a31eb9af3382802013d8134870d8f39cbf473bc",
+      "mode": 420
+    },
+    "static/public/design-system.md": {
+      "directory": false,
+      "bytes": 53275,
+      "sha256": "06dbd63c3d1550ebcd5ab8f8b5db6bdba6eb26c7a81bf12555cb0d5a73a277b0",
+      "mode": 420
+    },
+    "static/public/dictionary": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/dictionary/full.html": {
+      "directory": false,
+      "bytes": 19248,
+      "sha256": "7fd5129924bcc981c9171d2ba82d8c4696b67990a01a1deca3cc24d866acbfda",
+      "mode": 420
+    },
+    "static/public/dictionary/index.html": {
+      "directory": false,
+      "bytes": 81336,
+      "sha256": "49ff65e27d8b389ee3cf1e27ab37cac40a4960fae5aead75c7f6d60e65038586",
+      "mode": 420
+    },
+    "static/public/dry-run-protocol.md": {
+      "directory": false,
+      "bytes": 4507,
+      "sha256": "4d7abe6c625d2f94b10a37c453af9200dd7affc8b4cc43bcebb49643fb31f9e8",
+      "mode": 420
+    },
+    "static/public/dry-run-samples.md": {
+      "directory": false,
+      "bytes": 3695,
+      "sha256": "a91f6edb392def80867aead50b68a6c7f9d083314082f0ef097f3d344e65aace",
+      "mode": 420
+    },
+    "static/public/favicon.svg": {
+      "directory": false,
+      "bytes": 256,
+      "sha256": "d228851f3e0765f7bf228148e8a88ba202d4734a5220fcdff853d589c51fe49f",
+      "mode": 420
+    },
+    "static/public/figma-defaults.md": {
+      "directory": false,
+      "bytes": 13550,
+      "sha256": "905212d5d98b7aa088af03b177a4336fa35da952412a27aa119bcc54f6cab102",
+      "mode": 420
+    },
+    "static/public/generator": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/generator/index.html": {
+      "directory": false,
+      "bytes": 41730,
+      "sha256": "d8681e5eff55f81bc3d41a8dba5c37fd871a947736c870109b22e73985d5003f",
+      "mode": 420
+    },
+    "static/public/index.html": {
+      "directory": false,
+      "bytes": 98955,
+      "sha256": "9191dc42d820f87377280f2a6a313b79d0da8c4223f95295f52d1ac6765d71c7",
+      "mode": 420
+    },
+    "static/public/jargon-dictionary.json": {
+      "directory": false,
+      "bytes": 50784,
+      "sha256": "69fc5a348f99b95d09bdcf089076fb2006d63d3d4d0227e7edf0ab934de75425",
+      "mode": 420
+    },
+    "static/public/krds-guide-intro.html": {
+      "directory": false,
+      "bytes": 33777,
+      "sha256": "b5fb5f6176654c2d12e0d80cfc073813a321e444c19f94e7fb1d66a32e64cb5e",
+      "mode": 420
+    },
+    "static/public/krds-site-analysis.md": {
+      "directory": false,
+      "bytes": 41463,
+      "sha256": "13cd5ad608473cd953c44a2613424337e6b44f500a58e7d4fa6c9a5b5cdc31e9",
+      "mode": 420
+    },
+    "static/public/lint.html": {
+      "directory": false,
+      "bytes": 34959,
+      "sha256": "c98472c180e95e44fe609609f1ffe9d4a6c02650f2e9e92d431db5a6da7beacd",
+      "mode": 420
+    },
+    "static/public/ontology-report.json": {
+      "directory": false,
+      "bytes": 425,
+      "sha256": "3538a0766a2753d85aa6d5dc966b424c19e1df4f675c85f67e51cefc95f060e5",
+      "mode": 420
+    },
+    "static/public/principles": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/principles.md": {
+      "directory": false,
+      "bytes": 532301,
+      "sha256": "cf6d39036ceff8c80f15dcc6a1a2fe39c1e9e7cb8e0eeb977a6aa5565b09f707",
+      "mode": 420
+    },
+    "static/public/principles/components": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/principles/components/index.html": {
+      "directory": false,
+      "bytes": 303766,
+      "sha256": "cb4f332249b5300883703aa0e4527de63a30d21f5278de63cf6980b43934cce2",
+      "mode": 420
+    },
+    "static/public/principles/core-info": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/principles/core-info/index.html": {
+      "directory": false,
+      "bytes": 72298,
+      "sha256": "82c1b03b02e206fb0cae5ef5d56807a65fd3c5bb1f71afcf82af7356758327cd",
+      "mode": 420
+    },
+    "static/public/principles/derivative": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/principles/derivative/index.html": {
+      "directory": false,
+      "bytes": 56639,
+      "sha256": "88447cd971eebde438273ab442232bba78fa079a966c1fe4c3273e73d30917c7",
+      "mode": 420
+    },
+    "static/public/principles/foundation": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/principles/foundation/index.html": {
+      "directory": false,
+      "bytes": 53243,
+      "sha256": "312b726589885a983a9896a52521fd7ec239991e10233a8fa305b9e5cd85e643",
+      "mode": 420
+    },
+    "static/public/principles/governance": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/principles/governance/index.html": {
+      "directory": false,
+      "bytes": 98293,
+      "sha256": "137da26b9d42e164f15aa8a234f98f3a70a51718bfcaf65a7a7a8ea1eb1d9a6e",
+      "mode": 420
+    },
+    "static/public/principles/index.html": {
+      "directory": false,
+      "bytes": 40987,
+      "sha256": "6b8bb0210df771c94a8dfdd91fb448df87fd299f59f9682039d827b90ddc6606",
+      "mode": 420
+    },
+    "static/public/principles/no-translation": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/principles/no-translation/index.html": {
+      "directory": false,
+      "bytes": 133507,
+      "sha256": "1220e1b7fa4c0d823d19c80c2aab0eb7f9cd864e37b6cfa13ab29709bb659f26",
+      "mode": 420
+    },
+    "static/public/principles/notation": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/principles/notation/index.html": {
+      "directory": false,
+      "bytes": 59620,
+      "sha256": "c96e00b0a5ba9610c92b1d71b71174954afcff11957103692e54256b8c3be73e",
+      "mode": 420
+    },
+    "static/public/principles/safety-net": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/principles/safety-net/index.html": {
+      "directory": false,
+      "bytes": 79918,
+      "sha256": "735adc474c713854013787f555e7a84aa250b59d4703820f3f8a919eef6cfe3e",
+      "mode": 420
+    },
+    "static/public/principles/structure": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/principles/structure/index.html": {
+      "directory": false,
+      "bytes": 48249,
+      "sha256": "d310090debe098a6c5b6e6a9d99f55105c8b03b14db4a092ef4e7961d068d726",
+      "mode": 420
+    },
+    "static/public/prompt-library.html": {
+      "directory": false,
+      "bytes": 40711,
+      "sha256": "54528efe4f1db24dc08106bb43dbe815dd9950af3a8a4202d59f8e5f3b8f24a0",
+      "mode": 420
+    },
+    "static/public/release-manifest.json": {
+      "directory": false,
+      "bytes": 2744,
+      "sha256": "9eb4c67af4ae2cddf1c86c491822d4541f9578de821d288cdffb31d56fedeac6",
+      "mode": 420
+    },
+    "static/public/research": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/research/public-service-corpus.md": {
+      "directory": false,
+      "bytes": 201000,
+      "sha256": "3b6e3e3286617cb8410b85b2d49c123db04aa8f69b5f6bd76d54cb27b61cd647",
+      "mode": 420
+    },
+    "static/public/research/public-service-survey-expanded.md": {
+      "directory": false,
+      "bytes": 233141,
+      "sha256": "e1d89954a8aa791c63685243e0fe08cb478fbe157a19538a6c9117f8ebf5c862",
+      "mode": 420
+    },
+    "static/public/response-strategy.md": {
+      "directory": false,
+      "bytes": 7734,
+      "sha256": "39566a1f3aa732aa4d52c82093775dae8914e54ced22561d99059d12cbf5ecc4",
+      "mode": 420
+    },
+    "static/public/rust-assets.json": {
+      "directory": false,
+      "bytes": 12302,
+      "sha256": "d8b854e6e7fd70c20da12da07c91aa34d37d42d69f6bbb93b7d9159e8a10a215",
+      "mode": 420
+    },
+    "static/public/sema_analysis_supplement.md": {
+      "directory": false,
+      "bytes": 9157,
+      "sha256": "79cfaad8d6fdf827f52a6b673480836a47b40d9133d2eb80515362bd443431fd",
+      "mode": 420
+    },
+    "static/public/sema_p1.html": {
+      "directory": false,
+      "bytes": 32523,
+      "sha256": "385500993ec736a2e4a097d937e04fea123912e931b6d5e40f8013f4a60640f3",
+      "mode": 420
+    },
+    "static/public/sema_p2.html": {
+      "directory": false,
+      "bytes": 36330,
+      "sha256": "f1a0c87d759086bd9e8bc39d1f6cd3c63a2e3160368f2bd20b7bea76a672bc56",
+      "mode": 420
+    },
+    "static/public/sema_p3.html": {
+      "directory": false,
+      "bytes": 48017,
+      "sha256": "e62eb6052fd07f6e6c8ac1dce665a481de763c5a61a99bea116a8f1b0a63fe28",
+      "mode": 420
+    },
+    "static/public/sema_p4.html": {
+      "directory": false,
+      "bytes": 35537,
+      "sha256": "40d5cef9fb863d6245acc5f8b5c5b51ddd4af16fca259f09bff19b30680f87d1",
+      "mode": 420
+    },
+    "static/public/sema_review_IND60.md": {
+      "directory": false,
+      "bytes": 3747,
+      "sha256": "dc92ce7f8a4c2aad2b4e14da2daa921c3f9ad0f27ca121d8768ca49628f98b81",
+      "mode": 420
+    },
+    "static/public/shared": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/shared/drawer.css": {
+      "directory": false,
+      "bytes": 4946,
+      "sha256": "b189cb641d39ba80eddada67a0faad4109e50f10444e8a28d546941a16d2d97f",
+      "mode": 420
+    },
+    "static/public/shared/gnb-desktop.css": {
+      "directory": false,
+      "bytes": 3765,
+      "sha256": "f3d0906ee84a12b63ff7e55562d166e2bf884eb54bce38b61d7e706a42be70c6",
+      "mode": 420
+    },
+    "static/public/shared/style.css": {
+      "directory": false,
+      "bytes": 13559,
+      "sha256": "4ba00634ffb1647fa0684eb9b1acbf9a7d5f462d9357967ce3af246967d4a2ee",
+      "mode": 420
+    },
+    "static/public/term-agency-map.json": {
+      "directory": false,
+      "bytes": 5157,
+      "sha256": "5f9e494946f264db925aa103c1b4e8ab102a6281a9fc0e53816d0a3f5a5728de",
+      "mode": 420
+    },
+    "static/public/term-graph-data.json": {
+      "directory": false,
+      "bytes": 132065,
+      "sha256": "a7a5abf5e81934a1964c04ddbaa7cf8f0b58092f5ee9687ebd904eebd1e83452",
+      "mode": 420
+    },
+    "static/public/ux-evaluation.md": {
+      "directory": false,
+      "bytes": 32975,
+      "sha256": "e40082337cf8f96144f05b81a8760653b612771a1d380c7f311807d1b867c810",
+      "mode": 420
+    },
+    "static/public/ux-improvement-plan.md": {
+      "directory": false,
+      "bytes": 21487,
+      "sha256": "a8bf53c4999b4e765accde7c0fa350d4f0b0043b0835a011f5cee6f392e1c21c",
+      "mode": 420
+    },
+    "static/public/voice-tone-guide.md": {
+      "directory": false,
+      "bytes": 33367,
+      "sha256": "34eb470db78a4b262aa0a272a0146924dd46ade637f3414574651f6b7bfeeb3f",
+      "mode": 420
+    },
+    "static/public/wasm": {
+      "directory": true,
+      "bytes": 0,
+      "sha256": "",
+      "mode": 493
+    },
+    "static/public/wasm/boot.js": {
+      "directory": false,
+      "bytes": 125,
+      "sha256": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2",
+      "mode": 420
+    },
+    "static/public/wasm/krds_web.js": {
+      "directory": false,
+      "bytes": 78403,
+      "sha256": "947c06796804faa513bdb2c9eb74ac8ee6a61b324e2904105f97fadf22a2e291",
+      "mode": 420
+    },
+    "static/public/wasm/krds_web_bg.wasm": {
+      "directory": false,
+      "bytes": 3831418,
+      "sha256": "45ddb7f0af9067447b813bd2b8c022ac39f8363eb5d338e413d3603a22fa4647",
+      "mode": 420
+    }
+  }
+}
+{"schema":"krds/default-vercel-outer-build@1","passed":true,"builder":"@vercel/static-build@2.12.8","fileReferences":"@vercel/build-utils@14.2.0","entrypoint":"rust/default-build/package.json","production":true,"result":{"buildOutputVersion":3,"buildOutputPath":"/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/default-vercel-source/rust/default-build/.vercel/output"},"sourceInputs":2667,"executable":{"bytes":6003872,"sha256":"2972d5703d0e84f024e2a79252796d7a4d7017d7f42d06efb81d50198c8c2dd8","runtime":{"runtime":"executable","handler":"executable","architecture":"x86_64","runtimeLanguage":"rust","supportsResponseStreaming":true}},"buildInfo":{"path":"/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/default-vercel-source/rust/build/default-vercel/runs/1796750592101442378-30327-0/vercel-output/build-info.json","bytes":1516,"sha256":"b97b9366eef8509e033391230a3f14daee146248768f9f5155a3e51d899d1771","exactInnerBuilderBytes":true},"qualification":"real nested outer builder plus inner production Rust builder; no project linking or deployment"}

@@ -221,7 +221,9 @@ jobs:
           rust/pipeline/target/release/krds-pipeline verify-hash --input rust/pipeline/.tools/zig.tar.xz --sha256 02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239
           tar -xJf rust/pipeline/.tools/zig.tar.xz -C rust/pipeline/.tools
       - name: Bootstrap diagnostics disclosure and unchanged native mutation refusal
-        run: node --experimental-vm-modules --test rust/default-build/tests/bootstrap-loader-diagnostics.mjs
+        run: |
+          node --experimental-vm-modules --test rust/default-build/tests/bootstrap-loader-diagnostics.mjs
+          node --test rust/research/platform-runner/tests/bootstrap-input-version.test.mjs
       - name: Platform assembler and real Rust target checks
         run: rust/pipeline/target/release/krds-pipeline checks --source . --profile platform --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/platform-checks
       - name: Final assembled sources, official builds, routing and complete local wire comparisons
@@ -262,6 +264,7 @@ jobs:
             rust/pipeline/target/ci/default-bootstrap/bootstrap-tools-evidence/
             rust/pipeline/target/ci/default-bootstrap/archives/
             rust/default-build/target/bootstrap-diagnostics/
+            rust/research/platform-runner/target/bootstrap-input-version/
 
   macos-proofs:
     name: macOS ARM64 complete original 33-unit and 6239-case proof suite

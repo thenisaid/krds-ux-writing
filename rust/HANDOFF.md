@@ -1,5 +1,13 @@
 # 전체 Rust 전환 통합 재개
 
+2026년 12월 9일 현재 검토 소스는 공개 부모 `238f5bcae0541d854570bab78f5cdd2c198842a3`의 공급자 검증 참조를 수정한다. 실행 `48114476408`의 공식·기본·격리 Vercel 비교는 모두 검토된 새 manifest `7e727f17`을 이전 `3e7bc923`과 비교하는 같은 단언에서 실패했다. [원문 실패와 입력 버전 검토](pipeline/evidence/hosted-238f5bc-current-host-qualification-20261209/06-first-three-provider-refusals-and-exact-version-review.json)는 세 receipt와 전체 artifact, 이전 검증기·manifest 및 변하지 않은 열 입력·ELF를 보존한다. 단언을 유지하고 선택 참조 하나만 새 버전에 연결했으며 [실제 입력에 결합한 정상·이전 버전·한 바이트 변조 검사](pipeline/evidence/hosted-238f5bc-current-host-qualification-20261209/10-source-bound-selected-version-and-manifest-tamper-controls.json) 세 개와 고정 workflow 검사가 통과했다. 새 공개 머리의 전체 공급자 실행은 아직 필요하다.
+
+같은 실행의 Mac 전체 원본·upstream·callback·제한 시간·설치 CLI 작업은 완료돼 통과했다. Linux는 같은 필수 단계와 app lift를 통과했고 남은 제품 검사를 진행 중이며 양쪽 실제 화면도 통과했다. 최종 `bootstrap.rs`는 `69066f86`이고 공개 머리와 실제 시험 병합의 tree가 같다. Linux의 core 검사는 pipeline의 형식·엄격 검사도 포함해 통과했으며 해당 artifact의 정확한 영수증을 최종 보고에 연결한다. 이전 형식 입력과 최초 `09` 디스크 부족은 보존한다.
+
+기존 담당자 `ctx_c02e994b85ac`는 [Node·workerd의 별도 실제 생성·직렬화 검사와 보존 전달](pipeline/evidence/hosted-238f5bc-provider-host-construction-controls-20261209/10-final-source-bound-host-control-delivery-and-original-current-index-preservation.json)을 완료했다. 호스트마다 72개 관측·36개 반복 쌍이며 기존 provider의 24개 미실행, 세 사용자 base 경로와 소문자 method의 native 대응은 별도 한계다. 같은 담당자는 원본 입력을 바꾸지 않고 소문자 method의 실제 native 대응을 추가 확인한다. 이 검사들은 공급자 fixture의 실행으로 재분류하지 않는다.
+
+외부 preview의 확인된 첫 오류는 `/vercel/path0/vercel.json` 바이트 봉인 불일치다. 실제 호스트 진단 JSON과 뒤 첫 오류는 항목 58에서 이미 요청했다. 답변 없이 호스트 입력을 다시 봉인하거나 기존 검사를 우회하지 않는다. 19개 기존 한계, 원인 미상의 원래 index 거부와 모든 최초 실패를 보존하며 변경 요청 32는 초안이다. 운영 전환·DNS·main 병합·원본 제거와 계정·네트워크 변경은 하지 않는다.
+
 게시 원본은 변경 없는 Git 보관 파일로 보관한다. 고정된 원본 선언과 232개 파일의 바이트·Git blob·권한을 모두 확인한 뒤 실제 경로로 복원하고 검증 입력을 봉인한다. 이미 있는 불완전하거나 변경된 원본은 덮어쓰지 않는다. 복원·변조 거부 시험 네 개와 고정 형식·엄격 검사가 통과했다. 원본 문서 사본을 새 경로에 직접 넣은 후보의 첫 린트 실패는 그대로 보존하며, 보관 파일만 포함하는 후보에서 같은 규칙으로 다시 검증한다. 아래 자동 검증 253의 성공은 그때의 입력에 대한 증거이며 새 후보의 통과를 대신하지 않는다.
 
 2026년 12월 8일 현재 작업 소스의 [전체 upstream 자동 검증](pipeline/evidence/hosted-92bca51-upstream-integration-20261208/09-final-complete-upstream-gate-delivery.json)이 통과했다. 변경 없는 원본 설정 단언 6개, 실제 callback 1376건과 반복 쌍 688개, 원본 바이트·권한 변조 거부, 실제 30초 제한과 설치된 `CLI`의 출력·오류·종료 코드 72건을 확인했다. 누락 대응과 원본 실행 되돌림은 0이다. 최초 설치 실패는 검증 복사본의 `CLI`가 상위 `Cargo` 작업 공간에 속한다고 판단한 오류이며, 독립 작업 공간 표를 명시하는 13바이트 수정으로 해결했다. 원본 잠금 파일과 과거 실패는 보존했다.
