@@ -32,12 +32,20 @@ jobs:
         with:
           node-version: 22.23.5
           check-latest: false
+      - name: Freeze Cargo lock identity before generated qualification workspaces
+        id: cargo_lock_identity
+        shell: bash
+        env:
+          CARGO_LOCK_HASH: ${{ hashFiles('rust/**/Cargo.lock') }}
+        run: |
+          test -n "$CARGO_LOCK_HASH"
+          printf 'hash=%s\n' "$CARGO_LOCK_HASH" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3; dependencies only, never proof targets
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-          key: krds-rust-1.99.1-linux-${{ hashFiles('rust/**/Cargo.lock') }}
+          key: krds-rust-1.99.1-linux-${{ steps.cargo_lock_identity.outputs.hash }}
       - name: Install exact compiler and validation infrastructure
         id: native_tooling
         run: |
@@ -186,12 +194,20 @@ jobs:
         with:
           node-version: 22.23.5
           check-latest: false
+      - name: Freeze Cargo lock identity before generated qualification workspaces
+        id: cargo_lock_identity
+        shell: bash
+        env:
+          CARGO_LOCK_HASH: ${{ hashFiles('rust/**/Cargo.lock') }}
+        run: |
+          test -n "$CARGO_LOCK_HASH"
+          printf 'hash=%s\n' "$CARGO_LOCK_HASH" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-          key: krds-rust-1.99.1-platform-linux-${{ hashFiles('rust/**/Cargo.lock') }}
+          key: krds-rust-1.99.1-platform-linux-${{ steps.cargo_lock_identity.outputs.hash }}
       - name: Install locked official platform tools
         id: official_tooling
         run: |
@@ -257,12 +273,20 @@ jobs:
         with:
           node-version: 22.23.5
           check-latest: false
+      - name: Freeze Cargo lock identity before generated qualification workspaces
+        id: cargo_lock_identity
+        shell: bash
+        env:
+          CARGO_LOCK_HASH: ${{ hashFiles('rust/**/Cargo.lock') }}
+        run: |
+          test -n "$CARGO_LOCK_HASH"
+          printf 'hash=%s\n' "$CARGO_LOCK_HASH" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3; dependency archives only
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-          key: krds-rust-1.99.1-macos-proof-arm64-${{ hashFiles('rust/**/Cargo.lock') }}
+          key: krds-rust-1.99.1-macos-proof-arm64-${{ steps.cargo_lock_identity.outputs.hash }}
       - name: Exact compiler and original proof infrastructure
         id: macos_proof_tooling
         run: |
@@ -333,12 +357,20 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Freeze Cargo lock identity before generated qualification workspaces
+        id: cargo_lock_identity
+        shell: bash
+        env:
+          CARGO_LOCK_HASH: ${{ hashFiles('rust/**/Cargo.lock') }}
+        run: |
+          test -n "$CARGO_LOCK_HASH"
+          printf 'hash=%s\n' "$CARGO_LOCK_HASH" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-          key: krds-rust-1.99.1-windows-msvc-${{ hashFiles('rust/**/Cargo.lock') }}
+          key: krds-rust-1.99.1-windows-msvc-${{ steps.cargo_lock_identity.outputs.hash }}
       - name: Exact MSVC and WASM build infrastructure
         run: |
           rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
@@ -386,12 +418,20 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Freeze Cargo lock identity before generated qualification workspaces
+        id: cargo_lock_identity
+        shell: bash
+        env:
+          CARGO_LOCK_HASH: ${{ hashFiles('rust/**/Cargo.lock') }}
+        run: |
+          test -n "$CARGO_LOCK_HASH"
+          printf 'hash=%s\n' "$CARGO_LOCK_HASH" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-          key: krds-rust-1.99.1-macos-arm64-${{ hashFiles('rust/**/Cargo.lock') }}
+          key: krds-rust-1.99.1-macos-arm64-${{ steps.cargo_lock_identity.outputs.hash }}
       - name: Exact ARM64 and WASM build infrastructure
         run: |
           rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
