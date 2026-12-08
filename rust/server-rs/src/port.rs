@@ -26,12 +26,123 @@ pub enum HttpOutput {
 pub struct AuthorizedRequest {
     origin: String,
 }
+/// Optional observations of the real transport. Ordinary product execution
+/// has no observer; qualification receives events from the same consumed path.
+#[cfg(not(target_arch = "wasm32"))]
+pub type RuntimeObserver = std::sync::Arc<dyn Fn(Value) + Send + Sync>;
+
+#[cfg(not(target_arch = "wasm32"))]
+fn observe_runtime(observer: &Option<RuntimeObserver>, event: Value) {
+    if let Some(observer) = observer {
+        observer(event);
+    }
+}
+
+/// One real Tokio deadline per upstream request. Edge handlers retain one
+/// absolute deadline across headers and body reads; native HTTP retains its
+/// original inactivity deadline, renewed for each operation.
+#[cfg(not(target_arch = "wasm32"))]
+pub struct ApiDeadline {
+    timer: std::pin::Pin<Box<tokio::time::Sleep>>,
+    budget: std::time::Duration,
+    platform: Platform,
+    observer: Option<RuntimeObserver>,
+    waits: usize,
+    timer_polls: usize,
+    expired: bool,
+    aborted_at_creation: bool,
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+impl ApiDeadline {
+    pub fn new(platform: Platform, ollama: bool, observer: Option<RuntimeObserver>) -> Self {
+        let budget = std::time::Duration::from_secs(if ollama { 120 } else { 30 });
+        let timer = Box::pin(tokio::time::sleep(budget));
+        let aborted_at_creation = timer.is_elapsed();
+        observe_runtime(
+            &observer,
+            json!({"kind":"api-deadline-created","milliseconds":budget.as_millis(),
+                "actual_tokio_sleep":true,"aborted_at_creation":aborted_at_creation}),
+        );
+        Self {
+            timer,
+            budget,
+            platform,
+            observer,
+            waits: 0,
+            timer_polls: 0,
+            expired: false,
+            aborted_at_creation,
+        }
+    }
+
+    pub async fn wait<T>(
+        &mut self,
+        phase: &str,
+        operation: impl std::future::Future<Output = T>,
+    ) -> Result<T, ()> {
+        if self.platform == Platform::Native {
+            self.timer
+                .as_mut()
+                .reset(tokio::time::Instant::now() + self.budget);
+        }
+        self.waits += 1;
+        observe_runtime(
+            &self.observer,
+            json!({"kind":"api-deadline-wait","phase":phase,"wait":self.waits,
+                "native_inactivity_reset":self.platform==Platform::Native}),
+        );
+        let mut operation = std::pin::pin!(operation);
+        std::future::poll_fn(|context| {
+            use std::{future::Future, task::Poll};
+            // Retain Tokio timeout's ready-operation precedence, while also
+            // registering the real deadline for an immediately ready mock.
+            let result = operation.as_mut().poll(context);
+            let elapsed = self.timer.as_mut().poll(context).is_ready();
+            self.timer_polls += 1;
+            observe_runtime(&self.observer,
+                json!({"kind":"api-deadline-polled","phase":phase,"timer_poll":self.timer_polls,
+                    "elapsed":elapsed,"operation_ready":result.is_ready()}));
+            match result {
+                Poll::Ready(value) => Poll::Ready(Ok(value)),
+                Poll::Pending if elapsed => {
+                    self.expired = true;
+                    observe_runtime(&self.observer,
+                        json!({"kind":"api-deadline-expired","phase":phase,"milliseconds":self.budget.as_millis()}));
+                    Poll::Ready(Err(()))
+                }
+                Poll::Pending => Poll::Pending,
+            }
+        }).await
+    }
+
+    pub fn observation(&self) -> Value {
+        json!({"source":"production ApiDeadline","actual_tokio_sleep":true,
+            "milliseconds":self.budget.as_millis(),"aborted_at_creation":self.aborted_at_creation,
+            "actual_waits":self.waits,"expired":self.expired,
+            "actual_timer_polls":self.timer_polls,
+            "absolute_edge_budget":self.platform!=Platform::Native})
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+impl Drop for ApiDeadline {
+    fn drop(&mut self) {
+        observe_runtime(
+            &self.observer,
+            json!({"kind":"api-deadline-released","actual_waits":self.waits,"expired":self.expired}),
+        );
+    }
+}
+
 #[cfg(not(target_arch = "wasm32"))]
 pub struct Runtime {
     pub config: Config,
     limiter: std::sync::Mutex<RateLimiter>,
     client: reqwest::Client,
     clock: std::sync::Arc<dyn Fn() -> f64 + Send + Sync>,
+    observer: Option<RuntimeObserver>,
+    next_transport_id: std::sync::atomic::AtomicU64,
 }
 #[cfg(not(target_arch = "wasm32"))]
 impl Runtime {
@@ -51,6 +162,8 @@ impl Runtime {
             limiter: std::sync::Mutex::new(RateLimiter::default()),
             client,
             clock: std::sync::Arc::new(clock_ms),
+            observer: None,
+            next_transport_id: std::sync::atomic::AtomicU64::new(1),
         })
     }
     pub fn with_clock(
@@ -60,6 +173,10 @@ impl Runtime {
         let mut runtime = Self::new(config)?;
         runtime.clock = clock;
         Ok(runtime)
+    }
+    pub fn with_observer(mut self, observer: RuntimeObserver) -> Self {
+        self.observer = Some(observer);
+        self
     }
     async fn kv_limit(&self, description: &Value) -> Option<bool> {
         if self.config.platform != Platform::Vercel
@@ -74,30 +191,105 @@ impl Runtime {
             return None;
         }
         let ip = client_ip(Platform::Vercel, &description["headers"], "unknown");
-        let result = self
+        let request_id = self
+            .next_transport_id
+            .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let target = format!("{}/incr/rl:{ip}", self.config.kv_url);
+        observe_runtime(
+            &self.observer,
+            json!({"kind":"kv-request-declared","route":"kv-incr","request_id":request_id,
+                "url":target,"method":"POST","body":null,
+                "header_fields":[["Authorization",format!("Bearer {}",self.config.kv_token)]]}),
+        );
+        let response = self
             .client
-            .post(format!("{}/incr/rl:{ip}", self.config.kv_url))
+            .post(target)
             .header(
                 "Authorization",
                 transport_header(&format!("Bearer {}", self.config.kv_token), true).ok()?,
             )
             .send()
-            .await
-            .ok()?
-            .json::<Value>()
-            .await
-            .ok()?;
+            .await;
+        let response = match response {
+            Ok(response) => response,
+            Err(error) => {
+                observe_runtime(&self.observer,
+                    json!({"kind":"kv-request-failed","route":"kv-incr","request_id":request_id,
+                        "actual_transport_failure":true,"connect_error":error.is_connect(),
+                        "timeout_error":error.is_timeout()}));
+                return None;
+            }
+        };
+        let status = response.status().as_u16();
+        observe_runtime(
+            &self.observer,
+            json!({"kind":"kv-response-received","route":"kv-incr","status":status,"request_id":request_id,
+                "body_used":false,"exclusive_body_reader":false}),
+        );
+        // Moving the Response into bytes consumes its actual body through one
+        // exclusive reader. Keep the event even when decoding subsequently fails.
+        observe_runtime(
+            &self.observer,
+            json!({"kind":"kv-body-reader-acquired","route":"kv-incr","status":status,"request_id":request_id,
+                "body_used":true,"exclusive_body_reader":true}),
+        );
+        let bytes = response.bytes().await;
+        observe_runtime(
+            &self.observer,
+            json!({"kind":"kv-body-read-completed","route":"kv-incr","status":status,"request_id":request_id,
+                "body_used":true,"exclusive_body_reader":true,"body_read_succeeded":bytes.is_ok(),
+                "actual_response_bytes":bytes.as_ref().ok().map(|bytes|bytes.to_vec())}),
+        );
+        observe_runtime(
+            &self.observer,
+            json!({"kind":"kv-response-dropped","route":"kv-incr","status":status,"request_id":request_id,
+                "actual_native_response_ownership_released":true,"actual_body_read":true}),
+        );
+        let result: Value = serde_json::from_slice(&bytes.ok()?).ok()?;
         let count = result["result"].as_f64()?;
         if count == 1.0 {
-            self.client
-                .post(format!("{}/expire/rl:{ip}/3600", self.config.kv_url))
+            let request_id = self
+                .next_transport_id
+                .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            let target = format!("{}/expire/rl:{ip}/3600", self.config.kv_url);
+            observe_runtime(
+                &self.observer,
+                json!({"kind":"kv-request-declared","route":"kv-expire","request_id":request_id,
+                    "url":target,"method":"POST","body":null,
+                    "header_fields":[["Authorization",format!("Bearer {}",self.config.kv_token)]]}),
+            );
+            let response = self
+                .client
+                .post(target)
                 .header(
                     "Authorization",
                     transport_header(&format!("Bearer {}", self.config.kv_token), true).ok()?,
                 )
                 .send()
-                .await
-                .ok()?;
+                .await;
+            let response = match response {
+                Ok(response) => response,
+                Err(error) => {
+                    observe_runtime(&self.observer,
+                        json!({"kind":"kv-request-failed","route":"kv-expire","request_id":request_id,
+                            "actual_transport_failure":true,"connect_error":error.is_connect(),
+                            "timeout_error":error.is_timeout()}));
+                    return None;
+                }
+            };
+            observe_runtime(
+                &self.observer,
+                json!({"kind":"kv-response-received","route":"kv-expire","status":response.status().as_u16(),"request_id":request_id,
+                    "body_used":false,"exclusive_body_reader":false}),
+            );
+            // The original awaits expiry headers without reading its body.
+            // Dropping this actual response retains that distinct lifecycle.
+            drop(response);
+            observe_runtime(
+                &self.observer,
+                json!({"kind":"kv-response-dropped","route":"kv-expire","request_id":request_id,
+                    "actual_native_response_ownership_released":true,"actual_body_read":false}),
+            );
         }
         Some(count <= 5.0)
     }
@@ -149,8 +341,9 @@ impl Runtime {
                 let (sender, receiver) = tokio::sync::mpsc::unbounded_channel();
                 let config = self.config.clone();
                 let client = self.client.clone();
+                let observer = self.observer.clone();
                 tokio::spawn(async move {
-                    stream_request(config, client, generation, sender).await;
+                    stream_request(config, client, generation, sender, observer).await;
                 });
                 HttpOutput::Stream { answer, receiver }
             }
@@ -220,6 +413,7 @@ async fn stream_request(
     client: reqwest::Client,
     generation: Generation,
     sender: tokio::sync::mpsc::UnboundedSender<Result<Vec<u8>, std::convert::Infallible>>,
+    observer: Option<RuntimeObserver>,
 ) {
     use futures_util::StreamExt;
     let send = |event: Value| {
@@ -233,12 +427,13 @@ async fn stream_request(
         }
     };
     let ollama = config.platform == Platform::Native && !config.ollama_url.is_empty();
-    let budget = std::time::Duration::from_secs(if ollama { 120 } else { 30 });
-    let started = tokio::time::Instant::now();
     let mut request = client
         .post(url)
         .header("Content-Type", "application/json")
         .body(json_text(&payload));
+    // The original creates AbortSignal.timeout after constructing the body,
+    // then lets Fetch perform its header conversion and request operation.
+    let mut deadline = ApiDeadline::new(config.platform, ollama, observer);
     if !ollama {
         let key =
             match transport_header(&config.resolved_key(), config.platform != Platform::Native) {
@@ -252,7 +447,7 @@ async fn stream_request(
             .header("x-api-key", key)
             .header("anthropic-version", "2023-06-01");
     }
-    let response = match tokio::time::timeout(budget, request.send()).await {
+    let response = match deadline.wait("headers", request.send()).await {
         Ok(Ok(response)) => response,
         Ok(Err(_)) => {
             send(sse_error(upstream_failure(&config, "connect")));
@@ -283,12 +478,7 @@ async fn stream_request(
     let mut decoder = encoding_rs::UTF_8.new_decoder_with_bom_removal();
     let mut parser = StreamParser::new(config.platform, ollama);
     loop {
-        let remaining = if config.platform == Platform::Native {
-            budget
-        } else {
-            budget.saturating_sub(started.elapsed())
-        };
-        let next = match tokio::time::timeout(remaining, stream.next()).await {
+        let next = match deadline.wait("body-read", stream.next()).await {
             Ok(next) => next,
             Err(_) => {
                 // AbortSignal aborts an already received Fetch body's reader,
@@ -578,7 +768,7 @@ pub fn upstream_failure(config: &Config, kind: &str) -> &'static str {
             "AI 서비스에 연결할 수 없습니다. 잠시 후 다시 시도하거나 기본 양식을 사용해 주세요."
         }
         "stream" if config.platform == Platform::Native => "연결이 끊겼습니다.",
-        "stream" => "연결이 끊겼습니다. 다시 시도하거나 기본 양식을 사용해 주세요.",
+        "stream" => EDGE_STREAM_ERROR,
         _ if ollama => "로컬 AI 서비스 연결에 실패했습니다.",
         _ if config.platform == Platform::Native => "AI 서비스 연결에 실패했습니다.",
         _ => EDGE_CONNECTION_ERROR,
@@ -868,6 +1058,7 @@ const CONFIG_ERROR: &str = "AI 서비스 구성이 완료되지 않았습니다.
 const RATE_ERROR: &str = "요청 한도를 초과했습니다. 1시간 후 다시 시도해 주세요.";
 const EDGE_CONNECTION_ERROR: &str =
     "AI 서비스 연결에 실패했습니다. 잠시 후 다시 시도하거나 기본 양식을 사용해 주세요.";
+const EDGE_STREAM_ERROR: &str = "연결이 끊겼습니다. 다시 시도하거나 기본 양식을 사용해 주세요.";
 const ORIGINS: [&str; 5] = [
     "https://thenisaid.github.io",
     "http://localhost:3000",
@@ -960,6 +1151,8 @@ impl Config {
     }
     pub fn accepts_origin(&self, origin: &str) -> bool {
         ORIGINS.contains(&origin)
+            || (matches!(self.platform, Platform::Vercel | Platform::Cloudflare)
+                && origin == "https://krds-ux-writing.vercel.app")
             || (self.platform == Platform::Native && self.lan_origin.as_deref() == Some(origin))
     }
 }
@@ -1635,6 +1828,12 @@ impl StreamParser {
         };
         let event = parse_json(&payload.encode_utf16().collect::<Vec<_>>())
             .and_then(|node| node.into_value().ok())?;
+        // The edge callbacks read evt.type outside JSON.parse's catch. JSON null
+        // therefore reaches their outer stream catch and cancels the reader.
+        if event.is_null() && !self.ollama && self.platform != Platform::Native {
+            self.settled = true;
+            return Some(sse_error(EDGE_STREAM_ERROR));
+        }
         if self.ollama {
             if truthy(&get(&event, "done")) {
                 self.settled = true;

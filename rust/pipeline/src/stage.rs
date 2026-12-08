@@ -1,8 +1,9 @@
 use crate::{ORIGINAL_WORKSPACE, Result, files, runner::Runner};
 use serde_json::{Value, json};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 
 // These are immutable source dependencies, not a general evidence exception.
 // The build-check adapter is an original source directory named `build`.
@@ -33,12 +34,130 @@ pub const SEALED_COERCION_REFERENCE: (&str, &str) = (
     "3125c7567494f05d3ee4376f09bd8df14601f5a5ffbcd0d89556cb74c197586a",
 );
 const BUILD_REFERENCE_ROOT: &str = "rust/web-product/tooling/characterization/build";
+const UPSTREAM_MANIFEST: &str = "rust/upstream-reference/fd64901/source-manifest.json";
+const UPSTREAM_ROOT: &str = "rust/upstream-reference/fd64901/source";
+const UPSTREAM_MANIFEST_SHA256: &str =
+    "90c6c328b42ce2723922dd90d920aa21786a25f4c38c570ed7134e7b54f6a696";
+const UPSTREAM_MANIFEST_BYTES: &[u8] =
+    include_bytes!("../../upstream-reference/fd64901/source-manifest.json");
+
+fn upstream_rows() -> &'static BTreeMap<String, String> {
+    static ROWS: OnceLock<BTreeMap<String, String>> = OnceLock::new();
+    ROWS.get_or_init(|| {
+        serde_json::from_slice::<Value>(UPSTREAM_MANIFEST_BYTES)
+            .ok()
+            .and_then(|manifest| manifest["all_upstream_tracked_files"].as_object().cloned())
+            .into_iter()
+            .flatten()
+            .filter_map(|(relative, row)| {
+                row["sha256"]
+                    .as_str()
+                    .map(|hash| (format!("{UPSTREAM_ROOT}/{relative}"), hash.to_owned()))
+            })
+            .collect()
+    })
+}
+
+fn upstream_inventory(root: &Path, current: &Path, files: &mut BTreeSet<String>) -> Result<()> {
+    if !fs::symlink_metadata(current)
+        .is_ok_and(|info| info.is_dir() && !info.file_type().is_symlink())
+    {
+        return Err(format!(
+            "frozen upstream parent is not an ordinary directory: {}",
+            current.display()
+        ));
+    }
+    for entry in fs::read_dir(current).map_err(|error| error.to_string())? {
+        let entry = entry.map_err(|error| error.to_string())?;
+        let path = entry.path();
+        let relative = files::p(path.strip_prefix(root).map_err(|error| error.to_string())?)?
+            .replace('\\', "/");
+        let metadata = fs::symlink_metadata(&path).map_err(|error| error.to_string())?;
+        if metadata.is_dir() && !metadata.file_type().is_symlink() {
+            if !upstream_rows()
+                .keys()
+                .any(|file| Path::new(file).starts_with(&relative))
+            {
+                return Err(format!(
+                    "unexpected directory in frozen upstream source: {relative}"
+                ));
+            }
+            upstream_inventory(root, &path, files)?;
+        } else if metadata.is_file() && !metadata.file_type().is_symlink() {
+            if !upstream_rows().contains_key(&relative) {
+                return Err(format!(
+                    "unexpected file in frozen upstream source: {relative}"
+                ));
+            }
+            files.insert(relative);
+        } else {
+            return Err(format!("nonordinary frozen upstream source: {relative}"));
+        }
+    }
+    Ok(())
+}
+
+fn verify_upstream_declaration(source: &Path) -> Result<()> {
+    let declaration = source.join(UPSTREAM_MANIFEST);
+    if !declaration
+        .try_exists()
+        .map_err(|error| error.to_string())?
+    {
+        if source
+            .join(UPSTREAM_ROOT)
+            .try_exists()
+            .map_err(|error| error.to_string())?
+        {
+            return Err(format!(
+                "missing frozen upstream declaration: {UPSTREAM_MANIFEST}"
+            ));
+        }
+        return Ok(());
+    }
+    for relative in [
+        "rust",
+        "rust/upstream-reference",
+        "rust/upstream-reference/fd64901",
+        UPSTREAM_ROOT,
+    ] {
+        if !fs::symlink_metadata(source.join(relative))
+            .is_ok_and(|info| info.is_dir() && !info.file_type().is_symlink())
+        {
+            return Err(format!(
+                "frozen upstream parent is not an ordinary directory: {relative}"
+            ));
+        }
+    }
+    if files::hash(UPSTREAM_MANIFEST_BYTES) != UPSTREAM_MANIFEST_SHA256
+        || upstream_rows().len() != 232
+        || !fs::symlink_metadata(&declaration)
+            .is_ok_and(|info| info.is_file() && !info.file_type().is_symlink())
+        || files::hash(&files::read(&declaration)?) != UPSTREAM_MANIFEST_SHA256
+    {
+        return Err(format!(
+            "frozen upstream source declaration changed: {UPSTREAM_MANIFEST}; expected SHA-256 {UPSTREAM_MANIFEST_SHA256}"
+        ));
+    }
+    let mut actual = BTreeSet::new();
+    upstream_inventory(source, &source.join(UPSTREAM_ROOT), &mut actual)?;
+    let expected = upstream_rows().keys().cloned().collect::<BTreeSet<_>>();
+    if actual != expected {
+        return Err(format!(
+            "frozen upstream source inventory changed; missing: {:?}",
+            expected.difference(&actual).collect::<Vec<_>>()
+        ));
+    }
+    Ok(())
+}
 
 fn sealed_source_path(relative: &Path) -> bool {
     SEALED_SOURCE_INPUTS
         .iter()
         .chain(std::iter::once(&SEALED_COERCION_REFERENCE))
         .any(|(path, _)| Path::new(path).starts_with(relative))
+        || upstream_rows()
+            .keys()
+            .any(|path| Path::new(path).starts_with(relative))
 }
 
 fn sealed_source_hash(relative: &Path) -> Option<&'static str> {
@@ -47,6 +166,12 @@ fn sealed_source_hash(relative: &Path) -> Option<&'static str> {
         .chain(std::iter::once(&SEALED_COERCION_REFERENCE))
         .find(|(path, _)| relative == Path::new(path))
         .map(|(_, hash)| *hash)
+        .or_else(|| {
+            upstream_rows()
+                .iter()
+                .find(|(path, _)| relative == Path::new(path))
+                .map(|(_, hash)| hash.as_str())
+        })
 }
 
 fn ignored(relative: &Path, directory: bool, include_app: bool) -> bool {
@@ -189,8 +314,31 @@ fn ignored(relative: &Path, directory: bool, include_app: bool) -> bool {
 }
 
 pub fn inputs(source: &Path) -> Result<BTreeMap<String, Value>> {
+    verify_upstream_declaration(source)?;
     let mut rows = BTreeMap::new();
     walk(source, source, &mut rows, false)?;
+    if rows.contains_key(UPSTREAM_MANIFEST) {
+        let manifest: Value =
+            serde_json::from_slice(UPSTREAM_MANIFEST_BYTES).map_err(|error| error.to_string())?;
+        for (path, expected) in upstream_rows() {
+            if rows.get(path).is_none_or(|row| row["sha256"] != *expected) {
+                return Err(format!(
+                    "missing frozen upstream staging input: {path}; expected SHA-256 {expected}"
+                ));
+            }
+            let relative = path
+                .strip_prefix(&format!("{UPSTREAM_ROOT}/"))
+                .ok_or("frozen upstream row escaped its immutable source root")?;
+            let original = &manifest["all_upstream_tracked_files"][relative];
+            if rows[path]["bytes"] != original["bytes"]
+                || (cfg!(unix) && rows[path]["mode"] != original["mode"])
+            {
+                return Err(format!(
+                    "frozen upstream source bytes or native mode changed: {path}"
+                ));
+            }
+        }
+    }
     for (declaration, required) in [
         (krds_host_profiles::ORIGIN_PATH, &SEALED_SOURCE_INPUTS[..2]),
         (
@@ -306,6 +454,7 @@ fn walk(
             let extension = path.extension().and_then(|e| e.to_str()).unwrap_or("");
             if ["node", "so", "dylib", "dll", "exe", "wasm"].contains(&extension)
                 && !relative.components().any(|c| c.as_os_str() == "fixtures")
+                && sealed_source_hash(relative).is_none()
             {
                 continue;
             }

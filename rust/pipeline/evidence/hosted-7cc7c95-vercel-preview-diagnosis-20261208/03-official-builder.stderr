@@ -1,0 +1,63 @@
+ Downloading crates ...
+  Downloaded core-foundation-sys v0.8.7
+  Downloaded core-foundation v0.9.4
+  Downloaded windows-registry v0.6.1
+  Downloaded windows_i686_gnullvm v0.52.6
+  Downloaded windows_aarch64_gnullvm v0.52.6
+  Downloaded wasi v0.11.1+wasi-snapshot-preview1
+  Downloaded redox_syscall v0.5.18
+  Downloaded windows-result v0.4.1
+  Downloaded system-configuration-sys v0.6.0
+  Downloaded windows-strings v0.5.1
+  Downloaded windows_i686_gnu v0.52.6
+  Downloaded windows_x86_64_gnullvm v0.52.6
+  Downloaded windows_aarch64_msvc v0.52.6
+  Downloaded windows_x86_64_msvc v0.52.6
+  Downloaded windows-sys v0.61.2
+  Downloaded windows-sys v0.52.0
+  Downloaded system-configuration v0.7.0
+  Downloaded windows_i686_msvc v0.52.6
+  Downloaded r-efi v6.0.0
+  Downloaded windows-targets v0.52.6
+  Downloaded windows-link v0.2.1
+  Downloaded windows_x86_64_gnu v0.52.6
+/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/research/platform-runner/node_modules/execa/lib/error.js:60
+		error = new Error(message);
+		        ^
+
+Error: Command failed with exit code 101: cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release
+error: couldn't find file `rust/generation-core/src/../../server-rs/src/shared.rs`
+   --> rust/generation-core/src/../../server-rs/src/port.rs:865:1
+    |
+865 | pub mod shared;
+    | ^^^^^^^^^^^^^^^
+
+error: could not compile `krds-generation-core` (lib) due to 1 previous error
+    at makeError (/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/research/platform-runner/node_modules/execa/lib/error.js:60:11)
+    at handlePromise (/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/research/platform-runner/node_modules/execa/index.js:118:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async compileCargoBinary (/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/research/platform-runner/node_modules/@vercel/rust/dist/index.js:808:5)
+    at async Object.buildHandler (/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/research/platform-runner/node_modules/@vercel/rust/dist/index.js:1599:3)
+    at async buildVercel (file:///home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/research/platform-runner/build-vercel.mjs:47:17)
+    at async file:///home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/research/platform-runner/build-vercel.mjs:114:18 {
+  shortMessage: 'Command failed with exit code 101: cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release',
+  command: 'cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release',
+  escapedCommand: 'cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release',
+  exitCode: 101,
+  signal: undefined,
+  signalDescription: undefined,
+  stdout: '',
+  stderr: "error: couldn't find file `rust/generation-core/src/../../server-rs/src/shared.rs`\n" +
+    '   --> rust/generation-core/src/../../server-rs/src/port.rs:865:1\n' +
+    '    |\n' +
+    '865 | pub mod shared;\n' +
+    '    | ^^^^^^^^^^^^^^^\n' +
+    '\n' +
+    'error: could not compile `krds-generation-core` (lib) due to 1 previous error',
+  failed: true,
+  timedOut: false,
+  isCanceled: false,
+  killed: false
+}
+
+Node.js v22.23.5

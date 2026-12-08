@@ -277,6 +277,8 @@ pub fn assemble(target: Target, root: &Path, site: &Path, output: &Path) -> Resu
             "rust/generation-core/Cargo.toml",
             "rust/server-rs/src/js.rs",
             "rust/server-rs/src/port.rs",
+            "rust/server-rs/src/shared.rs",
+            "rust/server-rs/src/generation-data.json",
             "rust/api-shared-rs/src/port.rs",
             "rust/characterization/generation-data.json",
         ] {

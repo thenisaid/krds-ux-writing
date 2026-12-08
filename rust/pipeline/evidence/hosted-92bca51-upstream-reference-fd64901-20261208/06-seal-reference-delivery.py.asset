@@ -1,0 +1,119 @@
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+exec(compile((HERE / "audit_helpers.py.asset").read_bytes(), str(HERE / "audit_helpers.py.asset"), "exec"), globals())
+
+baseline = parse(read(EVIDENCE / "00-baseline.json")[0])
+snapshot = parse(read(EVIDENCE / "01-upstream-snapshot-ready.json")[0])
+tests = parse(read(EVIDENCE / "02-upstream-six-tests-review.json")[0])
+contract_ready = parse(read(EVIDENCE / "03-oracle-contract-ready.json")[0])
+recordings = parse(read(EVIDENCE / "04-actual-upstream-callback-recordings-review.json")[0])
+custody_raw, custody_seal = read(EVIDENCE / "05-final-upstream-reference-custody.json")
+custody = parse(custody_raw)
+for label, report in [("source snapshot", snapshot), ("six unchanged assertions", tests),
+                      ("frozen actual input contract", contract_ready), ("actual callback double recording", recordings),
+                      ("complete final custody", custody)]:
+    check("exact completed passing reference phase: " + label, report["passed"] is True and
+          bool(report["checks"]) and all(row["passed"] for row in report["checks"]))
+for expected in [recordings["source_manifest"], recordings["contract"], recordings["recorder"],
+                 recordings["corpus"], recordings["repeat_comparison"]]:
+    check("stable delivered source/contract/recorder/corpus/comparison identity: " + expected["path"],
+          same(file_seal(ROOT / expected["path"]), expected))
+
+limitations = [
+    "This qualifies immutable fd6490132f27a103f29da14e9f5c610231de6669 source and actual JavaScript callbacks under declared local deterministic host mocks; it does not qualify current merged Rust, the published Rust PR, or a native port.",
+    "The six unchanged Vitest controls prove the real upstream package, Vercel configuration, source layout and literal API Origin assertions; no provider deployment, public endpoint availability or hosted workflow was executed.",
+    "All API and KV fetch calls terminate in the in-process local mock. Production or charged services were never contacted. Mocked language-model content, provider HTTP errors, aborts and timeouts are reference inputs, not live service outcomes.",
+    "Native Node v22.23.5 Request, Response, Headers, TextDecoder and stream classes were used. Exact Headers name/value bytes and ordered fields are retained; synthesized header blocks are explicitly mock serialization, not provider wire captures.",
+    "Every actual API request retained the original native AbortSignal.timeout(30000) call. Simulated timeout responses do not prove expiry after an actual 30-second vendor wait.",
+    "Cloudflare onRequestPost and onRequestOptions exports are called directly. Wrong-method observations retain the actual post callback behavior and absent method exports; Cloudflare vendor routing or a provider-generated 405 is not invented.",
+    "Upstream tools/local-server.js is source-bound separately. Its five fixed origins plus conditional detected-LAN origin exclude the Vercel production origin. The server was not executed and no native allowlist was harmonized.",
+    "The complete upstream tree and copied installed runtime bytes/modes are retained, with installed package versions matching the actual upstream lock. No dependency installation or registry tarball revalidation was performed.",
+    "Each response body was fully drained by the local sink. This recording does not add provider connection-lifecycle, real client disconnect, GUI, production capture/replay or app-producer qualification.",
+    "The historical merged Rust configuration observation remains failed at 3/6, exit 1 with no timeout, and its source/report/streams are retained byte-identically.",
+    "The original f9de-to-fe25 shared-index preservation refusal remains failed with unknown cause. The current fe25 before/after bytes and modes match exactly; no restoration, refresh, metadata-only claim or original semantic-equivalence claim was made.",
+    "The primary changed the current root package during this assignment under its separate scope. Its end observation is retained without claiming equality to the historical root package. This helper wrote only its new upstream-reference and owned evidence files.",
+]
+reference = {
+    "schema": "krds/immutable-upstream-reference-version@1", "upstream": UPSTREAM,
+    "source_manifest": recordings["source_manifest"], "runtime_manifest": snapshot["runtime_manifest"],
+    "actual_upstream_source_files": 232,
+    "configuration_qualification": {"assertions_passed": 6, "assertions_failed": 0,
+        "unmodified_source": True, "review": custody["reports"]["02-upstream-six-tests-review.json"],
+        "actual_Vitest_report": tests["vitest_report"], "actual_command_receipt": tests["command_receipt"]},
+    "actual_JS_callback_oracle": {
+        "contract": recordings["contract"], "recorder": recordings["recorder"], "corpus": recordings["corpus"],
+        "comparison": recordings["repeat_comparison"],
+        "review": custody["reports"]["04-actual-upstream-callback-recordings-review.json"],
+        "scenario_count": 344, "actual_independent_native_Node_commands": 1376,
+        "exact_two_trial_pairs": 688, "response_observations": 1920,
+        "per_handler_counts": recordings["per_handler_counts"],
+        "local_mock_only": True, "provider_dispatch_qualification": False,
+        "input_location": "oracle-contract.json/scenarios[]/steps[]",
+        "output_location": "oracle-corpus.jsonl/actual_callback_observation/observations[]",
+    },
+    "local_server_origin_policy": custody["upstream_local_server_origin_policy"],
+    "preservation_custody": custody_seal,
+    "reference_qualification_passed": True,
+    "historical_merged_Rust_three_of_six_refusal_remains_failed": True,
+    "historical_original_index_preservation_refusal_remains_failed": True,
+    "native_implementation_or_original_recordings_changed": False,
+    "limitations": limitations,
+}
+reference_seal = save_json(VERSION / "reference.json", reference)
+previous_inventory = parse(read(ROOT / custody["version_inventory"]["path"])[0])
+current_version = tree_table(VERSION)
+expected_version = {**previous_inventory["entries"], "reference.json": {"kind": "file", **reference_seal}}
+check("complete sealed version changed only by new closing reference manifest", current_version == expected_version)
+check("all owned upstream files remain below the per-file publication limit",
+      all(row.get("bytes", 0) < 100000000 for row in current_version.values()))
+current_index = file_seal(pathlib.Path(baseline["current_shared_index"]["path"]))
+check("current fe25 shared-index exact final byte/mode preservation", same(current_index, baseline["current_shared_index"]))
+for category in ["canonical_locks", "original_proof_records_metadata", "original_case_records", "bootstrap_inputs"]:
+    for name, expected in baseline[category].items():
+        check("final delivery original bytes and mode: " + name, same(file_seal(ROOT / name), expected))
+historical_refusal = baseline["historical_merged_source_test_refusal"]
+check("final delivery retains the historical merged source first refusal",
+      same(file_seal(ROOT / historical_refusal["path"]), historical_refusal))
+owned_evidence = tree_table(EVIDENCE)
+check("all owned evidence files remain below the per-file publication limit",
+      all(row.get("bytes", 0) < 100000000 for row in owned_evidence.values()))
+check("no new source or recording audit refusal occurred", not (EVIDENCE / "04-first-callback-recorder-refusal.json").exists())
+delivery = {
+    "schema": "krds/fd64901-final-immutable-upstream-reference-delivery@1",
+    "upstream": UPSTREAM, "observed_local_HEAD_at_initial_freeze": LOCAL_HEAD,
+    "reported_remote_PR_head_at_dispatch": REMOTE_HEAD,
+    "version_root": rel(VERSION), "reference_manifest": reference_seal,
+    "source_manifest": recordings["source_manifest"], "runtime_manifest": snapshot["runtime_manifest"],
+    "contract": recordings["contract"], "recorder": recordings["recorder"],
+    "corpus": recordings["corpus"], "repeat_comparison": recordings["repeat_comparison"],
+    "final_custody_review": custody_seal,
+    "reference_phase_receipts": custody["reports"],
+    "six_test_actual_command": tests["command_receipt"], "six_test_actual_report": tests["vitest_report"],
+    "actual_callback_commands": 1376, "all_actual_callback_commands_exit_zero_without_timeout": True,
+    "scenario_count": 344, "exact_double_recording_pairs": 688, "callback_response_observations": 1920,
+    "successful_reference_checks_reused": {
+        "snapshot": len(snapshot["checks"]), "six_unmodified_assertions": len(tests["checks"]),
+        "frozen_contract": len(contract_ready["checks"]), "actual_double_recording": len(recordings["checks"]),
+        "final_custody": len(custody["checks"])},
+    "per_handler_actual_recording_counts": recordings["per_handler_counts"],
+    "original_proof_preservation": {"slots": 33, "cases": 6239, "proof_files": 99, "canonical_locks": 67,
+        "current_fe25_shared_index_bytes_and_mode_unchanged": True,
+        "current_shared_index_before": baseline["current_shared_index"], "current_shared_index_final": current_index,
+        "no_original_capture_replay_or_producer_invoked": True},
+    "historical_merged_Rust_configuration_refusal": custody["historical_merged_source_refusal"],
+    "historical_original_index_preservation_refusal": custody["historical_index_refusal"],
+    "local_server_origin_policy": custody["upstream_local_server_origin_policy"],
+    "complete_version_file_custody": current_version,
+    "owned_evidence_file_custody_before_closing_delivery": owned_evidence,
+    "closing_delivery_and_completion_wrapper_sidecars_excluded_from_their_own_file_table": True,
+    "completion_wrapper_receipt_path": rel(EVIDENCE / "06-seal-reference-delivery-command-1.json"),
+    "all_actual_API_and_six_test_command_streams_retained_and_verified": True,
+    "new_recorder_or_source_audit_first_refusal": None,
+    "native_Rust_contract_CLI_package_bootstrap_CI_and_actual_provider_qualification_owner": "primary",
+    "staging_commit_push_index_restore_or_production_source_mutation_performed": False,
+    "limitations": limitations,
+}
+passed = write_report("06-final-upstream-reference-delivery.json", delivery)
+sys.exit(0 if passed else 1)

@@ -20,6 +20,10 @@ pub mod proofs;
 pub mod reference;
 pub mod runner;
 pub mod stage;
+pub mod upstream;
+pub(crate) mod upstream_evidence;
+pub mod upstream_platform;
+pub mod upstream_source;
 
 pub type Result<T> = std::result::Result<T, String>;
 pub const RUST_VERSION: &str = "1.99.1";

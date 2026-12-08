@@ -1,0 +1,321 @@
+import copy
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+exec(compile((HERE / "audit_helpers.py.asset").read_bytes(), str(HERE / "audit_helpers.py.asset"), "exec"), globals())
+
+manifest = parse(read(VERSION / "source-manifest.json")[0])
+for relative, expected in manifest["all_upstream_tracked_files"].items():
+    check("actual upstream source byte/mode before contract: " + relative,
+          same(file_seal(VERSION / "source" / relative), expected))
+vercel = read(VERSION / "source/api/generate.js")[0].decode("utf-8")
+cloudflare = read(VERSION / "source/functions/api/generate.js")[0].decode("utf-8")
+shared = read(VERSION / "source/api/shared/generate-shared.js")[0].decode("utf-8")
+
+
+def quoted_list(source, pattern):
+    match = re.search(pattern, source, re.S)
+    if not match:
+        raise ValueError("literal upstream list not found")
+    return re.findall(r"'([^']+)'", match.group(1))
+
+
+allowed = quoted_list(vercel, r"const ALLOWED_ORIGINS = new Set\(\[(.*?)\]\)")
+cloud_allowed = quoted_list(cloudflare, r"const ALLOWED_ORIGINS = new Set\(\[(.*?)\]\)")
+types = quoted_list(shared, r"export const VALID_AGENCY_TYPES = \[(.*?)\]")
+modes = quoted_list(shared, r"export const VALID_GENERATOR_MODES = \[(.*?)\]")
+check("actual two source allowlists equal six literal origins", allowed == cloud_allowed and len(allowed) == 6,
+      {"vercel": allowed, "cloudflare": cloud_allowed})
+production = [origin for origin in allowed if origin.startswith("https://")]
+check("both actual HTTPS production origins retained", production == [
+    "https://krds-ux-writing.vercel.app", "https://thenisaid.github.io"])
+check("exact original shared types and modes used", len(types) == 6 and len(modes) == 5)
+
+KEY = "recording-only-not-a-service-key"
+FIXED_TIME = 1700000000000
+API_TARGET = "https://api.anthropic.com/v1/messages"
+LOCAL_KV = "http://127.0.0.1:18081/kv"
+base_payload = {"agencyName": "테스트 기관", "agencyType": types[0],
+                "samples": ["신청서를 제출해 주세요."], "mode": modes[0]}
+
+
+def compact(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+def sse(event, ending="\n\n", prefix="data: "):
+    return prefix.encode() + compact(event) + ending.encode()
+
+
+def stream(chunks, **extra):
+    return {"kind": "sse", "status": 200, "chunks": [bytes_value(c) for c in chunks], **extra}
+
+
+normal_stream = stream([
+    sse({"type": "content_block_delta", "delta": {"type": "text_delta", "text": "신청하기"}}),
+    sse({"type": "content_block_delta", "delta": {"type": "text_delta", "text": " 안내 🙂"}}),
+    sse({"type": "message_stop"}),
+])
+scenarios = []
+
+
+def step(origin, *, method="POST", payload=None, raw=None, key=True, env=None,
+         reply=None, headers=None, advance_ms=0, kv=None):
+    fields = [] if origin is None else [["Origin", origin]]
+    fields += [["Content-Type", "application/json; charset=utf-8"],
+               ["X-Forwarded-For", "198.51.100.20"]]
+    if headers is not None:
+        override_names = {name.lower() for name, _ in headers}
+        fields = [field for field in fields if field[0].lower() not in override_names]
+        fields.extend([field for field in headers if field[1] is not None])
+    if raw is None:
+        raw = compact(base_payload if payload is None else payload)
+    if method in ["GET", "HEAD"]:
+        body = None
+    else:
+        body = bytes_value(raw)
+    service_env = {"ANTHROPIC_API_KEY": KEY} if key else {}
+    service_env.update(env or {})
+    return {"request": {"url": "http://127.0.0.1:18080/api/generate", "method": method,
+                        "header_fields": fields, "body": body},
+            "service_env": service_env, "advance_fixed_clock_ms": advance_ms,
+            "mock": {"api": copy.deepcopy(reply if reply is not None else normal_stream),
+                     "kv": copy.deepcopy(kv or {"incr_result": 1})}}
+
+
+def add(label, origin, *, category, expected=None, **kwargs):
+    scenario = {"id": label, "category": category, "origin_label": origin,
+                "steps": [step(origin, **kwargs)]}
+    if expected is not None:
+        scenario["expected_statuses"] = {"vercel": [expected] if isinstance(expected, int) else [expected[0]],
+                                         "cloudflare": [expected] if isinstance(expected, int) else [expected[1]]}
+    scenarios.append(scenario)
+
+
+for index, origin in enumerate(allowed):
+    prefix = "origin-" + str(index + 1)
+    add(prefix + "-successful-stream", origin, category="all-allowed-origins", expected=200)
+    add(prefix + "-preflight", origin, category="all-allowed-origins-preflight", expected=204, method="OPTIONS")
+    add(prefix + "-missing-key", origin, category="all-allowed-origins-missing-key", expected=503, key=False)
+    add(prefix + "-malformed-body", origin, category="all-allowed-origins-malformed", expected=400, raw=b"{")
+    add(prefix + "-invalid-name", origin, category="all-allowed-origins-validation", expected=400,
+        payload={**base_payload, "agencyName": " "})
+    add(prefix + "-fetch-error", origin, category="all-allowed-origins-transport-error", expected=200,
+        reply={"kind": "throw", "name": "Error", "message": "deterministic local transport refusal"})
+    add(prefix + "-upstream-http-error", origin, category="all-allowed-origins-upstream-error", expected=200,
+        reply={"kind": "http-error", "status": 503, "body": bytes_value(b"local mock service unavailable")})
+    add(prefix + "-empty-stream", origin, category="all-allowed-origins-stream-error", expected=200, reply=stream([]))
+    add(prefix + "-wrong-get", origin, category="all-allowed-origins-wrong-method", expected=(405, 400), method="GET")
+    add(prefix + "-wrong-put", origin, category="all-allowed-origins-wrong-method", expected=(405, 200), method="PUT")
+
+denied = [None, "", "null", "https://denied.invalid", "https://krds-ux-writing.vercel.app/",
+          "https://KRDS-UX-WRITING.vercel.app", "http://krds-ux-writing.vercel.app",
+          "https://krds-ux-writing.vercel.app:443", "https://krds-ux-writing.vercel.app.evil.invalid",
+          "https://thenisaid.github.io/", "http://localhost:3001", "http://[::1]:3000"]
+for index, origin in enumerate(denied):
+    prefix = "denied-" + str(index + 1)
+    add(prefix + "-post", origin, category="denied-or-missing-origin", expected=403)
+    add(prefix + "-preflight", origin, category="denied-or-missing-origin-preflight", expected=204, method="OPTIONS")
+    add(prefix + "-malformed-without-key", origin, category="origin-before-body-and-key", expected=403,
+        raw=b"{", key=False)
+    add(prefix + "-wrong-get", origin, category="denied-origin-method-order", expected=(405, 403), method="GET")
+
+for index, origin in enumerate(production):
+    prefix = "production-" + str(index + 1)
+
+    def case(label, *, category="production-validation", expected=400, **kwargs):
+        add(prefix + "-" + label, origin, category=category, expected=expected, **kwargs)
+
+    for label, raw in [("body-empty", b""), ("body-null", b"null"), ("body-array", b"[]"),
+                       ("body-string", b'"input"'), ("body-number", b"5"), ("body-boolean", b"true"),
+                       ("body-unfinished-array", b"["), ("body-trailing-nul", compact(base_payload) + b"\x00")]:
+        case(label, raw=raw, category="production-body-parsing")
+    for label, value in [("name-null", None), ("name-number", 4), ("name-object", {}),
+                         ("name-empty", ""), ("name-over-50", "가" * 51), ("name-utf16-over-50", "🙂" * 26)]:
+        case(label, payload={**base_payload, "agencyName": value})
+    case("name-missing", payload={k: v for k, v in base_payload.items() if k != "agencyName"})
+    for label, value in [("name-at-50", "가" * 50), ("name-utf16-at-50", "🙂" * 25),
+                         ("name-unicode-trim", "\u00a0 테스트 기관 \u3000")]:
+        case(label, expected=200, payload={**base_payload, "agencyName": value})
+    for label, value in [("type-null", None), ("type-invalid", "민간기관"), ("type-whitespace", types[0] + " ")]:
+        case(label, payload={**base_payload, "agencyType": value})
+    for number, value in enumerate(types):
+        case("valid-type-" + str(number + 1), expected=200, payload={**base_payload, "agencyType": value},
+             category="production-every-shared-type")
+    for number, value in enumerate(modes):
+        case("valid-mode-" + str(number + 1), expected=200, payload={**base_payload, "mode": value},
+             category="production-every-shared-mode")
+    for label, value in [("mode-null-default", None), ("mode-number-default", 7),
+                         ("mode-empty-default", "  "), ("mode-trim", " rewrite ")]:
+        case(label, expected=200, payload={**base_payload, "mode": value})
+    case("mode-missing-default", expected=200, payload={k: v for k, v in base_payload.items() if k != "mode"})
+    case("mode-invalid", payload={**base_payload, "mode": "ontology-query"})
+    for label, value in [("samples-null", None), ("samples-empty", []), ("samples-string", "sample"),
+                         ("samples-four", ["a", "b", "c", "d"]), ("samples-all-invalid", [None, 4, "  "]),
+                         ("sample-over-500", ["가" * 501]), ("sample-utf16-over-500", ["🙂" * 251])]:
+        case(label, payload={**base_payload, "samples": value})
+    case("samples-missing", payload={k: v for k, v in base_payload.items() if k != "samples"})
+    for label, value in [("samples-filter-and-trim", [None, "  신청하기  ", 4]),
+                         ("samples-three", ["첫 문장", "두 번째", "세 번째"]),
+                         ("sample-at-500", ["가" * 500]), ("sample-utf16-at-500", ["🙂" * 250])]:
+        case(label, expected=200, payload={**base_payload, "samples": value})
+    case("optional-null", expected=200, payload={**base_payload, "screenType": None, "toneTarget": None, "taskBrief": None})
+    case("optional-empty", expected=200, payload={**base_payload, "screenType": "", "toneTarget": " ", "taskBrief": ""})
+    case("optional-max-and-trim", expected=200, payload={**base_payload, "screenType": " " + "가" * 40 + " ",
+                                                          "toneTarget": "나" * 40, "taskBrief": "다" * 300})
+    for field, maximum in [("screenType", 40), ("toneTarget", 40), ("taskBrief", 300)]:
+        case(field + "-wrong-type", payload={**base_payload, field: 7})
+        case(field + "-over-limit", payload={**base_payload, field: "가" * (maximum + 1)})
+        case(field + "-utf16-over-limit", payload={**base_payload, field: "🙂" * (maximum // 2 + 1)})
+    case("duplicate-key-last-value", expected=200,
+         raw=b'{"agencyName":"","agencyName":"last-value","agencyType":' + compact(types[0]) +
+             b',"samples":["sample"],"mode":"rewrite"}')
+    case("body-invalid-utf8-decoded", expected=200,
+         raw=compact({**base_payload, "agencyName": "REPLACE"}).replace(b"REPLACE", b"\xff"))
+    case("no-content-type", expected=200, headers=[["Content-Type", None]])
+    case("origin-header-case-and-whitespace", expected=200, headers=[["oRiGiN", " " + origin + " "]])
+    case("preflight-requested-delete-authorization", category="production-preflight", expected=204, method="OPTIONS",
+         headers=[["Access-Control-Request-Method", "DELETE"], ["Access-Control-Request-Headers", "Authorization"]])
+    for method in ["HEAD", "PATCH", "DELETE"]:
+        case("wrong-" + method.lower(), category="production-wrong-method", expected=(405, 400 if method == "HEAD" else 200),
+             method=method)
+    case("whitespace-key", category="production-key-validation", expected=503,
+         env={"ANTHROPIC_API_KEY": " \t "})
+    case("trimmed-recording-key", category="production-key-validation", expected=200,
+         env={"ANTHROPIC_API_KEY": " " + KEY + " "})
+    case("invalid-base-without-key", category="production-key-validation", expected=503, key=False,
+         env={"ANTHROPIC_BASE_URL": "not a URL"})
+    case("invalid-base-with-key", category="production-endpoint-building", expected=200,
+         env={"ANTHROPIC_BASE_URL": "not a URL"})
+    case("remote-base-without-key", category="production-key-validation", expected=503, key=False,
+         env={"ANTHROPIC_BASE_URL": "https://mock.example.invalid/v1"})
+    for number, base in enumerate(["http://localhost:18082", "http://127.0.0.1:18082/v1/",
+                                   "http://[::1]:18082/v1/messages", "http://LOCALHOST:18082/prefix",
+                                   "http://localhost:18082/MESSAGES/?q=one#fragment"]):
+        case("local-loopback-key-and-endpoint-" + str(number + 1), category="production-endpoint-building",
+             expected=200, key=False, env={"ANTHROPIC_BASE_URL": base})
+
+    chunk = {"type": "content_block_delta", "delta": {"type": "text_delta", "text": "안내 🙂"}}
+    stop = {"type": "message_stop"}
+    utf8_wire = sse(chunk) + sse(stop)
+    utf8_split = [utf8_wire[i:i + 1] for i in range(len(utf8_wire))]
+    stream_cases = {
+        "utf8-one-byte-chunks": stream(utf8_split),
+        "unterminated-final-delta": stream([sse(chunk, ending="")]),
+        "unterminated-final-stop": stream([sse(chunk), sse(stop, ending="")]),
+        "no-explicit-stop-after-content": stream([sse(chunk)]),
+        "stop-without-content": stream([sse(stop)]),
+        "done-sentinel-only": stream([b"data: [DONE]\n\n"]),
+        "malformed-data-then-content": stream([b"data: {bad}\n\n", sse(chunk), sse(stop)]),
+        "comment-and-unknown-events": stream([b": comment\nevent: message\n\n", sse({"type": "ping"}), sse(chunk), sse(stop)]),
+        "crlf-no-space-and-leading-space": stream([sse(chunk, ending="\r\n\r\n", prefix="  data:"), sse(stop)]),
+        "provider-error-before-content": stream([sse({"type": "error", "error": {"type": "overloaded_error"}})]),
+        "provider-error-after-content": stream([sse(chunk), sse({"type": "error"})]),
+        "null-json-event": stream([b"data: null\n\n"]),
+        "scalar-json-events": stream([b'data: "text"\n\ndata: 7\n\ndata: true\n\n']),
+        "stop-cancels-unread-content": stream([sse(stop), sse(chunk)]),
+        "invalid-utf8-text": stream([sse(chunk).replace("안내".encode(), b"\xff"), sse(stop)]),
+        "delta-missing-text": stream([sse({"type": "content_block_delta", "delta": {"type": "text_delta"}}), sse(stop)]),
+        "delta-nonstring-text": stream([sse({"type": "content_block_delta", "delta": {"type": "text_delta", "text": 7}}), sse(stop)]),
+        "reader-error-before-content": stream([], read_error_after=0, read_error_message="deterministic local read refusal"),
+        "reader-error-after-content": stream([sse(chunk)], read_error_after=1, read_error_message="deterministic local read refusal"),
+        "missing-readable-body": {"kind": "no-body", "status": 200},
+        "fetch-abort": {"kind": "throw", "name": "AbortError", "message": "deterministic local mock abort"},
+        "fetch-timeout": {"kind": "throw", "name": "TimeoutError", "message": "deterministic local mock timeout"},
+    }
+    for status in [401, 429, 500]:
+        stream_cases["http-error-" + str(status)] = {"kind": "http-error", "status": status,
+                                                   "body": bytes_value(b"local deterministic provider failure")}
+    for label, reply in stream_cases.items():
+        case("stream-" + label, category="production-stream-and-error", expected=200, reply=reply)
+
+    def sequence(label, steps, vercel_statuses, cloud_statuses=None):
+        scenarios.append({"id": prefix + "-" + label, "category": "production-rate-and-side-effects",
+                          "origin_label": origin, "steps": steps,
+                          "expected_statuses": {"vercel": vercel_statuses,
+                                                "cloudflare": cloud_statuses or vercel_statuses}})
+
+    sequence("six-same-ip", [step(origin) for _ in range(6)], [200] * 5 + [429])
+    sequence("invalid-body-consumes-rate", [step(origin, raw=b"{") for _ in range(6)], [400] * 5 + [429])
+    sequence("denied-does-not-consume-rate", [step("https://denied.invalid") for _ in range(6)] + [step(origin)],
+             [403] * 6 + [200])
+    sequence("preflight-does-not-consume-rate", [step(origin, method="OPTIONS") for _ in range(6)] + [step(origin)],
+             [204] * 6 + [200])
+    sequence("untrusted-real-ip", [step(origin, headers=[["X-Forwarded-For", None],
+                                                          ["X-Real-IP", "198.51.100." + str(i + 1)]]) for i in range(6)],
+             [200] * 5 + [429])
+    sequence("cf-header-provider-difference", [step(origin, headers=[["CF-Connecting-IP", "198.51.100." + str(i + 1)]])
+                                               for i in range(6)], [200] * 5 + [429], [200] * 6)
+    sequence("forwarded-first-varies-last-same", [step(origin, headers=[
+        ["X-Forwarded-For", "198.51.100." + str(i + 1) + ", 203.0.113.9"]]) for i in range(6)],
+             [200] * 5 + [429], [200] * 6)
+    sequence("forwarded-first-same-last-varies", [step(origin, headers=[
+        ["X-Forwarded-For", "203.0.113.9, 198.51.100." + str(i + 1)]]) for i in range(6)],
+             [200] * 6, [200] * 5 + [429])
+    sequence("rate-window-strict-boundary", [step(origin) for _ in range(5)] +
+             [step(origin, advance_ms=3600000), step(origin, advance_ms=1)], [200] * 5 + [429, 200])
+    kv_env = {"KV_REST_API_URL": LOCAL_KV, "KV_REST_API_TOKEN": "recording-only-kv-token"}
+    sequence("kv-incr-expire-local-sink", [step(origin, env=kv_env, kv={"incr_result": i + 1}) for i in range(6)],
+             [200] * 5 + [429])
+    sequence("kv-fetch-error-fallback", [step(origin, env=kv_env, kv={"incr_throw": True}) for _ in range(6)],
+             [200] * 5 + [429])
+    sequence("kv-invalid-count-fallback", [step(origin, env=kv_env, kv={"incr_result": "not-a-number"}) for _ in range(6)],
+             [200] * 5 + [429])
+    sequence("kv-expire-error-fallback", [step(origin, env=kv_env, kv={"incr_result": 1, "expire_throw": True}) for _ in range(6)],
+             [200] * 5 + [429])
+
+check("all scenario identities unique", len({scenario["id"] for scenario in scenarios}) == len(scenarios))
+check("all existing allowed origins have successful, preflight and failure cases", all(
+    any(s["origin_label"] == origin and s["category"] == category for s in scenarios)
+    for origin in allowed for category in ["all-allowed-origins", "all-allowed-origins-preflight",
+                                          "all-allowed-origins-missing-key", "all-allowed-origins-malformed",
+                                          "all-allowed-origins-validation", "all-allowed-origins-transport-error"]))
+check("all requests contain only recording credentials", all(
+    value in [KEY, " " + KEY + " ", " \t ", "recording-only-kv-token", LOCAL_KV] or key == "ANTHROPIC_BASE_URL"
+    for scenario in scenarios for item in scenario["steps"] for key, value in item["service_env"].items()))
+
+handler_paths = {"vercel": "api/generate.js", "cloudflare": "functions/api/generate.js"}
+closure = {relative: manifest["all_upstream_tracked_files"][relative] for relative in [
+    "package.json", "package-lock.json", "vercel.json", "vitest.config.js", *handler_paths.values(),
+    "api/shared/anthropic-edge.js", "api/shared/generate-shared.js", "tools/local-server.js",
+    "tests/vercel-deployment-config.test.js", "tests/generate-api.test.js"]}
+contract = {
+    "schema": "krds/immutable-upstream-js-callback-oracle-contract@1", "upstream": UPSTREAM,
+    "source_manifest": file_seal(VERSION / "source-manifest.json"),
+    "source_root": rel(VERSION / "source"), "complete_execution_source_files": 232,
+    "explicit_execution_closure": closure,
+    "recorder": file_seal(VERSION / "recorder/record-callback.mjs"),
+    "handlers": {"vercel": {"source": handler_paths["vercel"], "callback": "default"},
+                 "cloudflare": {"source": handler_paths["cloudflare"],
+                                "preflight_callback": "onRequestOptions", "post_callback": "onRequestPost"}},
+    "actual_literal_allowed_origins": allowed, "actual_https_production_origins": production,
+    "actual_shared_agency_types": types, "actual_shared_generator_modes": modes,
+    "clock": {"kind": "explicit deterministic Date.now host mock", "initial_ms": FIXED_TIME},
+    "transport": {"kind": "in-process deterministic local fetch sink; no sockets or DNS",
+                  "default_literal_target_captured_without_connecting": API_TARGET,
+                  "native_network_entrypoints_refused": True,
+                  "literal_credentials": [KEY, "local-llm", "recording-only-kv-token"],
+                  "native_AbortSignal_timeout_ms": 30000,
+                  "real_timeout_wait_or_vendor_error_execution_claimed": False},
+    "trials_per_handler_scenario": 2, "fresh_native_Node_process_per_trial": True,
+    "native_Request_Response_TextDecoder_Streams_used": True,
+    "response_header_representation": "ordered actual WHATWG Headers entries with exact UTF-8 name/value bytes; synthesized block is mock serialization, not provider wire",
+    "raw_process_stdout_stderr_retained": True,
+    "determinism_scope": "entire callback observation including request/response bytes, errors and ordered mock side effects; raw Node warning PID/timing is retained separately",
+    "provider_routing_limit": "Cloudflare onRequestPost is called directly for non-OPTIONS methods and does not implement a method check; absent method callbacks are recorded, and vendor routing is not fabricated",
+    "original_6239_case_corpus_or_current_merged_configuration_used_as_source": False,
+    "historical_merged_Rust_three_of_six_refusal_retained": True,
+    "scenario_count": len(scenarios), "scenarios": scenarios,
+}
+contract_seal = save_json(VERSION / "oracle-contract.json", contract)
+passed = write_report("03-oracle-contract-ready.json", {
+    "schema": "krds/fd64901-callback-contract-readiness@1", "upstream": UPSTREAM,
+    "source_manifest": contract["source_manifest"], "contract": contract_seal,
+    "recorder": contract["recorder"], "scenarios": len(scenarios),
+    "planned_process_invocations": len(scenarios) * 4,
+    "planned_response_observations": sum(len(s["steps"]) for s in scenarios) * 4,
+    "all_original_source_and_assertion_bytes_preserved": True,
+})
+sys.exit(0 if passed else 1)

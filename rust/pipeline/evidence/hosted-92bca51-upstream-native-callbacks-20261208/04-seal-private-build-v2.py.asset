@@ -1,0 +1,76 @@
+import pathlib
+import io
+import tarfile
+import shutil
+import sys
+import tomllib
+
+HERE = pathlib.Path(__file__).resolve().parent
+exec(compile((HERE / "audit_helpers.py.asset").read_bytes(), str(HERE / "audit_helpers.py.asset"), "exec"), globals())
+baseline = parse(read(EVIDENCE / "00-private-candidate-source-ready.json")[0])
+crate = ROOT / baseline["private_crate_root"]
+metadata = parse(read(EVIDENCE / "02-private-resolved-metadata-command.stdout.asset")[0])
+build = parse(read(EVIDENCE / "03-private-build-command.json")[0])
+check("private locked offline release build finished successfully without timeout", build["exit_code"] == 0 and not build["timed_out"])
+check("all consumed private build inputs remain byte/mode identical", build["input_before"] == build["input_after"])
+old = tomllib.loads(read(EVIDENCE / "canonical-crate-before/Cargo.lock.asset")[0].decode())
+new = tomllib.loads(read(crate / "Cargo.lock")[0].decode())
+key = lambda row: (row["name"], row["version"], row.get("source"))
+old_packages = {key(row): row for row in old["package"]}
+new_packages = {key(row): row for row in new["package"]}
+changes = []
+for identity, row in new_packages.items():
+    before = old_packages.get(identity)
+    check("offline private resolution preserved existing identity/checksum: " + str(identity),
+          before is not None and row.get("checksum") == before.get("checksum"))
+    if before != row:
+        changes.append({"identity": list(identity), "before": before, "after": row})
+        check("only private qualifier root edges changed while resolving", row["name"] == "krds-upstream-qualification")
+check("metadata is full resolved dependency graph", metadata["resolve"] is not None and len(metadata["resolve"]["nodes"]) == len(metadata["packages"]))
+cache = {}
+for package in metadata["packages"]:
+    if package["source"] is None:
+        continue
+    package_root = pathlib.Path(package["manifest_path"]).parent
+    archive_path = package_root.parents[2] / "cache" / package_root.parent.name / (package_root.name + ".crate")
+    archive_data, archive_seal = read(archive_path)
+    locked = new_packages[(package["name"], package["version"], package["source"])]
+    check("actual cached crate archive equals resolved package checksum: " + package["id"], archive_seal["sha256"] == locked["checksum"])
+    extracted = {}
+    with tarfile.open(fileobj=io.BytesIO(archive_data), mode="r:gz") as archive:
+        for member in archive.getmembers():
+            if member.isdir():
+                continue
+            relative = member.name.removeprefix(package_root.name + "/")
+            if not member.isfile() or relative == member.name or not ordinary(relative):
+                raise ValueError("unexpected cached crate archive member: " + member.name)
+            data = archive.extractfile(member).read()
+            actual, actual_seal = read(package_root / relative)
+            check("cached extracted source equals immutable archive member: " + package["name"] + "/" + relative, actual == data)
+            extracted[relative] = actual_seal
+    cache[package["id"]] = {"package_checksum": locked["checksum"], "verified_archive": archive_seal,
+                             "archive_source_entries": extracted, "source_member_count": len(extracted)}
+binary_path = ROOT / "rust/build/upstream-qualification-build-target/release/krds-upstream-qualification"
+binary, original_binary_seal = read(binary_path)
+owned_binary = save(EVIDENCE / "native-callback-probe-bin.asset", binary, original_binary_seal["mode"])
+check("owned private binary is byte/mode identical to actual build output", same(owned_binary, original_binary_seal))
+files = [row["private"] for row in baseline["production_source_closure"].values()]
+files = [file_seal(ROOT / row["path"]) for row in files]
+files += [file_seal(crate / name) for name in ["Cargo.toml", "Cargo.lock", "src/lib.rs", "src/main.rs", "src/callback_probe.rs"]]
+for name, row in baseline["production_source_closure"].items():
+    check("private dependency still identifies frozen canonical production source: " + name, same(file_seal(ROOT / row["private"]["path"]), row["original"]))
+check("shared fe25 index still exact after private build", same(file_seal(pathlib.Path(baseline["current_shared_index"]["path"])), baseline["current_shared_index"]))
+result = {"schema": "krds/native-callback-private-build-binding@1", "probe_protocol": "krds/native-callback-probe@1",
+          "upstream": UPSTREAM, "private_candidate_baseline": file_seal(EVIDENCE / "00-private-candidate-source-ready.json"),
+          "native_binary": owned_binary, "actual_build_output_at_copy": original_binary_seal, "probe_args": [],
+          "probe_source": file_seal(crate / "src/callback_probe.rs"), "file_seals": files,
+          "build_command_receipt": file_seal(EVIDENCE / "03-private-build-command.json"),
+          "metadata_command_receipt": file_seal(EVIDENCE / "02-private-resolved-metadata-command.json"),
+          "complete_resolved_metadata": file_seal(EVIDENCE / "02-private-resolved-metadata-command.stdout.asset"),
+          "resolved_packages": len(metadata["packages"]), "verified_source_cache": cache,
+          "initial_private_lock": file_seal(EVIDENCE / "canonical-crate-before/Cargo.lock.asset"),
+          "final_private_lock": file_seal(crate / "Cargo.lock"), "private_root_edge_changes": changes,
+          "private_unreachable_package_pruning": [list(value) for value in old_packages if value not in new_packages],
+          "canonical_crate_package_and_bootstrap_are_primary_owned_and_may_change": True,
+          "canonical_production_or_lock_or_index_mutations_performed": False}
+sys.exit(0 if write_report("04-private-native-build-binding-2.json", result) else 1)

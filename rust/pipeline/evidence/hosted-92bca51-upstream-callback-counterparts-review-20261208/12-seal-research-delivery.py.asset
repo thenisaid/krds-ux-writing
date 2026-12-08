@@ -1,0 +1,143 @@
+import datetime
+import hashlib
+import json
+import pathlib
+import stat
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+
+
+def seal(path):
+    before = path.lstat()
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+        raise ValueError('nonordinary sealed delivery input: ' + str(path))
+    digest = hashlib.sha256()
+    size = 0
+    with path.open('rb') as stream:
+        for data in iter(lambda: stream.read(1024 * 1024), b''):
+            size += len(data)
+            digest.update(data)
+    after = path.lstat()
+    if any(getattr(before, key) != getattr(after, key) for key in
+           ['st_dev', 'st_ino', 'st_mode', 'st_size', 'st_mtime_ns', 'st_nlink']):
+        raise ValueError('delivery input changed during sealing: ' + str(path))
+    return {'path': str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+            'bytes': size, 'sha256': digest.hexdigest(), 'mode': stat.S_IMODE(after.st_mode)}
+
+
+def same(actual, expected):
+    return all(actual[key] == expected[key] for key in ['bytes', 'sha256', 'mode'])
+
+
+def load(name):
+    path = HERE / name
+    data = path.read_bytes()
+    return json.loads(data), seal(path)
+
+
+custody, custody_seal = load('11-final-read-only-custody.json')
+command, command_seal = load('11-custody-command-1.json')
+assessment, assessment_seal = load('10-source-bound-counterpart-assessment.json')
+if not custody['passed'] or command['exit_code'] != 0 or command['timed_out']:
+    raise ValueError('final read-only custody did not pass')
+if command['input_before'] != command['input_after']:
+    raise ValueError('final custody command source inputs changed')
+for key in ['stdout', 'stderr', 'runner', 'spec']:
+    if not same(seal(ROOT / command[key]['path']), command[key]):
+        raise ValueError('final custody command stream or program changed')
+stdout = json.loads((ROOT / command['stdout']['path']).read_bytes())
+if not stdout['passed'] or not same(stdout['report'], custody_seal):
+    raise ValueError('custody stdout is not bound to the exact completed receipt')
+for expected in custody['owned_evidence_files_before_final_custody_receipt']:
+    if not same(seal(ROOT / expected['path']), expected):
+        raise ValueError('earlier owned evidence changed before delivery: ' + expected['path'])
+for expected in custody['immutable_inputs'].values():
+    if not same(seal(ROOT / expected['path']), expected):
+        raise ValueError('immutable oracle or upstream reference changed before delivery')
+if not same(seal(ROOT / custody['original_failed_delivery']['path']), custody['original_failed_delivery']):
+    raise ValueError('original failed delivery changed')
+current_index = seal(pathlib.Path(custody['final_current_shared_index']['path']))
+if not same(current_index, custody['final_current_shared_index']):
+    raise ValueError('current shared index changed before delivery; no repair is authorized here')
+files = [seal(path) for path in sorted(HERE.rglob('*')) if path.is_file()]
+if any(value['bytes'] >= 100 * 1024 * 1024 for value in files):
+    raise ValueError('owned review includes an oversized publication file')
+result = {
+    'schema': 'krds/immutable-source-counterpart-research-delivery@1',
+    'task_id': 'task_ccaa335a31f9', 'dispatch_id': 'ctx_6faf94b1f416',
+    'upstream': custody['upstream'], 'research_scope_completed': True,
+    'source_bound_assessment': assessment_seal,
+    'source_ready_compatibility_grammar': custody['source_ready_grammar'],
+    'sole_grammar_metadata_dependency': custody['sole_grammar_metadata'],
+    'source_host': assessment['stack_formatting_source'],
+    'unrecorded_stack_control_review': custody['stack_control_review'],
+    'unrecorded_host_stacks_exactly_reconstructed': 37,
+    'unrecorded_stack_checks_passed': 192,
+    'source_sites': 30, 'original_frame_chain_shapes': 8, 'original_distinct_stack_strings': 10,
+    'renderer_input': {'schema': 'krds/reached-native-callback-fault-trace@1',
+        'fields': ['fault_site_id', 'platform', 'constructor.kind', 'constructor.name', 'constructor.message', 'phase'],
+        'phase_rules_location': custody['source_ready_grammar']['path'],
+        'expected_stack_case_ID_or_original_callback_fallback_input': False,
+        'actual_native_fault_and_phase_witnesses_not_attested_by_the_renderer': True},
+    'minimal_production_and_probe_observation_points': assessment_seal,
+    'new_logical_KV_constraint': {
+        'actual_json_completion_or_parse_error': {'body_used': True, 'body_locked': True},
+        'actual_unconsumed_response': {'body_used': False, 'body_locked': False},
+        'actual_explicit_reader_release_after_read': {'body_used': True, 'body_locked': False},
+        'raw_host_control': assessment['logical_KV_body_use_and_lock_constraint']['raw_new_host_evidence'],
+        'first_two_owned_unlocked_after_json_hypothesis_assertions_remain_failed': True,
+        'source_reason_and_exact_reader_acquisition_line': assessment['logical_KV_body_use_and_lock_constraint']['source_points'],
+        'physical_native_ownership_drop_is_not_JS_reader_lock_release': True},
+    'retained_original_failed_delivery': custody['original_failed_delivery'],
+    'historical_integrated_208': {
+        'report': custody['integrated_report'], 'source_build_binding': custody['integrated_binding'],
+        'immutable_executable_not_run_by_this_worker': custody['integrated_binary_not_executed'],
+        'invocations_reviewed_read_only': 1376, 'exact_observations': 1304, 'fully_passed_records': 668,
+        'first_production_mismatch': None, 'complete_callback_qualification': False,
+        'all_remaining_checks_still_failed': custody['historical_missing_checks'], 'remaining_check_count': 1324},
+    'preservation_custody': custody_seal, 'preservation_custody_command': command_seal,
+    'preservation_checks_passed': 30506,
+    'original_guard_counts': custody['original_guard_counts'],
+    'immutable_upstream_Git_source_entries_preserved': 232,
+    'immutable_runtime_recorded_entries_preserved': custody['runtime_recorded_entry_counts'],
+    'original_corpora': {'guarded_files': 38, 'literal_records': 7168,
+        'historical_full_proof_records_preserved_in_the_guarded_inputs': 6239,
+        'historical_full_matrix_reexecuted_or_newly_qualified': False},
+    'shared_index_initial_observation': custody['initial_current_shared_index'],
+    'shared_index_final_observation': current_index,
+    'initial_raw_index_snapshot': custody['initial_raw_index_snapshot'],
+    'final_raw_index_snapshot': custody['final_raw_index_snapshot'],
+    'historical_f9de_to_fe25_preservation_refusal_remains_failed_cause_unknown': True,
+    'first_AST_position_compiler_selector_symbol_prefix_and_body_hypothesis_refusals_preserved': True,
+    'current_primary_source_or_new_Runtime_checks_consumed_or_qualified': False,
+    'existing_implementation_tests_corpora_caches_locks_bootstrap_or_indices_edited_by_worker': False,
+    'original_or_native_callback_capture_replay_producer_build_or_deadline_test_executed_by_worker': False,
+    'new_source_module_contains_no_original_handler_fallback_or_recorded_expected_stack': True,
+    'limitations_and_primary_work': [
+        'The grammar supplies a source-derived compatibility trace, not a physical Rust or provider backtrace. Actual reached native constructor/fault/await/pull/first-format witnesses still need source/binary-bound integration.',
+        'All 1324 historical counterpart checks remain failed. This research does not accept or replace the original failed qualification.',
+        'The original recorder has in-process fetch only. A separate actual-original Fetch/local-sink transport supplement is required for the 96 physical gaps.',
+        'JSON body completion retains the Node reader lock. Native consumed/drop events must preserve the separately source-derived logical state and must not invent release.',
+        'Actual production timer creation, registration, same absolute edge deadline, expiry and cancellation remain primary-owned; declared host deadlines or scripted TimeoutError values do not prove enforcement.',
+        'The original scalar manifest.files verifier loop remains a recorded defect in the frozen source. Primary must enforce the real 232-row map and a source-drift refusal.',
+        'Node two-BOM callback evidence is separate from workerd one-BOM and provider dispatch. Direct Cloudflare wrong-method callbacks and the five-plus-LAN native origin policy remain distinct.',
+        'Changed source URLs, Node/V8/formatter/source-map profile and unproved alias/eval/native-only frame forms refuse pending new evidence. Lone surrogates require exact UTF16 handling.',
+    ],
+    'owned_evidence_files_before_delivery_and_its_final_command_receipt': files,
+    'all_owned_evidence_files_below_publication_limit': True,
+    'largest_owned_file_bytes': max(value['bytes'] for value in files),
+    'owned_total_bytes_before_delivery': sum(value['bytes'] for value in files),
+    'no_original_service_archive_redownloaded_or_copied': True,
+    'no_stage_commit_push_index_restore_or_CI_monitoring': True,
+    'graft_turn_tally': {'tokens_saved_approximately': 14236, 'calls': 1},
+    'finished_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+}
+target = HERE / '13-final-counterpart-research-delivery.json'
+data = (json.dumps(result, ensure_ascii=True, indent=2, allow_nan=False) + '\n').encode()
+with target.open('xb') as stream:
+    stream.write(data)
+target.chmod(0o644)
+delivery = seal(target)
+print(json.dumps({'delivery': delivery, 'scope_completed': True, 'complete_native_callback_qualification': False,
+                  'historical_missing_checks': custody['historical_missing_checks'], 'shared_index_preserved': True}))

@@ -926,8 +926,8 @@ mod tests {
         vec![
             (
                 "app",
-                include_bytes!("../../../app/Cargo.lock"),
-                include_bytes!("../../../app/Cargo.toml"),
+                include_bytes!("../../fixtures/native-lock-sync/app-original.Cargo.lock.asset"),
+                include_bytes!("../../fixtures/native-lock-sync/app-original.Cargo.toml.asset"),
             ),
             (
                 "server-rs",

@@ -1,0 +1,178 @@
+"""Bind an immutable executable to the real canonical Cargo build and inputs."""
+from pathlib import Path
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+import signal
+import stat
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[3]
+assert len(sys.argv) == 2
+OUT = ROOT / sys.argv[1]
+assert OUT.is_relative_to(ROOT / "rust/pipeline/evidence") and ".." not in OUT.parts
+TARGET = ROOT / "rust/build/upstream-integrated-build-target-1"
+MANIFEST = ROOT / "rust/pipeline/Cargo.toml"
+ENV = {**os.environ, "GIT_OPTIONAL_LOCKS": "0", "CARGO_TARGET_DIR": str(TARGET)}
+OUT.mkdir()
+
+
+def seal(path):
+    info = path.lstat()
+    assert stat.S_ISREG(info.st_mode) and info.st_nlink == 1, path
+    raw = path.read_bytes()
+    again = path.lstat()
+    assert (info.st_ino, info.st_size, info.st_mtime_ns, info.st_mode) == (
+        again.st_ino, again.st_size, again.st_mtime_ns, again.st_mode
+    ), path
+    return {"path": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+            "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+            "mode": stat.S_IMODE(info.st_mode)}
+
+
+def save_json(name, value):
+    path = OUT / name
+    path.open("x").write(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+    return seal(path)
+
+
+def command(label, argv, before=None, after_fn=None):
+    started = datetime.now(timezone.utc).isoformat()
+    start = time.monotonic()
+    timed_out = False
+    with (OUT / (label + ".stdout.asset")).open("xb") as stdout, (OUT / (label + ".stderr.asset")).open("xb") as stderr:
+        child = subprocess.Popen(argv, cwd=ROOT, env=ENV, stdout=stdout, stderr=stderr,
+                                 start_new_session=True)
+        try:
+            code = child.wait(timeout=1200)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            os.killpg(child.pid, signal.SIGTERM)
+            try:
+                child.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                os.killpg(child.pid, signal.SIGKILL)
+                child.wait()
+            code = None
+    after = after_fn() if after_fn else None
+    record = {"schema": "krds/current-canonical-native-build-command@1", "command": argv,
+              "cwd": str(ROOT), "started_utc": started, "elapsed_seconds": time.monotonic() - start,
+              "command_sha256": hashlib.sha256(json.dumps(argv, separators=(",", ":")).encode()).hexdigest(),
+              "environment_selection": {key: ENV[key] for key in ["GIT_OPTIONAL_LOCKS", "CARGO_TARGET_DIR"]},
+              "exit_code": code, "timed_out": timed_out, "timeout_seconds": 1200,
+              "stdout": seal(OUT / (label + ".stdout.asset")),
+              "stderr": seal(OUT / (label + ".stderr.asset")),
+              "input_before": before, "input_after": after,
+              "inputs_unchanged": before == after}
+    identity = save_json(label + ".json", record)
+    assert code == 0 and not timed_out, identity
+    if before is not None:
+        assert before == after, identity
+    return record, identity
+
+
+metadata_command, metadata_receipt = command(
+    "01-complete-locked-metadata",
+    ["cargo", "+1.99.1", "metadata", "--locked", "--format-version", "1", "--manifest-path", str(MANIFEST)],
+)
+metadata_path = ROOT / metadata_command["stdout"]["path"]
+metadata = json.loads(metadata_path.read_bytes())
+assert metadata["resolve"]["root"] in {package["id"] for package in metadata["packages"]}
+root_package = next(package for package in metadata["packages"] if package["id"] == metadata["resolve"]["root"])
+assert Path(root_package["manifest_path"]) == MANIFEST
+local_packages = [package for package in metadata["packages"] if package["source"] is None]
+assert all(Path(package["manifest_path"]).is_relative_to(ROOT) and
+           "/evidence/" not in package["manifest_path"] for package in local_packages)
+
+
+def source_inputs():
+    paths = set()
+    excluded = {"target", "build", "dist", "evidence", "node_modules", ".git", ".tools", "report", "report-native"}
+    for package in local_packages:
+        parent = Path(package["manifest_path"]).parent
+        for directory, names, files in os.walk(parent, followlinks=False):
+            names[:] = [name for name in names if name not in excluded and
+                        not name.endswith("-target") and not name.startswith("target-")]
+            for name in files:
+                path = Path(directory) / name
+                if path.is_file():
+                    paths.add(path)
+    # The actual generation-core module paths intentionally consume the gated
+    # implementation outside their own Cargo package directory.
+    for path in (ROOT / "rust/server-rs/src").rglob("*"):
+        if path.is_file():
+            paths.add(path)
+    # Compile-time original fixtures are in their owned sealed directories.
+    # Follow all literal include/path declarations, including crate-external
+    # declarations, until the consumed Rust source closure is complete.
+    import re
+    pending = [path for path in paths if path.suffix == ".rs"]
+    visited = set()
+    pattern = re.compile(r'(?:include_(?:str|bytes)!\s*\(\s*|#\[path\s*=\s*)"([^"]+)"')
+    while pending:
+        path = pending.pop()
+        if path in visited:
+            continue
+        visited.add(path)
+        for relative in pattern.findall(path.read_text()):
+            dependency = (path.parent / relative).resolve()
+            assert dependency.is_relative_to(ROOT) and dependency.is_file(), (path, relative)
+            if dependency not in paths:
+                paths.add(dependency)
+                if dependency.suffix == ".rs":
+                    pending.append(dependency)
+    for relative in ["package.json", "rust/default-build/bootstrap/bootstrap-manifest.json",
+                     "rust/default-build/bootstrap/krds-build-bootstrap-linux-x64"]:
+        paths.add(ROOT / relative)
+    return {seal(path)["path"]: seal(path) for path in sorted(paths)}
+
+
+before = source_inputs()
+save_json("02-complete-canonical-source-before.json", before)
+build, build_receipt = command(
+    "03-actual-canonical-locked-build",
+    ["cargo", "+1.99.1", "build", "--locked", "--release", "--manifest-path", str(MANIFEST),
+     "--bin", "krds-pipeline", "--message-format=json"],
+    before=before, after_fn=source_inputs,
+)
+save_json("04-complete-canonical-source-after.json", build["input_after"])
+artifacts = [json.loads(line) for line in (ROOT / build["stdout"]["path"]).read_text().splitlines()]
+selected = [artifact for artifact in artifacts if artifact.get("reason") == "compiler-artifact" and
+            artifact["package_id"] == root_package["id"] and
+            artifact["target"]["name"] == "krds-pipeline" and artifact.get("executable")]
+assert len(selected) == 1
+artifact = selected[0]
+assert Path(artifact["manifest_path"]) == MANIFEST
+assert Path(artifact["target"]["src_path"]) == ROOT / "rust/pipeline/src/main.rs"
+executable = Path(artifact["executable"])
+assert executable.is_relative_to(TARGET)
+identity = seal(executable)
+raw = executable.read_bytes()
+assert b"default-bootstrap" in raw and b"--host-vercel" in raw and identity["mode"] & 0o111
+copied = OUT / "canonical-pipeline-bin.asset"
+copied.open("xb").write(raw)
+copied.chmod(identity["mode"])
+copy_seal = seal(copied)
+assert {key: identity[key] for key in ["bytes", "sha256", "mode"]} == {
+    key: copy_seal[key] for key in ["bytes", "sha256", "mode"]
+} and seal(executable) == identity and before == source_inputs()
+
+binding = {"schema": "krds/canonical-pipeline-build-binding@1",
+           "probe_protocol": "krds/pipeline-cli@1",
+           "upstream": "fd6490132f27a103f29da14e9f5c610231de6669",
+           "native_binary": copy_seal, "actual_build_output_at_copy": identity,
+           "probe_args": [], "probe_source": seal(ROOT / "rust/pipeline/src/platform.rs"),
+           "file_seals": list(before.values()), "build_command_receipt": build_receipt,
+           "metadata_command_receipt": metadata_receipt, "complete_resolved_metadata": seal(metadata_path),
+           "actual_compiler_artifact": artifact, "local_package_identities": [package["id"] for package in local_packages],
+           "source_scope": "complete local package files excluding output/evidence/cache directories plus transitive literal compile-time includes and selected bootstrap inputs",
+           "registry_dependency_resolution": "complete actual locked Cargo metadata; canonical package identities and checksums unchanged",
+           "immutable_executable_selected_before_execution": True,
+           "shared_cache_first_refusal_preserved": "rust/build/hosted-a7623c0-1/202-edge-null-regression-controls.json",
+           "no_original_callback_runtime_fallback": True, "passed": True}
+binding_seal = save_json("05-canonical-native-build-binding.json", binding)
+print(json.dumps({"binding": binding_seal, "native_binary": copy_seal, "source_files": len(before),
+                  "resolved_packages": len(metadata["packages"]), "passed": True}))

@@ -11,6 +11,10 @@ import {
   snapshot, compareResponse, compareEffects, responseEvidence, sha, delay,
   staticRoutes, assertSecurity, additionalFixtures, nativeFetch, localFetch,
 } from './runtime-fixtures.mjs';
+import {
+  upstreamInputs, nativeDeploymentInputs, upstreamOriginFixtures, manifestRoutes,
+  upstreamCommit, upstreamPrefix, upstreamResponseEvidence, compareUpstreamResponse, generatorRoutes,
+} from './upstream-runtime-fixtures.mjs';
 
 const require = createRequire(import.meta.url);
 const { normalizeRoutes } = require('@vercel/routing-utils');
@@ -140,6 +144,7 @@ const report = {
   nodeVersion: process.version, artifact: JSON.parse(await readFile(join(output, 'build-info.json'), 'utf8')),
   records: { path: 'rust/api-rs/cases.jsonl', sha256: records.sha256, total: records.cases.length },
   cases: [], skipped: [], routes: [], failures: [],
+  upstream_cases: [], manifest_routes: [], rewrite_routes: [],
 };
 const started = Date.now();
 const fixtures = [...(smokeOnly ? [] : records.cases), ...additionalFixtures({ timeouts })]
@@ -184,6 +189,57 @@ try {
     if (report.cases.length % 25 === 0 && report.cases.length) process.stdout.write(`Vercel compared ${report.cases.length} fixtures\n`);
   }
 
+  try {
+    const sourceBefore = await upstreamInputs(root);
+    const nativeBefore = await nativeDeploymentInputs(root);
+    const plan = upstreamOriginFixtures();
+    for (const { id, input } of plan) {
+      assert.equal(fixtureEligibility(input), null, 'Every upstream provider requirement must execute');
+      const sink = await sinkServer(input.upstream || {});
+      const env = settings(input, sink.url);
+      const savedEnv = Object.fromEntries(Object.keys(env).map(name => [name, process.env[name]]));
+      const savedFetch = globalThis.fetch;
+      let runtime;
+      let originalRuntime;
+      let detail;
+      try {
+        Object.assign(process.env, env); globalThis.fetch = localFetch;
+        const { default: original } = await import(new URL(`../../upstream-reference/fd64901/source/api/generate.js?fixture=${encodeURIComponent(id)}-${started}`, import.meta.url));
+        originalRuntime = await startReference(original);
+        const expected = [];
+        for (const desc of input.requests || [input.request || {}]) expected.push(await snapshot(await originalRuntime.fetch(requestFor(desc))));
+        const originalEffects = structuredClone(sink.effects); sink.reset();
+        runtime = await startRuntime(env);
+        const actual = [];
+        for (const desc of input.requests || [input.request || {}]) actual.push(await snapshot(await runtime.fetch(requestFor(desc))));
+        detail = { expected: expected.map(upstreamResponseEvidence),
+          actual: actual.map(upstreamResponseEvidence), originalEffects, actualEffects: structuredClone(sink.effects) };
+        expected.forEach((response, index) => compareUpstreamResponse(response, actual[index]));
+        compareEffects(originalEffects, sink.effects);
+        report.upstream_cases.push({ id, upstream: upstreamCommit, input, input_sha256: sha(JSON.stringify(input)),
+          requests: actual.length, responses: actual.map(responseEvidence), detail, all_channels_exact: true });
+      } catch (error) {
+        report.failures.push({ id, upstream: upstreamCommit, error: error.stack, detail });
+        process.stderr.write(`Vercel immutable upstream ${id} failed: ${error.message}\n`);
+      } finally {
+        globalThis.fetch = savedFetch;
+        for (const [name, value] of Object.entries(savedEnv)) { if (value === undefined) delete process.env[name]; else process.env[name] = value; }
+        if (runtime) await runtime.close(); if (originalRuntime) await originalRuntime.close(); await sink.close();
+      }
+    }
+    const sourceAfter = await upstreamInputs(root);
+    const nativeAfter = await nativeDeploymentInputs(root);
+    assert.deepEqual(sourceAfter, sourceBefore); assert.deepEqual(nativeAfter, nativeBefore);
+    report.upstream = { source_before: sourceBefore, source_after: sourceAfter,
+      native_before: nativeBefore, native_after: nativeAfter, planned_fixtures: plan.length,
+      planned_requests: plan.reduce((count, fixture) => count + (fixture.input.requests || [fixture.input.request]).length, 0),
+      planned_ids: plan.map(fixture => fixture.id), direct_callback_oracle_is_separate: true,
+      production_network_calls: 0 };
+    assert.equal(report.upstream_cases.length, 70, 'Every required upstream fixture passed');
+    assert.equal(report.upstream_cases.reduce((count, fixture) => count + fixture.requests, 0), 106);
+    assert.ok(report.upstream_cases.every(fixture => fixture.id.startsWith(upstreamPrefix)));
+  } catch (error) { report.failures.push({ id: 'immutable-upstream-provider-qualification', error: error.stack }); }
+
   const runtime = await startRuntime(settings({ env: { ANTHROPIC_API_KEY: '' } }, 'http://127.0.0.1:1'));
   try {
     for (const [path, asset] of staticRoutes) {
@@ -214,6 +270,37 @@ try {
       const response = await routeResponse(requestFor({ path, method: 'GET' }), config, runtime);
       assert.equal(response.status, 404, path); assertSecurity(response.headers);
       report.routes.push({ path, status: response.status });
+    }
+    const inventory = await manifestRoutes(join(output, '.vercel/output/static/public'));
+    report.manifest_inventory = { manifest_sha256: inventory.manifest_sha256,
+      manifest_raw_base64: inventory.manifest_raw_base64, assets: inventory.assets,
+      planned_routes: inventory.rows.length, routes_per_asset: 2 };
+    for (const [path, asset] of inventory.rows) {
+      const response = await routeResponse(new Request('http://localhost:8300' + path), config, runtime);
+      assert.equal(response.status, 200, path); assertSecurity(response.headers);
+      const actual = Buffer.from(await response.arrayBuffer());
+      assert.deepEqual(actual, await readFile(join(output, '.vercel/output/static/public', asset)), path);
+      const head = await routeResponse(new Request('http://localhost:8300' + path, { method: 'HEAD' }), config, runtime);
+      assert.equal(head.status, 200, path + ' HEAD'); assertSecurity(head.headers);
+      assert.equal((await head.arrayBuffer()).byteLength, 0, path + ' HEAD body');
+      report.manifest_routes.push({ path, asset, status: response.status, head_status: head.status,
+        bytes: actual.length, sha256: sha(actual), headers: Object.fromEntries(response.headers),
+        head_headers: Object.fromEntries(head.headers), head_body_bytes: 0 });
+    }
+    assert.equal(report.manifest_routes.length, inventory.rows.length);
+    assert.deepEqual(await manifestRoutes(join(output, '.vercel/output/static/public')), inventory,
+      'Complete static bytes and modes changed during route execution');
+    for (const path of generatorRoutes) {
+      const response = await routeResponse(new Request('http://localhost:8300' + path), config, runtime);
+      assert.equal(response.status, 200, path); assertSecurity(response.headers);
+      const actual = Buffer.from(await response.arrayBuffer());
+      assert.deepEqual(actual, await readFile(join(output, '.vercel/output/static/public/generator/index.html')), path);
+      const head = await routeResponse(new Request('http://localhost:8300' + path, { method: 'HEAD' }), config, runtime);
+      assert.equal(head.status, 200, path); assertSecurity(head.headers);
+      assert.equal((await head.arrayBuffer()).byteLength, 0, path);
+      report.rewrite_routes.push({ path, asset: 'generator/index.html', status: 200, head_status: 200,
+        bytes: actual.length, sha256: sha(actual), headers: Object.fromEntries(response.headers),
+        head_headers: Object.fromEntries(head.headers), head_body_bytes: 0 });
     }
   } catch (error) { report.failures.push({ id: 'static-routing', error: error.stack }); }
   finally { await runtime.close(); }

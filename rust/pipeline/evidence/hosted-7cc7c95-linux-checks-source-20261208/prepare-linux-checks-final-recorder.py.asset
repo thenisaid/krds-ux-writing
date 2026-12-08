@@ -1,0 +1,79 @@
+from pathlib import Path
+import difflib
+import hashlib
+import json
+import stat
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208"
+PRIOR = ROOT / "rust/pipeline/evidence/hosted-7cc7c95-platform-shared-20261208"
+SOURCE = "rust/pipeline/src/native_lock_sync/qualification.rs"
+
+
+def bare(path):
+    info = path.lstat()
+    assert stat.S_ISREG(info.st_mode) and info.st_nlink == 1, path
+    raw = path.read_bytes()
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "mode": stat.S_IMODE(info.st_mode)}
+
+
+old_source = (OUT / "qualification.before.source.asset").read_bytes()
+current_source = (ROOT / SOURCE).read_bytes()
+expected_source = old_source.replace(b'include_bytes!("../../../app/Cargo.lock")', b'include_bytes!("../../fixtures/native-lock-sync/app-original.Cargo.lock.asset")')
+expected_source = expected_source.replace(b'include_bytes!("../../../app/Cargo.toml")', b'include_bytes!("../../fixtures/native-lock-sync/app-original.Cargo.toml.asset")')
+assert current_source == expected_source
+assert old_source.split(b"#[cfg(test)]", 1)[0] == current_source.split(b"#[cfg(test)]", 1)[0]
+assert old_source[old_source.index(b"    #[test]"):] == current_source[current_source.index(b"    #[test]"):]
+prior = json.loads((PRIOR / "16-final-locked-native-cli-build.json").read_bytes())
+assert prior["exit_code"] == 0 and prior["sources_unchanged"] and prior["all_original_and_bootstrap_inputs_unchanged"]
+expected = dict(prior["source_after"])
+changes = {}
+for relative, before in expected.items():
+    current = bare(ROOT / relative)
+    if current != before:
+        changes[relative] = {"before": before, "after": current}
+assert set(changes) == {SOURCE}
+expected[SOURCE] = changes[SOURCE]["after"]
+before_receipt = json.loads((OUT / "01-before-source-and-retained-failures.json").read_bytes())
+for item in before_receipt["original_app_compile_time_fixture_inputs"]:
+    destination = Path(item["snapshot"]["path"])
+    expected[str(destination.relative_to(ROOT))] = bare(destination)
+    assert bare(Path(item["origin"]["path"])) == bare(destination)
+for relative, row in prior["original_proofs_locks_historical_receipts_bootstrap_after"].items():
+    assert bare(ROOT / relative) == row, relative
+for row in prior["indices_after"]:
+    path = Path(row["path"])
+    assert bare(path if path.is_absolute() else ROOT / path) == {k: row[k] for k in ("bytes", "sha256", "mode")}
+fmt = json.loads((ROOT / "rust/build/hosted-a7623c0-1/139-private-compile-input-source-fmt.json").read_bytes())
+assert fmt["exit_code"] == 0 and not fmt["timed_out"]
+for suffix in ["json", "stdout", "stderr"]:
+    source = ROOT / "rust/build/hosted-a7623c0-1" / ("139-private-compile-input-source-fmt." + suffix)
+    with (OUT / ("02-pinned-fmt." + suffix + ".asset")).open("xb") as stream:
+        stream.write(source.read_bytes())
+ready = {"schema": "krds/pipeline-private-test-input-handoff@1", "expected_and_verified": expected,
+         "reviewed_source_change": changes, "new_compile_time_fixture_inputs": before_receipt["original_app_compile_time_fixture_inputs"],
+         "production_prefix_and_all_test_bodies_unchanged": True,
+         "product_staging_and_original_app_copy_assertions_unchanged": True,
+         "pinned_fmt_command_reused_on_exact_current_source": fmt,
+         "all_originals_locks_history_bootstrap_and_indices_unchanged": True,
+         "fresh_hosted_checks_and_platform_runtime_qualification": False}
+with (OUT / "02-final-source-identity-handoff.json").open("x") as stream:
+    json.dump(ready, stream, indent=2)
+    stream.write("\n")
+original_path = PRIOR / "final-custody-platform-shared.py"
+original = original_path.read_bytes()
+replacement = original.decode().replace("13-final-platform-shared-source-handoff.json", "02-final-source-identity-handoff.json")
+old_command = 'command = {"program": "/Users/7457948/.cargo/bin/cargo", "argv": ["+1.99.1"] + args,'
+new_command = 'command = {"program": args[0], "argv": args[1:],'
+assert replacement.count(old_command) == 1
+replacement = replacement.replace(old_command, new_command)
+new_path = OUT / "final-custody-linux-checks.py"
+with new_path.open("x") as stream:
+    stream.write(replacement)
+with (OUT / "02-recorder-path-handoff-and-program-only.patch").open("x") as stream:
+    stream.write("".join(difflib.unified_diff(original.decode().splitlines(keepends=True), replacement.splitlines(keepends=True),
+                                            fromfile="prior-reviewed-recorder.py", tofile="current-recorder.py")))
+assert original_path.read_bytes() == original
+print(json.dumps({"source_rows": len(expected), "changed_prior_source_rows": list(changes),
+                  "production_and_assertion_bytes_unchanged": True, "recorder": bare(new_path),
+                  "source_handoff": bare(OUT / "02-final-source-identity-handoff.json")}, indent=2))

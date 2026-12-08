@@ -1,0 +1,103 @@
+from pathlib import Path
+import datetime
+import hashlib
+import json
+import stat
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[3]
+BUILD = Path(__file__).resolve().parent
+OUT = ROOT / "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208"
+HEAD = "7cc7c954c446cde6e444a82fa2c477a723870826"
+OWNER = Path("/tmp/krds-ci-failures-6bx2ds5h")
+PRIOR = ROOT / "rust/pipeline/evidence/hosted-7cc7c95-platform-shared-20261208/17-final-source-delivery.json"
+INDEX = Path("/Users/7457948/KRDS/.git/worktrees/rust-service-migration/index")
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def seal(path):
+    info = path.lstat()
+    assert stat.S_ISREG(info.st_mode) and info.st_nlink == 1, path
+    raw = path.read_bytes()
+    return {"path": str(path), "bytes": len(raw), "sha256": sha(raw), "mode": stat.S_IMODE(info.st_mode)}
+
+
+def copy_new(source, destination):
+    before = seal(source)
+    with destination.open("xb") as stream:
+        stream.write(source.read_bytes())
+    destination.chmod(before["mode"])
+    after = seal(destination)
+    assert all(before[k] == after[k] for k in ("bytes", "sha256", "mode"))
+    assert seal(source) == before
+    return {"origin": before, "snapshot": after}
+
+
+assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip() == HEAD
+index_before = seal(INDEX)
+assert index_before["sha256"] == "f9de3e251ef18262c65470f8b66560a17a1e9dcad80b6d9eace4de66e0f8e45e"
+prior_identity = seal(PRIOR)
+assert prior_identity["sha256"] == "3842a9cfea762f52e565ea5fcff2feece14a5943e19fb883ecb66b69b51af2ad"
+assert seal(ROOT / "rust/research/platform-runner/src/lib.rs")["sha256"] == "22a2c7860193962aef041306319d48583cbd0040b55e8cc8a1c03d8e31d9c875"
+OUT.mkdir()
+receipt = json.loads((OWNER / "evidence-receipt.json").read_bytes())
+assert receipt["head"] == HEAD
+archives = {
+    "linux.zip": BUILD / "134-linux-7cc7c95-complete-artifact-zip.stdout",
+    "official-platforms.zip": BUILD / "official-7cc7c95-artifact.zip",
+}
+# Locate the already retained platform ZIP by its custody receipt rather than downloading it.
+expected_platform = receipt["platform_artifact"]["sha256"]
+if not archives["official-platforms.zip"].is_file():
+    candidates = [p for p in BUILD.glob("*official*zip.stdout") if sha(p.read_bytes()) == expected_platform]
+    assert len(candidates) == 1, candidates
+    archives["official-platforms.zip"] = candidates[0]
+archive_custody = []
+for name, path in archives.items():
+    observed, owner_observed = seal(path), seal(OWNER / name)
+    expected = receipt["linux_artifact" if name == "linux.zip" else "platform_artifact"]["sha256"]
+    assert observed["sha256"] == owner_observed["sha256"] == expected
+    assert observed["bytes"] == owner_observed["bytes"]
+    archive_custody.append({"owner": owner_observed, "existing_owned_archive": observed, "download_repeated": False, "archive_copy_added": False})
+retained = [copy_new(OWNER / "evidence-receipt.json", OUT / "owner-evidence-receipt.json.asset")]
+import zipfile
+for stream in receipt["retained_streams"]:
+    source = Path(stream["retained_file"])
+    observed = seal(source)
+    assert observed["bytes"] == stream["bytes"] and observed["sha256"] == stream["sha256"]
+    with zipfile.ZipFile(archives[stream["archive"]]) as archive:
+        assert archive.read(stream["member"]) == source.read_bytes()
+    retained.append(copy_new(source, OUT / (source.name + ".asset")))
+qualification = ROOT / "rust/pipeline/src/native_lock_sync/qualification.rs"
+before_source = copy_new(qualification, OUT / "qualification.before.source.asset")
+published_source = subprocess.check_output(["git", "show", HEAD + ":rust/pipeline/src/native_lock_sync/qualification.rs"], cwd=ROOT)
+assert qualification.read_bytes() == published_source
+contract_path = ROOT / "rust/pipeline/fixtures/native-lock-sync/reviewed-actual-native-lock-transition.json"
+contract = json.loads(contract_path.read_bytes())
+original_app_inputs = []
+for leaf, kind in [("Cargo.lock", "original_locks"), ("Cargo.toml", "original_manifests")]:
+    relative = "rust/app/" + leaf
+    source = ROOT / relative
+    current = seal(source)
+    assert all(current[k] == contract[kind][relative][k] for k in ("bytes", "sha256", "mode"))
+    published = subprocess.check_output(["git", "show", HEAD + ":" + relative], cwd=ROOT)
+    assert source.read_bytes() == published
+    destination = ROOT / "rust/pipeline/fixtures/native-lock-sync" / ("app-original." + leaf + ".asset")
+    original_app_inputs.append(copy_new(source, destination))
+assert seal(INDEX) == index_before
+record = {"schema": "krds/pipeline-compilation-input-custody@1", "published_head": HEAD,
+          "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          "actual_failed_clippy_event": next(e for e in json.loads((BUILD / "linux-7cc7c95-artifact-1/checks/commands.json").read_bytes())["events"] if e["name"] == "strict clippy pipeline"),
+          "prior_sealed_platform_delivery": prior_identity, "qualification_source_before": before_source,
+          "owner_retained_error_custody": retained, "original_archive_custody": archive_custody,
+          "original_app_compile_time_fixture_inputs": original_app_inputs,
+          "reviewed_transition_contract": seal(contract_path), "shared_index_before": index_before,
+          "shared_index_after": seal(INDEX), "product_staging_or_assertion_edit": False,
+          "preparation_script": seal(Path(__file__))}
+with (OUT / "01-before-source-and-retained-failures.json").open("x") as stream:
+    json.dump(record, stream, indent=2)
+    stream.write("\n")
+print(json.dumps({"receipt": seal(OUT / "01-before-source-and-retained-failures.json"), "compile_time_inputs": original_app_inputs}, indent=2))

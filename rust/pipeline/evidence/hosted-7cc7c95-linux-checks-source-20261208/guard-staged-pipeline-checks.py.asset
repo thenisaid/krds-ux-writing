@@ -1,0 +1,68 @@
+from pathlib import Path
+import hashlib
+import json
+import os
+import stat
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208"
+VIEW = ROOT / "rust/build/hosted-a7623c0-1/checks-compile-stage-1/workspace"
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def inventory(root):
+    result = {}
+    def visit(current):
+        for path in sorted(current.iterdir()):
+            relative = path.relative_to(root)
+            if relative.parts[0] == ".git":
+                continue
+            info = path.lstat()
+            mode = stat.S_IMODE(info.st_mode)
+            if stat.S_ISLNK(info.st_mode):
+                target = os.readlink(path)
+                result[str(relative)] = {"kind": "symlink", "mode": mode, "target": target,
+                                         "sha256": sha(os.fsencode(target))}
+            elif stat.S_ISDIR(info.st_mode):
+                result[str(relative)] = {"kind": "directory", "mode": mode}
+                visit(path)
+            else:
+                assert stat.S_ISREG(info.st_mode) and info.st_nlink == 1, path
+                raw = path.read_bytes()
+                result[str(relative)] = {"kind": "file", "mode": mode, "bytes": len(raw), "sha256": sha(raw)}
+    visit(root)
+    return result
+
+
+label, *command = sys.argv[1:]
+before = inventory(VIEW)
+assert not (VIEW / "rust/app").exists()
+baseline = json.loads((OUT / "01-before-source-and-retained-failures.json").read_bytes())
+for item in baseline["original_app_compile_time_fixture_inputs"]:
+    relative = str(Path(item["snapshot"]["path"]).relative_to(ROOT))
+    assert (VIEW / relative).read_bytes() == Path(item["origin"]["path"]).read_bytes()
+    assert all(before[relative][k] == item["snapshot"][k] for k in ("bytes", "sha256", "mode"))
+assert (VIEW / "rust/pipeline/src/native_lock_sync/qualification.rs").read_bytes() == (ROOT / "rust/pipeline/src/native_lock_sync/qualification.rs").read_bytes()
+result = subprocess.run([sys.executable, str(OUT / "final-custody-linux-checks.py"), label, *command], cwd=ROOT)
+after = inventory(VIEW)
+record = {"schema": "krds/actual-staged-pipeline-source-custody@1", "view": str(VIEW.relative_to(ROOT)),
+          "command": command, "exit_code": result.returncode, "source_before": before, "source_after": after,
+          "source_before_sha256": sha((json.dumps(before, sort_keys=True, separators=(",", ":")) + "\n").encode()),
+          "source_after_sha256": sha((json.dumps(after, sort_keys=True, separators=(",", ":")) + "\n").encode()),
+          "private_app_inputs_equal_original_canonical_bytes_and_modes": True,
+          "product_view_excludes_app_scaffold": True, "staged_qualification_source_equals_reviewed_live_source": True,
+          "complete_staged_inventory_unchanged": before == after,
+          "guard_script_sha256": sha(Path(__file__).read_bytes()),
+          "source_oracle_replay_producer_or_path_dependent_proof_run": False}
+with (OUT / (label + "-staged-source-custody.json")).open("x") as stream:
+    json.dump(record, stream, indent=2)
+    stream.write("\n")
+print(json.dumps({"label": label, "exit_code": result.returncode, "complete_staged_entries": len(before),
+                  "complete_staged_inventory_unchanged": before == after, "app_scaffold_absent": True}), flush=True)
+assert before == after
+raise SystemExit(result.returncode)

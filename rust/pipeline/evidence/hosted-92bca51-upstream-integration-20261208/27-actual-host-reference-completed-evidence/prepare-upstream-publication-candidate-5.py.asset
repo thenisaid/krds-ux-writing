@@ -1,0 +1,133 @@
+"""Freeze the complete archive-only candidate and all original consumed streams."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import stat
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[3]
+BUILD = Path(__file__).resolve().parent
+E = ROOT / "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208"
+PREVIOUS = BUILD / "publication-upstream-4-candidate.json"
+INDEX = BUILD / "publication-index-upstream-5"
+ENV = {**os.environ, "GIT_OPTIONAL_LOCKS": "0"}
+
+
+def seal(path):
+    info = path.lstat()
+    assert stat.S_ISREG(info.st_mode) and info.st_nlink == 1, path
+    raw = path.read_bytes()
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "mode": stat.S_IMODE(info.st_mode)}
+
+
+def git(*args, private=False):
+    env = {**ENV, **({"GIT_INDEX_FILE": str(INDEX)} if private else {})}
+    return subprocess.check_output(["git", *args], cwd=ROOT, env=env)
+
+
+previous = json.loads(PREVIOUS.read_bytes())
+head = previous["head"]
+assert git("rev-parse", "HEAD").decode().strip() == head and not INDEX.exists()
+shared = Path(git("rev-parse", "--git-path", "index").decode().strip())
+shared_before = seal(shared)
+assert shared_before == previous["shared_index"]
+baseline = json.loads((E / "00-before-integration-custody.json").read_bytes())
+for group in ["canonical_67_locks", "original_proof_and_app_state_inputs"]:
+    for relative, expected in baseline[group].items():
+        assert all(seal(ROOT / relative)[key] == expected[key] for key in ["bytes", "mode", "sha256"]), relative
+omitted = ("rust/upstream-reference/fd64901/source/", "rust/upstream-reference/fd64901/execution/")
+assert not git("ls-tree", "-r", "--name-only", head, "--", *omitted).strip()
+files = set(previous["files"])
+source_paths = set(previous["source_paths"])
+for filename in (ROOT / "rust/upstream-qualification").rglob("*"):
+    if filename.is_file() and not any(part in {"build", "target", ".DS_Store"} for part in filename.parts):
+        relative = str(filename.relative_to(ROOT))
+        files.add(relative)
+        source_paths.add(relative)
+for relative in ["rust/upstream-reference/fd64901/original-node-launcher.asset"]:
+    files.add(relative)
+    source_paths.add(relative)
+for filename in E.iterdir():
+    if filename.is_file() and filename.name != ".DS_Store":
+        files.add(str(filename.relative_to(ROOT)))
+for name in ["18-first-exact-candidate-build-binding-refusal", "20-before-actual-host-reference-integration",
+             "21-first-host-profile-field-refusal", "23-before-host-anchor-refusal-integration",
+             "24-first-host-refusal-formatter-layout", "25-actual-host-reference-working-evidence",
+             "27-actual-host-reference-completed-evidence",
+             "host-reference-source-bound-build-278", "archive-only-candidate-pr-lint-270"]:
+    for filename in (E / name).rglob("*"):
+        if filename.is_file():
+            files.add(str(filename.relative_to(ROOT)))
+for filename in (E / "archive-only-source-qualification-273").iterdir():
+    if filename.is_file():
+        files.add(str(filename.relative_to(ROOT)))
+
+corpus_path = ROOT / "rust/upstream-reference/fd64901/oracle-corpus.jsonl"
+assert seal(corpus_path) == {"bytes": 32203796, "mode": 0o644,
+                             "sha256": "9b282ae026a084458c72ac4218875d4e680477a24e399ac37c886d36e03e4886"}
+manifest_path = ROOT / "rust/upstream-reference/fd64901/source-manifest.json"
+assert seal(manifest_path) == {"bytes": 59752, "mode": 0o644,
+                               "sha256": "90c6c328b42ce2723922dd90d920aa21786a25f4c38c570ed7134e7b54f6a696"}
+manifest = json.loads(manifest_path.read_bytes())
+assert len(manifest["all_upstream_tracked_files"]) == 232
+for relative, expected in manifest["all_upstream_tracked_files"].items():
+    actual = seal(ROOT / "rust/upstream-reference/fd64901/source" / relative)
+    assert all(actual[key] == expected[key] for key in ["bytes", "sha256", "mode"]), relative
+assert seal(ROOT / "rust/upstream-reference/fd64901/source.tar.asset") == {
+    "bytes": 9103360, "mode": 0o644,
+    "sha256": "22f92ee81b37ba30f4ff3260fc43f850a001c69bb91f6ea8845bf9d82cefafb7"}
+rows = [json.loads(line) for line in corpus_path.read_text().splitlines()]
+assert len(rows) == 1376
+consumed = {}
+for row in rows:
+    for key in ["stdout", "stderr", "recorder_before", "recorder_after", "contract_before", "contract_after"]:
+        expected = row[key]
+        relative = expected["path"]
+        assert not Path(relative).is_absolute() and ".." not in Path(relative).parts
+        actual = seal(ROOT / relative)
+        assert all(actual[field] == expected[field] for field in ["bytes", "sha256", "mode"]), relative
+        if relative in consumed:
+            assert consumed[relative] == actual
+        consumed[relative] = actual
+        files.add(relative)
+assert len(consumed) == 2754
+stream_receipt = E / "26-original-corpus-consumed-stream-publication-custody.json"
+stream_receipt.open("x").write(json.dumps({
+    "schema": "krds/original-callback-consumed-stream-publication-custody@1", "corpus": seal(corpus_path),
+    "records": 1376, "consumed_files": consumed, "unique_consumed_files": len(consumed),
+    "file_bytes_and_modes_verified": True, "immutable_corpus_or_assertions_changed": False,
+    "previous_missing_stream_refusal_preserved": True}, ensure_ascii=False, indent=2) + "\n")
+files.add(str(stream_receipt.relative_to(ROOT)))
+files = sorted(files)
+assert not any(relative.startswith(omitted) for relative in files)
+table = {relative: seal(ROOT / relative) for relative in files}
+assert all(row["bytes"] < 100_000_000 and row["mode"] in [0o644, 0o755] for row in table.values())
+spec = BUILD / "publication-upstream-5-pathspec.nul"
+spec.open("xb").write(b"\0".join(relative.encode() for relative in files) + b"\0")
+git("read-tree", head, private=True)
+git("--literal-pathspecs", "add", "-f", "--pathspec-from-file=" + str(spec), "--pathspec-file-nul", private=True)
+changed = [item.decode() for item in git("diff", "--cached", "--name-only", "-z", head, private=True).split(b"\0") if item]
+assert set(changed) <= set(files)
+assert not git("diff", "--cached", "--name-only", "--diff-filter=D", head, private=True)
+assert not any(relative in baseline["canonical_67_locks"] for relative in changed)
+git("diff", "--cached", "--check", head, "--", *sorted(source_paths), private=True)
+tree = git("write-tree", private=True).decode().strip()
+assert {relative: seal(ROOT / relative) for relative in files} == table
+assert seal(shared) == shared_before
+record = {"schema": "krds/current-upstream-private-publication-candidate@3", "head": head,
+          "current_upstream_base": previous["current_upstream_base"], "tree": tree,
+          "private_index": str(INDEX), "private_index_seal": seal(INDEX),
+          "shared_index": shared_before, "shared_index_unchanged": True,
+          "files": files, "file_seals": table, "source_paths": sorted(source_paths), "staged_paths": changed,
+          "original_232_blob_source_archive_verified": True, "original_2754_consumed_streams_verified": True,
+          "historical_host_runtime_modes_preserved_inside_archives": True,
+          "live_reference_source_and_execution_untouched": True,
+          "canonical_67_locks_and_original_inputs_unchanged": True,
+          "previous_candidate_lint_and_index_refusals_preserved": True,
+          "committed_or_published": False, "native_current_base_PR_lint_pending": True,
+          "archive_only_complete_gate_pending": True, "fresh_published_head_all_host_provider_product_gates_pending": True}
+(BUILD / "publication-upstream-5-candidate.json").open("x").write(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
+print(json.dumps({"tree": tree, "files": len(files), "changed": len(changed), "source_files": len(source_paths),
+                  "bytes": sum(row["bytes"] for row in table.values()), "original_consumed_streams": len(consumed),
+                  "shared_index_unchanged": True}))

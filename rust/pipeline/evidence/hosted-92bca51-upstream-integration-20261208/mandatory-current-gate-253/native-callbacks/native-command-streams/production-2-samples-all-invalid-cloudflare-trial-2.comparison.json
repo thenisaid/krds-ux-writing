@@ -1,0 +1,201 @@
+{
+  "case_id": "production-2-samples-all-invalid",
+  "handler": "cloudflare",
+  "trial": 2,
+  "native_command": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/native-callbacks/native-command-streams/production-2-samples-all-invalid-cloudflare-trial-2.command.json",
+    "bytes": 2427,
+    "sha256": "9a9e87a53778c707c67e91d17b81a29ea79f438a34f368f966f1908a2c8a0dfb",
+    "mode": 420
+  },
+  "immutable_stdout": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-reference-fd64901-20261208/callback-command-streams/production-2-samples-all-invalid-cloudflare-trial-2.stdout.asset",
+    "bytes": 9284,
+    "sha256": "db695d065bd525305efec2ef528926e5ad10ff45e46e6200b53f3132bc6f3f41",
+    "mode": 420
+  },
+  "immutable_stderr": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-reference-fd64901-20261208/callback-command-streams/production-2-samples-all-invalid-cloudflare-trial-2.stderr.asset",
+    "bytes": 580,
+    "sha256": "7d43e78155a570ec42fb7fd4278c13660e3b872a26af420511abb376af522251",
+    "mode": 420
+  },
+  "comparison_refusal": null,
+  "differences": [],
+  "missing_counterparts": [],
+  "exact_recorded_observation_equal": true,
+  "passed": true,
+  "direct_Cloudflare_method_callback": true,
+  "provider_dispatch_qualified": false,
+  "projected_observation": [
+    {
+      "step": 1,
+      "actual_callback": "onRequestPost",
+      "request": {
+        "url": "http://127.0.0.1:18080/api/generate",
+        "method": "POST",
+        "headers": {
+          "fields": [
+            [
+              "content-type",
+              "application/json; charset=utf-8"
+            ],
+            [
+              "origin",
+              "https://thenisaid.github.io"
+            ],
+            [
+              "x-forwarded-for",
+              "198.51.100.20"
+            ]
+          ],
+          "field_bytes": [
+            {
+              "name": {
+                "bytes": 12,
+                "sha256": "846b3a9229ce9875e7c7ade3e7361fab0c4e38d5bb471de2773ee121692b2b3d",
+                "base64": "Y29udGVudC10eXBl"
+              },
+              "value": {
+                "bytes": 31,
+                "sha256": "8d76c00b8db66845e8e3a93bb1dc579aca7c7e9d96b8908a58f39298a61bbc07",
+                "base64": "YXBwbGljYXRpb24vanNvbjsgY2hhcnNldD11dGYtOA=="
+              }
+            },
+            {
+              "name": {
+                "bytes": 6,
+                "sha256": "181fdd46fc4a7246b9f4f1eba3129ba5d724011af5f10223b3589955d1df108a",
+                "base64": "b3JpZ2lu"
+              },
+              "value": {
+                "bytes": 27,
+                "sha256": "4e240c8d5a01de13cf79566937af3794d390f501613d8d8ff6bd4de7d256dd28",
+                "base64": "aHR0cHM6Ly90aGVuaXNhaWQuZ2l0aHViLmlv"
+              }
+            },
+            {
+              "name": {
+                "bytes": 15,
+                "sha256": "e148359b268370d4d120d732c0af32478ca550cff9fae45146cc08c867b12cd9",
+                "base64": "eC1mb3J3YXJkZWQtZm9y"
+              },
+              "value": {
+                "bytes": 13,
+                "sha256": "140cc81db30fc9c9e2c65d79fe98abcab9bd5e3b86e6fb77244705c51c51ff86",
+                "base64": "MTk4LjUxLjEwMC4yMA=="
+              }
+            }
+          ],
+          "mock_serialized_block": {
+            "bytes": 118,
+            "sha256": "132d638cd4233ace9af3dc05e57ebb13ca85f49dc11189ab30248942cf20d54f",
+            "base64": "Y29udGVudC10eXBlOiBhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04DQpvcmlnaW46IGh0dHBzOi8vdGhlbmlzYWlkLmdpdGh1Yi5pbw0KeC1mb3J3YXJkZWQtZm9yOiAxOTguNTEuMTAwLjIwDQoNCg=="
+          },
+          "serialization_is_provider_wire": false
+        },
+        "literal_body": {
+          "bytes": 112,
+          "sha256": "c338b4b1ff674304281d67aebe310a760f11589cd0e4485fd720b3fb1d7d45a4",
+          "base64": "eyJhZ2VuY3lOYW1lIjoi7YWM7Iqk7Yq4IOq4sOq0gCIsImFnZW5jeVR5cGUiOiLsp4DrsKnsnpDsuZjri6jssrQiLCJzYW1wbGVzIjpbbnVsbCw0LCIgICJdLCJtb2RlIjoiZ3VpZGUtZHJhZnQifQ=="
+        },
+        "body_used_before": false,
+        "service_env": {
+          "ANTHROPIC_API_KEY": "recording-only-not-a-service-key"
+        },
+        "fixed_clock_ms": 1700000000000
+      },
+      "request_body_used_after": true,
+      "response": {
+        "status": 400,
+        "status_text": "",
+        "headers": {
+          "fields": [
+            [
+              "access-control-allow-origin",
+              "https://thenisaid.github.io"
+            ],
+            [
+              "content-type",
+              "application/json"
+            ],
+            [
+              "vary",
+              "Origin"
+            ]
+          ],
+          "field_bytes": [
+            {
+              "name": {
+                "bytes": 27,
+                "sha256": "99b71a1c143ca175183be7724c870c5078b05292f79015ee98fe33c4d2361fb6",
+                "base64": "YWNjZXNzLWNvbnRyb2wtYWxsb3ctb3JpZ2lu"
+              },
+              "value": {
+                "bytes": 27,
+                "sha256": "4e240c8d5a01de13cf79566937af3794d390f501613d8d8ff6bd4de7d256dd28",
+                "base64": "aHR0cHM6Ly90aGVuaXNhaWQuZ2l0aHViLmlv"
+              }
+            },
+            {
+              "name": {
+                "bytes": 12,
+                "sha256": "846b3a9229ce9875e7c7ade3e7361fab0c4e38d5bb471de2773ee121692b2b3d",
+                "base64": "Y29udGVudC10eXBl"
+              },
+              "value": {
+                "bytes": 16,
+                "sha256": "bacb769b46f6d169fb227ea026550f411d46cbe66a9c2a6ba36449c8cf8e4dea",
+                "base64": "YXBwbGljYXRpb24vanNvbg=="
+              }
+            },
+            {
+              "name": {
+                "bytes": 4,
+                "sha256": "8f289b828ab9b83eec66058983947ae4643ae3b9046591417da5248dd6325c2e",
+                "base64": "dmFyeQ=="
+              },
+              "value": {
+                "bytes": 6,
+                "sha256": "d3e1c5f8a6e240fc97f057908e6f99feebc73acb865b641a38e28d6ae9b1264c",
+                "base64": "T3JpZ2lu"
+              }
+            }
+          ],
+          "mock_serialized_block": {
+            "bytes": 106,
+            "sha256": "cfb9338f69bc1f84cb291088e86b0859418b0d2a87d917c27015922ed3f8a99e",
+            "base64": "YWNjZXNzLWNvbnRyb2wtYWxsb3ctb3JpZ2luOiBodHRwczovL3RoZW5pc2FpZC5naXRodWIuaW8NCmNvbnRlbnQtdHlwZTogYXBwbGljYXRpb24vanNvbg0KdmFyeTogT3JpZ2luDQoNCg=="
+          },
+          "serialization_is_provider_wire": false
+        },
+        "type": "default",
+        "url": "",
+        "redirected": false,
+        "has_body": true,
+        "body_used_before_drain": false,
+        "body_used_after_drain": true,
+        "body": {
+          "bytes": 74,
+          "sha256": "a2741201b152e31c6c1f159dd385baf82461e53405c265c9e81c2ce9ce2c7d69",
+          "base64": "eyJlcnJvciI6IuycoO2aqO2VnCDsg5jtlIwg7YWN7Iqk7Yq466W8IDHqsJwg7J207IOBIOyeheugpe2VtCDso7zshLjsmpQuIn0="
+        },
+        "body_chunks": [
+          {
+            "bytes": 74,
+            "sha256": "a2741201b152e31c6c1f159dd385baf82461e53405c265c9e81c2ce9ce2c7d69",
+            "base64": "eyJlcnJvciI6IuycoO2aqO2VnCDsg5jtlIwg7YWN7Iqk7Yq466W8IDHqsJwg7J207IOBIOyeheugpe2VtCDso7zshLjsmpQuIn0="
+          }
+        ],
+        "body_utf8": "{\"error\":\"유효한 샘플 텍스트를 1개 이상 입력해 주세요.\"}"
+      },
+      "handler_error": null,
+      "body_read_error": null,
+      "native_timeout_requests": [],
+      "ordered_local_mock_effects": [],
+      "mock_response_final_states": []
+    }
+  ],
+  "source_derived_fault_counterparts": [],
+  "actual_original_and_native_KV_transport_counterparts": []
+}

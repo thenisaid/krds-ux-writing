@@ -67,6 +67,9 @@ jobs:
         # even when a preceding check fails. The job still requires every step.
         if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
         run: rust/pipeline/target/release/krds-pipeline gates --source . --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/gates
+      - name: Immutable upstream, complete native callbacks, actual deadlines and installed CLI
+        if: ${{ !cancelled() && steps.native_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline upstream --source . --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/evidence/current-ci-upstream
       - name: Pinned app lift with an actual anchored Rust site in a fresh canonical view
         # This separate copy includes the actual app manifest/lock and builds
         # its own Rust site. Lift blockers fail the step with authored logs.
@@ -111,6 +114,28 @@ jobs:
             rust/pipeline/target/ci/gates/*.json
             rust/pipeline/target/ci/gates/*.stdout
             rust/pipeline/target/ci/gates/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/*.json
+            rust/pipeline/evidence/current-ci-upstream/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/upstream-native.asset
+            rust/pipeline/evidence/current-ci-upstream/upstream-evidence.tar.gz.asset
+            rust/pipeline/evidence/current-ci-upstream/actual-host-callback-reference/
+            rust/pipeline/evidence/current-ci-upstream/host-reference-drift-controls/
+            rust/pipeline/evidence/current-ci-upstream/native-callbacks/
+            rust/pipeline/evidence/current-ci-upstream/actual-original-kv-transport/
+            rust/pipeline/evidence/current-ci-upstream/source-drift-controls/
+            rust/pipeline/evidence/current-ci-upstream/upstream-six-controls/*.json
+            rust/pipeline/evidence/current-ci-upstream/upstream-six-controls/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/upstream-six-controls/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/*.json
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/*.asset
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/packed/
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/negative-packed/
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/workspace/rust/build/npm-cli/runs/
             rust/pipeline/target/ci/app-lift/*.json
             rust/pipeline/target/ci/app-lift/*.stdout
             rust/pipeline/target/ci/app-lift/*.stderr
@@ -239,6 +264,7 @@ jobs:
             ~/.cargo/git
           key: krds-rust-1.99.1-macos-proof-arm64-${{ hashFiles('rust/**/Cargo.lock') }}
       - name: Exact compiler and original proof infrastructure
+        id: macos_proof_tooling
         run: |
           rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
           rustup target add wasm32-unknown-unknown aarch64-apple-darwin --toolchain 1.99.1
@@ -252,6 +278,9 @@ jobs:
         run: |
           sudo install -d -o "$(id -un)" -g "$(id -gn)" /Users/7457948/orca/workspaces/KRDS
           rust/pipeline/target/release/krds-pipeline gates --source . --source-view /Users/7457948/orca/workspaces/KRDS/rust-service-migration --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/macos-proofs
+      - name: Immutable upstream, complete native callbacks, actual deadlines and installed CLI
+        if: ${{ !cancelled() && steps.macos_proof_tooling.outcome == 'success' }}
+        run: rust/pipeline/target/release/krds-pipeline upstream --source . --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/evidence/current-ci-upstream
       - name: Upload original inventory, selected source seals and complete native proof evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -263,6 +292,28 @@ jobs:
             rust/pipeline/target/ci/macos-proofs/*.json
             rust/pipeline/target/ci/macos-proofs/*.stdout
             rust/pipeline/target/ci/macos-proofs/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/*.json
+            rust/pipeline/evidence/current-ci-upstream/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/upstream-native.asset
+            rust/pipeline/evidence/current-ci-upstream/upstream-evidence.tar.gz.asset
+            rust/pipeline/evidence/current-ci-upstream/actual-host-callback-reference/
+            rust/pipeline/evidence/current-ci-upstream/host-reference-drift-controls/
+            rust/pipeline/evidence/current-ci-upstream/native-callbacks/
+            rust/pipeline/evidence/current-ci-upstream/actual-original-kv-transport/
+            rust/pipeline/evidence/current-ci-upstream/source-drift-controls/
+            rust/pipeline/evidence/current-ci-upstream/upstream-six-controls/*.json
+            rust/pipeline/evidence/current-ci-upstream/upstream-six-controls/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/upstream-six-controls/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/*.json
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/*.asset
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/*.stdout
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/*.stderr
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/packed/
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/installed-cli/negative-packed/
+            rust/pipeline/evidence/current-ci-upstream/native-npm-cli/workspace/rust/build/npm-cli/runs/
 
   windows:
     name: Windows x64 static MSVC EXE and actual WebView2 smoke

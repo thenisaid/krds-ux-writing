@@ -5,7 +5,7 @@ use std::{collections::BTreeSet, fs, path::Path, process::Command};
 
 pub const MANIFEST: &str = "rust/default-build/bootstrap/bootstrap-manifest.json";
 pub const MANIFEST_SHA256: &str =
-    "3576ab8655195462caa6ae1a3655e59a113e551e7a966e1b1521985637a93841";
+    "b38787f56c81a9bd82714390533c950517da4eee09393a576242e1e375eefa56";
 pub const BINARY: &str = "rust/default-build/bootstrap/krds-build-bootstrap-linux-x64";
 pub const BINARY_SHA256: &str = "50bd538dcdc023e61a13e4dd921590bfeb6fbd7758c342bd377dd1d868b964f6";
 pub const LOADER: &str = "rust/default-build/bootstrap-loader.mjs";
@@ -608,7 +608,7 @@ pub fn run(source: &Path, node: &Path, runner: &mut Runner) -> Result<Value> {
             &runner.out.join("bootstrap-vercel-runtime.json"),
         )?)
         .map_err(|e| e.to_string())?;
-        let runtime = platform::qualify(&runtime, "vercel")?;
+        let runtime = platform::qualify_current(source, &runtime, "vercel")?;
         let after = validate_reports(source, &setup)?;
         metadata.validate()?;
         if prepared != after {

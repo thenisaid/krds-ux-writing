@@ -1,0 +1,15 @@
+{
+  "schema": "krds/research-only-strict-computed-method-selector-correction@1",
+  "prior_source": "rust/pipeline/evidence/hosted-92bca51-upstream-callback-counterparts-review-20261208/06-derive-source-stack-sites-v3.py.asset",
+  "prior_source_sha256": "35be9d6a3d7a08b86f4fb55694e7cce6a8ee81143bef22420576f7159679db91",
+  "new_source": "rust/pipeline/evidence/hosted-92bca51-upstream-callback-counterparts-review-20261208/06-derive-source-stack-sites-v4.py.asset",
+  "new_source_sha256": "66e9d57cb3bc3cff5cee38958e7760db1aeacf7aa14e3636d8e58dfb17c659e7",
+  "exact_authored_change": [
+    "if actual_function and actual_function not in [expected_function, inferred_function]:\n                continue",
+    "unnamed_computed_method = (not actual_function and inferred_function == '[' + expected_function + ']')\n            if actual_function not in [expected_function, inferred_function] and not unnamed_computed_method:\n                continue"
+  ],
+  "reason": "an empty V8 function name is permitted only for the independently bound computed-symbol method, preserving strict exclusion of nested anonymous IIFE instructions",
+  "every_prior_refusal_source_and_stream_preserved": true,
+  "oracle_stack_values_used": false,
+  "canonical_source_or_assertion_edits": false
+}

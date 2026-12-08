@@ -1,0 +1,196 @@
+{
+  "schema": "krds/unrecorded-node-fetch-logical-body-lifecycle-controls@1",
+  "actual_Node_version": "v22.23.5",
+  "actual_V8_version": "12.4.254.21-node.57",
+  "actual_body_implementation_source": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-callback-counterparts-review-20261208/node-source-snapshots/internal~deps~undici~undici.js.asset",
+    "bytes": 670291,
+    "sha256": "d08718040d24190751622ae2ec1b96bad378c9f8d7aad856fe7a3fb44266bba8",
+    "mode": 420
+  },
+  "controls": [
+    {
+      "name": "complete-json",
+      "payload": {
+        "base64": "eyJyZXNlYXJjaCI6IuyDiCDsnoXroKUg8J+mrSJ9",
+        "bytes": 30,
+        "sha256": "ad539ff5ec9f9fa1f395a9c4db52a3d944353dd35478036344613e7573fc601b"
+      },
+      "states": [
+        {
+          "phase": "response-created",
+          "body_used": false,
+          "body_locked": false,
+          "has_body": true
+        },
+        {
+          "phase": "json-read-started-still-pending",
+          "body_used": true,
+          "body_locked": true,
+          "has_body": true
+        },
+        {
+          "phase": "body-chunk-enqueued",
+          "body_used": true,
+          "body_locked": true,
+          "has_body": true
+        },
+        {
+          "phase": "json-read-settled",
+          "body_used": true,
+          "body_locked": true,
+          "has_body": true
+        }
+      ],
+      "actual_result": {
+        "research": "새 입력 🦭"
+      },
+      "actual_error": null
+    },
+    {
+      "name": "malformed-json",
+      "payload": {
+        "base64": "eyBtYWxmb3JtZWQgbmV3IGlucHV0",
+        "bytes": 21,
+        "sha256": "d5e369cc34741b2e4a4f8ad8531f2b863740ff36fb4167705732bf729f9699a1"
+      },
+      "states": [
+        {
+          "phase": "response-created",
+          "body_used": false,
+          "body_locked": false,
+          "has_body": true
+        },
+        {
+          "phase": "json-read-started-still-pending",
+          "body_used": true,
+          "body_locked": true,
+          "has_body": true
+        },
+        {
+          "phase": "body-chunk-enqueued",
+          "body_used": true,
+          "body_locked": true,
+          "has_body": true
+        },
+        {
+          "phase": "json-read-settled",
+          "body_used": true,
+          "body_locked": true,
+          "has_body": true
+        }
+      ],
+      "actual_result": null,
+      "actual_error": {
+        "name": "SyntaxError",
+        "message": "Expected property name or '}' in JSON at position 2 (line 1 column 3)",
+        "stack": "SyntaxError: Expected property name or '}' in JSON at position 2 (line 1 column 3)\n    at JSON.parse (<anonymous>)\n    at parseJSONFromBytes (node:internal/deps/undici/undici:5959:19)\n    at successSteps (node:internal/deps/undici/undici:5940:27)\n    at fullyReadBody (node:internal/deps/undici/undici:4832:9)\n    at async consumeBody (node:internal/deps/undici/undici:5949:7)\n    at async file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-92bca51-upstream-callback-counterparts-review-20261208/05d-unrecorded-body-lifecycle-controls.mjs:34:18"
+      }
+    },
+    {
+      "name": "unconsumed-response",
+      "states": [
+        {
+          "phase": "response-created-and-not-read",
+          "body_used": false,
+          "body_locked": false,
+          "has_body": true
+        }
+      ]
+    },
+    {
+      "name": "explicit-reader-lock",
+      "states": [
+        {
+          "phase": "response-created",
+          "body_used": false,
+          "body_locked": false,
+          "has_body": true
+        },
+        {
+          "phase": "reader-lock-without-read",
+          "body_used": false,
+          "body_locked": true,
+          "has_body": true
+        },
+        {
+          "phase": "reader-read-started-still-pending",
+          "body_used": true,
+          "body_locked": true,
+          "has_body": true
+        },
+        {
+          "phase": "read-return",
+          "body_used": true,
+          "body_locked": true,
+          "has_body": true
+        },
+        {
+          "phase": "reader-released-after-eof",
+          "body_used": true,
+          "body_locked": false,
+          "has_body": true
+        }
+      ],
+      "chunk": [
+        7,
+        8
+      ],
+      "end": {
+        "done": true
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "complete-json:unused-unlocked-before-json",
+      "passed": true
+    },
+    {
+      "check": "complete-json:used-locked-during-json",
+      "passed": true
+    },
+    {
+      "check": "complete-json:used-unlocked-after-settlement",
+      "passed": false
+    },
+    {
+      "check": "malformed-json:unused-unlocked-before-json",
+      "passed": true
+    },
+    {
+      "check": "malformed-json:used-locked-during-json",
+      "passed": true
+    },
+    {
+      "check": "malformed-json:used-unlocked-after-settlement",
+      "passed": false
+    },
+    {
+      "check": "malformed-json:actual-SyntaxError",
+      "passed": true
+    },
+    {
+      "check": "unconsumed-response:unused-unlocked",
+      "passed": true
+    },
+    {
+      "check": "reader-lock-is-distinct-from-body-use",
+      "passed": true
+    },
+    {
+      "check": "reader-use-is-visible-before-data-arrives",
+      "passed": true
+    },
+    {
+      "check": "reader-release-is-distinct-from-consumption",
+      "passed": true
+    }
+  ],
+  "passed": false,
+  "original_or_native_callbacks_executed": false,
+  "real_network_or_services_called": false,
+  "oracle_contract_corpus_or_expected_upstream_outputs_read": false,
+  "these_are_host_lifecycle_controls_not_a_physical_KV_or_native_Runtime_counterpart": true,
+  "original_76_KV_and_96_physical_transport_gaps_remain_unqualified": true
+}

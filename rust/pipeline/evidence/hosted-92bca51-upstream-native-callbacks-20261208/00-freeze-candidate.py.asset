@@ -1,0 +1,124 @@
+import pathlib
+import shutil
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+REFERENCE_EVIDENCE = ROOT / "rust/pipeline/evidence/hosted-92bca51-upstream-reference-fd64901-20261208"
+exec(compile((REFERENCE_EVIDENCE / "audit_helpers.py.asset").read_bytes(),
+             str(REFERENCE_EVIDENCE / "audit_helpers.py.asset"), "exec"), globals())
+save(EVIDENCE / "audit_helpers.py.asset", read(REFERENCE_EVIDENCE / "audit_helpers.py.asset")[0])
+save(EVIDENCE / "run_review.py.asset", read(REFERENCE_EVIDENCE / "run_review.py.asset")[0])
+baseline = parse(read(REFERENCE_EVIDENCE / "00-baseline.json")[0])
+reference_delivery_raw, reference_delivery_seal = read(REFERENCE_EVIDENCE / "06-final-upstream-reference-delivery.json")
+check("exact completed immutable upstream reference delivery", reference_delivery_seal["sha256"] ==
+      "6dfc9502192feea09abf1a30ca569c87a68f1b5bdfb3e1a1b34b9c5c2f799093")
+reference_delivery = parse(reference_delivery_raw)
+for field in ["source_manifest", "contract", "corpus", "recorder", "repeat_comparison", "reference_manifest"]:
+    expected = reference_delivery[field]
+    check("immutable oracle input byte/mode: " + field, same(file_seal(ROOT / expected["path"]), expected))
+protected = {}
+for category in ["canonical_locks", "original_proof_records_metadata", "original_case_records", "bootstrap_inputs"]:
+    protected[category] = {}
+    for name, expected in baseline[category].items():
+        actual = file_seal(ROOT / name)
+        check("original protected input before native probe: " + name, same(actual, expected))
+        protected[category][name] = actual
+index_raw, index = read(pathlib.Path(baseline["current_shared_index"]["path"]))
+check("current shared index remains exact fe25 bytes/mode", same(index, baseline["current_shared_index"]))
+index_snapshot = save(EVIDENCE / "baseline-current-shared-index.asset", index_raw, index["mode"])
+candidate = EVIDENCE / "private-candidate-1"
+source = candidate / "source"
+source.mkdir(parents=True, exist_ok=False)
+copies = {}
+for directory in ["rust/generation-core/src", "rust/server-rs/src", "rust/domain-core/src", "rust/domain-core/assets"]:
+    for path in sorted((ROOT / directory).rglob("*")):
+        if path.is_file():
+            relative = str(path.relative_to(ROOT))
+            data, actual = read(path)
+            copied = save(source / relative, data, actual["mode"])
+            check("exact private production dependency source: " + relative, same(actual, copied))
+            copies[relative] = {"original": actual, "private": copied}
+for relative in ["rust/generation-core/Cargo.toml", "rust/domain-core/Cargo.toml"]:
+    data, actual = read(ROOT / relative)
+    copied = save(source / relative, data, actual["mode"])
+    copies[relative] = {"original": actual, "private": copied}
+crate_root = source / "rust/upstream-qualification"
+canonical_inputs = {}
+for relative in ["Cargo.toml", "Cargo.lock", "src/lib.rs", "src/main.rs"]:
+    data, actual = read(ROOT / "rust/upstream-qualification" / relative)
+    canonical_inputs[relative] = actual
+    save(EVIDENCE / "canonical-crate-before" / (relative + ".asset"), data, actual["mode"])
+canonical_manifest = read(ROOT / "rust/upstream-qualification/Cargo.toml")[0]
+check("canonical new crate directly pins supplied base64 and encoding_rs dependencies",
+      b'base64 = "=0.23.1"' in canonical_manifest and b'encoding_rs = "=0.8.44"' in canonical_manifest)
+private_manifest = b'''[package]
+name = "krds-upstream-qualification"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.1"
+publish = false
+
+[[bin]]
+name = "krds-upstream-qualification"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "=0.23.1"
+encoding_rs = "=0.8.44"
+krds-generation-core = { path = "../generation-core" }
+serde_json = { version = "=1.0.154", features = ["preserve_order"] }
+tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread"] }
+
+[workspace]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+strip = "debuginfo"
+'''
+save(crate_root / "Cargo.toml", private_manifest)
+save(crate_root / "Cargo.lock", read(ROOT / "rust/upstream-qualification/Cargo.lock")[0])
+save(crate_root / "src/lib.rs", b'#![forbid(unsafe_code)]\npub mod callback_probe;\n')
+save(crate_root / "src/main.rs", b'''use serde_json::Value;
+use std::io::{self, BufRead};
+
+fn main() {
+    for line in io::stdin().lock().lines() {
+        let result = line.map_err(|error| error.to_string())
+            .and_then(|line| serde_json::from_str::<Value>(&line).map_err(|error| error.to_string()))
+            .and_then(krds_upstream_qualification::callback_probe::run);
+        match result {
+            Ok(value) => println!("{value}"),
+            Err(error) => {
+                eprintln!("{error}");
+                std::process::exit(1);
+            }
+        }
+    }
+}
+''')
+check("assigned canonical probe paths remain absent until stable handoff",
+      not (ROOT / "rust/upstream-qualification/src/callback_probe.rs").exists() and
+      not (ROOT / "rust/upstream-qualification/verify-native-callbacks.mjs").exists())
+for relative, row in copies.items():
+    check("canonical dependency remained stable while creating private copy: " + relative,
+          same(file_seal(ROOT / relative), row["original"]))
+check("shared index byte/mode unchanged while creating candidate", same(file_seal(pathlib.Path(index["path"])), index))
+result = {
+    "schema": "krds/native-callback-private-source-baseline@1", "upstream": UPSTREAM,
+    "reference_delivery": reference_delivery_seal,
+    "immutable_oracle_inputs": {field: reference_delivery[field] for field in [
+        "source_manifest", "contract", "corpus", "recorder", "repeat_comparison", "reference_manifest"]},
+    "original_protected_inputs": protected, "current_shared_index": index,
+    "current_shared_index_raw_snapshot": index_snapshot,
+    "canonical_new_crate_before": canonical_inputs,
+    "current_root_package_observation_only": file_seal(ROOT / "package.json"),
+    "production_source_closure": copies,
+    "private_candidate": rel(candidate), "private_crate_root": rel(crate_root),
+    "private_build_manifest_excludes_unrelated_pipeline_and_npm_targets": True,
+    "private_build_lock_initially_copies_actual_canonical_root_and_will_be_resolved_only_privately_offline": True,
+    "canonical_production_or_manifest_or_index_writes": False,
+}
+sys.exit(0 if write_report("00-private-candidate-source-ready.json", result) else 1)

@@ -1,0 +1,244 @@
+{
+  "schema": "krds/current-complete-upstream-gate-delivery@1",
+  "local_head": "92bca51ae8818a614ea0cef79e5ca18c6e189d55",
+  "upstream": "fd6490132f27a103f29da14e9f5c610231de6669",
+  "qualification": true,
+  "scope": "actual macOS ARM64 complete upstream callback, deadline, source drift and installed native CLI gate on frozen current working inputs",
+  "gate": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/upstream-gate.json",
+    "bytes": 1349,
+    "sha256": "5dc5a51acde89fcf083e2283625dc4489cf5caf99da472298e9c4dd6b2015683",
+    "mode": 420
+  },
+  "actual_commands": {
+    "250-cli-explicit-workspace-locked-metadata": {
+      "source": {
+        "path": "rust/build/hosted-a7623c0-1/250-cli-explicit-workspace-locked-metadata.json",
+        "bytes": 1850,
+        "sha256": "2325920bda57a8027e428bce7c5c549f8950404fe7c2298cbc31827f5c5b1f39",
+        "mode": 420
+      },
+      "owned": {
+        "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/09-final-gate-command-custody-1/250-cli-explicit-workspace-locked-metadata.json",
+        "bytes": 1850,
+        "sha256": "2325920bda57a8027e428bce7c5c549f8950404fe7c2298cbc31827f5c5b1f39",
+        "mode": 420
+      },
+      "command": [
+        "env",
+        "CARGO_TARGET_DIR=rust/build/upstream-integrated-build-target-1",
+        "cargo",
+        "+1.99.1",
+        "metadata",
+        "--locked",
+        "--format-version",
+        "1",
+        "--manifest-path",
+        "rust/cli/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "inputs_unchanged": true
+    },
+    "251-nested-source-native-npm-install-and-runtime": {
+      "source": {
+        "path": "rust/build/hosted-a7623c0-1/251-nested-source-native-npm-install-and-runtime.json",
+        "bytes": 1996,
+        "sha256": "47eee693998e84640adce4c8642c64c8dc240f2cf8fa41f9d9757c1eb3a90b8d",
+        "mode": 420
+      },
+      "owned": {
+        "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/09-final-gate-command-custody-1/251-nested-source-native-npm-install-and-runtime.json",
+        "bytes": 1996,
+        "sha256": "47eee693998e84640adce4c8642c64c8dc240f2cf8fa41f9d9757c1eb3a90b8d",
+        "mode": 420
+      },
+      "command": [
+        "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-248/upstream-native.asset",
+        "npm",
+        "--source",
+        ".",
+        "--out",
+        "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/npm-workspace-boundary-251",
+        "--build-target",
+        "rust/build/upstream-integrated-build-target-1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "inputs_unchanged": true
+    },
+    "252-current-pipeline-canonical-source-bound-build": {
+      "source": {
+        "path": "rust/build/hosted-a7623c0-1/252-current-pipeline-canonical-source-bound-build.json",
+        "bytes": 1841,
+        "sha256": "cdf221d75484a11a8d20932fe3ab122bc27cab5c1b114d4dd249498b5045c147",
+        "mode": 420
+      },
+      "owned": {
+        "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/09-final-gate-command-custody-1/252-current-pipeline-canonical-source-bound-build.json",
+        "bytes": 1841,
+        "sha256": "cdf221d75484a11a8d20932fe3ab122bc27cab5c1b114d4dd249498b5045c147",
+        "mode": 420
+      },
+      "command": [
+        "python3",
+        "rust/build/hosted-a7623c0-1/build-source-bound-pipeline.py",
+        "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/automatic-gate-pipeline-bound-252"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "inputs_unchanged": true
+    },
+    "253-final-complete-upstream-native-gate": {
+      "source": {
+        "path": "rust/build/hosted-a7623c0-1/253-final-complete-upstream-native-gate.json",
+        "bytes": 1907,
+        "sha256": "8757b81ab86e57ba0c3a103f52927a81321bd519d79444b9c1ed9eb2920f2026",
+        "mode": 420
+      },
+      "owned": {
+        "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/09-final-gate-command-custody-1/253-final-complete-upstream-native-gate.json",
+        "bytes": 1907,
+        "sha256": "8757b81ab86e57ba0c3a103f52927a81321bd519d79444b9c1ed9eb2920f2026",
+        "mode": 420
+      },
+      "command": [
+        "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/automatic-gate-pipeline-bound-252/canonical-pipeline-bin.asset",
+        "upstream",
+        "--source",
+        ".",
+        "--out",
+        "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "inputs_unchanged": true
+    },
+    "254-final-pipeline-explicit-pinned-fmt-check": {
+      "source": {
+        "path": "rust/build/hosted-a7623c0-1/254-final-pipeline-explicit-pinned-fmt-check.json",
+        "bytes": 1828,
+        "sha256": "de9515487437ebec3131a7d97224962336dadc3d44571e82179ee93b81cfc542",
+        "mode": 420
+      },
+      "owned": {
+        "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/09-final-gate-command-custody-1/254-final-pipeline-explicit-pinned-fmt-check.json",
+        "bytes": 1828,
+        "sha256": "de9515487437ebec3131a7d97224962336dadc3d44571e82179ee93b81cfc542",
+        "mode": 420
+      },
+      "command": [
+        "env",
+        "CARGO_TARGET_DIR=rust/build/upstream-integrated-build-target-1",
+        "cargo",
+        "+1.99.1",
+        "fmt",
+        "--manifest-path",
+        "rust/pipeline/Cargo.toml",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "inputs_unchanged": true
+    }
+  },
+  "canonical_source_table_before": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/upstream-source-before.json",
+    "bytes": 1383682,
+    "sha256": "84b09e300cb17fa5f96430e6ec8da44fe69ecea7383034368463b4d669ba1bd8",
+    "mode": 420
+  },
+  "canonical_source_table_after": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/upstream-source-after.json",
+    "bytes": 1383682,
+    "sha256": "84b09e300cb17fa5f96430e6ec8da44fe69ecea7383034368463b4d669ba1bd8",
+    "mode": 420
+  },
+  "source_files": 4392,
+  "current_source_bytes_and_modes_rechecked": true,
+  "native_source_binary_binding": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/upstream-native-build-binding.json",
+    "bytes": 1182260,
+    "sha256": "61e28725d0c6413c3f68f626ca713bb78cc19aac86eb555599153653432f365a",
+    "mode": 420
+  },
+  "native_binary": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/upstream-native.asset",
+    "bytes": 6160784,
+    "sha256": "ac0f35d76ebade04508425f3f9229235035e23debdb1c3072ea5777c8666d922",
+    "mode": 493
+  },
+  "comparison": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/native-callbacks/native-callback-comparison.json",
+    "bytes": 2775248,
+    "sha256": "b66b6594d1ee4197a7dfdafa191db477f4eeefea82f9170e0e5701a2a6b5750f",
+    "mode": 420
+  },
+  "native_records_fully_passed": 1376,
+  "native_repeat_pairs_equal": 688,
+  "missing_counterparts": 0,
+  "process_or_protocol_refusals": 0,
+  "installed_cli": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/native-npm-cli/installed-cli.json",
+    "bytes": 895129,
+    "sha256": "b464d97c5007096aff54f7fee17b9204dc2a4f521afbe7c772724ca09f120bf0",
+    "mode": 420
+  },
+  "exact_cli_comparisons": 72,
+  "native_original_runtime_fallbacks": 0,
+  "cli_manifest_fix": {
+    "before": {
+      "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/08-cli-workspace-before-250.toml.asset",
+      "bytes": 425,
+      "sha256": "446dab0595f82f4758635a31ee1f4297e4c02c6b7e13363c86455fbc219ec62c",
+      "mode": 420
+    },
+    "after": {
+      "path": "rust/cli/Cargo.toml",
+      "bytes": 438,
+      "sha256": "6a53ac1a3e18ea83c4b22890657a66208132d0a3e9fb74db86156831686859bd",
+      "mode": 420
+    },
+    "delta_bytes": 13,
+    "only_change": "explicit empty workspace table",
+    "canonical_cli_lock_unchanged": true
+  },
+  "pipeline_fmt_check": {
+    "path": "rust/build/hosted-a7623c0-1/254-final-pipeline-explicit-pinned-fmt-check.json",
+    "bytes": 1828,
+    "sha256": "de9515487437ebec3131a7d97224962336dadc3d44571e82179ee93b81cfc542",
+    "mode": 420
+  },
+  "pipeline_strict_only_check": {
+    "path": "rust/build/hosted-a7623c0-1/249-final-pipeline-pinned-fmt-and-strict-controls.json",
+    "bytes": 1918,
+    "sha256": "d9d32d85108abefe59200891d155afc22d018d0253b75a01e403cc39febf07fe",
+    "mode": 420
+  },
+  "249_is_not_a_formatting_check": true,
+  "canonical_67_locks_and_original_proof_inputs_preserved": true,
+  "shared_index_current": {
+    "path": "/Users/7457948/KRDS/.git/worktrees/rust-service-migration/index",
+    "bytes": 1866873,
+    "sha256": "fe25bd1132a2f2d46703fcaceabd8bef299f6a708c2f3fb33a6b22e6ac744694",
+    "mode": 420
+  },
+  "historical_248_npm_workspace_failure": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/08-npm-cli-workspace-boundary-diagnosis-250.json",
+    "bytes": 5849,
+    "sha256": "2776d483a3970cdf8d3465bd4176eb36208313ae044ab735a9942a627c31b4c6",
+    "mode": 420
+  },
+  "all_historical_failures_remain_failed": true,
+  "historical_f9_to_fe25_unknown_cause_refusal_remains_failed": true,
+  "bootstrap_package_input_version_unchanged": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/01-versioned-bootstrap-package-selection.json",
+    "bytes": 9489,
+    "sha256": "5ade2b4b4f02aeda81c1b58b2dba23db8a4c1ee3b996f03d157ae3b60cab2f83",
+    "mode": 420
+  },
+  "exact_published_head_host_provider_product_qualification_complete": false,
+  "external_vercel_preview_first_internal_log_observed": false,
+  "commit_push_publication_performed": false
+}

@@ -78,7 +78,7 @@ pub fn platforms(source: &Path, zig: &Path, runner: &mut Runner) -> Result<Value
         &runner.out.join("default-vercel-runtime.json"),
     )?)
     .map_err(|e| e.to_string())?;
-    let vercel = crate::platform::qualify(&vercel, "vercel")?;
+    let vercel = crate::platform::qualify_current(source, &vercel, "vercel")?;
     let cloudflare_output = runner.out.join("default-cloudflare-dry-run");
     runner.run(
         "root Wrangler custom build hook and actual final WASM packaging",
@@ -123,7 +123,7 @@ pub fn platforms(source: &Path, zig: &Path, runner: &mut Runner) -> Result<Value
         &runner.out.join("default-cloudflare-runtime.json"),
     )?)
     .map_err(|e| e.to_string())?;
-    let cloudflare = crate::platform::qualify(&cloudflare, "cloudflare")?;
+    let cloudflare = crate::platform::qualify_current(source, &cloudflare, "cloudflare")?;
     let captured = [
         vercel_archive,
         cloudflare_source_archive,

@@ -1,0 +1,56 @@
+{
+  "schema": "krds/current-upstream-integration-command@1",
+  "command": [
+    "env",
+    "GIT_OPTIONAL_LOCKS=0",
+    "node",
+    "rust/upstream-qualification/verify-native-callbacks.mjs",
+    "--root",
+    ".",
+    "--reference",
+    "rust/upstream-reference/fd64901",
+    "--native",
+    "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/callback-integration-source-1/build-2/canonical-upstream-qualification-bin.asset",
+    "--binding",
+    "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/callback-integration-source-1/build-2/05-canonical-native-build-binding.json",
+    "--out",
+    "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/integrated-206-callbacks-1"
+  ],
+  "command_sha256": "5b3b44f87612e56fc962fb46dd9a3ffc8f8fffbf1714de77ebb2c2258cb8374e",
+  "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+  "started_utc": "2026-12-08T01:39:42.916968+00:00",
+  "elapsed_seconds": 28.444759542122483,
+  "exit_code": 1,
+  "timed_out": false,
+  "timeout_seconds": 1200,
+  "streams": {
+    "stdout": {
+      "path": "rust/build/hosted-a7623c0-1/208-integrated-full-callback-comparison.stdout",
+      "bytes": 1119,
+      "sha256": "9039813d84b65ae3a9ec9329bc7ceb7f9a8cf19db10ee8115809ea368900a88a",
+      "mode": 420
+    },
+    "stderr": {
+      "path": "rust/build/hosted-a7623c0-1/208-integrated-full-callback-comparison.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    }
+  },
+  "observed_inputs_unchanged": true,
+  "source_observation_scope": "current integration inputs and immediate crate locks; final closure qualification is separate",
+  "source_observations": {
+    "source-before.json": {
+      "path": "rust/build/hosted-a7623c0-1/208-integrated-full-callback-comparison.source-before.json",
+      "bytes": 9457,
+      "sha256": "0676d3f0811575c8bc6139a76dc4deca75e338bc2c49a0db8dba5bb337d367b4",
+      "mode": 420
+    },
+    "source-after.json": {
+      "path": "rust/build/hosted-a7623c0-1/208-integrated-full-callback-comparison.source-after.json",
+      "bytes": 9457,
+      "sha256": "0676d3f0811575c8bc6139a76dc4deca75e338bc2c49a0db8dba5bb337d367b4",
+      "mode": 420
+    }
+  }
+}

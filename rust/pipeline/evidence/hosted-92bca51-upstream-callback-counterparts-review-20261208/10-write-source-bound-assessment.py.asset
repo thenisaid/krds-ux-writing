@@ -1,0 +1,229 @@
+import datetime
+import hashlib
+import json
+import pathlib
+import stat
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+INPUTS = {}
+
+
+def read(path, expected=None):
+    before = path.lstat()
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+        raise ValueError('nonordinary research input')
+    data = path.read_bytes()
+    after = path.lstat()
+    if any(getattr(before, key) != getattr(after, key) for key in
+           ['st_dev', 'st_ino', 'st_mode', 'st_size', 'st_mtime_ns', 'st_nlink']):
+        raise ValueError('research input changed during reading')
+    sealed = {'path': str(path.relative_to(ROOT)), 'bytes': len(data),
+              'sha256': hashlib.sha256(data).hexdigest(), 'mode': stat.S_IMODE(after.st_mode)}
+    if expected and any(sealed[key] != expected[key] for key in ['bytes', 'sha256', 'mode']):
+        raise ValueError('frozen research input identity differs')
+    INPUTS[sealed['path']] = sealed
+    return data
+
+
+baseline = json.loads(read(HERE / '00-research-inputs-ready.json'))
+metadata = json.loads(read(HERE / '06-source-derived-stack-sites-host-flags-v2.json'))
+stack_controls = json.loads(read(HERE / '08-source-grammar-unrecorded-control-review-2.json'))
+body_controls = json.loads(read(HERE / '05d-unrecorded-body-lifecycle-controls.json'))
+read(HERE / '07-source-derived-stack-grammar-v2.mjs')
+snapshot = {}
+for original, row in baseline['source_snapshots'].items():
+    snapshot[original] = read(ROOT / row['snapshot']['path'], row['snapshot']).decode()
+body_source = read(ROOT / body_controls['actual_body_implementation_source']['path'],
+                   body_controls['actual_body_implementation_source']).decode()
+host_errors = read(ROOT / metadata['host']['formatter_and_async_builtin_sources']['internal/errors']['path'],
+                   metadata['host']['formatter_and_async_builtin_sources']['internal/errors']).decode()
+
+
+def source_point(original, syntax):
+    code = snapshot[original]
+    if code.count(syntax) != 1:
+        raise ValueError('research source point is not unique: ' + syntax)
+    offset = code.index(syntax)
+    return {'original_source': original, 'snapshot': baseline['source_snapshots'][original]['snapshot'],
+            'line': code[:offset].count('\n') + 1, 'syntax': syntax}
+
+
+def host_point(seal, code, syntax):
+    if code.count(syntax) != 1:
+        raise ValueError('host source point is not unique: ' + syntax)
+    return {'snapshot': seal, 'line': code[:code.index(syntax)].count('\n') + 1, 'syntax': syntax}
+
+
+port = 'rust/server-rs/src/port.rs'
+probe = 'rust/upstream-qualification/src/callback_probe.rs'
+verifier = 'rust/upstream-qualification/verify-native-callbacks.mjs'
+recorder = 'rust/upstream-reference/fd64901/recorder/record-callback.mjs'
+vercel = 'rust/upstream-reference/fd64901/source/api/generate.js'
+cloudflare = 'rust/upstream-reference/fd64901/source/functions/api/generate.js'
+shapes = []
+
+
+def frame(site, async_frame=False):
+    value = metadata['source_sites'][site]
+    return {'source_site_id': site, 'location': value['location'], 'display': value['display'], 'is_async': async_frame}
+
+
+for platform in ['vercel', 'cloudflare']:
+    for kind in ['Error', 'DOMException']:
+        values = []
+        if kind == 'DOMException':
+            values.append(frame('host.domexception.error-construction'))
+        values.extend([frame('mock.api.error' if kind == 'Error' else 'mock.api.domexception'),
+                       frame(platform + '.api.call'), frame(platform + '.background.call'),
+                       frame(platform + '.root.await', True)])
+        shapes.append({'shape': platform + '-api-' + kind, 'fault_site_id': 'mock-api-throw',
+                       'platform': platform, 'constructor_kind': kind,
+                       'phase': 'handler-resumed-background-fetch-before-await', 'frames': values,
+                       'error_name_and_message_are_actual_constructor_values_not_output_templates': True})
+    shapes.append({'shape': platform + '-stream-reader-pull', 'fault_site_id': 'mock-api-stream-error',
+                   'platform': platform, 'constructor_kind': 'Error',
+                   'phase': {'pull_trigger': 'reader-empty-queue', 'stack_format_timing': 'before-controller-clear'},
+                   'frames': [frame(name) for name in ['mock.stream.error', 'host.stream.invoke-callback',
+                              'host.stream.pull-algorithm', 'host.stream.call-pull', 'host.stream.pull-steps.empty',
+                              'host.stream.kpull', 'host.stream.reader-read', 'host.stream.public-read', platform + '.reader.call']]})
+for route in ['increment', 'expiry']:
+    expiry = route == 'expiry'
+    shapes.append({'shape': 'vercel-kv-' + route, 'fault_site_id': 'mock-kv-expire-throw' if expiry else 'mock-kv-incr-throw',
+                   'platform': 'vercel', 'constructor_kind': 'Error',
+                   'phase': 'kv-fetch-after-increment-json-await' if expiry else 'kv-fetch-before-handler-first-await',
+                   'frames': [frame('mock.kv.' + route + '.error'), frame('vercel.kv.' + route + '.call'),
+                              frame('vercel.kv.parent.' + ('await' if expiry else 'call'), expiry),
+                              frame('vercel.root.' + ('await' if expiry else 'call'), expiry)]})
+runtime_points = [
+    {'channel': 'KV operation identity and logical request',
+     'point': source_point(port, 'async fn kv_limit(&self, description: &Value) -> Option<bool>'),
+     'minimum_observation': 'Assign stable inbound request and KV exchange IDs after method/Origin eligibility; retain logical target, exact declared method/header/body values before reqwest encoding, then correlate every actual wire request and response.'},
+    {'channel': 'KV increment transport completion and actual JSON invocation',
+     'point': source_point(port, '.json::<Value>()'),
+     'minimum_observation': 'Split the real send/response/JSON-read chain into observed headers-received, actual json-read-begin, each body byte chunk, EOF or failure, parsed value or parse error, and consumed/drop events. Do not set bodyUsed/locked from mock step IDs.'},
+    {'channel': 'KV expiry response without application body read',
+     'point': source_point(port, '.post(format!("{}/expire/rl:{ip}/3600", self.config.kv_url))'),
+     'minimum_observation': 'Observe real send/response/drop under its stable ID and absence of a JSON/read operation. Preserve transport drain/drop separately from the original unconsumed JavaScript response state false/false.'},
+    {'channel': 'KV error propagation and in-memory fallback',
+     'point': source_point(port, 'let rate_override = self.kv_limit(description).await;'),
+     'minimum_observation': 'Retain the actual transport/parse failure and absence or presence of an increment/expiry response, then record fallback entry and rate outcome. A local mock constructor fault must be tied to the actual reached branch before rendering its compatibility stack.'},
+    {'channel': 'API background operation ownership',
+     'point': source_point(port, 'tokio::spawn(async move {'),
+     'minimum_observation': 'Assign a generation/request ID carried through the spawned production future, timer registrations, upstream request and all body reads. Keep callback scope distinct from actual provider method dispatch.'},
+    {'channel': 'API budget and deadline origin',
+     'point': source_point(port, 'let started = tokio::time::Instant::now();'),
+     'minimum_observation': 'Record platform, Ollama selection, exact budget, monotonic start and absolute deadline. In the bound source started precedes header/body preparation, unlike original AbortSignal.timeout construction after argument preparation; this source-origin difference needs explicit validation.'},
+    {'channel': 'Actual header timeout creation, registration and enforcement',
+     'point': source_point(port, 'tokio::time::timeout(budget, request.send()).await'),
+     'minimum_observation': 'Observe timeout-future construction, first poll/timer registration, actual registered deadline, request association, transport completion/error, timer expiry and cancellation, and the exact selected connect/timeout branch. Declared 30000 or verifier-created AbortSignal metadata cannot prove this production event.'},
+    {'channel': 'Actual body deadline versus inactivity timer',
+     'point': source_point(port, 'tokio::time::timeout(remaining, stream.next()).await'),
+     'minimum_observation': 'Record each real body-read timeout construction/first poll/deadline, bytes/EOF/error, elapsed and remaining budget, parser settlement and drop/cancel. Edge keeps one absolute 30-second lifetime; Native uses a per-read budget and Ollama uses 120 seconds.'},
+    {'channel': 'Timeout error branch and SSE completion',
+     'point': source_point(port, 'for event in parser.failure(upstream_failure(&config, kind))'),
+     'minimum_observation': 'Bind the actual selected branch to exact error/SSE bytes and chunk order. Header stalls and post-header stalls have different original catch sites; do not conflate either with a scripted TimeoutError.'},
+]
+probe_points = [
+    {'point': source_point(probe, '// Error class/message are mock inputs.'),
+     'change_needed_in_primary_scope': 'At the actually reached fault creation, retain constructor kind/name/message as exact UTF16 values and a stable source-site/operation ID. The frozen implementation explicitly returns stack:null and contains no native phase witness.'},
+    {'point': source_point(probe, 'if kind == "throw" {'),
+     'change_needed_in_primary_scope': 'Emit the API fault witness only after actual generation_payload/request construction and the reached mock failure branch, paired with the actual public parser failure operation. No oracle expected stack or scenario ID may select the output.'},
+    {'point': source_point(probe, 'if reply["read_error_after"].as_u64() == Some(read_index as u64) {'),
+     'change_needed_in_primary_scope': 'Emit the actual pull/read index, queue/started/pullAgain phase and first stack-format timing before error settlement. This mock parser probe is not a physical production Runtime body transport.'},
+    {'point': source_point(probe, '"counterpart_missing":"native Runtime KV response lifecycle is opaque"'),
+     'change_needed_in_primary_scope': 'Use real Runtime exchange/read/drop events, retaining raw physical data and a separately checked JS logical state. End-of-response or Rust ownership drop must not manufacture reader-lock release.'},
+    {'point': source_point(verifier, 'function fetchProjection(raw, host, timeouts, gaps, channel) {'),
+     'change_needed_in_primary_scope': 'Replace no gap solely because a field declares a deadline or the verifier creates a new AbortSignal. Bind actual production Runtime timer events and exact source/binary/command custody.'},
+    {'point': source_point(verifier, 'for (const [name, expected] of Object.entries(manifest.files)) {'),
+     'change_needed_in_primary_scope': 'The frozen verifier iterates scalar 232. Require the actual all_upstream_tracked_files map, all 232 files/modes and a changed-source refusal control before accepting the integrated result.'},
+]
+json_points = [
+    source_point(vercel, 'const { result: count } = await incrRes.json();'),
+    source_point(vercel, 'await fetch(`${kvUrl}/expire/${key}/${windowSec}`, { method: \'POST\', headers });'),
+    source_point(recorder, 'route, status: response.status, body_used: response.bodyUsed, body_locked: response.body?.locked ?? null,'),
+    host_point(body_controls['actual_body_implementation_source'], body_source, 'reader = body.stream.getReader();'),
+    host_point(body_controls['actual_body_implementation_source'], body_source, 'async function readAllBytes(reader) {'),
+]
+result = {
+    'schema': 'krds/source-bound-stack-KV-timer-counterpart-independent-assessment@1',
+    'task_id': 'task_ccaa335a31f9', 'dispatch_id': 'ctx_6faf94b1f416',
+    'upstream': baseline['upstream'],
+    'integrated_208': {'report': baseline['integrated_comparison'], 'binding': baseline['integrated_binding'],
+                       'immutable_binary_not_executed_here': baseline['integrated_binary_not_executed'],
+                       'native_records': 1376, 'equal_observations': 1304, 'fully_passed_records': 668,
+                       'first_production_mismatch': None, 'complete_callback_qualification': False,
+                       'missing_checks': {'error_stack': 104, 'KV_lifecycle': 76, 'physical_transport': 96, 'actual_timer': 1048},
+                       'total_missing_checks': 1324},
+    'original_failed_private_delivery_retained': baseline['original_failed_delivery'],
+    'source_ready_grammar': INPUTS[str((HERE / '07-source-derived-stack-grammar-v2.mjs').relative_to(ROOT))],
+    'sole_grammar_data_dependency': INPUTS[str((HERE / '06-source-derived-stack-sites-host-flags-v2.json').relative_to(ROOT))],
+    'host_stack_control_review': INPUTS[str((HERE / '08-source-grammar-unrecorded-control-review-2.json').relative_to(ROOT))],
+    'host_stack_checks': len(stack_controls['checks']), 'host_stack_checks_passed': stack_controls['passed'],
+    'exact_unrecorded_host_stacks_reconstructed': stack_controls['reconstructed_unrecorded_host_stacks'],
+    'recorded_shape_inventory': {'error_occurrences': 104, 'API_throw': 40, 'stream_read_error': 16,
+                                'KV_increment_throw': 24, 'KV_expiry_throw': 24,
+                                'distinct_exact_strings': 10, 'distinct_frame_chain_shapes': 8,
+                                'distinct_rendered_frame_lines': 26,
+                                'count_scope': 'original frozen callback evidence; no expected strings enter the new renderer'},
+    'eight_original_source_derived_trace_shapes': shapes,
+    'additional_unrecorded_pull_shapes': ['reader-queued-chunk', 'controller-start-fulfilled', 'controller-pull-again-fulfilled',
+                                         'after-controller-clear naming differs from before-clear first formatting'],
+    'all_source_sites': metadata['source_sites'],
+    'stack_formatting_source': host_point(metadata['host']['formatter_and_async_builtin_sources']['internal/errors'],
+                                         host_errors, 'function defaultPrepareStackTrace(error, trace) {'),
+    'original_stack_capture_source': source_point(recorder, 'const errorValue = (value) => value instanceof Error || value instanceof DOMException'),
+    'native_trace_requirements': ['Only actual reached fault-site/constructor/phase witnesses select a trace; case IDs, oracle output values and original-callback fallback are forbidden.',
+                                  'Preserve exact error names/messages as UTF16 units when necessary; UTF8 replacement of lone surrogates changes the oracle value.',
+                                  'Source mapping carries the original absolute file URLs. A changed path/source/Node/V8/formatter/source-map profile requires new source/host evidence and must not be normalized.',
+                                  'V8 caller coordinates use actual compiler source positions. AST call-parenthesis estimates and compiler function names alone were independently refused.',
+                                  'Distinguish an active function from an awaited async parent and an unawaited resumed background child.',
+                                  'First stack formatting occurs before controller.error in the recorder. Receiver clearing can change Object.pullAlgorithm to Object.<anonymous> without changing its source coordinates.',
+                                  'The Node builtin and independent own Symbol methods suppress receiver prefix for bracketed symbol function names while retaining receiver type in raw fields.',
+                                  'The provided grammar is limited to source/host shapes proved by the controls. Native-only, eval, alias and other host shapes remain refused.',
+                                  'All 104 original errors are recorder mock constructor paths, not physical Rust or vendor stacks. A physical Rust backtrace cannot be byte-identical to these Node source frames.'],
+    'minimal_actual_Runtime_observation_points': runtime_points,
+    'minimal_probe_and_verifier_points': probe_points,
+    'logical_KV_body_use_and_lock_constraint': {'source_points': json_points,
+       'raw_new_host_evidence': INPUTS[str((HERE / '05d-unrecorded-body-lifecycle-controls.json').relative_to(ROOT))],
+       'actual_json_before': {'body_used': False, 'body_locked': False},
+       'actual_json_pending_and_after_success_or_parse_error': {'body_used': True, 'body_locked': True},
+       'actual_unconsumed_expiry_response': {'body_used': False, 'body_locked': False},
+       'explicit_reader_lock_before_read': {'body_used': False, 'body_locked': True},
+       'explicit_reader_release_after_read': {'body_used': True, 'body_locked': False},
+       'source_reason': 'Node fullyReadBody obtains a reader and readAllBytes returns at EOF without releaseLock; ownership consumption/drop in reqwest is a distinct physical observation.',
+       'first_owned_hypothesis_assertions_remain_failed': [check for check in body_controls['checks'] if not check['passed']],
+       'first_command_exit': 1, 'first_command_timed_out': False,
+       'earlier_primary_handoff_line_citation_correction': 'Reader acquisition is at actual frozen line 4826; the earlier handoff said 4827 and is preserved unchanged.'},
+    'source_derived_timer_controls_needed_in_primary_scope': ['Denied Origin, preflight, wrong method and missing-key paths that never call the API must have no API timer.',
+       'Keep KV transport/sink bounds separate from the API AbortSignal deadline; KV fetches have no API signal in the original source.',
+       'Retain actual header stalls, post-header stalls, chunks near the same edge deadline, natural EOF, parser settlement and cancellation.',
+       'Observe completion versus expiry and once-only error/SSE effects; a scripted TimeoutError is not an enforcement test.',
+       'Retain one original 30000 ms AbortSignal lifetime across request headers and body, and verify Native/Ollama inactivity semantics separately.'],
+    'original_timeout_source_points': [source_point(vercel, 'signal: AbortSignal.timeout(30_000),'),
+                                       source_point(cloudflare, 'signal: AbortSignal.timeout(30_000),'),
+                                       source_point(recorder, 'const nativeTimeout = AbortSignal.timeout.bind(AbortSignal);')],
+    'physical_transport_constraint': {'recorder_source': source_point(recorder, 'serialization_is_provider_wire: false,'),
+       'constraint': 'The immutable original intercepts fetch in-process. A native loopback wire receipt alone has no original physical wire counterpart; require a separate source-bound original real Fetch/local-sink supplement, preserving actual differences.',
+       'actual_original_transport_executed_here': False, 'native_wire_gaps_cleared': False},
+    'provider_and_host_scope': {'direct_Cloudflare_wrong_method_is_callback_only': True,
+       'Node_Request_json_BOM_count': 2, 'actual_workerd_one_BOM_host_requires_separate_evidence': True,
+       'local_server_fixed_five_origins_plus_conditional_LAN_not_harmonized_with_edge': True,
+       'production_or_charged_service_called': False, 'vendor_runtime_qualified': False},
+    'research_implementation_or_original_assertion_edits': False,
+    'only_new_owned_evidence_written': True,
+    'original_callback_or_native_callback_capture_replay_producer_build_execution': False,
+    'original_1324_checks_remain_failed': True,
+    'input_seals': list(INPUTS.values()),
+    'finished_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+}
+target = HERE / '10-source-bound-counterpart-assessment.json'
+data = (json.dumps(result, ensure_ascii=True, indent=2, allow_nan=False) + '\n').encode()
+with target.open('xb') as stream:
+    stream.write(data)
+target.chmod(0o644)
+print(json.dumps({'report': {'path': str(target.relative_to(ROOT)), 'bytes': len(data),
+                            'sha256': hashlib.sha256(data).hexdigest(), 'mode': 0o644},
+                  'source_trace_shapes': len(shapes), 'stack_host_checks_passed': stack_controls['passed'],
+                  'retained_body_hypothesis_failures': len(result['logical_KV_body_use_and_lock_constraint']['first_owned_hypothesis_assertions_remain_failed']),
+                  'complete_native_qualification': False}))

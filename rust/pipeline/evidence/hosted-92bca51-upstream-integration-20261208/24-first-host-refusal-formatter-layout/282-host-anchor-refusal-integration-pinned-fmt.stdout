@@ -1,0 +1,13 @@
+Diff in /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/src/upstream.rs:344:
+         "actual host anchor, archived runtime and source drift refuse before callbacks",
+         "node",
+         &[
+-            files::p(&source.join(
+-                "rust/upstream-qualification/tests/host-reference-controls.mjs",
+-            ))?,
++            files::p(
++                &source.join("rust/upstream-qualification/tests/host-reference-controls.mjs"),
++            )?,
+             "--root".into(),
+             files::p(source)?,
+             "--native".into(),

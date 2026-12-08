@@ -1,0 +1,29 @@
+--- prior-reviewed-recorder.py
++++ current-recorder.py
+@@ -13,7 +13,7 @@
+ PRIOR = ROOT / "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/12-final-delivery.json"
+ REVIEW_BASELINE = json.loads((ROOT / "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/01-review-baseline.json").read_bytes())
+ OLD = json.loads(PRIOR.read_bytes())
+-EXPECTED = json.loads((OUT / "13-final-platform-shared-source-handoff.json").read_bytes())["expected_and_verified"]
++EXPECTED = json.loads((OUT / "02-final-source-identity-handoff.json").read_bytes())["expected_and_verified"]
+ BOUNDARY = ROOT / "rust/build/hosted-a7623c0-1/86-focused-native-lock-custody-controls.json"
+ CLI = ROOT / "rust/pipeline/target/release/krds-pipeline"
+ BASE_PATHS = {row["path"] for row in OLD["source_table"]} | set(EXPECTED)
+@@ -102,7 +102,7 @@
+         assert sources_before[relative] == row, relative
+     overrides = {"GIT_OPTIONAL_LOCKS": "0", "RUSTUP_TOOLCHAIN": "1.99.1",
+                  "CARGO_TARGET_DIR": str(ROOT / "rust/pipeline/target")}
+-    command = {"program": "/Users/7457948/.cargo/bin/cargo", "argv": ["+1.99.1"] + args,
++    command = {"program": args[0], "argv": args[1:],
+                "cwd": str(ROOT), "environment_overrides": overrides, "timeout_seconds": 600}
+     command_raw = (json.dumps(command, ensure_ascii=True, separators=(",", ":")) + "\n").encode()
+     command_seal = save(label + ".command.json.asset", command_raw)
+@@ -155,7 +155,7 @@
+               "original_proofs_locks_historical_receipts_bootstrap_after": originals_after,
+               "all_original_and_bootstrap_inputs_unchanged": originals_before == originals_after,
+               "cli_before": cli_before, "cli_after": cli_after,
+-              "actual_source_identity_handoff": seal(OUT / "13-final-platform-shared-source-handoff.json"),
++              "actual_source_identity_handoff": seal(OUT / "02-final-source-identity-handoff.json"),
+               "custody_recorder": seal(Path(__file__)),
+               "actual_host_runtime_or_path_dependent_gate_invoked": False}
+     receipt = save(label + ".json", (json.dumps(record, indent=2) + "\n").encode())

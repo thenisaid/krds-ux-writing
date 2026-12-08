@@ -1,0 +1,126 @@
+"""Archive exact host observations and refusals, including their original modes."""
+from pathlib import Path
+import gzip
+import hashlib
+import json
+import os
+import stat
+import subprocess
+import tarfile
+
+ROOT = Path(__file__).resolve().parents[3]
+BUILD = Path(__file__).resolve().parent
+E = ROOT / "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208"
+OUT = E / "25-actual-host-reference-working-evidence"
+OUT.mkdir()
+
+
+def seal(path):
+    info = path.lstat()
+    assert stat.S_ISREG(info.st_mode) and info.st_nlink == 1, path
+    raw = path.read_bytes()
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+            "mode": stat.S_IMODE(info.st_mode)}
+
+
+def save(path, value):
+    path.open("x").write(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+
+
+def archive(name, folders, excluded=()):
+    files = set()
+    for folder in folders:
+        for directory, names, leaves in os.walk(folder, followlinks=False):
+            names[:] = [item for item in names if item not in excluded]
+            for leaf in leaves:
+                filename = Path(directory) / leaf
+                assert not filename.is_symlink()
+                files.add(filename)
+    table = {str(filename.relative_to(ROOT)): seal(filename) for filename in sorted(files)}
+    filename = OUT / (name + ".tar.gz.asset")
+    with filename.open("xb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as compressed:
+        with tarfile.open(fileobj=compressed, mode="w|", format=tarfile.PAX_FORMAT) as bundle:
+            for relative in table:
+                info = bundle.gettarinfo(str(ROOT / relative), arcname=relative)
+                info.uid = info.gid = 0
+                info.uname = info.gname = ""
+                with (ROOT / relative).open("rb") as stream:
+                    bundle.addfile(info, stream)
+    actual = {}
+    with tarfile.open(filename, "r:gz") as bundle:
+        for entry in bundle:
+            assert entry.isfile() and entry.name not in actual
+            assert not entry.name.startswith("/") and ".." not in Path(entry.name).parts
+            raw = bundle.extractfile(entry).read()
+            actual[entry.name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "mode": entry.mode}
+    assert actual == table and {relative: seal(ROOT / relative) for relative in table} == table
+    inventory = OUT / (name + ".inventory.json")
+    save(inventory, {"schema": "krds/exact-historical-host-output-archive@1", "archive": seal(filename),
+                     "files": table, "exact_file_bytes_and_modes_verified": True,
+                     "historical_paths_preserved_inside_archive": True,
+                     "live_originals_replaced_or_removed": False})
+    return {"path": str(filename.relative_to(ROOT)), **seal(filename),
+            "inventory": {"path": str(inventory.relative_to(ROOT)), **seal(inventory)},
+            "files": len(table), "uncompressed_file_bytes": sum(row["bytes"] for row in table.values())}
+
+
+shared = Path(subprocess.check_output(["git", "rev-parse", "--git-path", "index"], cwd=ROOT).decode().strip())
+shared_before = seal(shared)
+assert shared_before == {"bytes": 1866873, "mode": 0o644,
+                         "sha256": "fe25bd1132a2f2d46703fcaceabd8bef299f6a708c2f3fb33a6b22e6ac744694"}
+baseline = json.loads((E / "00-before-integration-custody.json").read_bytes())
+for group in ["canonical_67_locks", "original_proof_and_app_state_inputs"]:
+    for relative, expected in baseline[group].items():
+        assert all(seal(ROOT / relative)[key] == expected[key] for key in ["bytes", "sha256", "mode"]), relative
+
+archives = {}
+for name in ["actual-host-original-reference-274", "actual-host-original-reference-275",
+             "old-and-current-host-comparison-280", "host-reference-refusals-281"]:
+    archives[name] = archive(name, [E / name])
+failed = E / "archive-only-source-qualification-273/workspace/rust/pipeline/evidence"
+archives["failed-exact-candidate-273"] = archive("failed-exact-candidate-273", [
+    failed / "actual-archive-only-canonical-pipeline-build-273",
+    failed / "hosted-92bca51-archive-only-candidate-273"], excluded=("cargo-target", "target", "build"))
+command_files = {}
+commands = OUT / "commands"
+commands.mkdir()
+for number in range(271, 285):
+    for filename in sorted(BUILD.glob(str(number) + "-*")):
+        if filename.is_file():
+            destination = commands / (filename.name + ".asset")
+            destination.open("xb").write(filename.read_bytes())
+            destination.chmod(stat.S_IMODE(filename.stat().st_mode))
+            assert seal(filename) == seal(destination)
+            command_files[str(filename.relative_to(ROOT))] = {"copy": str(destination.relative_to(ROOT)), **seal(destination)}
+
+comparison = json.loads((E / "old-and-current-host-comparison-280/native-callback-comparison.json").read_bytes())
+refusals = json.loads((E / "host-reference-refusals-281/host-reference-controls.json").read_bytes())
+assert comparison["exact_complete_callback_qualification_passed"] and comparison["native_records_compared"] == 1376
+assert comparison["missing_counterparts"] == 0 and comparison["native_process_or_protocol_refusals"] == 0
+assert comparison["native_also_matches_all_actual_host_original_callbacks"]
+assert refusals["passed"] and len(refusals["controls"]) == 9 and refusals["native_callbacks_executed"] == 0
+source_paths = json.loads((BUILD / "publication-upstream-4-candidate.json").read_bytes())["source_paths"]
+source_paths += ["rust/upstream-qualification/host-reference.mjs", "rust/upstream-qualification/record-host-reference.mjs",
+                 "rust/upstream-qualification/compatibility/profile-stack.mjs",
+                 "rust/upstream-qualification/tests/host-reference-controls.mjs",
+                 "rust/upstream-reference/fd64901/original-node-launcher.asset"]
+source_table = {relative: seal(ROOT / relative) for relative in sorted(set(source_paths))}
+assert seal(shared) == shared_before
+save(OUT / "working-source-delivery.json", {
+    "schema": "krds/actual-host-reference-working-source-delivery@1", "archives": archives,
+    "retained_exact_commands_and_streams": command_files, "current_sources": source_table,
+    "old_and_actual_host_callback_comparison": {"records": 1376, "missing_counterparts": 0,
+                                               "complete_equal_native_pairs": 688, "passed": True},
+    "actual_host_anchor_runtime_and_source_refusal_controls": 9,
+    "reference_275_whole_wrapper_source_stability": False,
+    "reference_275_source_contract_recorder_producer_and_host_stable": True,
+    "comparison_280_wrapper_source_stability": True, "refusal_281_wrapper_source_stability": True,
+    "historical_0555_node_snapshot_mode_preserved_in_archive": True,
+    "direct_checkout_0555_mode_preservation_claimed": False,
+    "canonical_67_locks_and_original_inputs_unchanged": True, "shared_index": shared_before,
+    "historical_first_refusals_preserved": True, "fresh_exact_candidate_full_gate_pending": True,
+    "fresh_published_host_and_provider_qualification_pending": True,
+    "committed_or_published": False})
+print(json.dumps({"archives": {key: value["bytes"] for key, value in archives.items()},
+                  "command_copies": len(command_files), "source_files": len(source_table),
+                  "shared_index_unchanged": True, "complete_current_candidate_gate_pending": True}))

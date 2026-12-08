@@ -1,0 +1,99 @@
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+exec(compile((HERE / "audit_helpers.py.asset").read_bytes(), str(HERE / "audit_helpers.py.asset"), "exec"), globals())
+
+source_manifest = parse(read(VERSION / "source-manifest.json")[0])
+runtime_manifest = parse(read(VERSION / "runtime-manifest.json")[0])
+source_rows = source_manifest["all_upstream_tracked_files"]
+runtime_rows = runtime_manifest["copied_execution_package_inputs"]
+execution = VERSION / "execution"
+
+
+def observe(phase):
+    for relative, expected in source_rows.items():
+        for root in [VERSION / "source", execution]:
+            check(phase + " exact upstream source: " + rel(root / relative),
+                  same(file_seal(root / relative), expected))
+    actual_runtime = tree_table(execution / "node_modules")
+    for relative, expected in runtime_rows.items():
+        actual = actual_runtime.get(relative)
+        check(phase + " exact locked runtime: " + relative,
+              actual is not None and (actual == expected if expected["kind"] == "symlink"
+                                      else same(actual, expected)))
+    return actual_runtime
+
+
+before = observe("before")
+check("snapshot immutable upstream head", source_manifest["upstream"] == UPSTREAM)
+node = runtime_manifest["actual_Node"]
+check("actual Node binary unchanged before execution",
+      same(file_seal(pathlib.Path(node["resolved_binary"]["path"])), node["resolved_binary"]))
+json_path = EVIDENCE / "02-six-deployment-assertions-vitest.json"
+if json_path.exists():
+    raise ValueError("first assertion output already exists")
+command = [node["invocation_path"], str(execution / "node_modules/vitest/vitest.mjs"),
+           "run", "tests/vercel-deployment-config.test.js", "--reporter=default",
+           "--reporter=json", "--outputFile.json=" + str(json_path)]
+env = {**os.environ, "GIT_OPTIONAL_LOCKS": "0", "CI": "1", "NO_COLOR": "1"}
+env.pop("FORCE_COLOR", None)
+started = datetime.datetime.now(datetime.timezone.utc).isoformat()
+timed_out = False
+try:
+    process = subprocess.run(command, cwd=execution, env=env,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
+    stdout, stderr, code = process.stdout, process.stderr, process.returncode
+except subprocess.TimeoutExpired as failure:
+    stdout, stderr, code, timed_out = failure.stdout or b"", failure.stderr or b"", None, True
+streams = {kind: save(EVIDENCE / ("02-six-deployment-assertions." + kind + ".asset"), data)
+           for kind, data in [("stdout", stdout), ("stderr", stderr)]}
+command_receipt = save_json(EVIDENCE / "02-six-deployment-assertions-command.json", {
+    "schema": "krds/immutable-upstream-unmodified-vitest-command@1",
+    "upstream": UPSTREAM, "command": command, "cwd": rel(execution),
+    "explicit_environment": {"GIT_OPTIONAL_LOCKS": "0", "CI": "1", "NO_COLOR": "1", "FORCE_COLOR": None},
+    "started_utc": started, "finished_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    "exit_code": code, "timed_out": timed_out,
+    "test_source": file_seal(execution / "tests/vercel-deployment-config.test.js"),
+    "package": file_seal(execution / "package.json"), "lock": file_seal(execution / "package-lock.json"),
+    "config": file_seal(execution / "vitest.config.js"),
+    "deployment_config": file_seal(execution / "vercel.json"), "Node": node,
+    "stdout": streams["stdout"], "stderr": streams["stderr"]})
+check("unmodified six-test Vitest command exits zero without timeout", code == 0 and not timed_out)
+test_json = None
+assertions = []
+if json_path.exists():
+    test_json = file_seal(json_path)
+    result = parse(read(json_path)[0])
+    for suite in result.get("testResults", []):
+        assertions.extend(suite.get("assertionResults", []))
+    check("exactly six unchanged deployment controls executed",
+          result.get("numTotalTests") == 6 and len(assertions) == 6)
+    check("all six controls passed; zero failed, pending or skipped",
+          result.get("success") is True and result.get("numPassedTests") == 6 and
+          result.get("numFailedTests") == 0 and result.get("numPendingTests") == 0 and
+          all(a.get("status") == "passed" for a in assertions))
+else:
+    check("actual Vitest JSON report retained", False)
+after = observe("after")
+generated = {key: value for key, value in after.items() if key not in before}
+check("all additional test-generated files remain inside private execution cache",
+      all(key.startswith((".vite/", ".vite-temp/", ".cache/")) for key in generated), generated)
+check("actual Node binary unchanged after execution",
+      same(file_seal(pathlib.Path(node["resolved_binary"]["path"])), node["resolved_binary"]))
+baseline = parse(read(EVIDENCE / "00-baseline.json")[0])
+index = baseline["current_shared_index"]
+check("current shared index bytes and mode unchanged", same(file_seal(pathlib.Path(index["path"])), index))
+historical = baseline["historical_merged_source_test_refusal"]
+check("historical merged Rust source three-of-six refusal unchanged",
+      same(file_seal(ROOT / historical["path"]), historical))
+passed = write_report("02-upstream-six-tests-review.json", {
+    "schema": "krds/fd64901-unmodified-six-deployment-assertions@1",
+    "upstream": UPSTREAM, "source_manifest": file_seal(VERSION / "source-manifest.json"),
+    "runtime_manifest": file_seal(VERSION / "runtime-manifest.json"),
+    "command_receipt": command_receipt, "vitest_report": test_json,
+    "assertions": assertions, "private_generated_cache": generated,
+    "historical_merged_source_three_of_six_refusal": historical,
+    "source_tests_package_and_deployment_configuration_modified": False,
+    "provider_deployment_or_real_service_qualification_claimed": False})
+sys.exit(0 if passed else 1)

@@ -1,0 +1,189 @@
+import base64
+import datetime
+import hashlib
+import json
+import os
+import pathlib
+import stat
+import subprocess
+
+ROOT = pathlib.Path(__file__).resolve().parents[4]
+EVIDENCE = pathlib.Path(__file__).resolve().parent
+UPSTREAM = "fd6490132f27a103f29da14e9f5c610231de6669"
+LOCAL_HEAD = "92bca51ae8818a614ea0cef79e5ca18c6e189d55"
+REMOTE_HEAD = "7cc7c954c446cde6e444a82fa2c477a723870826"
+VERSION = ROOT / "rust/upstream-reference/fd64901"
+CHECKS = []
+INPUTS = {}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def rel(path):
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+
+
+def check(name, passed, observed=None):
+    CHECKS.append({"check": name, "passed": bool(passed), "observed": observed})
+    return bool(passed)
+
+
+def pairs(items):
+    result = {}
+    for key, value in items:
+        if key in result:
+            raise ValueError("duplicate JSON key: " + key)
+        result[key] = value
+    return result
+
+
+def parse(data):
+    return json.loads(data, object_pairs_hook=pairs,
+                      parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
+
+
+def identity(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_mode, info.st_nlink)
+
+
+def read(path):
+    before = path.lstat()
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+        raise ValueError("nonordinary source file: " + str(path))
+    data = path.read_bytes()
+    after = path.lstat()
+    if identity(before) != identity(after) or len(data) != before.st_size:
+        raise ValueError("file changed while reading: " + str(path))
+    seal = {"path": rel(path), "bytes": len(data), "sha256": sha(data),
+            "mode": stat.S_IMODE(after.st_mode)}
+    INPUTS[seal["path"]] = seal
+    return data, seal
+
+
+def file_seal(path):
+    before = path.lstat()
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+        raise ValueError("nonordinary source file: " + str(path))
+    digest = hashlib.sha256()
+    count = 0
+    with path.open("rb") as stream:
+        for data in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(data)
+            count += len(data)
+    after = path.lstat()
+    if identity(before) != identity(after) or count != before.st_size:
+        raise ValueError("file changed while hashing: " + str(path))
+    seal = {"path": rel(path), "bytes": count, "sha256": digest.hexdigest(),
+            "mode": stat.S_IMODE(after.st_mode)}
+    INPUTS[seal["path"]] = seal
+    return seal
+
+
+def same(actual, expected):
+    return all(actual[k] == expected[k] for k in ["bytes", "sha256", "mode"])
+
+
+def ordinary(name):
+    return isinstance(name, str) and bool(name) and not name.startswith("/") and not any(
+        part in ["", ".", ".."] or "\\" in part or "\0" in part or ":" in part
+        for part in name.split("/"))
+
+
+def save(path, data, mode=0o644):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("xb") as stream:
+        stream.write(data)
+    path.chmod(mode)
+    return file_seal(path)
+
+
+def save_json(path, value):
+    return save(path, (json.dumps(value, ensure_ascii=True, indent=2, allow_nan=False) + "\n").encode())
+
+
+def bytes_value(data):
+    return {"bytes": len(data), "sha256": sha(data), "base64": base64.b64encode(data).decode()}
+
+
+def git(command):
+    process = subprocess.run(["git", *command], cwd=ROOT,
+                             env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"},
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if process.returncode:
+        raise ValueError("read-only Git command failed: " + process.stderr.decode(errors="replace"))
+    return process.stdout
+
+
+class GitTree:
+    def __init__(self, head):
+        self.head = head
+        self.raw_tree = git(["ls-tree", "-r", "-z", "--full-tree", head])
+        self.rows = {}
+        for item in self.raw_tree.split(b"\0"):
+            if not item:
+                continue
+            header, name = item.split(b"\t", 1)
+            mode, kind, oid = header.decode().split()
+            path = name.decode()
+            if not ordinary(path) or path in self.rows or kind != "blob" or mode not in ["100644", "100755"]:
+                raise ValueError("unexpected upstream Git input: " + repr(item))
+            self.rows[path] = {"git_mode": int(mode, 8), "git_blob": oid,
+                               "mode": int(mode, 8) & 0o7777}
+        self.process = subprocess.Popen(
+            ["git", "cat-file", "--batch"], cwd=ROOT,
+            env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"},
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+    def blob(self, path):
+        expected = self.rows[path]
+        self.process.stdin.write((expected["git_blob"] + "\n").encode())
+        self.process.stdin.flush()
+        header = self.process.stdout.readline().decode().split()
+        if len(header) != 3 or header[:2] != [expected["git_blob"], "blob"]:
+            raise ValueError("unexpected immutable Git object: " + repr(header))
+        size = int(header[2])
+        data = self.process.stdout.read(size)
+        if len(data) != size or self.process.stdout.read(1) != b"\n":
+            raise ValueError("incomplete immutable Git blob")
+        blob_sha = hashlib.sha1(b"blob " + str(size).encode() + b"\0" + data).hexdigest()
+        if blob_sha != expected["git_blob"]:
+            raise ValueError("immutable Git blob digest mismatch")
+        return data
+
+    def close(self):
+        self.process.stdin.close()
+        code = self.process.wait()
+        if code:
+            raise ValueError("Git batch reader failed")
+
+
+def tree_table(root):
+    result = {}
+    for path in sorted(root.rglob("*")):
+        name = str(path.relative_to(root))
+        if not ordinary(name):
+            raise ValueError("noncanonical frozen source path: " + name)
+        info = path.lstat()
+        if stat.S_ISDIR(info.st_mode):
+            continue
+        if stat.S_ISLNK(info.st_mode):
+            target = str(path.readlink())
+            resolved = (path.parent / target).resolve()
+            if pathlib.Path(target).is_absolute() or not resolved.is_relative_to(root.resolve()):
+                raise ValueError("external runtime symlink: " + str(path))
+            result[name] = {"kind": "symlink", "target": target, "mode": stat.S_IMODE(info.st_mode)}
+        else:
+            result[name] = {"kind": "file", **file_seal(path)}
+    return result
+
+
+def write_report(name, value):
+    value.update({"checks": CHECKS, "passed": bool(CHECKS) and all(c["passed"] for c in CHECKS),
+                  "input_seals": INPUTS, "finished_utc": datetime.datetime.now(datetime.timezone.utc).isoformat()})
+    path = EVIDENCE / name
+    seal = save_json(path, value)
+    print(json.dumps({"report": seal, "passed": value["passed"], "checks": len(CHECKS),
+                      "failures": [c for c in CHECKS if not c["passed"]]}))
+    return value["passed"]

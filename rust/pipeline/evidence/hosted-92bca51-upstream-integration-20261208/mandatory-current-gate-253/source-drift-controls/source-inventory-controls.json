@@ -1,0 +1,76 @@
+{
+  "schema": "krds/complete-upstream-inventory-and-build-drift-controls@1",
+  "immutable_source_files": 232,
+  "last_source_entry": "확인하기",
+  "controls": [
+    {
+      "kind": "bytes",
+      "changed_source": "확인하기",
+      "command": [
+        "/opt/homebrew/Cellar/node@22/22.23.5_1/bin/node",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/upstream-qualification/verify-native-callbacks.mjs",
+        "--root",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "--reference",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/source-drift-controls/reference-bytes",
+        "--native",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/upstream-native.asset",
+        "--binding",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/upstream-native-build-binding.json",
+        "--out",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/source-drift-controls/refused-bytes"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "native_records_compared": 0,
+      "passed": true
+    },
+    {
+      "kind": "mode",
+      "changed_source": "확인하기",
+      "command": [
+        "/opt/homebrew/Cellar/node@22/22.23.5_1/bin/node",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/upstream-qualification/verify-native-callbacks.mjs",
+        "--root",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "--reference",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/source-drift-controls/reference-mode",
+        "--native",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/upstream-native.asset",
+        "--binding",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/upstream-native-build-binding.json",
+        "--out",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/source-drift-controls/refused-mode"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "native_records_compared": 0,
+      "passed": true
+    },
+    {
+      "kind": "missing-build-inputs",
+      "changed_source": null,
+      "command": [
+        "/opt/homebrew/Cellar/node@22/22.23.5_1/bin/node",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/upstream-qualification/verify-native-callbacks.mjs",
+        "--root",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "--reference",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/upstream-reference/fd64901",
+        "--native",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/upstream-native.asset",
+        "--binding",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/source-drift-controls/missing-build-inputs-binding.json",
+        "--out",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/source-drift-controls/refused-missing-build-inputs"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "native_records_compared": 0,
+      "passed": true
+    }
+  ],
+  "canonical_inputs_unchanged": true,
+  "native_callbacks_executed": 0,
+  "passed": true
+}

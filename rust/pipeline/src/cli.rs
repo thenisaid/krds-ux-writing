@@ -1,6 +1,6 @@
 use crate::{
     Result, app, bootstrap, bytes, checks, coverage, defaults, desktop, files, platform, products,
-    proofs, reference, runner::Runner, stage,
+    proofs, reference, runner::Runner, stage, upstream,
 };
 use serde_json::{Value, json};
 use std::{
@@ -11,6 +11,7 @@ use std::{
 pub const USAGE: &str = concat!(
     "krds-pipeline <command> --out <new output directory> [--source <workspace>] [--tool-bin <pinned tools>]\n",
     "reference-tests: --out optional; default is a fresh private directory\n",
+    "upstream: unchanged upstream controls, source-bound callbacks, real deadlines and native CLI installation; --out rust/pipeline/evidence/<new directory>\n",
     "checks: --profile core|platform [--crates <explicit comma-separated subset>]\ngates: sequential isolated immutable proofs\n",
     "proof-plan: audit the frozen 33-slot/6239-case inventory and actual-host custody without executing gates\n",
     "checks|gates|stage: [--source-view <new disjoint source path>] for original absolute fixture guards\n",
@@ -75,7 +76,7 @@ pub fn run(args: &[String]) -> Result<Value> {
         "checks" => &["--profile", "--source-view", "--crates"],
         "gates" | "stage" | "app-lift" | "original-coverage" => &["--source-view"],
         "reference-tests" | "release" | "site" | "offline" | "platform-audit" | "proof-plan"
-        | "default-native" => &[],
+        | "default-native" | "upstream" => &[],
         "default-platforms" => &["--zig"],
         "default-bootstrap" => &["--node"],
         "platform" => &["--zig", "--host-vercel"],
@@ -122,6 +123,7 @@ pub fn run(args: &[String]) -> Result<Value> {
         required(&options, "--out")?
     };
     let mut runner = Runner::new(&out, options.get("--tool-bin").map(PathBuf::from))?;
+    crate::upstream_source::materialize(&source, &runner.out)?;
     match command {
         "proof-plan" => {
             let original = proofs::observe_original(&source);
@@ -182,6 +184,7 @@ pub fn run(args: &[String]) -> Result<Value> {
                 "report":runner.out.join("staging.json"),"passed":true}))
         }
         "reference-tests" => reference::run(&source, &mut runner),
+        "upstream" => upstream::run(&source, &mut runner),
         "platform-audit" => {
             let audit = platform::audit(&source, &mut runner)?;
             Ok(json!({"passed":true,"audit":audit}))

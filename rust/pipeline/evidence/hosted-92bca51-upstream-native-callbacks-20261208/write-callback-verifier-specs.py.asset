@@ -1,0 +1,27 @@
+import json
+import os
+import pathlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+binding = json.loads((HERE / "04-private-native-build-binding-4.json").read_bytes())
+private_root = pathlib.Path(binding["probe_source"]["path"]).parent.parent
+verifier = private_root / "verify-native-callbacks.mjs"
+bound = [row["path"] for row in binding["file_seals"]] + [str(verifier), binding["native_binary"]["path"],
+          str((HERE / "04-private-native-build-binding-4.json").relative_to(ROOT))]
+base = ["/opt/homebrew/opt/node@22/bin/node", str(ROOT / verifier), "--root", str(ROOT),
+        "--reference", str(ROOT / "rust/upstream-reference/fd64901"), "--native", str(ROOT / binding["native_binary"]["path"]),
+        "--binding", str(HERE / "04-private-native-build-binding-4.json")]
+env = {"HOME": os.environ["HOME"], "PATH": "/opt/homebrew/opt/node@22/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+       "LANG": "C.UTF-8", "TZ": "UTC", "GIT_OPTIONAL_LOCKS": "0"}
+for prefix, case in [("05-null-event-native-comparison-command-1", "production-1-stream-null-json-event"),
+                     ("06-full-native-comparison-command-1", None)]:
+    dirname = prefix.replace("-command", "")
+    command = base + ["--out", str(HERE / dirname)] + (["--case", case] if case else [])
+    spec = {"command": command, "cwd": ".", "environment": env, "timeout_seconds": 300,
+            "bound_inputs": bound, "output_prefix": prefix}
+    with (HERE / (prefix + "-spec.json")).open("x") as stream:
+        json.dump(spec, stream, indent=2)
+        stream.write("\n")
+    (HERE / (prefix + "-spec.json")).chmod(0o644)
+print(json.dumps({"verifier": str(verifier), "bound_inputs": len(bound), "initial_selected_case": "production-1-stream-null-json-event"}))

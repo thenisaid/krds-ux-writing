@@ -1,0 +1,267 @@
+import base64
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+exec(compile((HERE / "audit_helpers.py.asset").read_bytes(), str(HERE / "audit_helpers.py.asset"), "exec"), globals())
+
+baseline = parse(read(EVIDENCE / "00-baseline.json")[0])
+manifest_raw, manifest_seal = read(VERSION / "source-manifest.json")
+manifest = parse(manifest_raw)
+runtime = parse(read(VERSION / "runtime-manifest.json")[0])
+contract = parse(read(VERSION / "oracle-contract.json")[0])
+recording_review = parse(read(EVIDENCE / "04-actual-upstream-callback-recordings-review.json")[0])
+check("source snapshot is the exact immutable upstream parent", manifest["upstream"] == UPSTREAM)
+tree = GitTree(UPSTREAM)
+commit_raw = git(["cat-file", "commit", UPSTREAM])
+check("raw immutable commit retained byte-identically", read(VERSION / "upstream-commit.asset")[0] == commit_raw)
+check("immutable commit object identity", hashlib.sha1(b"commit " + str(len(commit_raw)).encode() + b"\0" + commit_raw).hexdigest() == UPSTREAM)
+check("complete immutable Git tree retained byte-identically", read(VERSION / "upstream-tree.asset")[0] == tree.raw_tree)
+check("complete 232 upstream Git blob paths captured", set(tree.rows) == set(manifest["all_upstream_tracked_files"]) and len(tree.rows) == 232)
+for relative, expected in manifest["all_upstream_tracked_files"].items():
+    original = tree.blob(relative)
+    check("actual Git blob identity and original mode: " + relative,
+          expected["git_blob"] == tree.rows[relative]["git_blob"] and
+          expected["git_mode"] == tree.rows[relative]["git_mode"] and
+          expected["bytes"] == len(original) and expected["sha256"] == sha(original) and
+          expected["mode"] == tree.rows[relative]["mode"])
+    for base in [VERSION / "source", VERSION / "execution"]:
+        check("original source/assertion bytes and mode at delivery: " + rel(base / relative),
+              same(file_seal(base / relative), expected))
+tree.close()
+source_table = tree_table(VERSION / "source")
+check("immutable source contains exactly the upstream tree, without generated configuration",
+      set(source_table) == set(manifest["all_upstream_tracked_files"]))
+
+runtime_observations = {}
+for root_name, expected_rows in [("runtime-cache-snapshot/node_modules", runtime["source_cache_files"]),
+                                 ("execution/node_modules", runtime["copied_execution_package_inputs"])]:
+    actual_rows = tree_table(VERSION / root_name)
+    for relative, expected in expected_rows.items():
+        actual = actual_rows.get(relative)
+        check("frozen actual execution runtime byte/mode/link: " + root_name + "/" + relative,
+              actual is not None and (actual == expected if expected["kind"] == "symlink" else same(actual, expected)))
+    extra = {relative: value for relative, value in actual_rows.items() if relative not in expected_rows}
+    check("only private generated Vitest cache is additional runtime content: " + root_name,
+          not extra if root_name.startswith("runtime-cache") else
+          all(relative.startswith((".vite/", ".vite-temp/", ".cache/")) for relative in extra), extra)
+    runtime_observations[root_name] = {"original_entries": len(expected_rows), "all_entries": len(actual_rows), "generated_private_entries": extra}
+node = runtime["actual_Node"]
+check("original recorded native Node binary and mode retained",
+      same(file_seal(pathlib.Path(node["resolved_binary"]["path"])), node["resolved_binary"]))
+
+import_graph = {}
+for relative in ["api/generate.js", "functions/api/generate.js", "api/shared/anthropic-edge.js", "api/shared/generate-shared.js"]:
+    source = read(VERSION / "source" / relative)[0].decode("utf-8")
+    imported = re.findall(r"import\s+[\s\S]*?\sfrom\s+['\"]([^'\"]+)['\"]", source)
+    resolved = []
+    for specifier in imported:
+        if not specifier.startswith("."):
+            raise ValueError("unexpected nonlocal original callback import")
+        filename = (VERSION / "source" / relative).parent.joinpath(specifier).resolve()
+        if not filename.is_relative_to(VERSION / "source"):
+            raise ValueError("original callback import escapes frozen source")
+        imported_relative = str(filename.relative_to(VERSION / "source"))
+        check("every actual callback import is in complete source closure: " + relative + " -> " + imported_relative,
+              imported_relative in manifest["all_upstream_tracked_files"] and
+              same(file_seal(filename), manifest["all_upstream_tracked_files"][imported_relative]))
+        resolved.append({"specifier": specifier, "source": imported_relative,
+                         "identity": manifest["all_upstream_tracked_files"][imported_relative]})
+    import_graph[relative] = resolved
+check("both callback closures use only the two actual shared inputs",
+      all({row["source"] for row in import_graph[relative]} == {
+          "api/shared/anthropic-edge.js", "api/shared/generate-shared.js"}
+          for relative in ["api/generate.js", "functions/api/generate.js"]) and
+      not import_graph["api/shared/anthropic-edge.js"] and not import_graph["api/shared/generate-shared.js"])
+
+local_server_raw, local_server_seal = read(VERSION / "source/tools/local-server.js")
+local_server = local_server_raw.decode("utf-8")
+policy_start = local_server.index("const ALLOWED_ORIGINS = [")
+policy_end = local_server.index("];", policy_start) + 2
+policy_raw = local_server[policy_start:policy_end].encode("utf-8")
+fixed_local_origins = re.findall(r"'([^']+)'", policy_raw.decode())
+check("upstream local-server fixed policy remains separate from edge policy", fixed_local_origins == [
+    "https://thenisaid.github.io", "http://localhost:3000", "http://127.0.0.1:3000",
+    "http://localhost:8300", "http://127.0.0.1:8300"] and
+    "...(LOCAL_LAN_IP ? [`http://${LOCAL_LAN_IP}:${PORT}`] : [])" in policy_raw.decode() and
+    "https://krds-ux-writing.vercel.app" not in policy_raw.decode())
+local_policy = {"source": local_server_seal, "exact_native_source_span_utf8": bytes_value(policy_raw),
+                "fixed_allowed_origins": fixed_local_origins,
+                "conditional_host_detected_LAN_origin": "http://${LOCAL_LAN_IP}:${PORT}",
+                "Vercel_production_origin_allowed_by_this_source": False,
+                "local_server_execution_or_native_policy_change_claimed": False}
+
+reports = {}
+for name in ["01-upstream-snapshot-ready.json", "02-upstream-six-tests-review.json",
+             "03-oracle-contract-ready.json", "04-actual-upstream-callback-recordings-review.json"]:
+    raw, report_seal = read(EVIDENCE / name)
+    value = parse(raw)
+    check("passing actual upstream reference receipt retained: " + name, value["passed"] is True and
+          bool(value["checks"]) and all(item["passed"] for item in value["checks"]))
+    reports[name] = report_seal
+for prefix in ["01-freeze-upstream-command-1", "02-deployment-tests-review-command-1",
+               "03-build-oracle-contract-command-1", "04-record-upstream-command-1",
+               "02-six-deployment-assertions-command"]:
+    receipt = parse(read(EVIDENCE / (prefix + ".json"))[0])
+    check("exact retained successful command outcome: " + prefix, receipt["exit_code"] == 0 and not receipt["timed_out"])
+    for kind in ["stdout", "stderr"]:
+        expected = receipt[kind]
+        check("exact command stream byte/mode: " + prefix + "/" + kind,
+              same(file_seal(ROOT / expected["path"]), expected))
+    if "script_before" in receipt:
+        check("exact recorded script before/after and current: " + prefix,
+              same(receipt["script_before"], receipt["script_after"]) and
+              same(file_seal(ROOT / receipt["script_before"]["path"]), receipt["script_before"]))
+
+vitest = parse(read(EVIDENCE / "02-six-deployment-assertions-vitest.json")[0])
+check("actual immutable deployment assertions remain six passed with no failures",
+      vitest["numTotalTests"] == 6 and vitest["numPassedTests"] == 6 and
+      vitest["numFailedTests"] == 0 and vitest["numPendingTests"] == 0 and vitest["success"] is True)
+assertion_names = [item["fullName"] for suite in vitest["testResults"] for item in suite["assertionResults"]]
+
+corpus_raw, corpus_seal = read(VERSION / "oracle-corpus.jsonl")
+check("exact stable recorded corpus identity", same(corpus_seal, recording_review["corpus"]))
+records = [parse(line) for line in corpus_raw.splitlines() if line]
+expected_keys = {(scenario["id"], handler, trial) for scenario in contract["scenarios"]
+                 for handler in ["vercel", "cloudflare"] for trial in [1, 2]}
+actual_keys = [(record["case_id"], record["handler"], record["trial"]) for record in records]
+check("all 1376 exact callback invocations represented without duplicates",
+      len(records) == 1376 and len(set(actual_keys)) == len(actual_keys) and set(actual_keys) == expected_keys)
+encoded_byte_objects = 0
+
+
+def verify_byte_objects(value):
+    global encoded_byte_objects
+    if isinstance(value, dict):
+        if {"bytes", "sha256", "base64"}.issubset(value):
+            decoded = base64.b64decode(value["base64"], validate=True)
+            if len(decoded) != value["bytes"] or sha(decoded) != value["sha256"]:
+                raise ValueError("recorded byte object does not match its exact digest")
+            encoded_byte_objects += 1
+        for item in value.values():
+            verify_byte_objects(item)
+    elif isinstance(value, list):
+        for item in value:
+            verify_byte_objects(item)
+
+
+verify_byte_objects(contract)
+stderr_nonempty = 0
+for record in records:
+    label = record["case_id"] + "/" + record["handler"] + "/" + str(record["trial"])
+    stdout, stdout_seal = read(ROOT / record["stdout"]["path"])
+    stderr, stderr_seal = read(ROOT / record["stderr"]["path"])
+    check("every actual stdout/stderr byte and mode retained: " + label,
+          same(stdout_seal, record["stdout"]) and same(stderr_seal, record["stderr"]))
+    check("raw recorded stdout yields the exact retained native observation: " + label,
+          parse(stdout) == record["actual_callback_observation"])
+    check("every actual local callback command has exit zero and no timeout: " + label,
+          record["exit_code"] == 0 and record["timed_out"] is False and record["parse_error"] is None)
+    verify_byte_objects(record["actual_callback_observation"])
+    stderr_nonempty += bool(stderr)
+comparison_raw, comparison_seal = read(VERSION / "oracle-repeat-comparison.json")
+comparison = parse(comparison_raw)
+check("all 688 actual double-recording comparisons remain exact",
+      same(comparison_seal, recording_review["repeat_comparison"]) and len(comparison["pairs"]) == 688 and
+      all(item["identical"] for item in comparison["pairs"]) and
+      comparison["callback_observations_and_raw_stdout_exactly_equal"] is True)
+
+historical_expected = baseline["historical_merged_source_test_refusal"]
+historical_raw, historical_seal = read(ROOT / historical_expected["path"])
+check("historical merged Rust source refusal byte/mode unchanged", same(historical_seal, historical_expected))
+historical = parse(historical_raw)
+check("historical merged Rust three-of-six observation stays failed", historical["exit_code"] == 1 and
+      historical["timed_out"] is False and historical["summary"] == {
+          "numTotalTests": 6, "numPassedTests": 3, "numFailedTests": 3, "success": False})
+historical_root = EVIDENCE / "historical-merged-source-three-of-six-refusal"
+historical_copy = save(historical_root / "observation.json.asset", historical_raw, historical_seal["mode"])
+historical_streams = {}
+for kind, expected in historical["streams"].items():
+    data, actual = read(ROOT / expected["path"])
+    check("exact first historical merged failure stream retained: " + kind,
+          actual["bytes"] == expected["bytes"] and actual["sha256"] == expected["sha256"])
+    historical_streams[kind] = {"original": actual,
+                                "snapshot": save(historical_root / (kind + ".asset"), data, actual["mode"])}
+historical_vitest_path = pathlib.Path(next(arg.removeprefix("--outputFile=")
+                                          for arg in historical["command"] if arg.startswith("--outputFile=")))
+historical_vitest_raw, historical_vitest_seal = read(historical_vitest_path)
+historical_vitest = parse(historical_vitest_raw)
+check("retained actual first historical Vitest report has three passing and three failing assertions",
+      historical_vitest["numTotalTests"] == 6 and historical_vitest["numPassedTests"] == 3 and
+      historical_vitest["numFailedTests"] == 3 and historical_vitest["success"] is False)
+historical_vitest_copy = save(historical_root / "vitest.json.asset", historical_vitest_raw, historical_vitest_seal["mode"])
+historical_sources = {}
+for relative, expected in historical["exact_private_source_inputs"].items():
+    data, actual = read(ROOT / historical["cwd"] / relative)
+    check("exact failed historical source bytes and modes retained: " + relative, same(actual, expected))
+    historical_sources[relative] = {"original": actual,
+                                    "snapshot": save(historical_root / (relative + ".asset"), data, actual["mode"])}
+
+preserved = {}
+for category in ["canonical_locks", "original_proof_records_metadata", "original_case_records", "bootstrap_inputs"]:
+    preserved[category] = {}
+    for name, expected in baseline[category].items():
+        actual = file_seal(ROOT / name)
+        check("exact original byte/mode preservation: " + name, same(actual, expected))
+        preserved[category][name] = actual
+counts = {}
+for name in baseline["original_proof_records_metadata"]:
+    if name.endswith("/cases.jsonl"):
+        raw, actual = read(ROOT / name)
+        check("original corpus unchanged while counting, without capture/replay: " + name,
+              same(actual, baseline["original_proof_records_metadata"][name]))
+        counts[name] = sum(bool(line.strip()) for line in raw.splitlines())
+check("all 33 original proof slots and 6239 records preserved", len(counts) == 33 and sum(counts.values()) == 6239,
+      {"slots": len(counts), "cases": sum(counts.values())})
+check("all 99 original proof files and 67 canonical locks retained", len(preserved["original_proof_records_metadata"]) == 99 and
+      len(preserved["canonical_locks"]) == 67)
+for field in ["merge_checkpoint", "previous_gui_delivery", "previous_proof_product_delivery", "prior_proof_baseline"]:
+    expected = baseline[field]
+    check("exact unchanged previous receipt: " + field, same(file_seal(ROOT / expected["path"]), expected))
+old_proof = parse(read(ROOT / baseline["previous_proof_product_delivery"]["path"])[0])
+check("old f9de-to-fe25 index refusal remains failed with unknown cause", old_proof["passed"] is False and
+      old_proof["final_shared_index_custody"]["bytes_match_original_baseline"] is False and
+      old_proof["final_shared_index_custody"]["cause_unknown"] is True and
+      old_proof["final_shared_index_custody"]["metadata_only_or_original_semantic_equivalence_asserted"] is False)
+index_raw, current_index = read(pathlib.Path(baseline["current_shared_index"]["path"]))
+check("current fe25 index exact bytes and mode unchanged across this qualification",
+      same(current_index, baseline["current_shared_index"]))
+index_copy = save(EVIDENCE / "final-current-shared-index.asset", index_raw, current_index["mode"])
+check("before and after current fe25 raw snapshots exact", same(index_copy, baseline["current_shared_index_snapshot"]))
+current_root_package = file_seal(ROOT / "package.json")
+version_table = tree_table(VERSION)
+version_inventory = save_json(EVIDENCE / "05-upstream-version-file-custody.json", {
+    "schema": "krds/complete-immutable-upstream-reference-version-file-custody@1",
+    "upstream": UPSTREAM, "version_root": rel(VERSION), "entries": version_table,
+    "files": sum(row["kind"] == "file" for row in version_table.values()),
+    "contained_runtime_symlinks": sum(row["kind"] == "symlink" for row in version_table.values()),
+    "no_new_file_exceeds_100000000_bytes": all(row.get("bytes", 0) < 100000000 for row in version_table.values())})
+check("new upstream reference artifacts fit the per-file archive limit",
+      all(row.get("bytes", 0) < 100000000 for row in version_table.values()))
+passed = write_report("05-final-upstream-reference-custody.json", {
+    "schema": "krds/fd64901-final-upstream-reference-source-stream-original-custody@1", "upstream": UPSTREAM,
+    "source_manifest": manifest_seal, "reports": reports, "version_inventory": version_inventory,
+    "actual_callback_import_graph": import_graph, "frozen_runtime_observations": runtime_observations,
+    "upstream_local_server_origin_policy": local_policy,
+    "upstream_deployment_assertions": {"passed": 6, "failed": 0, "assertion_names": assertion_names},
+    "contract": file_seal(VERSION / "oracle-contract.json"), "corpus": corpus_seal, "comparison": comparison_seal,
+    "actual_callback_commands": len(records), "identical_two_trial_pairs": len(comparison["pairs"]),
+    "encoded_exact_byte_objects_verified": encoded_byte_objects, "nonempty_raw_Node_stderr_streams_retained": stderr_nonempty,
+    "historical_merged_source_refusal": {"original": historical_seal, "snapshot": historical_copy,
+        "exit_code": 1, "timed_out": False, "summary": historical["summary"], "streams": historical_streams,
+        "actual_vitest": {"original": historical_vitest_seal, "snapshot": historical_vitest_copy},
+        "exact_failed_source_inputs": historical_sources, "remains_failed": True},
+    "original_input_preservation": preserved, "original_33_slot_case_counts": counts,
+    "historical_index_refusal": {"delivery": baseline["previous_proof_product_delivery"],
+        "remains_failed": True, "cause_unknown": True, "original_semantic_or_metadata_equivalence_claimed": False},
+    "current_shared_index": {"before": baseline["current_shared_index"], "after": current_index,
+        "before_snapshot": baseline["current_shared_index_snapshot"], "after_snapshot": index_copy,
+        "bytes_and_mode_unchanged": same(current_index, baseline["current_shared_index"]), "restore_or_refresh_performed": False},
+    "current_root_package_end_observation_only": current_root_package,
+    "current_root_package_unchanged_claimed": False,
+    "original_capture_replay_producer_or_path_dependent_proof_executed": False,
+    "production_source_test_config_or_index_mutation_performed_by_this_qualification": False,
+    "real_vendor_routing_charged_service_or_native_Rust_port_qualification_claimed": False,
+})
+sys.exit(0 if passed else 1)

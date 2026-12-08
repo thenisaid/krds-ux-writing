@@ -1,0 +1,33 @@
+import json
+import os
+import pathlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+baseline = json.loads((HERE / "00-private-candidate-source-ready.json").read_bytes())
+crate = baseline["private_crate_root"]
+probe = crate + "/src/callback_probe.rs"
+bound = [row["private"]["path"] for row in baseline["production_source_closure"].values()]
+bound += [crate + "/" + name for name in ["Cargo.toml", "Cargo.lock", "src/lib.rs", "src/main.rs", "src/callback_probe.rs"]]
+bound += [baseline["current_shared_index"]["path"]]
+env = {"HOME": os.environ["HOME"], "PATH": "/Users/7457948/.cargo/bin:/opt/homebrew/opt/node@22/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+       "LANG": "C.UTF-8", "TZ": "UTC", "GIT_OPTIONAL_LOCKS": "0", "CARGO_NET_OFFLINE": "true",
+       "CARGO_TARGET_DIR": str(ROOT / "rust/build/upstream-qualification-build-target")}
+cargo = "/Users/7457948/.cargo/bin/cargo"
+specs = [
+    ("01-private-format-spec.json", "01-private-format-command", [cargo, "+1.99.1", "fmt", "--manifest-path", "Cargo.toml", "--", "--edition", "2024"], 60),
+    ("02-private-resolved-metadata-spec.json", "02-private-resolved-metadata-command", [cargo, "+1.99.1", "metadata", "--offline", "--format-version", "1"], 120),
+    ("03-private-build-spec.json", "03-private-build-command", [cargo, "+1.99.1", "build", "--locked", "--offline", "--release", "--bin", "krds-upstream-qualification"], 300),
+]
+for filename, prefix, command, deadline in specs:
+    # Formatting only the authored private module avoids formatting the frozen
+    # imported production source closure or any canonical crate.
+    if filename.startswith("01-"):
+        command = ["/Users/7457948/.cargo/bin/rustup", "run", "1.99.1", "rustfmt", "--edition", "2024", str(ROOT / probe)]
+    spec = {"command": command, "cwd": crate, "environment": env,
+            "timeout_seconds": deadline, "bound_inputs": bound, "output_prefix": prefix}
+    with (HERE / filename).open("x") as stream:
+        json.dump(spec, stream, indent=2)
+        stream.write("\n")
+    (HERE / filename).chmod(0o644)
+print(json.dumps({"written_specs": [row[0] for row in specs], "complete_environment": env, "bound_input_count": len(bound)}))

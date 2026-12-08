@@ -49,6 +49,12 @@ pub fn qualify(value: &Value, platform: &str) -> Result<Value> {
     )
 }
 
+pub fn qualify_current(source: &Path, value: &Value, platform: &str) -> Result<Value> {
+    let original = qualify(value, platform)?;
+    let upstream = crate::upstream_platform::qualify(source, value, platform)?;
+    Ok(json!({"platform":platform,"passed":true,"original":original,"upstream":upstream}))
+}
+
 pub fn run(source: &Path, zig: &Path, host_vercel: bool, runner: &mut Runner) -> Result<Value> {
     if !host_vercel && (std::env::consts::OS != "linux" || std::env::consts::ARCH != "x86_64") {
         return Err("production Linux ELF qualification requires real Linux x86-64; --host-vercel explicitly qualifies only the host development executable".into());
@@ -139,7 +145,7 @@ pub fn run(source: &Path, zig: &Path, host_vercel: bool, runner: &mut Runner) ->
     )?;
     let vercel_value: Value =
         serde_json::from_slice(&files::read(&vercel_report)?).map_err(|e| e.to_string())?;
-    let v = qualify(&vercel_value, "vercel")?;
+    let v = qualify_current(source, &vercel_value, "vercel")?;
     let cloudflare = source.join("rust/cloudflare/dist/project-final");
     let mut command = runner.command(
         "worker-build",
@@ -190,7 +196,7 @@ pub fn run(source: &Path, zig: &Path, host_vercel: bool, runner: &mut Runner) ->
     )?;
     let cf_value: Value =
         serde_json::from_slice(&files::read(&cf_report)?).map_err(|e| e.to_string())?;
-    let c = qualify(&cf_value, "cloudflare")?;
+    let c = qualify_current(source, &cf_value, "cloudflare")?;
     let audit = audit(source, runner)?;
     let vercel_payload = output.join(".vercel/output");
     let v_archive = files::archive(

@@ -31,6 +31,7 @@ pub const CORE_CRATES: &[&str] = &[
     "web",
     "release",
     "pipeline",
+    "upstream-qualification",
 ];
 
 pub const PLATFORM_CRATES: &[&str] = &["research/platform-runner", "vercel", "cloudflare"];

@@ -1,0 +1,67 @@
+{
+  "schema": "krds/source-ready-grammar-host-flag-correction@1",
+  "prior_failed_grammar_review": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-callback-counterparts-review-20261208/08-source-grammar-unrecorded-control-review.json",
+    "bytes": 485350,
+    "sha256": "f7c0354088c7b9154c65e99da99e9d0d7e4a102fc160692cd7f570537173dc20",
+    "mode": 420
+  },
+  "prior_module": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-callback-counterparts-review-20261208/07-source-derived-stack-grammar.mjs",
+    "bytes": 9230,
+    "sha256": "506c675f83e01e00ba5a1de33f4f08f212ef6d09a6925998db380edb31d94548",
+    "mode": 420
+  },
+  "prior_metadata": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-callback-counterparts-review-20261208/06-source-derived-stack-sites.json",
+    "bytes": 91498,
+    "sha256": "a906d973bd28fa3a9d233fbb1181d110b2d36b0f833633f84c2fd7f6a46e1df1",
+    "mode": 420
+  },
+  "new_metadata": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-callback-counterparts-review-20261208/06-source-derived-stack-sites-host-flags-v2.json",
+    "bytes": 93943,
+    "sha256": "42e78c3f4ded80666d39e8176b8b350627f7db793322009c8970438f47ce3942",
+    "mode": 420
+  },
+  "new_module": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-callback-counterparts-review-20261208/07-source-derived-stack-grammar-v2.mjs",
+    "bytes": 9398,
+    "sha256": "8b62e87fea76f69d29359c1e6ddff6f33a6b9e558b70805eda6193263751011c",
+    "mode": 420
+  },
+  "new_test_driver": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-callback-counterparts-review-20261208/08-verify-source-stack-grammar-v2.mjs",
+    "bytes": 14221,
+    "sha256": "985b674f8e6f3b291591d4f4343aa1f60023f17474efc27dc4ea140b5468f1c1",
+    "mode": 420
+  },
+  "exact_owned_module_changes": [
+    [
+      "./06-source-derived-stack-sites.json",
+      "./06-source-derived-stack-sites-host-flags-v2.json"
+    ],
+    [
+      "bytes: 91498",
+      "bytes: 93943"
+    ],
+    [
+      "a906d973bd28fa3a9d233fbb1181d110b2d36b0f833633f84c2fd7f6a46e1df1",
+      "42e78c3f4ded80666d39e8176b8b350627f7db793322009c8970438f47ce3942"
+    ],
+    [
+      "|| typeof nativeFrame !== 'boolean' || nativeFrame || (constructorFrame && asyncFrame))",
+      "|| typeof nativeFrame !== 'boolean' || nativeFrame || fields.is_eval === true\n      || fields.is_promise_all === true || (constructorFrame && asyncFrame))"
+    ],
+    [
+      "if (constructorFrame) name = 'new ' + (fn || '<anonymous>');\n  else if (type)",
+      "if (constructorFrame) name = 'new ' + (fn || '<anonymous>');\n  else if (fn && fn.startsWith('[') && fn.endsWith(']') && method === null) name = fn;\n  else if (type)"
+    ]
+  ],
+  "existing_control_assertion_bodies_preserved": true,
+  "source_positions_and_callback_phase_chains_unchanged": true,
+  "expected_oracle_stack_values_read": false,
+  "reason": "both actual Node builtin and independent owned Symbol method omit receiver prefix for bracketed symbol function names; preserve raw receiver type and apply the independently observed host rendering rule",
+  "every_first_failure_retained": true,
+  "canonical_source_or_assertion_edits": false
+}
