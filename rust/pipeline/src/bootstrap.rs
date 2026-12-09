@@ -5,7 +5,7 @@ use std::{collections::BTreeSet, fs, path::Path, process::Command};
 
 pub const MANIFEST: &str = "rust/default-build/bootstrap/bootstrap-manifest.json";
 pub const MANIFEST_SHA256: &str =
-    "7e727f17249d73fd018ef4e790844951816f0e751ef371d76813f0dc6297dec0";
+    "740a2d2c5a40a1c816b795f57b75e50c512c49a37b6cb5881c36a685ded779b6";
 pub const BINARY: &str = "rust/default-build/bootstrap/krds-build-bootstrap-linux-x64";
 pub const BINARY_SHA256: &str = "89281187c21705c928cfd4ae9dcc17a8ed9a4ea2941f91105808cc4cf3c1d1c0";
 pub const LOADER: &str = "rust/default-build/bootstrap-loader.mjs";

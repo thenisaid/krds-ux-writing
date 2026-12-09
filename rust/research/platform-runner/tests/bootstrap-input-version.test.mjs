@@ -10,7 +10,7 @@ import { nativeDeploymentInputs, productionInputs, verificationInputs } from '..
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
 const manifestPath = 'rust/default-build/bootstrap/bootstrap-manifest.json';
-const selectedSha = '7e727f17249d73fd018ef4e790844951816f0e751ef371d76813f0dc6297dec0';
+const selectedSha = '740a2d2c5a40a1c816b795f57b75e50c512c49a37b6cb5881c36a685ded779b6';
 const previousSha = '3e7bc92314724778c9587aa209d8beaf9d5aacb7d9994ec7fe547d707324beae';
 const digest = raw => createHash('sha256').update(raw).digest('hex');
 const originalManifest = await readFile(join(root, manifestPath));
@@ -79,9 +79,14 @@ test('the separately preserved previous version cannot satisfy the new selection
     '4adbd99dada0d052ebd3e61919f197ff9800f878:' + manifestPath], { cwd: root, encoding: 'buffer' });
   assert.equal(digest(stdout), previousSha, 'The original previous manifest bytes');
   const previous = JSON.parse(stdout), oldInputs = { ...previous.inputs }, newInputs = { ...manifest.inputs };
-  delete oldInputs['rust/default-build/bootstrap-loader.mjs'];
-  delete newInputs['rust/default-build/bootstrap-loader.mjs'];
-  assert.deepEqual(oldInputs, newInputs, 'The ten other input seals stay unchanged');
+  // Two seals are revised on purpose against this preserved version: the loader entry
+  // added for diagnostics and the vercel.json entry moved to the provider-normalized
+  // compact bytes. Every other input seal must still be byte-identical.
+  for (const revised of ['rust/default-build/bootstrap-loader.mjs', 'vercel.json']) {
+    delete oldInputs[revised];
+    delete newInputs[revised];
+  }
+  assert.deepEqual(oldInputs, newInputs, 'The nine other input seals stay unchanged');
   assert.deepEqual(previous.binary, manifest.binary, 'The native ELF stays unchanged');
   await mustRefuse('previous', stdout);
 });

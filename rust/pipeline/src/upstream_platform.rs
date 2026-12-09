@@ -6,7 +6,7 @@ use std::{collections::BTreeMap, fs, path::Path};
 
 const UPSTREAM: &str = "fd6490132f27a103f29da14e9f5c610231de6669";
 const SOURCE_MANIFEST: &str = "90c6c328b42ce2723922dd90d920aa21786a25f4c38c570ed7134e7b54f6a696";
-const BOOTSTRAP_MANIFEST: &str = "7e727f17249d73fd018ef4e790844951816f0e751ef371d76813f0dc6297dec0";
+const BOOTSTRAP_MANIFEST: &str = "740a2d2c5a40a1c816b795f57b75e50c512c49a37b6cb5881c36a685ded779b6";
 const PREFIX: &str = "upstream-fd64901-";
 const ORIGINS: [&str; 6] = [
     "https://krds-ux-writing.vercel.app",
@@ -72,7 +72,7 @@ fn same(actual: &Value, expected: &Value, context: &str) -> Result<()> {
 fn approved_native_version(native: &Value) -> Result<()> {
     if native["bootstrap"]["sha256"] != BOOTSTRAP_MANIFEST
         || native["vercel"]["sha256"]
-            != "38531a84249e653db4d3bb6d22c90af845685995015e9f10ee666b00ee4bcec3"
+            != "2fd268feb692f9a42da618ac880ad676623e7254cd6320f33050b3ff4092a802"
     {
         return Err("the approved native builder or sealed package input version differs".into());
     }
@@ -674,7 +674,7 @@ mod tests {
         ));
         assert_eq!(
             bootstrap,
-            "7e727f17249d73fd018ef4e790844951816f0e751ef371d76813f0dc6297dec0"
+            "740a2d2c5a40a1c816b795f57b75e50c512c49a37b6cb5881c36a685ded779b6"
         );
         let native = json!({"bootstrap":{"sha256":bootstrap},
             "vercel":{"sha256":files::hash(include_bytes!("../../../vercel.json"))}});
@@ -692,7 +692,7 @@ mod tests {
         }
         let mut changed = native;
         changed["vercel"]["sha256"] =
-            json!("38531a84249e653db4d3bb6d22c90af845685995015e9f10ee666b00ee4bcec4");
+            json!("2fd268feb692f9a42da618ac880ad676623e7254cd6320f33050b3ff4092a803");
         assert!(approved_native_version(&changed).is_err());
         let selector = include_str!("../../research/platform-runner/upstream-runtime-fixtures.mjs");
         assert!(selector.contains(&format!(
