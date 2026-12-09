@@ -4,3 +4,6 @@
 pub mod js;
 #[path = "../../server-rs/src/port.rs"]
 pub mod port;
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod method_admission_tests;
