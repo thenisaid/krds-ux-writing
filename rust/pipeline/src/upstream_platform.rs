@@ -6,7 +6,7 @@ use std::{collections::BTreeMap, fs, path::Path};
 
 const UPSTREAM: &str = "fd6490132f27a103f29da14e9f5c610231de6669";
 const SOURCE_MANIFEST: &str = "90c6c328b42ce2723922dd90d920aa21786a25f4c38c570ed7134e7b54f6a696";
-const BOOTSTRAP_MANIFEST: &str = "3e7bc92314724778c9587aa209d8beaf9d5aacb7d9994ec7fe547d707324beae";
+const BOOTSTRAP_MANIFEST: &str = "7e727f17249d73fd018ef4e790844951816f0e751ef371d76813f0dc6297dec0";
 const PREFIX: &str = "upstream-fd64901-";
 const ORIGINS: [&str; 6] = [
     "https://krds-ux-writing.vercel.app",
@@ -65,6 +65,16 @@ fn same(actual: &Value, expected: &Value, context: &str) -> Result<()> {
         return Err(format!(
             "mandatory provider correspondence differs: {context}"
         ));
+    }
+    Ok(())
+}
+
+fn approved_native_version(native: &Value) -> Result<()> {
+    if native["bootstrap"]["sha256"] != BOOTSTRAP_MANIFEST
+        || native["vercel"]["sha256"]
+            != "38531a84249e653db4d3bb6d22c90af845685995015e9f10ee666b00ee4bcec3"
+    {
+        return Err("the approved native builder or sealed package input version differs".into());
     }
     Ok(())
 }
@@ -128,12 +138,7 @@ fn sources(source: &Path, report: &Value) -> Result<()> {
     ] {
         same(&native[name], &observed(source, relative)?, relative)?;
     }
-    if native["bootstrap"]["sha256"] != BOOTSTRAP_MANIFEST
-        || native["vercel"]["sha256"]
-            != "38531a84249e653db4d3bb6d22c90af845685995015e9f10ee666b00ee4bcec3"
-    {
-        return Err("the approved native builder or sealed package input version differs".into());
-    }
+    approved_native_version(native)?;
     let package: Value = serde_json::from_slice(&files::read(&source.join("package.json"))?)
         .map_err(|e| e.to_string())?;
     if package.get("main").is_some()
@@ -661,6 +666,39 @@ pub fn qualify(source: &Path, value: &Value, platform: &str) -> Result<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reviewed_bootstrap_version_is_exact_and_refuses_previous_or_changed_inputs() {
+        let bootstrap = files::hash(include_bytes!(
+            "../../default-build/bootstrap/bootstrap-manifest.json"
+        ));
+        assert_eq!(
+            bootstrap,
+            "7e727f17249d73fd018ef4e790844951816f0e751ef371d76813f0dc6297dec0"
+        );
+        let native = json!({"bootstrap":{"sha256":bootstrap},
+            "vercel":{"sha256":files::hash(include_bytes!("../../../vercel.json"))}});
+        assert!(approved_native_version(&native).is_ok());
+        for rejected in [
+            "3e7bc92314724778c9587aa209d8beaf9d5aacb7d9994ec7fe547d707324beae",
+            "7e727f17249d73fd018ef4e790844951816f0e751ef371d76813f0dc6297dec1",
+        ] {
+            let mut changed = native.clone();
+            changed["bootstrap"]["sha256"] = json!(rejected);
+            assert_eq!(
+                approved_native_version(&changed),
+                Err("the approved native builder or sealed package input version differs".into())
+            );
+        }
+        let mut changed = native;
+        changed["vercel"]["sha256"] =
+            json!("38531a84249e653db4d3bb6d22c90af845685995015e9f10ee666b00ee4bcec4");
+        assert!(approved_native_version(&changed).is_err());
+        let selector = include_str!("../../research/platform-runner/upstream-runtime-fixtures.mjs");
+        assert!(selector.contains(&format!(
+            "const selectedBootstrapSha = '{BOOTSTRAP_MANIFEST}';"
+        )));
+    }
 
     #[test]
     fn original_platform_success_cannot_omit_current_upstream_execution() {

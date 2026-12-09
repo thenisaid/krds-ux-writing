@@ -1,0 +1,18 @@
+{
+  "schema": "krds/first-read-only-native-result-inspection-refusal@1",
+  "task_id": "task_e9aa3a42c051",
+  "dispatch_id": "ctx_a433f30e1e92",
+  "exact_shell_command": "python3 -c 'import json,pathlib; r=json.loads(pathlib.Path(\"rust/pipeline/evidence/hosted-edf9d3c-corrected-native-method-qualification-20261209/05-corrected-method-comparison-and-scoped-result-qualification.json\").read_bytes()); print(json.dumps({\"controls\":[{\"method\":x[\"method_literal\"],\"Node_constructed\":x[\"actual_nested_Node_constructor_observation\"][\"construction_completed\"],\"Node_method\":x[\"actual_nested_Node_constructor_observation\"].get(\"request_state\",{}).get(\"method\"),\"profiles\":{k:{\"variant\":v[\"actual_repeat_pair\"][0][\"native_result\"][\"rust_result_variant\"],\"error\":v[\"actual_repeat_pair\"][0][\"native_result\"].get(\"actual_error_String\"),\"status\":v[\"actual_repeat_pair\"][0][\"native_result\"].get(\"actual_value\",{}).get(\"responses\",[{}])[0].get(\"status\"),\"matched\":v[\"requirements_passed\"]} for k,v in x[\"profiles\"].items()}} for x in r[\"all_25_exact_method_input_and_output_comparisons\"]]},indent=2))'",
+  "tool_reported_result": {
+    "chunk_id": "af7a5c",
+    "wall_time_seconds": 0.066481125,
+    "exit_code": 1,
+    "original_token_count": 376,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json,pathlib; r=json.loads(pathlib.Path(\"rust/pipeline/evidence/hosted-edf9d3c-corrected-native-method-qualification-20261209/05-corrected-method-comparison-and-scoped-result-qualification.json\").read_bytes()); print(json.dumps({\"controls\":[{\"method\":x[\"method_literal\"],\"Node_constructed\":x[\"actual_nested_Node_constructor_observation\"][\"construction_completed\"],\"Node_method\":x[\"actual_nested_Node_constructor_observation\"].get(\"request_state\",{}).get(\"method\"),\"profiles\":{k:{\"variant\":v[\"actual_repeat_pair\"][0][\"native_result\"][\"rust_result_variant\"],\"error\":v[\"actual_repeat_pair\"][0][\"native_result\"].get(\"actual_error_String\"),\"status\":v[\"actual_repeat_pair\"][0][\"native_result\"].get(\"actual_value\",{}).get(\"responses\",[{}])[0].get(\"status\"),\"matched\":v[\"requirements_passed\"]} for k,v in x[\"profiles\"].items()}} for x in r[\"all_25_exact_method_input_and_output_comparisons\"]]},indent=2))\n                                                                                                                                                                                                                                                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'get'\n"
+  },
+  "tool_output_preserved_from_first_run_without_reexecution": true,
+  "cause": "The convenience printer attempted .get on the null request_state of a retained rejected Node construction; the sealed complete 05 comparison uses construction_completed and already passes.",
+  "actual_native_comparison_failure": false,
+  "no_Node_original_native_test_provider_or_build_executed_by_this_inspection": true,
+  "first_read_only_inspection_remains_failed": true
+}

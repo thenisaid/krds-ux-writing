@@ -597,7 +597,10 @@ impl ApiEngine {
         let mut responses = Vec::new();
         let mut effects = Vec::new();
         for request in requests {
-            let method = fallback_text(&get(request, "method"), "POST");
+            let raw_method = get(request, "method");
+            let method = fallback_text(&raw_method, "POST");
+            let raw_method_is_string = js::string_units(&raw_method).is_some();
+            let omit_body = raw_method_is_string && matches!(method.as_str(), "GET" | "HEAD");
             let raw_headers = get(request, "headers");
             let raw_headers = if truthy(&raw_headers) {
                 raw_headers
@@ -609,13 +612,29 @@ impl ApiEngine {
             if !request.is_object() {
                 return Err("TypeError: request must be an object".into());
             }
+            // Request canonicalizes six standard methods after the facade's raw
+            // GET/HEAD body omission. Cloudflare chooses its callback by the raw
+            // method; Vercel's handler reads the constructed Request's method.
+            let normalized_method = ["DELETE", "GET", "HEAD", "OPTIONS", "POST", "PUT"]
+                .into_iter()
+                .find(|candidate| method.eq_ignore_ascii_case(candidate))
+                .unwrap_or(method.as_str());
+            if matches!(normalized_method, "GET" | "HEAD") && !omit_body {
+                return Err("TypeError: Request with GET/HEAD method cannot have body.".into());
+            }
+            let dispatch_method = match platform {
+                Platform::Vercel => normalized_method,
+                Platform::Cloudflare if raw_method_is_string && method == "OPTIONS" => "OPTIONS",
+                Platform::Cloudflare => "POST",
+                Platform::Native => method.as_str(),
+            };
             request["headers"] = headers.clone();
-            request["method"] = json!(method);
-            if method == "GET" || method == "HEAD" {
+            request["method"] = json!(dispatch_method);
+            if omit_body {
                 request["body"] = json!("");
             }
-            let eligible = method != "OPTIONS"
-                && (platform != Platform::Vercel || method == "POST")
+            let eligible = dispatch_method != "OPTIONS"
+                && (platform != Platform::Vercel || dispatch_method == "POST")
                 && config.accepts_origin(headers["origin"].as_str().unwrap_or(""));
             let mut rate_override = None;
             if platform == Platform::Vercel

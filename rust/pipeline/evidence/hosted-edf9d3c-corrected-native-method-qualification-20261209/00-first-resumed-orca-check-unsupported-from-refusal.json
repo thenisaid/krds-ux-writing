@@ -1,0 +1,19 @@
+{
+  "schema": "krds/first-resumed-orchestration-check-argument-refusal@1",
+  "task_id": "task_e9aa3a42c051",
+  "dispatch_id": "ctx_a433f30e1e92",
+  "exact_shell_command": "/Applications/Orca.app/Contents/Resources/bin/orca orchestration check --from orca_session_id:1f5b15fe-3343-492f-90fe-57399371e466",
+  "tool_result": {
+    "chunk_id": "408575",
+    "wall_time_seconds": 0.288963958,
+    "exit_code": 1,
+    "original_token_count": 80,
+    "output": "Next step: Did you mean: --terminal, --full, --json\nNext step: Valid flags: --ack, --all, --environment, --format, --full, --help, --json, --pairing-code, --peek, --retry-request, --run, --terminal, --timeout-ms, --types, --unread, --wait\nerror: invalid_argument: Unknown flag --from for command: orchestration check\n"
+  },
+  "cause": "The read-only orchestration check command does not accept --from; the subsequent check uses the user-requested command without this flag.",
+  "tool_returned_complete_combined_output_preserved": true,
+  "separate_original_stdout_stderr_not_available_from_this_tool_result": true,
+  "source_inputs_indices_or_native_target_modified": false,
+  "Node_native_original_provider_test_or_build_execution": false,
+  "first_argument_refusal_remains_failed": true
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "krds/retained-existing-corrected-method-input-pack-write-refusal@1",
+  "recorded_utc": "2026-12-08T20:02:40.073888+00:00",
+  "task_id": "task_e9aa3a42c051",
+  "dispatch_id": "ctx_a433f30e1e92",
+  "actual_failed_wrapper": {
+    "path": "rust/pipeline/evidence/hosted-edf9d3c-corrected-native-method-qualification-20261209/01-4-freeze-corrected-source-and-exact-manifest-root-before-primary-pipeline-epoch-runner-custody.json",
+    "bytes": 2537,
+    "sha256": "4ffc909d5288245c7765c32f95469f54c7be2a21daddfba7cb3e6fa89261931f",
+    "mode": 420
+  },
+  "actual_failed_audit": {
+    "schema": "krds/owned-corrected-native-method-audit-custody@1",
+    "task_id": "task_e9aa3a42c051",
+    "dispatch_id": "ctx_a433f30e1e92",
+    "source_before": {
+      "path": "rust/pipeline/evidence/hosted-edf9d3c-corrected-native-method-qualification-20261209/01-freeze-exact-corrected-working-source-and-five-index-baseline-4.py",
+      "bytes": 21367,
+      "sha256": "f4b8216014f52aa1b47754fa5b2cee3954bc989116897bc2f792132b401eb6e4",
+      "mode": 420
+    },
+    "source_after": {
+      "path": "rust/pipeline/evidence/hosted-edf9d3c-corrected-native-method-qualification-20261209/01-freeze-exact-corrected-working-source-and-five-index-baseline-4.py",
+      "bytes": 21367,
+      "sha256": "f4b8216014f52aa1b47754fa5b2cee3954bc989116897bc2f792132b401eb6e4",
+      "mode": 420
+    },
+    "runner_source": {
+      "path": "rust/pipeline/evidence/hosted-edf9d3c-corrected-native-method-qualification-20261209/00-corrected-native-method-common-3.py",
+      "bytes": 7826,
+      "sha256": "2cfa04f70d787c864f2cec7dc34caeb9160198adac7e66e9facf68a24a671ee1",
+      "mode": 420
+    },
+    "common_source": {
+      "path": "rust/pipeline/evidence/hosted-edf9d3c-corrected-native-method-qualification-20261209/00-corrected-native-method-common-3.py",
+      "bytes": 7826,
+      "sha256": "2cfa04f70d787c864f2cec7dc34caeb9160198adac7e66e9facf68a24a671ee1",
+      "mode": 420
+    },
+    "actual_audit_command": {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-edf9d3c-corrected-native-method-qualification-20261209/commands/01-4-freeze-corrected-source-and-exact-manifest-root-before-primary-pipeline-epoch.json",
+        "bytes": 1380,
+        "sha256": "19d19145727bfa93e20ae8b47c72c79cce29006541078d56e6aefc08c20b7458",
+        "mode": 420
+      },
+      "exit_code": 1,
+      "timeout": false,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-edf9d3c-corrected-native-method-qualification-20261209/commands/01-4-freeze-corrected-source-and-exact-manifest-root-before-primary-pipeline-epoch.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-edf9d3c-corrected-native-method-qualification-20261209/commands/01-4-freeze-corrected-source-and-exact-manifest-root-before-primary-pipeline-epoch.stderr",
+        "bytes": 1660,
+        "sha256": "1f1309293950b2f33cfffa0717d8d3e4dc8110b75c92066852799983b6cad747",
+        "mode": 420
+      }
+    },
+    "nested_authorized_probe_build_or_execution_is_identified_in_its_own_command_receipt": true
+  },
+  "retained_existing_input_pack": {
+    "path": "rust/pipeline/evidence/hosted-edf9d3c-corrected-native-method-qualification-20261209/01-exact-25-case-native-input-pack.json",
+    "bytes": 6760,
+    "sha256": "8ba70b9809e227fd8971da0ca9b5aa23a78aed7a8ea880c31e3dc52c58fd9c5a",
+    "mode": 420
+  },
+  "known_cause": "The reused emit helper was local to the audit, but the imported dump retained its original module namespace and attempted an exclusive write to the already retained identical input pack.",
+  "corrected_requirement": "Read/reuse the identical exact input-pack bytes with strict hash/size/mode equality; never overwrite or change them.",
+  "first_failure_remains_failed": true,
+  "new_unknown_original_source_or_index_drift": false,
+  "original_Node_or_native_runtime_invoked_by_failed_audit": false
+}
