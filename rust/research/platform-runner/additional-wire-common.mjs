@@ -65,7 +65,7 @@ export function compareEffects(original,rust){
  });
  return {count_equal:true,original_count:original.length,rust_count:rust.length,rows,source_controlled_equal:rows.every(r=>r.source_controlled_equal),full_wire_identity_claimed:false};
 }
-export async function loopbacks(){
+export async function loopbacks(addresses=['127.0.0.1','::1']){
  const resolved=await lookup('localhost',{all:true});
  if(!resolved.length||resolved.some(x=>!['127.0.0.1','::1'].includes(x.address)))throw new Error('localhost did not resolve exclusively to loopback');
  let capture=null,mode='normal',nextConnection=0;
@@ -73,7 +73,7 @@ export async function loopbacks(){
  const stream=Buffer.from('data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"한글 😀"}}\n\ndata: {"type":"message_stop"}\n');
  const firstEvent=Buffer.from('data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"한글 😀"}}\n\n');
  try{
-  for(const address of ['127.0.0.1','::1']){
+  for(const address of addresses){
    const server=createServer(async(req,res)=>{
     const scope=capture;if(!scope){res.writeHead(500);res.end('No owned capture');return;}
     const chunks=[];for await(const chunk of req)chunks.push(Buffer.from(chunk));
@@ -107,6 +107,6 @@ export async function loopbacks(){
    const tcp=await Promise.all(scope.tcp.map(async r=>({...r,bytes:await blob(r.bytes)})));
    return {info:scope.info,requests,raw_incoming_TCP_chunks:tcp};
   },
-  async close(){await close();return {owned_listener_addresses:['127.0.0.1:8200','[::1]:8200'],listeners_closed:servers.every(s=>s.address()===null),remaining_owned_sockets:sockets.size,connection_events:connectionEvents};}
+  async close(){await close();return {owned_listener_addresses:addresses.map(address=>address==='::1'?'[::1]:8200':address+':8200'),listeners_closed:servers.every(s=>s.address()===null),remaining_owned_sockets:sockets.size,connection_events:connectionEvents};}
  };
 }

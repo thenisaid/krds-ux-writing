@@ -18,6 +18,11 @@ const custody = {schema: 'krds/additional-actual-wire-custody@1', baseline: bind
   runner: {platform: process.platform, arch: process.arch, node: process.version},
   historical_runs_reexecuted: false, original_records_modified: false};
 
+async function binaryIdentity(path) {
+  const bytes = await readFile(path), info = await stat(path);
+  return {path, bytes: bytes.length, sha256: sha(bytes), mode: info.mode & 0o7777};
+}
+
 async function checkSources() {
   const rows = [];
   for (const expected of binding.source_rows) {
@@ -168,9 +173,12 @@ async function send(base, request) {
   return nativeFetch(new URL(u.pathname + u.search, base), init);
 }
 async function linuxCases(products) {
-  const sink = await loopbacks(); let cleanup;
-  try {
-    for (const id of [69, 71]) {
+  const cleanups = [];
+  for (const id of [69, 71]) {
+    // Keep the original localhost literal; absence of an IPv6 receiver proves
+    // actual IPv4 fallback. ID71 retains its literal and actual ::1 receiver.
+    const sink = await loopbacks(id === 69 ? ['127.0.0.1'] : ['::1']);
+    try {
       const item = await inputFor('vercel', id), input = decode(item.encoded_input), settings = literalSettings(input);
       for (const mode of ['normal', 'status-503', 'stream-disconnect']) {
         let original, rust;
@@ -196,6 +204,8 @@ async function linuxCases(products) {
             const transport = compareEffects(a.actual_transport.requests, b.actual_transport.requests);
             const passed = response.response_status_body_source_headers_match && transport.source_controlled_equal
               && a.original_handler_calls.length === 1 && a.original_handler_calls[0].handler_returned
+              && (id !== 69 || [...a.actual_transport.requests, ...b.actual_transport.requests]
+                .every(row => row.socket.local_address === '127.0.0.1' && row.socket.remote_family === 'IPv4'))
               && (id !== 71 || transport.rows.every(row => row.physical_ipv6_original && row.physical_ipv6_rust));
             linux.push({id, repeat, mode, original: a, rust: b, response, transport, passed: Boolean(passed)});
             if (!passed) failures.push({phase: 'Linux literal comparison', id, mode, repeat});
@@ -204,17 +214,20 @@ async function linuxCases(products) {
         } finally {if (original) await original.close(); if (rust) await rust.close();}
         process.stdout.write(JSON.stringify({phase: 'Linux', id, mode, completed_pairs: linux.length}) + '\n');
       }
-    }
-  } finally {cleanup = await sink.close();}
-  custody.loopback_cleanup = cleanup;
-  custody.localhost_resolution = sink.localhost_resolution;
-  assert.equal(linux.length, 12); assert.ok(cleanup.listeners_closed); assert.equal(cleanup.remaining_owned_sockets, 0);
-  await save('linux-comparisons.json', {partial: false, comparisons: linux, cleanup});
+    } finally {cleanups.push({id, localhost_resolution: sink.localhost_resolution, ...(await sink.close())});}
+  }
+  custody.loopback_cleanup = cleanups;
+  assert.equal(linux.length, 12);
+  assert.ok(cleanups.every(row => row.listeners_closed && row.remaining_owned_sockets === 0));
+  await save('linux-comparisons.json', {partial: false, comparisons: linux, cleanup: cleanups});
 }
 
 async function externalCases(products) {
   const require = createRequire(join(work, 'rust/research/platform-runner/package.json'));
   const {Miniflare, convertV4MiniflareOptions, Log, LogLevel} = require('miniflare'), {build} = require('esbuild');
+  const workerdExecutable = require('workerd').default;
+  custody.actual_workerd_binary_before = await binaryIdentity(workerdExecutable);
+  custody.actual_workerd_version = execFileSync(workerdExecutable, ['--version'], {encoding: 'utf8'}).trim();
   const folder = join(evidence, 'retained-product/dry-run-output');
   const full = await readFile(join(work, 'rust/reference-cloudflare/source.mjs'), 'utf8');
   const marker = full.indexOf('// Reference-only mocked Web Fetch facade'); assert.ok(marker >= 0);
@@ -312,11 +325,14 @@ await env.CUSTODY.fetch('http://owned-custody/event',{method:'POST',body:JSON.st
       provider_status: external.at(-1)?.original.provider_response_status}) + '\n');
   }
   assert.equal(external.length, 8);
+  custody.actual_workerd_binary_after = await binaryIdentity(workerdExecutable);
+  assert.deepEqual(custody.actual_workerd_binary_after, custody.actual_workerd_binary_before);
   await save('external-comparisons.json', {partial: false, comparisons: external, actual_model_generation_qualified: false});
 }
 
 try {
   assert.equal(process.platform, 'linux'); assert.equal(process.arch, 'x64');
+  custody.actual_Node_binary_before = await binaryIdentity(process.execPath);
   custody.sources_before = await checkSources();
   const root = resolve(process.argv[2] || 'rust/research/platform-runner/target/retained-CA');
   const products = await retainedProduct(root);
@@ -326,6 +342,10 @@ try {
 } catch (error) {failures.push({phase: 'harness or environment', error: errorEvidence(error)});}
 finally {
   await closeOwned();
+  custody.actual_Node_binary_after = await binaryIdentity(process.execPath);
+  if (JSON.stringify(custody.actual_Node_binary_before) !== JSON.stringify(custody.actual_Node_binary_after)) {
+    failures.push({phase: 'actual Node binary changed'});
+  }
   try {custody.sources_after = await checkSources(); custody.protected_inputs_unchanged = true;}
   catch (error) {failures.push({phase: 'final input preservation', error: errorEvidence(error)});}
   custody.lifecycles = lifecycles;
