@@ -1,0 +1,1187 @@
+{
+  "schema": "krds/independent-complete-browser-products@1",
+  "passed": true,
+  "started_utc": "2026-12-07T20:11:57.058584+00:00",
+  "error": null,
+  "commands": [
+    {
+      "label": "compile-fixture",
+      "argv": [
+        "rustc",
+        "+1.99.1",
+        "--edition=2024",
+        "-O",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/fixture.rs",
+        "-o",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/evidence/hosted-a7623c0-browser-fixture-3/live/fixture-server"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "elapsed_seconds": 0.41965583292767406,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "label": "compile-checker",
+      "argv": [
+        "rustc",
+        "+1.99.1",
+        "--edition=2024",
+        "-O",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/fixture-check.rs",
+        "-o",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/evidence/hosted-a7623c0-browser-fixture-3/live/fixture-check"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "elapsed_seconds": 0.44672016706317663,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "label": "exact-native-fixture-checks",
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/evidence/hosted-a7623c0-browser-fixture-3/live/fixture-check",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/evidence/hosted-a7623c0-browser-fixture-3",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a7623c0-linux-browser-2/internal",
+        "http://127.0.0.1:62753",
+        "hosted-byte-checks"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "elapsed_seconds": 1.0372632499784231,
+      "stdout": {
+        "bytes": 1892,
+        "sha256": "53eaef740310838c2f971344e4706aba59841f59288ae21af6ba802868caaf4c",
+        "mode": 420
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "label": "pinned-browser-node",
+      "argv": [
+        "node",
+        "--version"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "elapsed_seconds": 0.07019354100339115,
+      "stdout": {
+        "bytes": 9,
+        "sha256": "17e666b140e321b57eec7d7066da9f774ad2457620dc275d6386b5224ab416ac",
+        "mode": 420
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "label": "complete-browser-pairs",
+      "argv": [
+        "node",
+        "rust/verification/product-final/scripts/browser-pairs.mjs"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "environment_overrides": {
+        "PRODUCT_FINAL_FIXTURE_URL": "http://127.0.0.1:62753",
+        "PRODUCT_FINAL_PACKAGE": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a7623c0-linux-browser-2/internal",
+        "PRODUCT_FINAL_RUN": "hosted-a7623c0-complete-browser-2"
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 119.60274858400226,
+      "stdout": {
+        "bytes": 15992,
+        "sha256": "33e70021920f1ce9e740308cf554f727f3babf79bb02a842d6bfa688dfd17cad",
+        "mode": 420
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    }
+  ],
+  "owned_servers": [
+    {
+      "label": "owned-rust-preview",
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/evidence/hosted-a7623c0-browser-fixture-3/live/krds-preview"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "environment_overrides": {
+        "PORT": "62736",
+        "KRDS_ASSET_ROOT": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a7623c0-linux-browser-2/internal/site"
+      },
+      "owned_pid": 52539,
+      "stdout_path": "rust/verification/product-final/evidence/hosted-a7623c0-browser-fixture-3/live/owned-rust-preview.stdout",
+      "stderr_path": "rust/verification/product-final/evidence/hosted-a7623c0-browser-fixture-3/live/owned-rust-preview.stderr",
+      "exit_code_after_owned_shutdown": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "label": "owned-fixture-server",
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/evidence/hosted-a7623c0-browser-fixture-3/live/fixture-server",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/evidence/hosted-a7623c0-browser-fixture-3",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/hosted-a7623c0-linux-browser-2/internal",
+        "127.0.0.1:62736"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "environment_overrides": {},
+      "owned_pid": 52540,
+      "stdout_path": "rust/verification/product-final/evidence/hosted-a7623c0-browser-fixture-3/live/owned-fixture-server.stdout",
+      "stderr_path": "rust/verification/product-final/evidence/hosted-a7623c0-browser-fixture-3/live/owned-fixture-server.stderr",
+      "exit_code_after_owned_shutdown": -15,
+      "stdout": {
+        "bytes": 67,
+        "sha256": "f36041a5e1e26e59b597dc00cab5c78e44bc1ddc4e4b777ec711e208b9cb3bf6",
+        "mode": 420
+      },
+      "stderr": {
+        "bytes": 86,
+        "sha256": "cd898a16b7426f725ef5e68fa652ae5a39f3e9bfec67bfa4a98e1261dc0fb000",
+        "mode": 420
+      }
+    }
+  ],
+  "artifact_id": 16093458467,
+  "product_custody": {
+    "bytes": 92146,
+    "sha256": "f1b609a9023bf9818d226ab93b90e7c78ae05e1030066ae3850aa3f91b7039e5",
+    "mode": 420
+  },
+  "browser_summary": {
+    "schema": "krds/product-final-browser-pairs@1",
+    "origin": "http://127.0.0.1:62753",
+    "driverSha256": "21d2951c3d8c201a8223ec2be85ec9042571cf093c0726225b18b7f3d13d10e7",
+    "scenarios": 98,
+    "passingScenarios": 98,
+    "originalCheckpoints": 308,
+    "rustCheckpoints": 308,
+    "results": [
+      {
+        "name": "generator-mode-guide-draft",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 6,
+        "rustCheckpoints": 6,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-fallback-guide-draft",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-mode-rewrite",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 6,
+        "rustCheckpoints": 6,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-fallback-rewrite",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-mode-message-pack",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 6,
+        "rustCheckpoints": 6,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-fallback-message-pack",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-mode-tone-adjust",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 6,
+        "rustCheckpoints": 6,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-fallback-tone-adjust",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-mode-derivative-guide",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 6,
+        "rustCheckpoints": 6,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-fallback-derivative-guide",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-query-template",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 1,
+        "rustCheckpoints": 1,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-query-explicit",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 1,
+        "rustCheckpoints": 1,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-query-unknown-template",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 1,
+        "rustCheckpoints": 1,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-query-unknown-mode",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 1,
+        "rustCheckpoints": 1,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-validation",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 4,
+        "rustCheckpoints": 4,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-error-429",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-error-400-json",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-error-400-text",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-error-500",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-error-sse-error",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-error-sse-error-korean",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-error-empty",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-error-malformed",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-error-no-body",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-error-no-reader",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-error-read-error",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-error-network",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-cancel-stale",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 4,
+        "rustCheckpoints": 4,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-menu-keyboard",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 11,
+        "rustCheckpoints": 11,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-theme-dark",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-theme-light",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-clipboard-reject-async",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-clipboard-unavailable",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-clipboard-fail-both",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-clipboard-reject-async",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 1,
+        "rustCheckpoints": 1,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-clipboard-unavailable",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 1,
+        "rustCheckpoints": 1,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-clipboard-fail-both",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 1,
+        "rustCheckpoints": 1,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-00",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-01",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-02",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-03",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-04",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-05",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-06",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-07",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-08",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-09",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-10",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-11",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-12",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-13",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-14",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-15",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-16",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-17",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-18",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-19",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-markdown-20",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-lone-surrogates",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-severity-options",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 8,
+        "rustCheckpoints": 8,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-rulepack-history-export-consent",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 14,
+        "rustCheckpoints": 14,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-share-utf16-499",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-share-utf16-500",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-share-utf16-501",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-lone-surrogates-rulepack",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-ai-consent-success-errors-timeout",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 8,
+        "rustCheckpoints": 8,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-ai-boundary-sse-error",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 1,
+        "rustCheckpoints": 1,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-ai-boundary-empty",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 1,
+        "rustCheckpoints": 1,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-ai-boundary-no-body",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 1,
+        "rustCheckpoints": 1,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-ai-boundary-read-error",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 1,
+        "rustCheckpoints": 1,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-ai-boundary-offline",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 1,
+        "rustCheckpoints": 1,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-ai-clear-stale-focus",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-theme-empty-sample-cli-focus",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 6,
+        "rustCheckpoints": 6,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "offline-http-korean",
+        "kind": "offline",
+        "passed": true,
+        "checkpoints": 8,
+        "rustCheckpoints": 8,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "offline-http-lone",
+        "kind": "offline",
+        "passed": true,
+        "checkpoints": 8,
+        "rustCheckpoints": 8,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "offline-file-korean",
+        "kind": "offline",
+        "passed": true,
+        "checkpoints": 8,
+        "rustCheckpoints": 8,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "offline-file-lone",
+        "kind": "offline",
+        "passed": true,
+        "checkpoints": 8,
+        "rustCheckpoints": 8,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-native-sse-onebyte",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-native-sse-final-buffer",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-native-sse-onebyte",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-ai-focus-synchronous",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-ai-focus-physical-clear",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-timeout-error-class",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-native-sse-cancel",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 4,
+        "rustCheckpoints": 4,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-agency-exact-utf16-boundary",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-rulepack-exact-file-boundary",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "offline-rulepack-exact-file-boundary",
+        "kind": "offline",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-rulepack-real-byte-boundary",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "offline-rulepack-real-byte-boundary",
+        "kind": "offline",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-sse-value-coercion",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 10,
+        "rustCheckpoints": 10,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-sse-value-coercion",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 9,
+        "rustCheckpoints": 9,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-ai-sse-final-buffer",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 1,
+        "rustCheckpoints": 1,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-sse-line-coercion-boundaries",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 7,
+        "rustCheckpoints": 7,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "lint-sse-line-coercion-boundaries",
+        "kind": "lint",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-sse-error-message-coercion-boundary",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 3,
+        "rustCheckpoints": 3,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-http-error-coercion-400",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-http-error-coercion-429",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      },
+      {
+        "name": "generator-http-error-coercion-500",
+        "kind": "generator",
+        "passed": true,
+        "checkpoints": 2,
+        "rustCheckpoints": 2,
+        "differences": 0,
+        "failures": [],
+        "unexpectedRustScripts": []
+      }
+    ],
+    "differences": []
+  },
+  "actual_host": "macOS",
+  "portable_product_build_host": "Linux x86_64",
+  "original_tests_assertions_and_product_bytes_unchanged": true,
+  "all_original_response_inputs_preserved": true,
+  "linux_native_runtime_or_app_lift_qualification": false
+}

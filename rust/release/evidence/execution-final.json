@@ -1,0 +1,66 @@
+{
+  "schema": "krds/release-worker-execution@1",
+  "source_root": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+  "git_head_at_build": "938c4d7b94d88602a1f5808b93c889ec474f6534",
+  "target": "aarch64-apple-darwin",
+  "release": "rust/release/target/local-release-final",
+  "manifest_sha256": "eb939582302dafff3d1ea2bb67c4a41cdd3594396d530ece3100622e12b6a16b",
+  "build": {
+    "exit_code": 0,
+    "stdout": "build-final.stdout.json",
+    "stdout_bytes": 309,
+    "stderr": "build-final.stderr.log",
+    "stderr_bytes": 452,
+    "infrastructure_commands": "build-info-final.json"
+  },
+  "audit": {
+    "exit_code": 0,
+    "stdout_and_report": "audit-final.json",
+    "stdout_bytes": 758258,
+    "stdout_matches_report_cmp_exit_code": 0,
+    "stderr": "audit-final.stderr",
+    "stderr_bytes": 0,
+    "report_sha256": "4b772fa0209e2a5c8ee24810bba69714672ba4ea6050137449830f0e751a1de5"
+  },
+  "verify": {
+    "exit_code": 0,
+    "runner_environment_cleared": true,
+    "runner_path": "",
+    "child_environment_cleared": true,
+    "child_path": "",
+    "stdout_and_report": "verify-final.json",
+    "stdout_bytes": 13752790,
+    "stdout_matches_report_cmp_exit_code": 0,
+    "stderr": "verify-final.stderr",
+    "stderr_bytes": 0,
+    "report_sha256": "1efdb871b261c75e3705eeb602485a2539da02f668093507d47d28c87af798b4",
+    "http_original": { "passed": 41, "total": 41 },
+    "additional_recorded_validation": { "passed": 75, "total": 75 },
+    "site_and_preview": { "passed": 12, "total": 12 },
+    "lint_original": { "passed": 42, "total": 42 },
+    "maintenance": { "passed": 1, "total": 1 },
+    "owned_servers_reaped": 77,
+    "local_upstream_requests": 5,
+    "differences": [],
+    "sink_errors": [],
+    "release_files_unchanged": true,
+    "cli_seed_files_unchanged": true,
+    "readonly_original_cli_files_unchanged": true
+  },
+  "required_checks": {
+    "fmt_exit_code": 0,
+    "strict_clippy_exit_code": 0,
+    "test_exit_code": 0,
+    "tests_passed": 20,
+    "tests_ignored": 1,
+    "ignored_probe_is_spawned_by_timeout_test": true,
+    "locked_release_build_exit_code": 0
+  },
+  "linux_container_attempt": {
+    "command": "docker --version",
+    "exit_code": 127,
+    "stdout": "docker.stdout",
+    "stderr": "docker.stderr",
+    "native_linux_or_windows_execution_performed": false
+  }
+}

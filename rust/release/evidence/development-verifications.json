@@ -1,0 +1,111 @@
+[
+  {
+    "schema": "krds/native-release-verification@1",
+    "release": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/release/target/local-release-04",
+    "manifest_sha256": "9cc1bec90a249c9631b6911dd63b1aa3d1f34d16ee061da5a3fd4408f5d22eae",
+    "passed": false,
+    "complete": true,
+    "differences": [
+      "original HTTP status/header/body/effect comparisons differ",
+      "original lint process stdout/stderr/status/files comparison is incomplete or differs"
+    ],
+    "http": {
+      "total": 41,
+      "passed": 36,
+      "failed": [
+        {
+          "name": "post-denied",
+          "differences": [
+            "HTTP read: Connection reset by peer (os error 54)"
+          ]
+        },
+        {
+          "name": "validation-10",
+          "differences": [
+            "HTTP read: Connection reset by peer (os error 54)"
+          ]
+        },
+        {
+          "name": "validation-11",
+          "differences": [
+            "HTTP read: Connection reset by peer (os error 54)"
+          ]
+        },
+        {
+          "name": "validation-15",
+          "differences": [
+            "HTTP read: Connection reset by peer (os error 54)"
+          ]
+        },
+        {
+          "name": "validation-9",
+          "differences": [
+            "HTTP read: Connection reset by peer (os error 54)"
+          ]
+        }
+      ]
+    },
+    "lint": {
+      "total": 42,
+      "passed": 38,
+      "failed": [
+        {
+          "name": "unknown-short-path",
+          "differences": [
+            "stderr bytes differ"
+          ],
+          "limitation": null
+        },
+        {
+          "name": "missing-file",
+          "differences": [
+            "stderr bytes differ"
+          ],
+          "limitation": null
+        },
+        {
+          "name": "missing-after-valid",
+          "differences": [
+            "stderr bytes differ"
+          ],
+          "limitation": null
+        },
+        {
+          "name": "missing-before-valid",
+          "differences": [
+            "stderr bytes differ"
+          ],
+          "limitation": null
+        }
+      ]
+    },
+    "limitations": [
+      "HTTP recorder omits unselected response headers and process stdout/stderr/exit. Every saved header/body/status is compared exactly; complete native headers and server process streams are additionally captured without invented original expectations.",
+      "The source recorder names its local upstream http://sink and selects only content-type. Native requests retain actual loopback URLs and all headers beside an exact original-tool projection; recorded effect files are never changed.",
+      "Native processes have PATH empty, dummy API credentials, owned HOME/TMPDIR, explicit local upstreams, no production .env beside binaries, and no KV/account/SMTP settings. Verification observes these local sinks; it is not a system-wide network syscall trace."
+    ]
+  },
+  {
+    "schema": "krds/native-release-verification@1",
+    "release": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/release/target/local-release-05",
+    "manifest_sha256": "bdd2d27d082fca9d30e760789ba0d6bb8a6328368358ac4fd2c76252c982af94",
+    "passed": true,
+    "complete": true,
+    "differences": [],
+    "http": {
+      "total": 41,
+      "passed": 41,
+      "failed": []
+    },
+    "lint": {
+      "total": 42,
+      "passed": 42,
+      "failed": []
+    },
+    "limitations": [
+      "HTTP recorder omits unselected response headers and process stdout/stderr/exit. Every saved header/body/status is compared exactly; complete native headers and server process streams are additionally captured without invented original expectations.",
+      "The source recorder names its local upstream http://sink and selects only content-type. Native requests retain actual loopback URLs and all headers beside an exact original-tool projection; recorded effect files are never changed.",
+      "Native processes have PATH empty, dummy API credentials, owned HOME/TMPDIR, explicit local upstreams, no production .env beside binaries, and no KV/account/SMTP settings. Verification observes these local sinks; it is not a system-wide network syscall trace."
+    ]
+  }
+]

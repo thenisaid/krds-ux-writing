@@ -1,0 +1,63 @@
+{
+  "schema": "krds/current-published-artifact-source-stream-review@1",
+  "head": "cd4f865a691bec8af856fc600b995c75174dc7ed",
+  "checkout_head": "d336b4345462ba25a1916903f306edeeece634de",
+  "audits": [
+    {
+      "phase": "macos",
+      "source_rows": 2607,
+      "command_events": 23,
+      "streams": 46,
+      "failed_events": []
+    },
+    {
+      "phase": "platform",
+      "source_rows": 2607,
+      "command_events": 22,
+      "streams": 44,
+      "failed_events": [
+        {
+          "name": "full actual final Wrangler WASM in workerd including real 30-second aborts",
+          "exit_code": 1,
+          "timed_out": false
+        }
+      ]
+    },
+    {
+      "phase": "platform-checks",
+      "source_rows": 2607,
+      "command_events": 19,
+      "streams": 38,
+      "failed_events": []
+    },
+    {
+      "phase": "default-platforms",
+      "source_rows": 2607,
+      "command_events": 12,
+      "streams": 24,
+      "failed_events": [
+        {
+          "name": "unchanged complete runtime verifier on default production Vercel ELF",
+          "exit_code": 1,
+          "timed_out": false
+        }
+      ]
+    },
+    {
+      "phase": "default-bootstrap",
+      "source_rows": 2607,
+      "command_events": 16,
+      "streams": 32,
+      "failed_events": [
+        {
+          "name": "unchanged complete Vercel runtime comparison on isolated bootstrap ELF",
+          "exit_code": 1,
+          "timed_out": false
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "source_review_is_separate_from_retained_runtime_failures": true
+}

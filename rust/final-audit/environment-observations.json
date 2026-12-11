@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-12-05T16:37:45.838333+00:00",
+  "original_workflow_source": {
+    "path": ".github/workflows/krds-lint.yml",
+    "sha256": "0f74df5d9fe4d3cbcdc30014e40ee1b77c7c2338fb99273fc5ba46734a430762",
+    "bytes": 10187,
+    "consumed_at": "2026-12-05T16:37:45.273994+00:00",
+    "role": "raw-env-original-step",
+    "snapshot": "rust/final-audit/inputs/0f74df5d9fe4d3cbcdc30014e40ee1b77c7c2338fb99273fc5ba46734a430762"
+  },
+  "derived_program_sha256": "7ea6713ef879d4c80a28e9d6f88aafe4252c58370b42dff2f1e100040ca82744",
+  "binary": {
+    "path": "rust/tools/target/release/krds-tools",
+    "sha256": "a894a7463bedc24b91e3938bfabe1c2f53f488b994fb14e884730db510235e32",
+    "bytes": 11397392,
+    "consumed_at": "2026-12-05T16:37:45.280661+00:00",
+    "role": "raw-env-runtime-binary"
+  },
+  "source": {
+    "path": "rust/ci-core/src/native.rs",
+    "sha256": "19c6e0b8f634d14396355560188b64af104bb994637d741204581112865b6edf",
+    "bytes": 11384,
+    "consumed_at": "2026-12-05T16:37:45.283149+00:00",
+    "role": "raw-env-runtime-source",
+    "snapshot": "rust/final-audit/inputs/19c6e0b8f634d14396355560188b64af104bb994637d741204581112865b6edf"
+  },
+  "environment": "explicit PATH/LC_ALL, empty count values and audit-owned summary path; no inherited secrets",
+  "observations": [
+    {
+      "platform": "original",
+      "ignored_raw_env_byte": false,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr": "",
+      "summary_created": true,
+      "summary_bytes": 355,
+      "summary_sha256": "c62c8cd1cfe21d80735e8e6f92dadcd52e264687ad479ec9a6301d686482cf5b"
+    },
+    {
+      "platform": "rust",
+      "ignored_raw_env_byte": false,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr": "",
+      "summary_created": true,
+      "summary_bytes": 355,
+      "summary_sha256": "c62c8cd1cfe21d80735e8e6f92dadcd52e264687ad479ec9a6301d686482cf5b"
+    },
+    {
+      "platform": "original",
+      "ignored_raw_env_byte": true,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr": "",
+      "summary_created": true,
+      "summary_bytes": 355,
+      "summary_sha256": "c62c8cd1cfe21d80735e8e6f92dadcd52e264687ad479ec9a6301d686482cf5b"
+    },
+    {
+      "platform": "rust",
+      "ignored_raw_env_byte": true,
+      "exit": 101,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr": "\nthread 'main' (115135581) panicked at /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/std/src/env.rs:168:83:\ncalled `Result::unwrap()` on an `Err` value: \"\\xFF\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "summary_created": false,
+      "summary_bytes": null,
+      "summary_sha256": null
+    }
+  ]
+}

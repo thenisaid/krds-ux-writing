@@ -1,0 +1,229 @@
+{
+  "schema": "krds/original-host-profiles@1",
+  "prepared_from_head": "01c8ed86e9f445a41f15f108ae56e7b77da621ad",
+  "original_base": "ba286e065f7cb1f27019db3e1518466ac60fe2b0",
+  "original_script_git_path": "scripts/switch-ai-mode.sh",
+  "published_capture": {
+    "index": "rust/pipeline/evidence/hosted-originals-20261207/index.json",
+    "index_sha256": "c94b37f0586a37916631f661d43dcac723b990bbb50880afe28a7da2c209d9e5",
+    "archive": "rust/pipeline/evidence/hosted-originals-20261207/proofs.asset",
+    "archive_sha256": "c8e6f9d7f031bb138e86a1bb19c6017065bea0f07be7eb6fe6a6e3773b3ded25",
+    "capture_member": "downloads/linux/checks/original-switch-platform.json",
+    "staging_member": "downloads/linux/checks/staging.json",
+    "commands_member": "downloads/linux/checks/commands.json",
+    "run": 47668854920,
+    "head": "a183dd5bb4d026bf0f944c3bb1f08b290c5b14ba",
+    "merge": "fb1835e073e1605f67a6f22688ac4aca85eb66e6"
+  },
+  "sources": [
+    {
+      "path": "rust/native-support/proof/switch-rs/cases.jsonl",
+      "bytes": 4222419,
+      "sha256": "b2c4c68373ef842492cc148251dcbe6f5d8d64ea1e5d31a6171f45cbf1c7d5eb",
+      "mode": 420
+    },
+    {
+      "path": "rust/native-support/reference/original/scripts/switch-ai-mode.sh",
+      "bytes": 2160,
+      "sha256": "082ab26d53159ccd4d9976fdb8db6602cb0ad4db22531df050ea76b315ea3f74",
+      "mode": 493
+    },
+    {
+      "path": "rust/native-support/reference/api-switch.js",
+      "bytes": 827,
+      "sha256": "fa1f736f18616e2c04ded22e616103307b24fd25c7aa39d87aad0f950c658ca9",
+      "mode": 420
+    },
+    {
+      "path": "rust/native-support/reference/common.js",
+      "bytes": 2157,
+      "sha256": "e5bc57212c187b9d86135754ffd53abb1263b25e1444772f743ed63332e59258",
+      "mode": 420
+    },
+    {
+      "path": "rust/native-support/reference/switch-platform-probe.mjs",
+      "bytes": 6329,
+      "sha256": "c5b402b59d802ddf415539118bea259bb899d1d69fd7c32912a71923e96e5f2e",
+      "mode": 420
+    }
+  ],
+  "mac": {
+    "proof": "rust/native-support/proof/switch-rs",
+    "path": "rust/native-support/proof/switch-rs/cases.jsonl",
+    "bytes": 4222419,
+    "sha256": "b2c4c68373ef842492cc148251dcbe6f5d8d64ea1e5d31a6171f45cbf1c7d5eb",
+    "mode": 420
+  },
+  "linux": {
+    "proof": "rust/native-support/proof/switch-linux-rs",
+    "path": "rust/native-support/proof/switch-linux-rs/cases.jsonl",
+    "bytes": 4222735,
+    "sha256": "67f5ae3ef6e75c06d76cc266c490141136dff82b9eff6db03efbf51b57c678fa",
+    "mode": 420
+  },
+  "capture": {
+    "path": "rust/native-support/host-profiles/data/linux-original-capture.asset",
+    "bytes": 251315,
+    "sha256": "94ee56496e2f4d789b7385a2a1f13a59651d6d5ba96ceb8233f788d993f50804",
+    "mode": 420
+  },
+  "staging": {
+    "path": "rust/native-support/host-profiles/data/linux-original-staging.asset",
+    "bytes": 485061,
+    "sha256": "95b667509472ac7c14898a9514bfe0f0da3f9d4accb13c7d5509992fe027a86b",
+    "mode": 420
+  },
+  "metadata": {
+    "path": "rust/native-support/proof/switch-linux-rs/recorded-from.json",
+    "bytes": 132,
+    "sha256": "1ead5dacacbd6849ff30c5cc8c668fd7d5773806e1caf07f6a8df18cccdb2907",
+    "mode": 420,
+    "source_fingerprint_inherited_from": "rust/native-support/proof/switch-rs/recorded-from.json",
+    "source_metadata_sha256": "3939b09ab2c76265e01ad1f75b8508241f92f55a834f64b4abceb7397bc2f10d",
+    "hash_algorithm": "rust-anything 5.0.2 FNV-1a 64-bit",
+    "coverage_claim": null
+  },
+  "inputs": [
+    {
+      "id": "absent-default",
+      "fn": "switchAi",
+      "fn_args_sha256": "c1fa459d7c31b43364ebc5fc0dddafd90ef6331338119cecf12264ce4ea49a16"
+    },
+    {
+      "id": "absent-invalid",
+      "fn": "switchAi",
+      "fn_args_sha256": "890b85c3980f263885ef4775c2866844b3dc3dd53e484304936657275ea3a1d4"
+    },
+    {
+      "id": "empty-arg",
+      "fn": "switchAi",
+      "fn_args_sha256": "b37477838905c034976719a8a997b3724e060cec107b00a0f6198135f223679e"
+    },
+    {
+      "id": "cloud-empty",
+      "fn": "switchAi",
+      "fn_args_sha256": "630c06c128a4accc930e424d87f160751f47e9e97de09412f1f19188dde77682"
+    },
+    {
+      "id": "local-cloud",
+      "fn": "switchAi",
+      "fn_args_sha256": "cf3c0b1d6216a1a942ac28a4315574cbb3eae7e76a636d69258a81159c01254c"
+    },
+    {
+      "id": "already-local",
+      "fn": "switchAi",
+      "fn_args_sha256": "a43c67a1d1cc8df3c14bd8890b1df888633e1dc7e6677335bc7ee49ed28eded7"
+    },
+    {
+      "id": "duplicates",
+      "fn": "switchAi",
+      "fn_args_sha256": "360379743262533e2e12e4386d12ac8d022917a6aa7c7a03d11eaae811735c72"
+    },
+    {
+      "id": "cloud-local-key",
+      "fn": "switchAi",
+      "fn_args_sha256": "b824f69d291ce2fe617b8aeae13f0f2329fb219540b49dfb6c806ed72970c5ff"
+    },
+    {
+      "id": "cloud-real-key",
+      "fn": "switchAi",
+      "fn_args_sha256": "d6146d80f7c5081f929018714d250f25bb29e4237bcb8ad131bf601c5b846249"
+    },
+    {
+      "id": "crlf",
+      "fn": "switchAi",
+      "fn_args_sha256": "b252579d57f2ac22becdbafa20ebe7e78be29f86dda86301c8b45acaf39f44be"
+    },
+    {
+      "id": "no-final-lf",
+      "fn": "switchAi",
+      "fn_args_sha256": "40d4c6c052a9076d97bdbcd3800b69759cc93d22e0f42d62a19f11344a89ec12"
+    },
+    {
+      "id": "spaces",
+      "fn": "switchAi",
+      "fn_args_sha256": "7eaaa83fc427215dc16c4a82afc91d5f5a42696f48eb40712b231de3c2864f15"
+    },
+    {
+      "id": "existing-backup",
+      "fn": "switchAi",
+      "fn_args_sha256": "f0fff3cdafb521c47fe393280d811878170418d4c8ba5a40a6cf175db72335fa"
+    },
+    {
+      "id": "env-symlink",
+      "fn": "switchAi",
+      "fn_args_sha256": "94c7cb1c8102666a1c5274ca7c56e3aee47a849542187700fa67708fdc9605d9"
+    },
+    {
+      "id": "backup-symlink",
+      "fn": "switchAi",
+      "fn_args_sha256": "aec71c70d16270f3c58dc032a603bfeeb08e114befab1c748af2abf9f80294eb"
+    },
+    {
+      "id": "invalid-existing",
+      "fn": "switchAi",
+      "fn_args_sha256": "46a278fc63ea098d5d951b481ee0f896ffd3007ffc5706be2dde25b76ac1c2c4"
+    },
+    {
+      "id": "backup-directory",
+      "fn": "switchAi",
+      "fn_args_sha256": "af7f2f419a3c823550930cd3a19702a556bfcfbbc80d72a201448ce5a2d61119"
+    },
+    {
+      "id": "env-directory",
+      "fn": "switchAi",
+      "fn_args_sha256": "15eddceef7eacdbc83b15ed95736323b891e08663aecf29187e0a0b950909ca2"
+    },
+    {
+      "id": "argv-too-large",
+      "fn": "switchAi",
+      "fn_args_sha256": "31f62b254546f3ca2c360f02bbe2e07a8ad88e9f1182a589e2e2385050c6e825"
+    },
+    {
+      "id": "env-directory-cloud-backup",
+      "fn": "switchAi",
+      "fn_args_sha256": "ac99e3d15c330f3b1df9ddb0d79c220c309183136a0d52d9e424f5b64dada1c5"
+    },
+    {
+      "id": "env-directory-cloud-empty",
+      "fn": "switchAi",
+      "fn_args_sha256": "864904bbf5fce0af9e552806043e234a65257005b911ea6fd1cd7f095af00ef3"
+    },
+    {
+      "id": "backup-dangling-parent",
+      "fn": "switchAi",
+      "fn_args_sha256": "cc9a44c94346255ccc258876f74dc792aa706122784311c0e9d7ad498d93347d"
+    },
+    {
+      "id": "env-dangling-parent",
+      "fn": "switchAi",
+      "fn_args_sha256": "37f5bccf276a22ca5f653189274ebeeae024e4432faa63414816413d8423fe4b"
+    },
+    {
+      "id": "same-file-backup",
+      "fn": "switchAi",
+      "fn_args_sha256": "de1ee30e9b53e14c49078f0b8d42fea5349d1465efec625668d01cdb59bef296"
+    },
+    {
+      "id": "executable-env",
+      "fn": "switchAi",
+      "fn_args_sha256": "529743eae6d1f069c6b622aeb1b1c599501f798d0aaa5a2e88cdd4867a504b99"
+    },
+    {
+      "id": "readonly-env",
+      "fn": "switchAi",
+      "fn_args_sha256": "f12022a7d0420bc91035336669f345fdcf42e6fe28a6bc4a9add0c144bf36fab"
+    },
+    {
+      "id": "nul-unrelated",
+      "fn": "switchAi",
+      "fn_args_sha256": "0999723820f72eabe90a340fd5b752bf5bffffde635e3987a90ba6c6a22f9369"
+    }
+  ],
+  "case_count": 27,
+  "ok_cases": 26,
+  "error_cases": 1,
+  "raw_repeat_matches": true,
+  "fn_args_and_order_match": true,
+  "expectations_from_original_only": true
+}

@@ -1,0 +1,46 @@
+import hashlib
+import json
+import pathlib
+
+here = pathlib.Path(__file__).resolve().parent
+root = here.parents[3]
+first = here / '06-derive-source-stack-sites.py.asset'
+data = first.read_bytes()
+changes = [
+    ("if instruction['operation'] == 'CallRuntime'\n                    and 'AsyncFunctionAwait' in instruction['operands']\n                    and instruction['source_position_UTF16'] == node['start']",
+     "if instruction['operation'] in ['SuspendGenerator', 'ResumeGenerator']\n                    and instruction['source_position_UTF16'] == node['start']"),
+    ('AST await-start independently present in actual V8 AsyncFunctionAwait source position',
+     'AST await-start independently present in actual V8 generator suspension/resumption source positions'),
+    ("if expected_function != actual_function:\n                continue",
+     "inferred_function = display.get('function_name') or ''\n            if actual_function not in [expected_function, inferred_function]:\n                continue"),
+]
+revised = data.decode()
+for old, new in changes:
+    if revised.count(old) != 1:
+        raise ValueError('source-derived correction must match one exact authored research span')
+    revised = revised.replace(old, new)
+target = here / '06-derive-source-stack-sites-v2.py.asset'
+with target.open('xb') as stream:
+    stream.write(revised.encode())
+target.chmod(0o644)
+spec = json.loads((here / '06-source-site-derivation-command-1-spec.json').read_bytes())
+spec['command'][1] = str(target)
+spec['bound_inputs'][0] = str(target.relative_to(root))
+spec['output_prefix'] = '06-source-site-derivation-command-2'
+spec_path = here / '06-source-site-derivation-command-2-spec.json'
+with spec_path.open('xb') as stream:
+    stream.write((json.dumps(spec, indent=2) + '\n').encode())
+spec_path.chmod(0o644)
+result = {'schema': 'krds/research-only-source-compiler-selector-correction@1',
+          'first_authored_source': str(first.relative_to(root)),
+          'first_source_sha256': hashlib.sha256(data).hexdigest(),
+          'new_authored_source': str(target.relative_to(root)),
+          'new_source_sha256': hashlib.sha256(revised.encode()).hexdigest(),
+          'reason': 'actual V8 infers globalThis.fetch from its source assignment; await-parent positions occur on generator suspension/resumption, not the assumed CallRuntime opcode',
+          'exact_authored_changes': changes, 'first_source_receipt_stdout_and_stderr_preserved': True,
+          'oracle_stack_values_used': False, 'canonical_source_or_assertion_edits': False}
+report = here / '06-source-compiler-selector-correction-1.json'
+with report.open('xb') as stream:
+    stream.write((json.dumps(result, indent=2) + '\n').encode())
+report.chmod(0o644)
+print(json.dumps(result))

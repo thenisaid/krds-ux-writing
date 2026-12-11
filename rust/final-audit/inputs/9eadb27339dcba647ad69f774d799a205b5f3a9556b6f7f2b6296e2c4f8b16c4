@@ -1,0 +1,16 @@
+pass  fmt         formatted
+pass  clippy      no warnings
+pass  cargo test  passed
+pass  unsafe      3 unsafe uses, each with a `// SAFETY:` comment
+pass  lockfile    Cargo.lock matches Cargo.toml
+pass  ported      nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`
+pass  size        43 lines of Rust for 11 lines of TypeScript/JavaScript (3.9x)
+pass  literals    no recorded values written into the port
+pass  tests       1 test, 3 assertions; saved as the baseline once gate passes
+pass  error cases the 1 function that fails in the original has a recorded failing case
+pass  panics      no unwrap, expect or panic where the original returns an error
+pass  build       built /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli-bridge/cli_bridge.node
+pass  coverage    the recorded cases ran 12 of the original's 12 lines (100%)
+pass  api         exports runCli
+pass  behavior    43/43 recorded cases match
+Gate passed.

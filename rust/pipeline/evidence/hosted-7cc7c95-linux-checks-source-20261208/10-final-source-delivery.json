@@ -1,0 +1,904 @@
+{
+  "schema": "krds/staged-pipeline-test-source-delivery@1",
+  "published_parent": "7cc7c954c446cde6e444a82fa2c477a723870826",
+  "implementation": {
+    "path": "rust/pipeline/src/native_lock_sync/qualification.rs",
+    "bytes": 58952,
+    "sha256": "b56323f32d045e2581269b24e19300a2f2b00b6c80b3bc32816b0068ecd8035e",
+    "mode": 420
+  },
+  "private_compile_time_original_inputs": [
+    {
+      "origin": {
+        "path": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/app/Cargo.lock",
+        "bytes": 47095,
+        "sha256": "9212cd0bf6022da622b0660057f26a519a6ed593359f9ab3c62f93eccd3595a1",
+        "mode": 420
+      },
+      "snapshot": {
+        "path": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/fixtures/native-lock-sync/app-original.Cargo.lock.asset",
+        "bytes": 47095,
+        "sha256": "9212cd0bf6022da622b0660057f26a519a6ed593359f9ab3c62f93eccd3595a1",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/app/Cargo.toml",
+        "bytes": 343,
+        "sha256": "03b1188edffb6f29b9b6b436e10f81ad0b446ad374f29d860f94d823d737f0a4",
+        "mode": 420
+      },
+      "snapshot": {
+        "path": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/fixtures/native-lock-sync/app-original.Cargo.toml.asset",
+        "bytes": 343,
+        "sha256": "03b1188edffb6f29b9b6b436e10f81ad0b446ad374f29d860f94d823d737f0a4",
+        "mode": 420
+      }
+    }
+  ],
+  "production_prefix_and_all_test_bodies_unchanged": true,
+  "ordinary_product_staging_and_original_assertions_unchanged": true,
+  "source_patch_review": {
+    "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/09-source-patch-review.json",
+    "bytes": 1878,
+    "sha256": "e907346b285127c36b4432bdef8aded0544b3123b509412a3256d0b1e81e88d7",
+    "mode": 420
+  },
+  "source_patch": {
+    "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/source.patch",
+    "bytes": 50705,
+    "sha256": "11251bd4414043bb6fc5900c9183cd9c84d2546d573c2f5927dc5ad1e09d512d",
+    "mode": 420
+  },
+  "first_actual_failed_clippy": {
+    "name": "strict clippy pipeline",
+    "program": "cargo",
+    "args": [
+      "+1.99.1",
+      "clippy",
+      "--manifest-path",
+      "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/Cargo.toml",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "cargo_target_dir": {
+      "Unix": [
+        47,
+        104,
+        111,
+        109,
+        101,
+        47,
+        114,
+        117,
+        110,
+        110,
+        101,
+        114,
+        47,
+        119,
+        111,
+        114,
+        107,
+        47,
+        107,
+        114,
+        100,
+        115,
+        45,
+        117,
+        120,
+        45,
+        119,
+        114,
+        105,
+        116,
+        105,
+        110,
+        103,
+        47,
+        107,
+        114,
+        100,
+        115,
+        45,
+        117,
+        120,
+        45,
+        119,
+        114,
+        105,
+        116,
+        105,
+        110,
+        103,
+        47,
+        114,
+        117,
+        115,
+        116,
+        47,
+        112,
+        105,
+        112,
+        101,
+        108,
+        105,
+        110,
+        101,
+        47,
+        116,
+        97,
+        114,
+        103,
+        101,
+        116,
+        47,
+        99,
+        105,
+        47,
+        99,
+        104,
+        101,
+        99,
+        107,
+        115,
+        47,
+        99,
+        97,
+        114,
+        103,
+        111,
+        45,
+        116,
+        97,
+        114,
+        103,
+        101,
+        116
+      ]
+    },
+    "exit_code": 101,
+    "signal": null,
+    "timed_out": false,
+    "stdout": {
+      "path": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/checks/086.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/checks/086.stderr",
+      "bytes": 1861,
+      "sha256": "fac9fad68d6953cecc0abe2e244cff6047a3f1bc4e7df443309e46465106dee0"
+    }
+  },
+  "owner_retained_failures_and_existing_archive_custody": {
+    "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/01-before-source-and-retained-failures.json",
+    "bytes": 9798,
+    "sha256": "57c086e091a1db0b7fd52b67cb1e889e364245f1131fbefeb8ec5dd78c728c37",
+    "mode": 420
+  },
+  "prior_sealed_platform_delivery_unchanged": {
+    "path": "rust/pipeline/evidence/hosted-7cc7c95-platform-shared-20261208/17-final-source-delivery.json",
+    "bytes": 39412,
+    "sha256": "3842a9cfea762f52e565ea5fcff2feece14a5943e19fb883ecb66b69b51af2ad",
+    "mode": 420
+  },
+  "checks": [
+    {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/03-actual-staged-checks-source-view.json",
+        "bytes": 214598,
+        "sha256": "ab88f8fee1556a4a1ec8f24fc18d195c96a407da7ce686653559d794ccac4c1c",
+        "mode": 420
+      },
+      "command": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/03-actual-staged-checks-source-view.command.json.asset",
+        "bytes": 522,
+        "sha256": "f359abcfbb7a48c625a15fd963406012501c304d476a1d90efa6446aeebe1f8a",
+        "mode": 420
+      },
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/03-actual-staged-checks-source-view.stdout",
+        "bytes": 423,
+        "sha256": "c498cdeb60ec697191cce3432eb9521ad956422cb3cf4126d8eff24355a055d6",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/03-actual-staged-checks-source-view.stderr",
+        "bytes": 460,
+        "sha256": "4845cd812e21b5028158cdf14661c4062659dc42a347b51291df01e25e2d06d8",
+        "mode": 420
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/04-actual-staged-strict-pipeline-clippy.json",
+        "bytes": 214698,
+        "sha256": "c0516a15bbc2b55cfc3062719ecfa6a510e77ad4f96c37db6bedd0bf69ba5ade",
+        "mode": 420
+      },
+      "command": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/04-actual-staged-strict-pipeline-clippy.command.json.asset",
+        "bytes": 556,
+        "sha256": "28fb39af7eff77fc875f3ecd7fb2d9ad4eec249741a81e463fc8fefe36440d5f",
+        "mode": 420
+      },
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/04-actual-staged-strict-pipeline-clippy.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/04-actual-staged-strict-pipeline-clippy.stderr",
+        "bytes": 6844,
+        "sha256": "e119d7b110dca3bb6908817c0ac7a4778675ec8a05446306f77bdab5a84ee1ff",
+        "mode": 420
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/05-staged-native-lock-qualification-controls.json",
+        "bytes": 214727,
+        "sha256": "462a97a68f4e72712ab8b603b7a7807e1118cdfb4c62ab8a4bdb01fdf3922abd",
+        "mode": 420
+      },
+      "command": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/05-staged-native-lock-qualification-controls.command.json.asset",
+        "bytes": 566,
+        "sha256": "d0792e5938f0cb6ecbce3b72311fc83fc8d5e414a36cbba310dffd0ab01ca91a",
+        "mode": 420
+      },
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/05-staged-native-lock-qualification-controls.stdout",
+        "bytes": 1400,
+        "sha256": "a3c31c79a8e2e2dfb69828c5a432998dc1b6d423f95eaaac12c4c15c38622e7a",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/05-staged-native-lock-qualification-controls.stderr",
+        "bytes": 6536,
+        "sha256": "09ea1bae4fc0cdf8bd1219d52a8b9beea5623ab029f85da949b1ecb2c7433b27",
+        "mode": 420
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/06-original-product-staging-assertion.json",
+        "bytes": 214730,
+        "sha256": "27ac9346e30b749b9815aa3e0291796d7319bbb170471758b0c61fa1ac1c98ae",
+        "mode": 420
+      },
+      "command": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/06-original-product-staging-assertion.command.json.asset",
+        "bytes": 607,
+        "sha256": "d9a1e5bbd2eac0cde357abe80ac08c546046bb943373e5c4c051cf94a74ed3b6",
+        "mode": 420
+      },
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/06-original-product-staging-assertion.stdout",
+        "bytes": 192,
+        "sha256": "2b5122f1ffc71ae446892bd327dd031460f113ba57b259231836917eb28f1ca4",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/06-original-product-staging-assertion.stderr",
+        "bytes": 334,
+        "sha256": "ae80b3240e258f034813d5814cecbec0bcd9e3fca16f21a4d712aa791f5f2610",
+        "mode": 420
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/07-final-strict-locked-release-clippy.json",
+        "bytes": 214584,
+        "sha256": "cc18f266c8830c52cb4c9bff310ad8a8b3b752bfa47fae0fa91abcca8b59c851",
+        "mode": 420
+      },
+      "command": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/07-final-strict-locked-release-clippy.command.json.asset",
+        "bytes": 448,
+        "sha256": "cc1935ae7aac1f1ea0595cd7fc54929b673f2efe80315f45655b1a8e1b0ea519",
+        "mode": 420
+      },
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/07-final-strict-locked-release-clippy.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/07-final-strict-locked-release-clippy.stderr",
+        "bytes": 171,
+        "sha256": "1c3aae757d376cf80a4eb41972527fabbd3f8cf20b0ada3a6f743da6189614dd",
+        "mode": 420
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/08-final-locked-native-cli-build.json",
+        "bytes": 214526,
+        "sha256": "d62e05d55dc3ce4ffbd7e39ae837478ca75cf36dcea7b6e0ecd929ef976063e6",
+        "mode": 420
+      },
+      "command": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/08-final-locked-native-cli-build.command.json.asset",
+        "bytes": 434,
+        "sha256": "8ea9f121aed5e592ae1a12b67ecdbcd984c5c1d4893b6b87462b7724453a4acf",
+        "mode": 420
+      },
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/08-final-locked-native-cli-build.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/08-final-locked-native-cli-build.stderr",
+        "bytes": 172,
+        "sha256": "1c2e5d574954030c226cf72bf0d76fa8cef14962206ee474363868f20a04499a",
+        "mode": 420
+      }
+    }
+  ],
+  "pinned_fmt": {
+    "schema": "krds/current-hosted-observation@1",
+    "command": [
+      "/Users/7457948/.cargo/bin/cargo",
+      "+1.99.1",
+      "fmt",
+      "--manifest-path",
+      "rust/pipeline/Cargo.toml",
+      "--",
+      "--check"
+    ],
+    "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+    "started_utc": "2026-12-07T22:03:04.691805+00:00",
+    "elapsed_seconds": 0.90756516600959,
+    "exit_code": 0,
+    "error": null,
+    "timed_out": false,
+    "streams": {
+      "stdout": {
+        "path": "rust/build/hosted-a7623c0-1/139-private-compile-input-source-fmt.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "rust/build/hosted-a7623c0-1/139-private-compile-input-source-fmt.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "distinct_existing_focused_controls_passed": 11,
+  "staged_inventory_rows": 4536,
+  "complete_staged_inputs_unchanged": true,
+  "source_and_custody_rows": 284,
+  "source_table_sha256": "391dac6786a82b0c9b7e92855610d6698d89c3ec93d080f65b12eb17761c013f",
+  "native_cli": {
+    "original": {
+      "path": "rust/pipeline/target/release/krds-pipeline",
+      "bytes": 5036640,
+      "sha256": "978d1c63dbaa3c7207f647dc37b816c39cb98f8de06fcc3ed3a473ad79282d5c",
+      "mode": 493
+    },
+    "snapshot": {
+      "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/08-final-locked-native-cli-build.cli-after.asset",
+      "bytes": 5036640,
+      "sha256": "978d1c63dbaa3c7207f647dc37b816c39cb98f8de06fcc3ed3a473ad79282d5c",
+      "mode": 493
+    }
+  },
+  "native_cli_locked_build_command_sha256": "8ea9f121aed5e592ae1a12b67ecdbcd984c5c1d4893b6b87462b7724453a4acf",
+  "all_originals_locks_history_bootstrap_rows_unchanged": true,
+  "originals_locks_history_bootstrap_rows": 273,
+  "both_observed_indices_unchanged": true,
+  "report": {
+    "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/report.md",
+    "bytes": 2564,
+    "sha256": "de08f206558e8a9d1a8502c8630af36fb5fb0a9a28e729db5a4a26d4ec152bd0",
+    "mode": 420
+  },
+  "retained_recorders_and_commands": [
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/prepare-linux-checks-source-custody.py",
+        "bytes": 5743,
+        "sha256": "4c6eca92a0b6d87fc0455d394d43e41943ee033dc1d23064157cba8efbe831fb",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/prepare-linux-checks-source-custody.py.asset",
+        "bytes": 5743,
+        "sha256": "4c6eca92a0b6d87fc0455d394d43e41943ee033dc1d23064157cba8efbe831fb",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/prepare-linux-checks-final-recorder.py",
+        "bytes": 4916,
+        "sha256": "688f348c8e1070eb1ef7fb26d495b6a04d376175da441a9f59ed5ec7ee53cd89",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/prepare-linux-checks-final-recorder.py.asset",
+        "bytes": 4916,
+        "sha256": "688f348c8e1070eb1ef7fb26d495b6a04d376175da441a9f59ed5ec7ee53cd89",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/guard-staged-pipeline-checks.py",
+        "bytes": 3431,
+        "sha256": "a331574a0533847127f11c9fc8afcab23f72bab85c62fb441a6eaa985e3104fb",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/guard-staged-pipeline-checks.py.asset",
+        "bytes": 3431,
+        "sha256": "a331574a0533847127f11c9fc8afcab23f72bab85c62fb441a6eaa985e3104fb",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/seal-linux-checks-source-patch.py",
+        "bytes": 3181,
+        "sha256": "a1dbd486c38348cc7a6850cf5a957d9299d8655ebeed4110ab6062bc97909ada",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/seal-linux-checks-source-patch.py.asset",
+        "bytes": 3181,
+        "sha256": "a1dbd486c38348cc7a6850cf5a957d9299d8655ebeed4110ab6062bc97909ada",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/seal-linux-checks-source-delivery.py",
+        "bytes": 6496,
+        "sha256": "cc78d666f71a7bc0a75d56127bbe71cf6e2c9fbfb8fb67a1df42cd742bfd933b",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/seal-linux-checks-source-delivery.py.asset",
+        "bytes": 6496,
+        "sha256": "cc78d666f71a7bc0a75d56127bbe71cf6e2c9fbfb8fb67a1df42cd742bfd933b",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/138-prepare-linux-checks-source-custody.json",
+        "bytes": 836,
+        "sha256": "72b0f8928af6bebed78adea6731539411ed3aadd29af7e6ac599afd6fc2bcc2a",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/138-prepare-linux-checks-source-custody.json.asset",
+        "bytes": 836,
+        "sha256": "72b0f8928af6bebed78adea6731539411ed3aadd29af7e6ac599afd6fc2bcc2a",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/138-prepare-linux-checks-source-custody.stdout",
+        "bytes": 1500,
+        "sha256": "d9bc6af6823d60fd59a76285a033b84732eec4aa8229fb87e1f4848abedca41d",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/138-prepare-linux-checks-source-custody.stdout.asset",
+        "bytes": 1500,
+        "sha256": "d9bc6af6823d60fd59a76285a033b84732eec4aa8229fb87e1f4848abedca41d",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/138-prepare-linux-checks-source-custody.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/138-prepare-linux-checks-source-custody.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/139-private-compile-input-source-fmt.json",
+        "bytes": 881,
+        "sha256": "881ea8f82f7e97072973ef094f9825d59bfe68c84424349b9fac0010fa473bc3",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/139-private-compile-input-source-fmt.json.asset",
+        "bytes": 881,
+        "sha256": "881ea8f82f7e97072973ef094f9825d59bfe68c84424349b9fac0010fa473bc3",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/139-private-compile-input-source-fmt.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/139-private-compile-input-source-fmt.stdout.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/139-private-compile-input-source-fmt.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/139-private-compile-input-source-fmt.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/140-prepare-final-checks-source-recorder.json",
+        "bytes": 837,
+        "sha256": "29f8cc051ff9abda925c5fc0e8128265dfe3cff0e322bc23b03bf1f5389a389e",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/140-prepare-final-checks-source-recorder.json.asset",
+        "bytes": 837,
+        "sha256": "29f8cc051ff9abda925c5fc0e8128265dfe3cff0e322bc23b03bf1f5389a389e",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/140-prepare-final-checks-source-recorder.stdout",
+        "bytes": 456,
+        "sha256": "b474076e78d2db4394ce0950ea808cf3792c8c39d8d9c4606015df454151e302",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/140-prepare-final-checks-source-recorder.stdout.asset",
+        "bytes": 456,
+        "sha256": "b474076e78d2db4394ce0950ea808cf3792c8c39d8d9c4606015df454151e302",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/140-prepare-final-checks-source-recorder.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/140-prepare-final-checks-source-recorder.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/141-actual-staged-checks-source-view.json",
+        "bytes": 1275,
+        "sha256": "05674f19d124730f5a6ff4f8d2c7e75a9ae634691eca6fca0c7fed4a47c272e1",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/141-actual-staged-checks-source-view.json.asset",
+        "bytes": 1275,
+        "sha256": "05674f19d124730f5a6ff4f8d2c7e75a9ae634691eca6fca0c7fed4a47c272e1",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/141-actual-staged-checks-source-view.stdout",
+        "bytes": 817,
+        "sha256": "ec7648cee866d2d60ed6d9728542b0f096ef28e694235e7a8ab57d7110d96605",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/141-actual-staged-checks-source-view.stdout.asset",
+        "bytes": 817,
+        "sha256": "ec7648cee866d2d60ed6d9728542b0f096ef28e694235e7a8ab57d7110d96605",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/141-actual-staged-checks-source-view.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/141-actual-staged-checks-source-view.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/142-actual-staged-strict-pipeline-clippy.json",
+        "bytes": 1315,
+        "sha256": "de96ab3ec40b70579b6979e583ba701652d7b91bf8f7b36463a763b30a757264",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/142-actual-staged-strict-pipeline-clippy.json.asset",
+        "bytes": 1315,
+        "sha256": "de96ab3ec40b70579b6979e583ba701652d7b91bf8f7b36463a763b30a757264",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/142-actual-staged-strict-pipeline-clippy.stdout",
+        "bytes": 1001,
+        "sha256": "dce8cb205217525c52cb2e083579c7707562632935449a57f9fa227817bcac0b",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/142-actual-staged-strict-pipeline-clippy.stdout.asset",
+        "bytes": 1001,
+        "sha256": "dce8cb205217525c52cb2e083579c7707562632935449a57f9fa227817bcac0b",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/142-actual-staged-strict-pipeline-clippy.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/142-actual-staged-strict-pipeline-clippy.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/143-staged-native-lock-qualification-controls.json",
+        "bytes": 1330,
+        "sha256": "1676e839a9fedc391720e358b684c4d18d80d4ae0fefd024b55cbc211ba8d959",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/143-staged-native-lock-qualification-controls.json.asset",
+        "bytes": 1330,
+        "sha256": "1676e839a9fedc391720e358b684c4d18d80d4ae0fefd024b55cbc211ba8d959",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/143-staged-native-lock-qualification-controls.stdout",
+        "bytes": 1016,
+        "sha256": "54fc08e8592642c1a2766534d2a940803f66c49db31aefc0c06cd5a47ca661eb",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/143-staged-native-lock-qualification-controls.stdout.asset",
+        "bytes": 1016,
+        "sha256": "54fc08e8592642c1a2766534d2a940803f66c49db31aefc0c06cd5a47ca661eb",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/143-staged-native-lock-qualification-controls.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/143-staged-native-lock-qualification-controls.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/144-seal-reviewed-private-test-source-patch.json",
+        "bytes": 839,
+        "sha256": "d873359eaa02eb6983816740d38a577c3273da84fb468246f961320932248fcd",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/144-seal-reviewed-private-test-source-patch.json.asset",
+        "bytes": 839,
+        "sha256": "d873359eaa02eb6983816740d38a577c3273da84fb468246f961320932248fcd",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/144-seal-reviewed-private-test-source-patch.stdout",
+        "bytes": 1878,
+        "sha256": "e907346b285127c36b4432bdef8aded0544b3123b509412a3256d0b1e81e88d7",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/144-seal-reviewed-private-test-source-patch.stdout.asset",
+        "bytes": 1878,
+        "sha256": "e907346b285127c36b4432bdef8aded0544b3123b509412a3256d0b1e81e88d7",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/144-seal-reviewed-private-test-source-patch.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/144-seal-reviewed-private-test-source-patch.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/145-original-product-staging-assertion.json",
+        "bytes": 1354,
+        "sha256": "ac44cc0e552f83301421cbbf51b7acb58bc50e2e0fa0a845fcb0969979a64cfa",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/145-original-product-staging-assertion.json.asset",
+        "bytes": 1354,
+        "sha256": "ac44cc0e552f83301421cbbf51b7acb58bc50e2e0fa0a845fcb0969979a64cfa",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/145-original-product-staging-assertion.stdout",
+        "bytes": 995,
+        "sha256": "ae93be8b9dea9ce3fb2be2a81aa29bdf458b04e8f2453cfa27d3f2d97de04c5b",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/145-original-product-staging-assertion.stdout.asset",
+        "bytes": 995,
+        "sha256": "ae93be8b9dea9ce3fb2be2a81aa29bdf458b04e8f2453cfa27d3f2d97de04c5b",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/145-original-product-staging-assertion.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/145-original-product-staging-assertion.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/146-final-source-strict-release-clippy.json",
+        "bytes": 1240,
+        "sha256": "9d5c96f85e68b89d3b3a19727b6a97232b37f07b9dd1d53c302baaf05d463e54",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/146-final-source-strict-release-clippy.json.asset",
+        "bytes": 1240,
+        "sha256": "9d5c96f85e68b89d3b3a19727b6a97232b37f07b9dd1d53c302baaf05d463e54",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/146-final-source-strict-release-clippy.stdout",
+        "bytes": 821,
+        "sha256": "90c12dd615efd3582d6ab7a5c58632bdd282b8b9a6b2ab5c9cce8ddcd4ca8664",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/146-final-source-strict-release-clippy.stdout.asset",
+        "bytes": 821,
+        "sha256": "90c12dd615efd3582d6ab7a5c58632bdd282b8b9a6b2ab5c9cce8ddcd4ca8664",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/146-final-source-strict-release-clippy.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/146-final-source-strict-release-clippy.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/147-final-source-locked-release-cli-build.json",
+        "bytes": 1219,
+        "sha256": "185a8c8c6be51e2c5856f04fe9226e4697c34fb4ab3da0e4aae9d3c100746159",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/147-final-source-locked-release-cli-build.json.asset",
+        "bytes": 1219,
+        "sha256": "185a8c8c6be51e2c5856f04fe9226e4697c34fb4ab3da0e4aae9d3c100746159",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/147-final-source-locked-release-cli-build.stdout",
+        "bytes": 811,
+        "sha256": "f1513622a8c004e6e295350c5cf850831164c2ebb0413ca6d939944119b50fce",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/147-final-source-locked-release-cli-build.stdout.asset",
+        "bytes": 811,
+        "sha256": "f1513622a8c004e6e295350c5cf850831164c2ebb0413ca6d939944119b50fce",
+        "mode": 420
+      }
+    },
+    {
+      "origin": {
+        "path": "rust/build/hosted-a7623c0-1/147-final-source-locked-release-cli-build.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "retained": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208/147-final-source-locked-release-cli-build.stderr.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    }
+  ],
+  "prior_linux_job_failure_preserved": true,
+  "fresh_exact_host_platform_runtime_required": true,
+  "capture_replay_producer_or_path_dependent_proof_invoked": false,
+  "publication_commit_push_or_shared_index_mutation_performed": false
+}

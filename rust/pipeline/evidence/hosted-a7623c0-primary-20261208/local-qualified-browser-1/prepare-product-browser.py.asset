@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Verify and materialize actual portable product bytes in a fresh owned view."""
+from pathlib import Path, PurePosixPath
+import hashlib
+import json
+import shutil
+import stat
+import tarfile
+
+ROOT = Path(__file__).resolve().parents[3]
+BUILD = Path(__file__).resolve().parent
+ARTIFACT = BUILD / "linux-complete-artifact-1"
+DEST = ROOT / "rust/dist/hosted-a7623c0-linux-browser-1"
+OWNER = ROOT / "rust/verification/product-final/evidence/hosted-a7623c0-browser-fixture-1"
+REPORT = ROOT / "rust/pipeline/evidence/hosted-a7623c0-primary-20261208/browser-product-custody-1.json"
+
+
+def seal(path):
+    metadata = path.lstat()
+    assert stat.S_ISREG(metadata.st_mode) and not path.is_symlink(), path
+    data = path.read_bytes()
+    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+            "mode": stat.S_IMODE(metadata.st_mode)}
+
+
+def table(root):
+    result = {}
+    for path in sorted(root.rglob("*")):
+        assert not path.is_symlink(), path
+        if path.is_file():
+            result[str(path.relative_to(root))] = seal(path)
+        else:
+            assert path.is_dir(), path
+    return result
+
+
+assert not DEST.exists() and not OWNER.exists() and not REPORT.exists()
+release = json.loads((ARTIFACT / "release/release.json").read_text())
+staging = json.loads((ARTIFACT / "release/staging.json").read_text())
+assert release["passed"] is True and staging["source_unchanged"] is True
+relocations = {row["path"]: row for row in staging["proof_root_relocations"]}
+DEST.mkdir()
+variants = []
+sources = None
+for variant in release["variants"]:
+    name = variant["name"]
+    assert name in {"public", "internal"}
+    archive = ARTIFACT / "release/archives" / (name + ".tar.gz")
+    archive_seal = seal(archive)
+    assert archive_seal["bytes"] == variant["archive"]["bytes"]
+    assert archive_seal["sha256"] == variant["archive"]["sha256"]
+    expected = variant["archive"]["files"]
+    output = DEST / name
+    output.mkdir()
+    seen = set()
+    with tarfile.open(archive, "r:gz") as tar:
+        for member in tar:
+            path = PurePosixPath(member.name)
+            assert member.isfile() and not member.issym() and not member.islnk()
+            assert not path.is_absolute() and ".." not in path.parts
+            assert path.parts[0] == name and len(path.parts) > 1
+            relative = str(PurePosixPath(*path.parts[1:]))
+            assert relative in expected and relative not in seen, member.name
+            seen.add(relative)
+            data = tar.extractfile(member).read()
+            row = expected[relative]
+            assert len(data) == row["bytes"] and hashlib.sha256(data).hexdigest() == row["sha256"]
+            assert stat.S_IMODE(member.mode) == row["mode"]
+            target = output / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.open("xb").write(data)
+            target.chmod(row["mode"])
+    assert seen == set(expected) and table(output) == expected
+    assert seal(output / "release-manifest.json")["sha256"] == variant["manifest_sha256"]
+    info = json.loads((output / "build-info.json").read_text())
+    assert info["git_head"] == "a7623c083f70c942c5574b1f55a88e2fff6357ff"
+    assert info["target"] == "x86_64-unknown-linux-gnu"
+    assert info["sources_before"] == info["sources_after"] and info["changed_inputs"] == []
+    current, justified = {}, []
+    for relative, row in info["sources_before"].items():
+        actual = seal(ROOT / relative)
+        current[relative] = actual
+        if actual == row:
+            continue
+        relocation = relocations[relative]
+        assert actual["sha256"] == relocation["input_sha256"]
+        config = json.loads((ROOT / relative).read_text())
+        assert config["root"] == relocation["old_root"]
+        config["root"] = relocation["new_root"]
+        serialized = (json.dumps(config, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
+        assert len(serialized) == row["bytes"]
+        assert hashlib.sha256(serialized).hexdigest() == row["sha256"] == relocation["output_sha256"]
+        assert actual["mode"] == row["mode"]
+        justified.append({"path": relative, "canonical": actual, "staged": row,
+                          "exact_existing_staging_relocation": relocation})
+    if sources is None:
+        sources = current
+    else:
+        assert sources == current
+    variants.append({"name": name, "archive": archive_seal,
+                     "manifest_sha256": variant["manifest_sha256"],
+                     "package": str(output.relative_to(ROOT)), "files": expected,
+                     "build_source_count": len(current), "staging_only_differences": justified})
+
+OWNER.mkdir()
+shutil.copytree(ROOT / "rust/verification/product-final/inputs/responses", OWNER / "inputs/responses")
+responses = table(ROOT / "rust/verification/product-final/inputs/responses")
+assert table(OWNER / "inputs/responses") == responses
+driver_inputs = {p: seal(ROOT / p) for p in [
+    "rust/verification/product-final/scripts/browser-pairs.mjs",
+    "rust/verification/product-final/fixture.rs",
+    "rust/verification/product-final/fixture-check.rs",
+    "rust/verification/product-final/inputs/host-sinks.js",
+    "rust/verification/product-final/inputs/reference-sources.json",
+]}
+index = Path("/Users/7457948/KRDS/.git/worktrees/rust-service-migration/index")
+report = {"schema": "krds/actual-linux-portable-browser-product-custody@1",
+          "artifact_id": 16093458467, "artifact_custody": seal(BUILD / "linux-complete-artifact-1-custody.json"),
+          "release_report": seal(ARTIFACT / "release/release.json"),
+          "staging_report": seal(ARTIFACT / "release/staging.json"),
+          "variants": variants, "exact_current_product_sources": sources,
+          "driver_inputs": driver_inputs, "original_response_inputs": responses,
+          "fresh_fixture_owner": str(OWNER.relative_to(ROOT)), "shared_index": seal(index),
+          "qualification": False, "browser_executed": False,
+          "boundary": "Actual hosted portable browser bytes only; Linux ELF execution and final app/runtime qualification remain separate."}
+REPORT.open("x").write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+print(json.dumps({"report": str(REPORT.relative_to(ROOT)), "report_sha256": seal(REPORT)["sha256"],
+                  "variants": len(variants), "source_count": len(sources), "fixture_owner": str(OWNER),
+                  "internal_package": str(DEST / "internal")}))

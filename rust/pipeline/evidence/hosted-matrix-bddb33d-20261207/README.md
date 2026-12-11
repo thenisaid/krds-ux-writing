@@ -1,0 +1,13 @@
+# Completed hosted matrix at `bddb33d`
+
+The exact PR source is `bddb33d4101a442e8de5b1daec23f6eff47f2ee2`, and the completed product run is [47722925969](https://github.com/thenisaid/krds-ux-writing/actions/runs/47722925969). The actual Mac GUI/package and official/default Vercel and Cloudflare runtime jobs pass. The complete Mac proof job, Linux job and Windows infrastructure job fail. Windows GUI was skipped after its test failure. Original tests, PR writing lint and Pages build also pass.
+
+[The custody index](index.json) records all five job results, four API-bound artifact hashes, 551 artifact entries and 86 exact observation files. Each product artifact is stored once as its unchanged GitHub ZIP in a separate `.asset` file. `observations.asset` is a lossless gzip/PAX archive of the API requests, receipts and job logs. No captured result, original expectation, file mode or first failure was changed.
+
+The Mac proof wrapper stops with `No such file or directory (os error 2)` before any gate. Its consumed staging omits two sealed provenance files and the original build adapter's directory named `build`. Linux also exposes the remaining native test that reads the Mac switch corpus, an operations wrapper rejecting 36 matching rows, a container scratch permission error before replay, and missing app fallback measurement. Windows fails four inventory-integrity tests before GUI preparation; the old log does not expose its consumed inventory hash.
+
+The local controlled `CRLF` checkout reproduces changed inventory and original-corpus bytes. The proposed repository `.gitattributes` preserves their exact Git bytes under that same checkout. This is local reproduction and source verification; the actual Windows correction remains a requirement for the next head. The existing inventory hash and assertions remain unchanged.
+
+The user's separate external Vercel error is exactly `Command "npm run verciel-build" exited with 1`. Both package entry points previously lack that script name and locally reproduce a missing-script error. The source aliases use the identical existing Cargo command. The external wrapper text alone does not establish its internal cause, and the next external build remains required. No authentication, dashboard setting or corporate filter was changed.
+
+These archives are the original observations of this failed head. Later source fixes, scoped tests and final hosted qualification are separate evidence. The full actual Mac/Linux 33-slot and 6239-case matrices, Linux app lift, Windows GUI and final product qualification remain required. Existing Mac records, the separately sealed original Linux corpus, original assertions, security handling and the 20-second GUI deadline remain preserved.

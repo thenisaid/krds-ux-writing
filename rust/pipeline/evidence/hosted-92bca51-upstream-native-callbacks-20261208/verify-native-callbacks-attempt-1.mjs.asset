@@ -1,0 +1,392 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
+
+// This verifier constructs only declared host/mock inputs. Immutable upstream
+// callback observations are read by the comparison side and never sent to Rust.
+const upstream = 'fd6490132f27a103f29da14e9f5c610231de6669';
+const protocol = 'krds/native-callback-probe@1';
+const identities = {
+  'source-manifest.json': [59752, '90c6c328b42ce2723922dd90d920aa21786a25f4c38c570ed7134e7b54f6a696'],
+  'oracle-contract.json': [1159790, '12bcffb7024b9f535e39c1b61d8fd8c9b8a449b7f984ea430a93b70ba7c7c1cc'],
+  'oracle-corpus.jsonl': [32203796, '9b282ae026a084458c72ac4218875d4e680477a24e399ac37c886d36e03e4886'],
+  'oracle-repeat-comparison.json': [1052780, 'e0a4c4034c9a090b3b3f5f17d365aa85d3cb8caad6c1805fc3bd0f647e69a195'],
+  'recorder/record-callback.mjs': [14146, '07dbcb9c0a4f04ed6a641103202d73e29254dfd7ff053bd1f5a1845889520c81'],
+  'reference.json': [8441, '0e5ec574921efade2a85a8e8182810a8caf4bff34aac5907dc8f1eea0521a10e'],
+};
+const options = {};
+for (let index = 2; index < process.argv.length; index += 2) {
+  const name = process.argv[index];
+  if (!['--root', '--reference', '--native', '--binding', '--out', '--case', '--json-bom-count'].includes(name)
+      || name in options || process.argv[index + 1] === undefined) throw new Error('invalid verifier argument: ' + name);
+  options[name] = process.argv[index + 1];
+}
+for (const name of ['--root', '--reference', '--native', '--binding', '--out']) {
+  if (!(name in options)) throw new Error('required verifier argument: ' + name);
+}
+const root = path.resolve(options['--root']);
+const reference = path.resolve(options['--reference']);
+const native = path.resolve(options['--native']);
+const bindingPath = path.resolve(options['--binding']);
+const out = path.resolve(options['--out']);
+const bomCount = Number(options['--json-bom-count'] ?? 2);
+if (![1, 2].includes(bomCount)) throw new Error('JSON BOM host metadata must be exactly one or two');
+const hash = (data) => createHash('sha256').update(data).digest('hex');
+const bytes = (input) => {
+  const data = Buffer.from(input);
+  return { bytes: data.length, sha256: hash(data), base64: data.toString('base64') };
+};
+const relative = (name) => path.relative(root, name);
+const state = (info) => [info.dev, info.ino, info.size, info.mtimeNs, info.mode, info.nlink].map(String).join(':');
+const consumed = new Map();
+function read(name) {
+  const before = fs.lstatSync(name, { bigint: true });
+  if (!before.isFile() || before.nlink !== 1n) throw new Error('nonordinary verifier input: ' + name);
+  const data = fs.readFileSync(name);
+  const after = fs.lstatSync(name, { bigint: true });
+  if (state(before) !== state(after) || BigInt(data.length) !== after.size) throw new Error('input changed during read: ' + name);
+  const seal = { path: relative(name), bytes: data.length, sha256: hash(data), mode: Number(after.mode & 0o7777n) };
+  consumed.set(name, seal);
+  return { data, seal };
+}
+const sameSeal = (actual, expected) => ['bytes', 'sha256', 'mode'].every((key) => actual[key] === expected[key]);
+function bound(expected) {
+  const name = path.isAbsolute(expected.path) ? expected.path : path.resolve(root, expected.path);
+  const actual = read(name);
+  if (!sameSeal(actual.seal, expected)) throw new Error('bound byte/mode identity differs: ' + expected.path);
+  return actual;
+}
+function save(name, data) {
+  const filename = path.join(out, name);
+  fs.mkdirSync(path.dirname(filename), { recursive: true });
+  fs.writeFileSync(filename, data, { flag: 'wx', mode: 0o644 });
+  fs.chmodSync(filename, 0o644);
+  return read(filename).seal;
+}
+const saveJSON = (name, value) => save(name, Buffer.from(JSON.stringify(value, null, 2) + '\n'));
+function fromBytes(value) {
+  if (!value || typeof value.base64 !== 'string') throw new Error('missing literal byte input');
+  const data = Buffer.from(value.base64, 'base64');
+  if (data.length !== value.bytes || data.toString('base64') !== value.base64
+      || (value.sha256 !== undefined && hash(data) !== value.sha256)) throw new Error('literal bytes differ from their size/hash/canonical encoding');
+  return data;
+}
+function completeBytes(value) {
+  if (value && typeof value === 'object' && 'base64' in value) return bytes(fromBytes(value));
+  if (Array.isArray(value)) return value.map(completeBytes);
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, completeBytes(child)]));
+  return value;
+}
+function headerObservation(headers) {
+  const fields = [...headers.entries()];
+  return { fields, field_bytes: fields.map(([name, value]) => ({ name: bytes(Buffer.from(name)), value: bytes(Buffer.from(value)) })),
+    mock_serialized_block: bytes(Buffer.from(fields.map(([name, value]) => name + ': ' + value + '\r\n').join('') + '\r\n')),
+    serialization_is_provider_wire: false };
+}
+function originalHeaderBytes(fields) {
+  return fields.map(([name, value]) => ({ name: bytes(Buffer.from(String(name))), value: bytes(Buffer.from(String(value))) }));
+}
+function mockABI(step) {
+  const reply = step.mock.api;
+  let response = null;
+  if (reply.kind === 'sse') response = new Response(new ReadableStream({}, { highWaterMark: 0 }),
+    { status: reply.status, headers: { 'Content-Type': 'text/event-stream' } });
+  else if (reply.kind === 'http-error') response = new Response(fromBytes(reply.body), { status: reply.status });
+  else if (reply.kind === 'no-body') response = new Response(null, { status: reply.status });
+  else if (reply.kind !== 'throw') throw new Error('undeclared API mock kind');
+  return { response_headers: response ? [...response.headers.entries()] : [],
+    api_error: { name: reply.name ?? 'Error', message: reply.message ?? '' },
+    read_error: { name: 'Error', message: reply.read_error_message ?? '' },
+    // These messages are the frozen recorder's local mock errors, never API answers.
+    kv_errors: { incr: { name: 'Error', message: 'deterministic local KV increment refusal' },
+      expire: { name: 'Error', message: 'deterministic local KV expiry refusal' } } };
+}
+function makeInput(contract, scenario, handler) {
+  let now = contract.clock.initial_ms;
+  const requestSnapshots = [];
+  const steps = scenario.steps.map((step) => {
+    now += step.advance_fixed_clock_ms;
+    const init = { method: step.request.method, headers: step.request.header_fields };
+    if (step.request.body !== null) init.body = fromBytes(step.request.body);
+    const request = new Request(step.request.url, init);
+    requestSnapshots.push({ url: request.url, method: request.method, headers: headerObservation(request.headers),
+      literal_body: step.request.body, body_used_before: request.bodyUsed, service_env: step.service_env, fixed_clock_ms: now });
+    return { request: { ...step.request, method: request.method, url: request.url,
+      effective_headers: Object.fromEntries(request.headers.entries()) }, service_env: step.service_env,
+      advance_fixed_clock_ms: step.advance_fixed_clock_ms, mock: step.mock, mock_abi: mockABI(step) };
+  });
+  return { input: { protocol, id: scenario.id, handler, initial_clock_ms: contract.clock.initial_ms,
+    host: { request_json_bom_count: bomCount, provider_dispatch: false,
+      abort_timeout_ms: contract.transport.native_AbortSignal_timeout_ms,
+      runtime: 'explicit Node WHATWG mock ABI; no vendor dispatch or timer enforcement claim' }, steps }, requestSnapshots };
+}
+function gap(list, channel, reason) { list.push({ channel, reason }); }
+function fetchProjection(raw, host, timeouts, gaps, channel) {
+  const signal = raw.uses_declared_host_api_deadline ? AbortSignal.timeout(host.abort_timeout_ms) : null;
+  if (signal) {
+    timeouts.push({ milliseconds: host.abort_timeout_ms, native_signal: signal instanceof AbortSignal, aborted_at_creation: signal.aborted });
+    gap(gaps, channel + '.signal', 'probe declares the mock host deadline; actual production timer invocation/enforcement has no counterpart');
+  }
+  return { literal_target: raw.literal_target, target_bytes: bytes(Buffer.from(raw.literal_target)), method: raw.method,
+    original_header_fields: raw.original_header_fields, original_header_field_bytes: originalHeaderBytes(raw.original_header_fields),
+    normalized_headers: headerObservation(new Headers(raw.original_header_fields)), body: raw.body === null ? null : bytes(fromBytes(raw.body)),
+    signal: signal ? { native_abort_signal: true, timeout_ms: host.abort_timeout_ms, aborted: signal.aborted } : null };
+}
+const simpleEffects = new Set(['mock-api-throw', 'mock-kv-incr-throw', 'mock-kv-expire-throw', 'mock-api-stream-pull',
+  'mock-api-stream-error', 'mock-api-stream-end', 'mock-api-stream-chunk', 'mock-api-stream-cancel']);
+async function project(raw, snapshots, input) {
+  const gaps = [];
+  if (bomCount !== 2) gap(gaps, 'host.request_json_bom_count', 'the immutable corpus is Node two-BOM; no actual workerd one-BOM callback corpus is available');
+  const observations = [];
+  if (!Array.isArray(raw.observations) || raw.observations.length !== snapshots.length) throw new Error('missing native step counterpart');
+  for (let index = 0; index < raw.observations.length; index += 1) {
+    const item = raw.observations[index];
+    if (!isDeepStrictEqual(item.request, input.steps[index].request)) throw new Error('native request identity differs from explicit protocol input');
+    const prefix = 'observations[' + index + ']';
+    let response = null;
+    if (item.response) {
+      const data = item.response;
+      const chunks = data.body_chunks.map(fromBytes);
+      const body = Buffer.concat(chunks);
+      if (!body.equals(fromBytes(data.body))) throw new Error('native concatenated response chunks differ from retained body bytes');
+      const readable = data.has_body ? new ReadableStream({ start(controller) {
+        for (const chunk of chunks) controller.enqueue(chunk);
+        controller.close();
+      } }, { highWaterMark: 0 }) : null;
+      const hostResponse = new Response(readable, { status: data.status, headers: data.raw_headers });
+      response = { status: hostResponse.status, status_text: hostResponse.statusText, headers: headerObservation(hostResponse.headers),
+        type: hostResponse.type, url: hostResponse.url, redirected: hostResponse.redirected, has_body: hostResponse.body !== null,
+        body_used_before_drain: hostResponse.bodyUsed };
+      const drained = [];
+      if (hostResponse.body) {
+        const reader = hostResponse.body.getReader();
+        try { while (true) { const result = await reader.read(); if (result.done) break; drained.push(Buffer.from(result.value)); } }
+        finally { reader.releaseLock(); }
+      }
+      response.body_used_after_drain = hostResponse.bodyUsed;
+      response.body = bytes(Buffer.concat(drained));
+      response.body_chunks = drained.map(bytes);
+      response.body_utf8 = Buffer.concat(drained).toString('utf8');
+    }
+    const timeouts = [];
+    const effects = item.ordered_local_mock_effects.map((effect, offset) => {
+      const channel = prefix + '.ordered_local_mock_effects[' + offset + ']';
+      if (effect.kind.endsWith('-fetch')) {
+        if (!['mock-api-fetch', 'mock-kv-incr-fetch', 'mock-kv-expire-fetch'].includes(effect.kind)) throw new Error('unmapped native fetch effect');
+        return { kind: effect.kind, request: fetchProjection(effect.request, input.host, timeouts, gaps, channel + '.request') };
+      }
+      if (effect.kind === 'mock-api-response') return { kind: effect.kind, status: effect.status, status_text: effect.status_text,
+        headers: headerObservation(new Headers(effect.raw_headers)), has_body: effect.has_body };
+      if (!simpleEffects.has(effect.kind)) throw new Error('unmapped meaningful native effect: ' + effect.kind);
+      if (effect.error?.stack === null) gap(gaps, channel + '.error.stack', 'no native counterpart for the recorded JavaScript error stack; it is retained and differs');
+      return completeBytes(effect);
+    });
+    const states = item.mock_response_final_states.map((value, offset) => {
+      if (value.counterpart_missing) gap(gaps, prefix + '.mock_response_final_states[' + offset + ']', value.counterpart_missing);
+      return { route: value.route, status: value.status, body_used: value.body_used, body_locked: value.body_locked };
+    });
+    if (item.actual_native_KV_loopback_wire.length) gap(gaps, prefix + '.actual_native_KV_loopback_wire',
+      'actual reqwest loopback wire is retained; upstream in-process fetch has no physical transport counterpart');
+    observations.push({ step: item.step, actual_callback: item.actual_callback, request: snapshots[index],
+      request_body_used_after: item.request_body_used_after, response, handler_error: item.handler_error,
+      body_read_error: item.body_read_error, native_timeout_requests: timeouts,
+      ordered_local_mock_effects: effects, mock_response_final_states: states });
+  }
+  return { observations, gaps };
+}
+function diagnostic(value) {
+  if (value === undefined) return { missing: true };
+  if (typeof value === 'string' && value.length > 2048) return { exact_utf8: bytes(Buffer.from(value)), display_prefix: value.slice(0, 256) };
+  return value;
+}
+function differences(expected, actual, location = '', result = []) {
+  if (isDeepStrictEqual(expected, actual)) return result;
+  if (expected && actual && typeof expected === 'object' && typeof actual === 'object'
+      && Array.isArray(expected) === Array.isArray(actual)) {
+    if ('base64' in expected || 'base64' in actual) {
+      result.push({ channel: location, expected: diagnostic(expected), actual: diagnostic(actual), exact_byte_difference: true });
+    } else {
+      const keys = [...new Set([...Object.keys(expected), ...Object.keys(actual)])];
+      for (const key of keys) differences(expected[key], actual[key], location + (Array.isArray(expected) ? '[' + key + ']' : '.' + key), result);
+    }
+  } else result.push({ channel: location, expected: diagnostic(expected), actual: diagnostic(actual) });
+  return result;
+}
+function productionDifference(difference) {
+  return /\.response\.(status|headers|body|body_chunks)/.test(difference.channel)
+    || /\.request_body_used_after$/.test(difference.channel)
+    || /\.ordered_local_mock_effects.*\.request\.(body|literal_target|method|original_header)/.test(difference.channel);
+}
+
+if (!relative(out).startsWith('rust/pipeline/evidence/') || relative(out).split(path.sep).includes('..')) throw new Error('output must be a new owned workspace evidence directory');
+fs.mkdirSync(out, { recursive: false });
+const started = new Date().toISOString();
+const recordResults = [];
+const pairs = new Map();
+let firstProductionMismatch = null;
+let firstRefusal = null;
+let inputChecks = 0;
+let baselineSeals = [];
+let nativeSeal = null;
+let bindingSeal = null;
+let verifierSeal = null;
+try {
+  const frozen = {};
+  for (const [name, [size, digest]] of Object.entries(identities)) {
+    const result = read(path.join(reference, name));
+    if (!sameSeal(result.seal, { bytes: size, sha256: digest, mode: 0o644 })) throw new Error('immutable reference identity changed: ' + name);
+    frozen[name] = result;
+    inputChecks += 1;
+  }
+  const manifest = JSON.parse(frozen['source-manifest.json'].data);
+  const contract = JSON.parse(frozen['oracle-contract.json'].data);
+  if (manifest.upstream !== upstream || contract.upstream !== upstream || contract.scenarios.length !== 344) throw new Error('wrong immutable upstream contract');
+  for (const [name, expected] of Object.entries(manifest.files)) {
+    const actual = read(path.join(reference, 'source', name));
+    if (!sameSeal(actual.seal, expected)) throw new Error('immutable source file byte/mode differs: ' + name);
+    inputChecks += 1;
+  }
+  const bindingResult = read(bindingPath);
+  bindingSeal = bindingResult.seal;
+  const binding = JSON.parse(bindingResult.data);
+  if (binding.probe_protocol !== protocol || binding.upstream !== upstream || binding.passed !== true) throw new Error('unqualified or wrong private build source binding');
+  const build = JSON.parse(bound(binding.build_command_receipt).data);
+  if (build.exit_code !== 0 || build.timed_out || !isDeepStrictEqual(build.input_before, build.input_after)) throw new Error('native binary lacks a successful stable-source build');
+  nativeSeal = read(native).seal;
+  if (!sameSeal(nativeSeal, binding.native_binary) || !(nativeSeal.mode & 0o111)) throw new Error('native binary differs from bound successful build output');
+  for (const expected of binding.file_seals) { bound(expected); inputChecks += 1; }
+  bound(binding.probe_source);
+  verifierSeal = read(fileURLToPath(import.meta.url)).seal;
+  const corpus = frozen['oracle-corpus.jsonl'].data.toString('utf8').trimEnd().split('\n').map((line) => JSON.parse(line));
+  if (corpus.length !== 1376) throw new Error('missing immutable corpus record');
+  const groups = new Map();
+  const scenarioMap = new Map(contract.scenarios.map((value) => [value.id, value]));
+  for (const record of corpus) {
+    if (!scenarioMap.has(record.case_id) || !['vercel', 'cloudflare'].includes(record.handler) || ![1, 2].includes(record.trial)
+        || record.exit_code !== 0 || record.timed_out || record.parse_error !== null) throw new Error('invalid or failed upstream trial');
+    const stdout = bound(record.stdout);
+    bound(record.stderr);
+    bound(record.recorder_before); bound(record.recorder_after); bound(record.contract_before); bound(record.contract_after);
+    const observed = JSON.parse(stdout.data);
+    if (!isDeepStrictEqual(observed, record.actual_callback_observation)) throw new Error('actual upstream stdout differs from corpus observation');
+    if (observed.provider_dispatch_simulated || observed.real_network_performed || observed.network_entrypoint_refusals.length) throw new Error('upstream record crossed the local callback boundary');
+    if (observed.native_Node_version !== process.version) throw new Error('actual host ABI does not match immutable Node version');
+    if (!sameSeal(read(process.execPath).seal, observed.native_Node_executable)) throw new Error('Node executable differs from recorded callback ABI');
+    for (const [name, expected] of Object.entries(contract.explicit_execution_closure)) {
+      if (!sameSeal(observed.source_before[name], expected) || !sameSeal(observed.source_after[name], expected)) throw new Error('recorded upstream execution source drift');
+    }
+    const key = record.case_id + ':' + record.handler;
+    const group = groups.get(key) ?? new Map();
+    if (group.has(record.trial)) throw new Error('duplicate upstream trial');
+    group.set(record.trial, record);
+    groups.set(key, group);
+    inputChecks += 7;
+  }
+  if (groups.size !== 688) throw new Error('missing upstream handler/scenario counterpart');
+  for (const scenario of contract.scenarios) for (const handler of ['vercel', 'cloudflare']) {
+    const group = groups.get(scenario.id + ':' + handler);
+    if (!group || group.size !== 2 || !isDeepStrictEqual(group.get(1).actual_callback_observation, group.get(2).actual_callback_observation)) throw new Error('missing or unequal immutable trial pair');
+  }
+  const selected = options['--case'] ? corpus.filter((record) => record.case_id === options['--case']) : corpus;
+  if (!selected.length) throw new Error('selected immutable case does not exist');
+  baselineSeals = [...consumed.entries()].map(([name, seal]) => ({ name, seal }));
+  const env = { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', LANG: 'C.UTF-8', TZ: 'UTC', GIT_OPTIONAL_LOCKS: '0' };
+  for (const record of selected) {
+    const scenario = scenarioMap.get(record.case_id);
+    const { input, requestSnapshots } = makeInput(contract, scenario, record.handler);
+    const prefix = 'native-command-streams/' + record.case_id + '-' + record.handler + '-trial-' + record.trial;
+    const stdin = Buffer.from(JSON.stringify(input) + '\n');
+    const stdinSeal = save(prefix + '.stdin.asset', stdin);
+    const command = [native, ...binding.probe_args];
+    const start = new Date().toISOString();
+    const child = spawnSync(command[0], command.slice(1), { cwd: root, env, input: stdin, encoding: null,
+      timeout: 20000, maxBuffer: 64 * 1024 * 1024 });
+    const stdoutSeal = save(prefix + '.stdout.asset', child.stdout ?? Buffer.alloc(0));
+    const stderrSeal = save(prefix + '.stderr.asset', child.stderr ?? Buffer.alloc(0));
+    const timedOut = child.error?.code === 'ETIMEDOUT';
+    const processError = child.error ? { name: child.error.name, message: child.error.message, code: child.error.code ?? null } : null;
+    const nativeCommand = saveJSON(prefix + '.command.json', { command, complete_environment: env, cwd: relative(root),
+      started_utc: start, finished_utc: new Date().toISOString(), exit_code: child.status, signal: child.signal, timed_out: timedOut,
+      process_error: processError, comparator_process_deadline_ms: 20000, stdin: stdinSeal, stdout: stdoutSeal, stderr: stderrSeal,
+      native_binary: nativeSeal, build_binding: bindingSeal, verifier: verifierSeal });
+    let raw = null;
+    let projected = null;
+    let refusal = null;
+    let diffs = [];
+    try {
+      if (child.status !== 0 || timedOut || processError) throw new Error('native counterpart process failed or timed out');
+      raw = JSON.parse(child.stdout);
+      if (raw.schema !== 'krds/native-callback-probe-observation@1' || raw.id !== record.case_id || raw.handler !== record.handler
+          || raw.provider_dispatch !== false || raw.external_network_performed !== false) throw new Error('native protocol/callback source identity differs');
+      if (raw.native_policy_accepts_Vercel_production_origin !== false) throw new Error('native local-server policy was harmonized with edge Origin policy');
+      projected = await project(raw, requestSnapshots, input);
+      diffs = differences(record.actual_callback_observation.observations, projected.observations, 'observations');
+    } catch (error) {
+      refusal = { name: error.name, message: error.message };
+      if (!firstRefusal) firstRefusal = { case_id: record.case_id, handler: record.handler, trial: record.trial, refusal, command: nativeCommand };
+    }
+    const actualMismatch = diffs.find(productionDifference);
+    const result = { case_id: record.case_id, handler: record.handler, trial: record.trial,
+      native_command: nativeCommand, immutable_stdout: record.stdout, immutable_stderr: record.stderr,
+      comparison_refusal: refusal, differences: diffs, missing_counterparts: projected?.gaps ?? [],
+      exact_recorded_observation_equal: projected !== null && diffs.length === 0,
+      passed: !refusal && diffs.length === 0 && projected.gaps.length === 0,
+      direct_Cloudflare_method_callback: record.handler === 'cloudflare', provider_dispatch_qualified: false,
+      projected_observation: projected?.observations ?? null };
+    const comparisonSeal = saveJSON(prefix + '.comparison.json', result);
+    if (actualMismatch && !firstProductionMismatch) {
+      firstProductionMismatch = { case_id: record.case_id, handler: record.handler, trial: record.trial,
+        difference: actualMismatch, comparison: comparisonSeal, native_command: nativeCommand, immutable_stdout: record.stdout };
+      process.stdout.write(JSON.stringify({ first_production_mismatch: firstProductionMismatch }) + '\n');
+    }
+    const key = record.case_id + ':' + record.handler;
+    const trial = pairs.get(key) ?? new Map();
+    trial.set(record.trial, { raw, projected, refusal });
+    pairs.set(key, trial);
+    recordResults.push({ case_id: record.case_id, handler: record.handler, trial: record.trial, passed: result.passed,
+      exact_recorded_observation_equal: result.exact_recorded_observation_equal, difference_count: diffs.length,
+      missing_counterpart_count: result.missing_counterparts.length, refused: refusal !== null, comparison: comparisonSeal });
+    if (recordResults.length % 100 === 0) process.stdout.write(JSON.stringify({ records_compared: recordResults.length,
+      exact_observation_equal: recordResults.filter((value) => value.exact_recorded_observation_equal).length }) + '\n');
+  }
+  for (const [name, seal] of baselineSeals) if (!sameSeal(read(name).seal, seal)) throw new Error('consumed source/evidence changed during native comparison: ' + relative(name));
+  if (!sameSeal(read(fileURLToPath(import.meta.url)).seal, verifierSeal)) throw new Error('verifier changed during comparison');
+  const repeat = [...pairs.entries()].map(([key, trials]) => ({ key, complete: trials.size === 2,
+    equal: trials.size === 2 && isDeepStrictEqual(trials.get(1), trials.get(2)) }));
+  const full = !options['--case'] && recordResults.length === 1376;
+  const qualified = full && recordResults.every((value) => value.passed) && repeat.every((value) => value.complete && value.equal);
+  const summary = { schema: 'krds/immutable-upstream-native-callback-comparison@1', upstream, protocol,
+    started_utc: started, finished_utc: new Date().toISOString(), input_checks: inputChecks,
+    upstream_scenarios: 344, upstream_records: 1376, upstream_complete_equal_trial_pairs: 688,
+    native_records_compared: recordResults.length, full_corpus_run: full, exact_complete_callback_qualification_passed: qualified,
+    native_observations_equal_to_original: recordResults.filter((value) => value.exact_recorded_observation_equal).length,
+    native_records_fully_passed: recordResults.filter((value) => value.passed).length,
+    native_process_or_protocol_refusals: recordResults.filter((value) => value.refused).length,
+    missing_counterparts: recordResults.reduce((sum, value) => sum + value.missing_counterpart_count, 0),
+    native_trial_pairs: repeat, first_production_mismatch: firstProductionMismatch, first_refusal: firstRefusal,
+    immutable_inputs: Object.fromEntries(Object.entries(frozen).map(([name, value]) => [name, value.seal])),
+    build_binding: bindingSeal, native_binary: nativeSeal, verifier: verifierSeal, actual_Node_executable: read(process.execPath).seal,
+    actual_Node_version: process.version, declared_host_request_json_bom_count: bomCount,
+    expected_outputs_sent_to_native: false, API_network_or_charged_service_called: false,
+    native_KV_transport: 'bounded exact 127.0.0.1:18081 local mock only; raw reqwest wire retained',
+    headers: 'actual WHATWG host ABI conversion; raw native fields retained; block serialization is not vendor wire',
+    direct_Cloudflare_wrong_method_callbacks_are_not_provider_method_dispatch: true,
+    vendor_runtime_or_production_deadline_qualified: false, native_local_server_allowlist_changed: false,
+    finer_request_consumption_events_not_present_in_oracle: 'exact recorded before/after body-used states and ordered effects compared; finer subscription timing remains outside this callback oracle',
+    records: recordResults, consumed_input_before_after_seals: baselineSeals.map(({ seal }) => seal) };
+  const summarySeal = saveJSON('native-callback-comparison.json', summary);
+  process.stdout.write(JSON.stringify({ report: summarySeal, qualified, first_production_mismatch: firstProductionMismatch,
+    records: recordResults.length, process_refusals: summary.native_process_or_protocol_refusals,
+    exact_observation_equal: summary.native_observations_equal_to_original, missing_counterparts: summary.missing_counterparts }) + '\n');
+  process.exitCode = qualified ? 0 : 1;
+} catch (error) {
+  const report = saveJSON('native-callback-audit-refusal.json', { schema: 'krds/native-callback-audit-refusal@1', upstream,
+    started_utc: started, finished_utc: new Date().toISOString(), error: { name: error.name, message: error.message, stack: error.stack },
+    first_production_mismatch: firstProductionMismatch, first_refusal: firstRefusal, records_retained: recordResults,
+    consumed_inputs: [...consumed.values()], exact_complete_callback_qualification_passed: false });
+  process.stderr.write(JSON.stringify({ refusal: report, error: error.message }) + '\n');
+  process.exitCode = 1;
+}

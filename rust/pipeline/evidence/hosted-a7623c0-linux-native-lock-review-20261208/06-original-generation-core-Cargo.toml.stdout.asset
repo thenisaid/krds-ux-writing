@@ -1,0 +1,34 @@
+[package]
+name = "krds-generation-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+autotests = false
+description = "Pure Rust generation behavior shared by native and WASM HTTP adapters"
+
+[[test]]
+name = "deep_json"
+path = "tests/shipped/src/deep_json.rs"
+
+[[test]]
+name = "json_records"
+path = "tests/shipped/src/json_records.rs"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
+serde = "1"
+url = "=2.5.8"
+indexmap = "2"
+encoding_rs = "0.8"
+domain-core = { path = "../domain-core", default-features = false }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "json"] }
+tokio = { version = "1", features = ["sync", "time", "rt", "macros"] }
+futures-util = "0.3"
+
+[workspace]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

@@ -1,0 +1,79 @@
+{
+  "schema": "krds/primary-source-format-observation@1",
+  "parent": "ba129077b9572ee94983487795f2b9e54a6b5ff1",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "+1.99.1",
+        "fmt",
+        "--manifest-path",
+        "rust/server-rs/Cargo.toml",
+        "--",
+        "--check"
+      ],
+      "result": {
+        "chunk_id": "8bb858",
+        "wall_time_seconds": 0.283289166,
+        "exit_code": 1,
+        "original_token_count": 267,
+        "output": "Diff in /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/server-rs/src/port.rs:523:\n     generation: &Generation,\n ) -> Result<(String, Value), String> {\n     let data: Value =\n-        serde_json::from_str(include_str!(\"generation-data.json\"))\n-            .map_err(|e| e.to_string())?;\n+        serde_json::from_str(include_str!(\"generation-data.json\")).map_err(|e| e.to_string())?;\n     if config.platform == Platform::Native && !config.ollama_url.is_empty() {\n         let raw = format!(\n             \"{}/api/generate\",\nDiff in /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/server-rs/src/port.rs:1316:\n         return Err(\"기관명은 1~50자 사이여야 합니다.\");\n     }\n     let data: Value =\n-        serde_json::from_str(include_str!(\"generation-data.json\"))\n-            .map_err(|_| CONFIG_ERROR)?;\n+        serde_json::from_str(include_str!(\"generation-data.json\")).map_err(|_| CONFIG_ERROR)?;\n     if !data[\"agencyTypes\"]\n         .as_array()\n         .is_some_and(|types| types.contains(&get(body, \"agencyType\")))\n"
+      }
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.99.1",
+        "fmt",
+        "--manifest-path",
+        "rust/generation-core/Cargo.toml",
+        "--",
+        "--check"
+      ],
+      "result": {
+        "chunk_id": "01f97d",
+        "wall_time_seconds": 0.290442208,
+        "exit_code": 1,
+        "original_token_count": 280,
+        "output": "Diff in /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/generation-core/src/../../server-rs/src/port.rs:523:\n     generation: &Generation,\n ) -> Result<(String, Value), String> {\n     let data: Value =\n-        serde_json::from_str(include_str!(\"generation-data.json\"))\n-            .map_err(|e| e.to_string())?;\n+        serde_json::from_str(include_str!(\"generation-data.json\")).map_err(|e| e.to_string())?;\n     if config.platform == Platform::Native && !config.ollama_url.is_empty() {\n         let raw = format!(\n             \"{}/api/generate\",\nDiff in /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/generation-core/src/../../server-rs/src/port.rs:1316:\n         return Err(\"기관명은 1~50자 사이여야 합니다.\");\n     }\n     let data: Value =\n-        serde_json::from_str(include_str!(\"generation-data.json\"))\n-            .map_err(|_| CONFIG_ERROR)?;\n+        serde_json::from_str(include_str!(\"generation-data.json\")).map_err(|_| CONFIG_ERROR)?;\n     if !data[\"agencyTypes\"]\n         .as_array()\n         .is_some_and(|types| types.contains(&get(body, \"agencyType\")))\n"
+      }
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.99.1",
+        "fmt",
+        "--manifest-path",
+        "rust/http-host/Cargo.toml",
+        "--",
+        "--check"
+      ],
+      "result": {
+        "chunk_id": "d90e81",
+        "wall_time_seconds": 0.283280625,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.99.1",
+        "fmt",
+        "--manifest-path",
+        "rust/package/Cargo.toml",
+        "--",
+        "--check"
+      ],
+      "result": {
+        "chunk_id": "3f17c1",
+        "wall_time_seconds": 0.27441375,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  ],
+  "qualification": "First source-format observation is retained; the shorter include paths require formatting in the primary production source. No existing test or assertion is edited."
+}

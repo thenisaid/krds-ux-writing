@@ -1,0 +1,140 @@
+import pathlib
+import re
+import shutil
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+helper = HERE / "audit_helpers.py.asset"
+exec(compile(helper.read_bytes(), str(helper), "exec"), globals())
+file_seal(helper)
+old = ROOT / "rust/pipeline/evidence/hosted-7cc7c95-linux-mac-proof-review-20261208/00-baseline.json"
+old_data, old_seal = read(old)
+old = parse(old_data)
+index_path = pathlib.Path(old["shared_index"]["path"])
+index_data, index = read(index_path)
+check("actual current shared index fe25 bytes and mode", index["bytes"] == 1866873 and
+      index["mode"] == 0o644 and index["sha256"] ==
+      "fe25bd1132a2f2d46703fcaceabd8bef299f6a708c2f3fb33a6b22e6ac744694")
+check("actual current local head", git(["rev-parse", "HEAD"]).decode().strip() == LOCAL_HEAD)
+checkpoint_path = ROOT / "rust/pipeline/evidence/hosted-92bca51-main-merge-20261208/03-current-main-merge-review-delivery.json"
+checkpoint_data, checkpoint = read(checkpoint_path)
+check("exact actual merged-source checkpoint", checkpoint["sha256"] ==
+      "fc0cd4fd8da549d9326d47e67c6e852a4fe14cc555db0a77e89d7ee81bc5139c")
+checkpoint_value = parse(checkpoint_data)
+old_failure = checkpoint_value["unmodified_new_upstream_assertion_failure"]
+check("historical merged-source six-assertion refusal retained",
+      same(file_seal(ROOT / old_failure["path"]), old_failure))
+baseline = {"schema": "krds/fd64901-upstream-reference-preservation-baseline@1",
+            "local_head": LOCAL_HEAD, "upstream": UPSTREAM, "remote_head_observation": REMOTE_HEAD,
+            "merge_checkpoint": checkpoint, "historical_merged_source_test_refusal": old_failure,
+            "current_shared_index": index, "prior_proof_baseline": old_seal}
+for category in ["canonical_locks", "original_proof_records_metadata", "original_case_records", "bootstrap_inputs"]:
+    rows = {}
+    for name, expected in old[category].items():
+        actual = file_seal(ROOT / name)
+        check("preserved original bytes before upstream reference " + name, same(actual, expected))
+        rows[name] = actual
+    baseline[category] = rows
+baseline["previous_gui_delivery"] = file_seal(
+    ROOT / "rust/pipeline/evidence/hosted-7cc7c95-gui-review-20261208/08-final-gui-delivery.json")
+baseline["previous_proof_product_delivery"] = file_seal(
+    ROOT / "rust/pipeline/evidence/hosted-7cc7c95-linux-mac-proof-review-20261208/12-final-proof-product-delivery.json")
+baseline["current_shared_index_snapshot"] = save(EVIDENCE / "baseline-current-shared-index.asset",
+                                                index_data, index["mode"])
+baseline_seal = save_json(EVIDENCE / "00-baseline.json", baseline)
+if VERSION.exists():
+    raise ValueError("distinct upstream version already exists")
+VERSION.mkdir(parents=True)
+tree = GitTree(UPSTREAM)
+commit = git(["cat-file", "commit", UPSTREAM])
+commit_seal = save(VERSION / "upstream-commit.asset", commit)
+tree_seal = save(VERSION / "upstream-tree.asset", tree.raw_tree)
+sources = {}
+for name, row in tree.rows.items():
+    data = tree.blob(name)
+    frozen = save(VERSION / "source" / name, data, row["mode"])
+    executed = save(VERSION / "execution" / name, data, row["mode"])
+    check("exact immutable upstream source/execution bytes and mode " + name, same(frozen, executed))
+    sources[name] = {k: frozen[k] for k in ["bytes", "sha256", "mode"]}
+    sources[name].update({"git_blob": row["git_blob"], "git_mode": row["git_mode"]})
+tree.close()
+check("complete immutable upstream 232-blob source tree", len(sources) == 232)
+source_manifest = {
+    "schema": "krds/immutable-upstream-source-snapshot@1",
+    "upstream": UPSTREAM, "observed_local_head": LOCAL_HEAD, "source_root": rel(VERSION / "source"),
+    "complete_git_tree_snapshot": tree_seal, "immutable_commit_snapshot": commit_seal,
+    "all_upstream_tracked_files": sources, "files": len(sources),
+    "execution_source_root": rel(VERSION / "execution"),
+    "all_original_source_bytes_modes_and_assertions_preserved": True,
+    "entire_tree_retained_for_package_config_tests_mock_drivers_shared_imports_and_file_reads": True,
+    "existing_6239_proof_corpora_modified": False,
+}
+manifest = save_json(VERSION / "source-manifest.json", source_manifest)
+
+runtime_root = ROOT / "node_modules"
+runtime = tree_table(runtime_root)
+runtime_frozen = VERSION / "runtime-cache-snapshot/node_modules"
+runtime_exec = VERSION / "execution/node_modules"
+excluded_cache_roots = {".vite", ".vite-temp", ".cache"}
+copied = {}
+for name, row in runtime.items():
+    cache_copy = runtime_frozen / name
+    cache_copy.parent.mkdir(parents=True, exist_ok=True)
+    if row["kind"] == "symlink":
+        cache_copy.symlink_to(row["target"])
+    else:
+        data, before = read(runtime_root / name)
+        check("runtime source remains exact while copying " + name, same(before, row))
+        save(cache_copy, data, row["mode"])
+    if name.split("/")[0] in excluded_cache_roots:
+        continue
+    executable_copy = runtime_exec / name
+    executable_copy.parent.mkdir(parents=True, exist_ok=True)
+    if row["kind"] == "symlink":
+        executable_copy.symlink_to(row["target"])
+    else:
+        save(executable_copy, data, row["mode"])
+    copied[name] = row
+lock = parse(read(VERSION / "source/package-lock.json")[0])
+installed = []
+for name, row in copied.items():
+    if not name.endswith("/package.json"):
+        continue
+    package_dir = name.removesuffix("/package.json")
+    lock_key = "node_modules/" + package_dir
+    if lock_key not in lock["packages"]:
+        continue
+    package = parse(read(runtime_exec / name)[0])
+    expected = lock["packages"][lock_key]
+    check("installed actual runtime package matches immutable lock " + lock_key,
+          package["version"] == expected["version"])
+    installed.append({"package": lock_key, "name": package["name"], "version": package["version"],
+                      "locked": expected, "actual_package_json": file_seal(runtime_exec / name)})
+node_invocation = pathlib.Path(shutil.which("node"))
+node = file_seal(node_invocation.resolve())
+node_version = subprocess.run([str(node_invocation), "--version"], stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, cwd=ROOT)
+check("actual Node22 runtime version retained", node_version.returncode == 0 and
+      node_version.stdout.strip() == b"v22.23.5")
+runtime_manifest = {
+    "schema": "krds/upstream-reference-actual-runtime-closure@1",
+    "source_cache": rel(runtime_root), "frozen_runtime": rel(runtime_frozen),
+    "execution_runtime": rel(runtime_exec), "source_cache_files": runtime,
+    "copied_execution_package_inputs": copied, "installed_locked_packages": installed,
+    "excluded_old_generated_cache_roots_from_execution": sorted(excluded_cache_roots),
+    "actual_Node": {"invocation_path": str(node_invocation), "resolved_binary": node,
+                   "version_stdout": bytes_value(node_version.stdout),
+                   "version_stderr": bytes_value(node_version.stderr)},
+    "new_dependency_download_or_install_invoked": False,
+}
+runtime_manifest_seal = save_json(VERSION / "runtime-manifest.json", runtime_manifest)
+check("shared index unchanged across immutable source/runtime freeze", same(file_seal(index_path), index))
+result = {
+    "schema": "krds/fd64901-upstream-snapshot-source-ready@1", "upstream": UPSTREAM,
+    "baseline": baseline_seal, "source_manifest": manifest, "runtime_manifest": runtime_manifest_seal,
+    "snapshot_files": len(sources), "frozen_runtime_entries": len(runtime),
+    "execution_package_entries": len(copied), "matched_locked_runtime_packages": len(installed),
+    "node": runtime_manifest["actual_Node"], "historical_merged_source_refusal": old_failure,
+    "source_and_tests_are_actual_fd64901_bytes_not_older_extracted_API": True,
+}
+sys.exit(0 if write_report("01-upstream-snapshot-ready.json", result) else 1)

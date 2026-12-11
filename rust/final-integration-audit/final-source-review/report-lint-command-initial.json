@@ -1,0 +1,96 @@
+{
+  "argv": [
+    "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/final-coercion-internal/krds-lint",
+    "--json",
+    "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-integration-audit/final-source-review/report.md"
+  ],
+  "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+  "environment": {
+    "PATH": "",
+    "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-integration-audit/final-source-review/lint-tmp",
+    "LANG": "C.UTF-8"
+  },
+  "timeout_seconds": 30,
+  "output_limit_bytes_per_stream": 16777216,
+  "exit_code": 1,
+  "binary": {
+    "path": "rust/dist/final-coercion-internal/krds-lint",
+    "sha256": "a314ee72e34d705e7788b7c0fd518ea9cef0411b68c72d8f3a6c6b2f8a5d8939",
+    "bytes": 3400352,
+    "role": "unchanged-native-review-linter",
+    "consumed_at": "2026-12-05T22:03:14.471220+00:00"
+  },
+  "document": {
+    "path": "rust/final-integration-audit/final-source-review/report.md",
+    "sha256": "52e664e2037c84d6927739dd40b7261977b1c74409aa54b403ee0d99d2ffa263",
+    "bytes": 9603,
+    "role": "new-review-document",
+    "consumed_at": "2026-12-05T22:03:14.472008+00:00",
+    "snapshot": "rust/final-integration-audit/final-source-review/inputs/52e664e2037c84d6927739dd40b7261977b1c74409aa54b403ee0d99d2ffa263"
+  },
+  "stdout_bytes": 1743,
+  "stderr_bytes": 0,
+  "stdout_sha256": "723863f416f5b68516262e9cdaf69e333de93a22d758915064b1343262213539",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "truncated": false,
+  "lint_result_keys": [
+    "issues",
+    "summary",
+    "score"
+  ],
+  "result": {
+    "issues": [
+      {
+        "type": "english-only-label",
+        "severity": "error",
+        "category": "영문 단독 레이블",
+        "line": 11,
+        "col": 205,
+        "match": "HTTP",
+        "message": "영문 단독 표기 \"HTTP\" — 한국어로 번역하거나 병기하세요.",
+        "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+        "applyable": false
+      },
+      {
+        "type": "english-only-label",
+        "severity": "error",
+        "category": "영문 단독 레이블",
+        "line": 13,
+        "col": 544,
+        "match": "MIME",
+        "message": "영문 단독 표기 \"MIME\" — 한국어로 번역하거나 병기하세요.",
+        "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+        "applyable": false
+      },
+      {
+        "type": "english-only-label",
+        "severity": "error",
+        "category": "영문 단독 레이블",
+        "line": 17,
+        "col": 281,
+        "match": "WASM",
+        "message": "영문 단독 표기 \"WASM\" — 한국어로 번역하거나 병기하세요.",
+        "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+        "applyable": false
+      },
+      {
+        "type": "english-only-label",
+        "severity": "error",
+        "category": "영문 단독 레이블",
+        "line": 17,
+        "col": 325,
+        "match": "WASM",
+        "message": "영문 단독 표기 \"WASM\" — 한국어로 번역하거나 병기하세요.",
+        "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+        "applyable": false
+      }
+    ],
+    "summary": {
+      "total": 4,
+      "errors": 4,
+      "warnings": 0,
+      "infos": 0
+    },
+    "score": 99
+  }
+}

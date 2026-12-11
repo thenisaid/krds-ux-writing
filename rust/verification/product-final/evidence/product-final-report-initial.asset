@@ -1,0 +1,93 @@
+# Final combined product verification
+
+The SSE conversion regression is corrected in the actual combined release. The requested final generator/lint comparison passes two scenarios and 19 paired checkpoints with zero raw differences in the three generator fields and one lint field. The fresh complete regression runs 98 scenarios: 95 strictly pass and 307 of 308 paired checkpoints match. One timed focus difference and two identical harness assertion failures remain recorded; the latter have a separate successful JSON-byte diagnostic. This helper verification is complete with the qualifications below; primary owns the remaining service integration and deployment decisions.
+
+All final consumption uses `rust/dist/final-coercion-internal`, externally pinned manifest SHA256 `44e1d2ea56d4de2cc6721acd8b5178cc25a4007ece2b68aaeb75f1ac61586010`. The primary preview is `http://127.0.0.1:38417`; this worker's Rust fixture listener is `http://127.0.0.1:62198`. The package target is `aarch64-apple-darwin`. No competing product build, production request, account action, real AI/KV/SMTP request, source-index mutation, workflow change or PR was part of these checks.
+
+| Final measurement | Result | Retained evidence |
+| --- | --- | --- |
+| Requested SSE value coercion |2/2 scenarios,19/19 checkpoints, zero raw differences | [Frozen final comparison](verification/product-final/evidence/browser-pairs-sse-coercion-final/summary-sse-value-coercion.json) |
+| Generator complete documents |65/67 strict scenarios;194 paired checkpoints with matching raw states | [Complete final index](verification/product-final/evidence/final-anchored-product-index.json) |
+| Lint complete documents |24/25 strict scenarios;77/78 matching checkpoints | Same final index |
+| Offline HTTP/file documents |6/6 scenarios,36/36 checkpoints | Same final index |
+| Real JSON error-body diagnostic |3/3 statuses with matching raw states | [Byte diagnostic](verification/product-final/evidence/http-coercion-byte-diagnostic/observations.json) |
+| Actual headed MV3 content/popup |28/28 paired checkpoints; both variants pass | [MV3 summary](verification/product-final/evidence/mv3-final-coercion/summary.json) |
+| Native fixture protocol/bytes |11/11 checks; exact bodies and chunk sizes | [Wire evidence](verification/product-final/evidence/native-listener-final-coercion/summary.json) |
+| Final artifact identity |103 payloads; no size/hash/mode differences or extra files | [Continuity](verification/product-final/evidence/final-continuity.json) |
+| Browser resource identity |588 consumed document/script/style/WASM records match final package bytes | Same continuity record |
+| Original reference identity |17/17 captured original sources remain byte identical | Same continuity record |
+| Frozen private gate inputs |49/49 immutable files match both workspace and restored staging | Same continuity record |
+| Product DOM comparisons |506 form-value readbacks; zero request object-key-order differences; zero Rust page errors or unexpected legacy script requests | Complete final index |
+| Visual inspection |All11 new screenshots opened and inspected | [Final page screenshots](verification/product-final/evidence/screens-final-coercion/observations.json), MV3 captures and gstack screenshot |
+
+The full driver is unchanged, SHA256 `e6bd46ef784d2d3102e90ab92d406fe80cb6a861ce6415c409ce7b8f02f51314`. Its process exit alone is not its verdict: the summary and every raw comparison retain the three failed scenarios. The targeted SSE run was already completed before this continuation and was reused after confirming its consumed document/module/WASM hashes; the complete 98-scenario run, MV3 run, native listener checks, byte diagnostic and final screenshots are fresh.
+
+The sources and artifacts used by the fix are anchored as follows. The corrected source hashes match the primary package-build anchor and the prior native/WASM/gate source-ready record.
+
+| Input or delivered module | SHA256 |
+| --- | --- |
+| `rust/web-product/src/text.rs` | `10d7f711d830d4687870b984f4c3360fe85b78d1b5369dd935d728d313907287` |
+| `rust/web-product/src/generator.rs` | `c66d6f810f443fb25f1005ee52de479318e0cc2e91978b2f9e008a032af8c5bd` |
+| `rust/web-product/src/lint.rs` | `abf9f352a9b467b57945443eac7967b043ea1829a0fb6c66c4db8fe84efe75c9` |
+| `site/wasm/krds_web_bg.wasm` (3830416 bytes) | `525f899342d98fef0b3981c8aa1b1dc5afc475960cd8b483799c1d2dfa916df5` |
+| `offline/dist/krds_web_product_bg.wasm` (3339056 bytes) | `a84fd0871c0ff986cf48d0e8e5f8bcbf757a478558e06f454be6630bf7ad9d94` |
+| `extension/pkg/krds_extension_bg.wasm` (3488561 bytes) | `bcde13025745196ef7882c0beaf47975369e2636c247bad96b617b29dec68f00` |
+
+Five exact served-byte checks cover generator HTML, lint HTML, `boot.js`, `krds_web.js` and web WASM before and after the run. The browser records independently hash the resources actually loaded through the private listener. The initial `browser-final-compiled`/`browser-final-initial` audit retains their matching WASM hashes and its actual bootstrap inspection; neither an initial artifact nor a component-only test is substituted for the final combined initialization.
+
+The correction implements fallible ECMAScript string coercion for lossless JSON values. A JSON object's noncallable own `toString` shadows the prototype method and causes the original primitive-conversion error; array join propagates element failures. Conversion finishes before the accumulator changes. Generator retains its truthy text fallback; lint retains direct concatenation of missing/null/false/zero values. Generator SSE errors preserve the original busy-attribute change before message conversion, and HTTP error-message conversion remains within the outer fetch catch. No object blacklist, case-specific output, surrogate replacement, expected-value edit or broad exception swallowing was added.
+
+| Field for chunk `{"toString":42}`, followed by done | Original | Final Rust | Raw differences |
+| --- | --- | --- | --- |
+| Generator `output-content.innerHTML` | `""` | `""` |0 |
+| Generator `quality-gates.innerHTML` | `""` | `""` |0 |
+| Generator `quality-score.textContent` | `"-"` | `"-"` |0 |
+| Lint `aiSuggestText.textContent` | `""` | `""` |0 |
+
+Both final scenarios also retain eight ordinary conversion checkpoints: omitted, null, false, zero, numeric, Korean/emoji array, ordinary object and beyond-safe-integer numeric JSON. Additional full-run checkpoints preserve valid chunks around a conversion failure, nested array failure, ordinary nested objects and SSE error-message catch boundaries. The [initial coercion captures](verification/product-final/evidence/browser-pairs-sse-coercion/summary-sse-value-coercion.json) remain unchanged: three generator differences and one lint difference, including the prior Rust `[object Object]` output, populated quality cards and score `100`.
+
+The targeted native/WASM checks and two unchanged unit gates are complete and bound to the corrected source hashes. Rust is 1.99.1, rust-anything 5.0.2, wasm-bindgen/CLI 0.2.130, js-sys/web-sys 0.3.107 and wasm-bindgen-test 0.3.80; no tool was upgraded. Native tests pass 8/8. The new coercion test exercises 37 actual ECMAScript oracle rows in both default concatenation and string-hint forms, including 12 conversion-error rows with exact native type/message and UTF16 units. Actual browser WASM passes the unchanged 10 tests plus the new coercion test. Native and WASM fmt/clippy checks pass with warnings denied. Generator gate matches 141/141 cases and lint gate 112/112, with fmt, clippy, cargo tests, locked build, API and behavior checks passing. Dedicated target directories are inside this worker's ignored `live/` tree.
+
+The [source-ready record](verification/product-final/evidence/coercion-source-ready.json), [native test log](verification/product-final/evidence/coercion-native-tests.log), [WASM browser result](verification/product-final/evidence/coercion-wasm-browser-result.asset), [WASM coercion result](verification/product-final/evidence/coercion-wasm-oracle-result.asset), [generator gate](verification/product-final/evidence/coercion-generator-gate.json) and [lint gate](verification/product-final/evidence/coercion-lint-gate.json) retain those measurements. Private restoration copies 149 source/config/input files without changing cases, recordings, expectations, source fingerprints or lockfiles. Only the staged reference-root metadata is redirected to the private copy. The new `tests/json_coercion.rs` consumes the committed `verification/product-final/evidence/coercion-reference.json`; that evidence file must accompany source-only builds.
+
+The unit gates exercise helper facades, with reported reference coverage of 40/43 lines. The analyzer cannot expose internal DOM IIFE handlers and misclassifies legacy UMD wrappers; extraction wrappers become additional analyzer units. These gates do not prove the complete browser initializer or CSS-dependent native focus/layout. The final real documents, combined Rust WASM, headed isolated-world extension and native transport checks supply that separate evidence. Empty exports, empty cases and native `browser.rs` runs with zero tests are not conversion proof.
+
+The complete page driver covers all five generator modes and fallbacks, Korean/emoji and lone surrogates, query prefill, UTF16 validation boundaries, busy state, one-byte and chunked SSE, malformed/empty/HTTP/network/read errors, cancel/retry/stale suppression, HTML download/copy failures, Markdown/sanitizer parity, theme/storage, menu wrapping, Tab/Shift-Tab/Escape and conversion placeholders. Lint covers severity/options, exact positions, history and split-surrogate truncation, rulepack import/export and actual 102400/102401-byte boundaries, share limits of 499/500/501 UTF16 units, consent, redacted AI samples, errors/cancel/focus and bare EOF behavior. Offline runs real HTTP and file documents with network sinks denied; no HTTP request or Node/IPC global is present. Original HTML/CSS/ids and CSP are retained except the already authorized WASM host allowance.
+
+The MV3 verifier loads both real packages into fresh owned headed Chromium profiles, with actual MAIN-world setter interception, isolated-world content and popup modules. It verifies once-only initialization, Korean/emoji/lone-surrogate highlighting at column 4, non-applicable alternatives, exact application, native undo, programmatic-value stale suppression, debounce, Escape/outside click, scroll/resize geometry, option changes, clear, escaped popup search, keyboard focus/category state and original guide URLs. Its Web API network route maps the manifest's origin on port 8300 to this worker's listener on 62198; it never contacts an existing 8300 service or changes a manifest. `chrome.tabs.create` is a local sink. The corrected apply-button attribute order now has zero raw popover differences. The earlier [two attribute-order differences](verification/product-final/evidence/mv3/summary.json) remain retained.
+
+Three qualifications must remain visible. First, `lint-ai-clear-stale-focus` still differs at `/0/value/extra`: original `"aiSuggestBtn"`, Rust `""` after the separated timed actions. All other state and the late result match. Synchronous focus within one task and real pointer clearing pass on the final package. The earlier [native trace](verification/product-final/evidence/focus-trace/analysis.md) forwards native calls and records visibility, disabled state, ancestor mutations and native focus/blur/focusout. Both implementations disable the button and hide its ancestor; both lose native focus after rendering, with no subsequent product focus/blur call. Passive original/Rust blur times were 2.9/4.3 ms; both 16 ms/36 ms observations match. Computed-style/rectangle probes are explicitly disjoint because they can trigger rendering. The raw timed difference remains a qualification alongside those matching observations.
+
+Second, the unchanged full driver supplies `json` instead of `raw` to its existing HTTP response sink for the new 400/500 coercion checks. That sink constructs a real Response from `spec.raw || ''`; both variants therefore display the ordinary 400/500 fallback and both fail the same assertion expecting an outer conversion error. Those captures and assertions remain untouched. The separate [byte diagnostic driver](verification/product-final/scripts/http-coercion-diagnostic.mjs) supplies the actual JSON bytes `{"error":["앞😀",{"toString":42}]}`. Both versions display the network-error message at 400/500 and the rate-limit message at 429, with matching complete captured states. Its three successful checks do not replace or reclassify the two failed full-driver scenarios.
+
+Third, the unchanged before/after broad source audit has `passed:false` because the primary added the SSE compatibility rule to `rust/RULES.md` after the initial source capture. All nine other evidence sources and all 17 original references match. The exact failed audit is retained in [before](verification/product-final/evidence/final-coercion-anchor-before.json) and [after](verification/product-final/evidence/final-coercion-anchor-after.json). The separate continuity result independently checks all 103 payloads, all three corrected source hashes, all 49 immutable inputs and all 588 consumed resources; it does not change that failed flag.
+
+The release JavaScript inventory is complete below. Full hashes, roles, generated-file reasons, WASM imports/exports and CSP/script lists are retained in the final before/after artifact records. None of these nine files contains eval, a Function constructor, require/process execution or an original business implementation.
+
+| Delivered JS | Bytes | Reason |
+| --- | --- | --- |
+| `site/wasm/boot.js` |125 | Native module loading and WASM initialization |
+| `site/wasm/krds_web.js` |78403 | wasm-bindgen0.2.130 Web API bindings |
+| `offline/dist/krds_web_product.js` |49182 | wasm-bindgen0.2.130 Web API bindings |
+| `offline/dist/offline-loader.js` |345 | Base64 byte decoding and WASM initialization without fetch |
+| `offline/dist/offline-wasm-bytes.js` |4452176 | One static WASM byte constant, decoded bytes match offline module |
+| `extension/pkg/krds_extension.js` |51377 | wasm-bindgen0.2.130 Web API bindings |
+| `extension/content-loader.js` |304 | Classic MV3 entry loading Rust content initialization |
+| `extension/popup-loader.js` |183 | Popup WASM initialization |
+| `extension/page-hook.js` |792 | Native textarea descriptor delegation and value-change event |
+
+Original business JS and frozen Markdown/DOMPurify are used only by reference documents. The actual Rust pages request only reviewed loaders/bindings/WASM; `KRDSLint`, `markdownit` and `DOMPurify` are absent. No product algorithm, initializer or dispatcher is substituted by the test harness. The original page hook does not intercept fetch, the popup has no copy/save feature and the generator has no persistent generation history; lint owns examination history. Existing HWP/Word conversion placeholder messages and the original CLI-copy presentation text are preserved; no command is executed by those checks.
+
+The following are the recorded final invocations. For another run, choose a new `PRODUCT_FINAL_RUN` name to preserve existing captures, supply an explicitly pinned new package if it changes, and read the fixture URL emitted by the owned listener rather than assuming port availability.
+
+```sh
+PRODUCT_FINAL_PACKAGE="$PWD/rust/dist/final-coercion-internal" PRODUCT_FINAL_FIXTURE_URL=http://127.0.0.1:62198 PRODUCT_FINAL_RUN=browser-pairs-sse-coercion-final /opt/homebrew/opt/node@22/bin/node rust/verification/product-final/scripts/browser-pairs.mjs sse-value-coercion
+PRODUCT_FINAL_PACKAGE="$PWD/rust/dist/final-coercion-internal" PRODUCT_FINAL_FIXTURE_URL=http://127.0.0.1:62198 PRODUCT_FINAL_RUN=browser-pairs-final-coercion-all /opt/homebrew/opt/node@22/bin/node rust/verification/product-final/scripts/browser-pairs.mjs
+PRODUCT_FINAL_PACKAGE="$PWD/rust/dist/final-coercion-internal" PRODUCT_FINAL_FIXTURE_URL=http://127.0.0.1:62198 PRODUCT_FINAL_RUN=mv3-final-coercion /opt/homebrew/opt/node@22/bin/node rust/verification/product-final/scripts/mv3-pairs.mjs
+```
+
+The native listener/check drivers are [fixture.rs](verification/product-final/fixture.rs) and [fixture-check.rs](verification/product-final/fixture-check.rs), compiled with Rust 1.99.1 into ignored owned paths. The listener accepts `<workspace> <owned root> <package> <loopback preview address>`, binds its own ephemeral loopback port and writes `live/fixture-url-final.txt`. The checker accepts those first three paths plus `<fixture URL> <new evidence name>`. Existing native/WASM and gate commands use explicit `CARGO_TARGET_DIR` paths under `verification/product-final/live/`, `--locked`, and the restored private unit source root. The included preparation driver and hash record make that restoration inspectable; it never materializes fixtures at the actual workspace root.
+
+gstack `/browse` uses this worker's separate state file and port 25923, with no user-profile/cookie access or primary-tab navigation. Its fresh final tab loads the real combined `boot.js`/binding/WASM paths; the inspected screenshot and bootstrap record are retained and the tab was closed. The console capture also retains two earlier unit-test initialization warnings from this owned session, with their timestamps, rather than attributing or erasing them as final-page errors. MV3 uses the installed gstack Playwright/Chromium because gstack navigation blocks extension URLs. Actual browser version is Chrome 158.0.8127.18 / Playwright 1.65.0 on macOS; Node 22.23.5 is test infrastructure only. Test drivers, reference wrappers, profiles and Cargo caches are excluded from release runtime.
+
+No Windows, Safari/Firefox, store installation, production browser account, desktop shell or platform deployment is qualified by this helper's browser run. Those belong to primary/pipeline evidence. Durable operational findings are the sink's `raw` response contract, the need to preserve rendering-dependent focus traces separately, source-bound private gates and matching actually consumed module hashes. The original timing/capture failures, corrected-source proof and final release consumption remain available for integration review.

@@ -1,0 +1,75 @@
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+exec(compile((HERE / "audit_helpers.py.asset").read_bytes(), str(HERE / "audit_helpers.py.asset"), "exec"), globals())
+baseline = parse(read(EVIDENCE / "00-private-candidate-source-ready.json")[0])
+handoff_raw, handoff_seal = read(EVIDENCE / "07-stable-private-callback-handoff.json")
+handoff = parse(handoff_raw)
+review_raw, review_seal = read(EVIDENCE / "08-complete-native-callback-custody-review.json")
+review = parse(review_raw)
+full_raw, full_seal = read(ROOT / handoff["complete_comparison"]["path"])
+full = parse(full_raw)
+check("complete read-only custody review actually passed", review["passed"] and len(review["checks"]) == 29416)
+check("all first mismatch and missing counterpart refusals still bind failed complete qualification", not full["exact_complete_callback_qualification_passed"] and
+      full["native_observations_equal_to_original"] == 1296 and full["native_records_fully_passed"] == 668 and full["missing_counterparts"] == 1324)
+for key in ["probe_source", "verifier_source", "actual_private_binary"]:
+    check("stable handed-off private input remains exact: " + key, same(file_seal(ROOT / handoff[key]["path"]), handoff[key]))
+# Primary's new edge-null bytes are a different source version. This is one
+# atomic content read, followed by an ordinary owned snapshot; no new callback
+# comparison or build consumes it, and the old frozen private port stays intact.
+current_port_data, current_port_seal = read(ROOT / "rust/server-rs/src/port.rs")
+current_port_snapshot = save(EVIDENCE / "09-current-primary-edge-null-port-source.rs.asset", current_port_data, current_port_seal["mode"])
+check("current primary source ordinary snapshot matches its one-read bytes/mode", same(current_port_seal, current_port_snapshot))
+historical_port = baseline["production_source_closure"]["rust/server-rs/src/port.rs"]
+check("historical private port source remains exact, regardless of primary's later correction", same(file_seal(ROOT / historical_port["private"]["path"]), historical_port["original"]))
+current_index_data, current_index_seal = read(pathlib.Path(baseline["current_shared_index"]["path"]))
+check("current shared index still exact fe25 bytes/mode at delivery", same(current_index_seal, baseline["current_shared_index"]))
+check("delivery index still equals the retained initial raw snapshot", current_index_data == read(ROOT / baseline["current_shared_index_raw_snapshot"]["path"])[0])
+after_index_snapshot = save(EVIDENCE / "09-delivery-current-shared-index.asset", current_index_data, current_index_seal["mode"])
+original_after = {}
+for category, rows in baseline["original_protected_inputs"].items():
+    original_after[category] = {}
+    for name, expected in rows.items():
+        actual = file_seal(ROOT / name)
+        check("original protected input exact at delivery: " + name, same(actual, expected))
+        original_after[category][name] = actual
+inventory = {str(p.relative_to(EVIDENCE)): file_seal(p) for p in sorted(EVIDENCE.rglob("*")) if p.is_file()}
+check("every append-only owned publication candidate is below 100 MiB", all(row["bytes"] < 100 * 1024 * 1024 for row in inventory.values()))
+result = {"schema": "krds/native-callback-private-final-delivery@1", "upstream": UPSTREAM,
+          "local_head_at_reference_freeze": LOCAL_HEAD, "remote_PR_at_reference_freeze": REMOTE_HEAD,
+          "source_scope": "immutable fd649013 JS oracle and the separately frozen private native library closure with the edge Origin addition, before primary's new edge-null correction",
+          "stable_handoff": handoff_seal, "probe_source": handoff["probe_source"], "verifier_source": handoff["verifier_source"],
+          "private_build_binding": handoff["source_and_actual_private_build_binding"], "actual_private_binary": handoff["actual_private_binary"],
+          "immutable_inputs": handoff["immutable_verifier_inputs"], "complete_comparison": full_seal, "complete_custody_review": review_seal,
+          "original_six_tests_reused": {"reference_delivery": baseline["reference_delivery"], "passed": 6, "failed": 0, "rerun": False},
+          "qualifications": {"native_invocations": 1376, "process_refusals": 0, "timeouts": 0, "exact_repeat_pairs": 688,
+                             "matching_callback_observations": 1296, "records_with_no_missing_counterpart": 668,
+                             "missing_counterpart_checks": 1324, "body_and_SSE_mismatch_records": 8,
+                             "exact_complete_callback_qualification_passed": False},
+          "counts": review["counts"], "first_actual_production_mismatch": full["first_production_mismatch"],
+          "body_and_SSE_mismatches": review["body_and_SSE_mismatches"],
+          "missing_counterpart_reasons": review["missing_counterpart_reasons_and_counts"],
+          "retained_authored_first_audit_refusals": review["prior_first_authored_audit_refusals"],
+          "shared_target_slot_boundary": {"actual_private_build_target": "rust/build/upstream-qualification-build-target",
+                                         "shared_executable_slot_was_reused": True, "all_callback_commands_used_owned_immutable_binary": True,
+                                         "primary_reported_reference_config_attempt_200_exit_zero_without_result_remains_failed": True,
+                                         "no_further_shared_cache_writes_performed_after_actual_private_build": True},
+          "later_primary_edge_null_source": {"actual_current_source": current_port_seal, "owned_snapshot": current_port_snapshot,
+                                             "same_as_historical_frozen_port": same(current_port_seal, historical_port["original"]),
+                                             "consumed_by_this_native_comparison": False, "changed_byte_qualification_pending_primary": True},
+          "all_original_protected_inputs_at_delivery": original_after,
+          "current_shared_index": current_index_seal, "delivery_raw_index_snapshot": after_index_snapshot,
+          "old_f9de_to_fe25_byte_preservation_refusal_remains_failed_with_cause_unknown": True,
+          "historical_merged_Rust_three_of_six_refusal_remains_failed": True,
+          "primary_owned_qualifier_root_package_bootstrap_and_CI_changes_are_not_claimed_unchanged": True,
+          "helper_implementation_writes": [handoff["probe_source"]["path"], handoff["verifier_source"]["path"]],
+          "helper_canonical_implementation_index_capture_replay_producer_publication_writes": False,
+          "owned_evidence_inventory_before_final_delivery": inventory,
+          "archival_limit_bytes": 100 * 1024 * 1024, "largest_retained_evidence_file_bytes": max(row["bytes"] for row in inventory.values()),
+          "remaining_primary_owned_work": ["Integrate stable private files and bind current source/command probe_args to the correct canonical binary",
+                                           "Qualify the separately changed edge-null source while keeping this earlier failure intact",
+                                           "Resolve or qualify actual timer/error/KV counterparts and vendor/runtime one-BOM boundaries",
+                                           "Perform final affected formatter, strict Clippy and locked build, package/bootstrap/CI integration and publication"],
+          "limits": review["limitations"]}
+sys.exit(0 if write_report("09-final-private-callback-delivery.json", result) else 1)

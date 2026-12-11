@@ -1,0 +1,96 @@
+{
+  "initial_http_host_lock": {
+    "path": "rust/http-host/Cargo.lock",
+    "sha256": "0693d27f802a82fb33e7cd5d83466acf08124cd598bb5f7be97ba27f994b238b",
+    "bytes": 46995,
+    "role": "asset-seal-probe-lock-input",
+    "consumed_at": "2026-12-05T22:11:25.914110+00:00",
+    "snapshot": "rust/final-integration-audit/final-source-review/inputs/0693d27f802a82fb33e7cd5d83466acf08124cd598bb5f7be97ba27f994b238b"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/Users/7457948/.cargo/bin/rustup",
+        "run",
+        "1.99.1",
+        "cargo",
+        "build",
+        "--offline",
+        "--manifest-path",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-integration-audit/final-source-review/asset-seal-probe/Cargo.toml"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "environment_keys": [
+        "CARGO_BUILD_JOBS",
+        "CARGO_HOME",
+        "CARGO_NET_OFFLINE",
+        "CARGO_TARGET_DIR",
+        "CARGO_TERM_COLOR",
+        "HOME",
+        "LANG",
+        "PATH",
+        "RUSTUP_TOOLCHAIN",
+        "TMPDIR"
+      ],
+      "cargo_home": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-integration-audit/final-source-review/pinned-cargo-home",
+      "cargo_target_dir": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-integration-audit/final-source-review/asset-probe-target-seal",
+      "toolchain": "1.99.1",
+      "offline": true,
+      "timeout_seconds": 300,
+      "output_limit_bytes_per_stream": 16777216,
+      "outputs": {
+        "stdout": {
+          "path": "rust/final-integration-audit/final-source-review/asset-seal-probe-build.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "truncated": false
+        },
+        "stderr": {
+          "path": "rust/final-integration-audit/final-source-review/asset-seal-probe-build.stderr",
+          "bytes": 5595,
+          "sha256": "a1fef619819b3eea2790c5fa514946e0c173a43382a8aec61b6b6a6728faaa71",
+          "truncated": false
+        }
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 23.41092083300464
+    },
+    {
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-integration-audit/final-source-review/asset-probe-target-seal/debug/krds-final-source-seal-probe",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/final-coercion-internal/site"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "environment_keys": [
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ],
+      "cargo_home": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-integration-audit/final-source-review/pinned-cargo-home",
+      "cargo_target_dir": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-integration-audit/final-source-review/asset-probe-target-seal",
+      "toolchain": "1.99.1",
+      "offline": true,
+      "timeout_seconds": 30,
+      "output_limit_bytes_per_stream": 16777216,
+      "outputs": {
+        "stdout": {
+          "path": "rust/final-integration-audit/final-source-review/asset-seal-probe-result.stdout",
+          "bytes": 1241,
+          "sha256": "503f5054f6bcf45d0f753df105bd9012bc0aa705c5be82dfa07843dcaa51304d",
+          "truncated": false
+        },
+        "stderr": {
+          "path": "rust/final-integration-audit/final-source-review/asset-seal-probe-result.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "truncated": false
+        }
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 1.1626639168243855
+    }
+  ],
+  "private_cache_config_sha256": "e3987c0b3ce7c845d7c8dabd72bf638678ffc481abbd446418e4668d0e248a7e",
+  "lock_policy": "Seed the unchanged host lock; Cargo may update only this new private probe lock for the newly added krds-package dependency."
+}

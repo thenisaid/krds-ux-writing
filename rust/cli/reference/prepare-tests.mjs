@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url));
+const root=path.resolve(here,'../../..');
+fs.mkdirSync(path.join(here,'tests'),{recursive:true});
+fs.mkdirSync(path.join(here,'tmp'),{recursive:true});
+let tests=fs.readFileSync(path.join(root,'tests/cli.test.js'),'utf8');
+tests=tests.replace("const CLI_PATH = path.join(ROOT, 'bin', 'krds-lint');","const CLI_PATH = process.env.KRDS_NATIVE_CLI || path.join(ROOT, 'bin', 'krds-lint');");
+tests=tests.replace("path.join(ROOT, '.tmp-krds-cli-')","path.join(ROOT, 'rust/cli/reference/tmp/.tmp-krds-cli-')");
+tests=tests.replace("spawnSync(process.execPath, [CLI_PATH].concat(args),", "spawnSync(process.env.KRDS_NATIVE_CLI ? CLI_PATH : process.execPath, process.env.KRDS_NATIVE_CLI ? args : [CLI_PATH].concat(args),");
+fs.writeFileSync(path.join(here,'tests/cli.test.js'),tests);

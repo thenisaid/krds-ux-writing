@@ -1,0 +1,152 @@
+{
+  "schema": "krds/current-official-first-runtime-refusals@1",
+  "head": "cd4f865a691bec8af856fc600b995c75174dc7ed",
+  "checkout_head": "d336b4345462ba25a1916903f306edeeece634de",
+  "tree": "f9aead101d796a99c1148d8c725057e8de815add",
+  "job": 147259557935,
+  "artifact_id": 16142963065,
+  "zip": {
+    "path": "rust/build/hosted-a7623c0-1/317-current-cd4f865-official-platform-artifact-zip.stdout",
+    "bytes": 12896638,
+    "sha256": "4f97235dcf6ed5b40e3fadeb8658495ffed5c28262d22254a805fc14a205b7e0",
+    "mode": 420
+  },
+  "archive_custody": {
+    "path": "rust/pipeline/evidence/hosted-cd4f865-current-qualification-20261208/official-platform-artifact-1-custody.json",
+    "bytes": 77809,
+    "sha256": "67430f0eac24b1c8ae71ec1d4d3eb30d9972c18acad8b83d64847649ccbb036b",
+    "mode": 420
+  },
+  "complete_job_log": {
+    "path": "rust/build/hosted-a7623c0-1/318-current-cd4f865-official-platform-job-log.stdout",
+    "bytes": 101869,
+    "sha256": "47cbfcba83d703e6a769998649a2ae917543eeafe71a77e7944c8f88c2e41aec",
+    "mode": 420
+  },
+  "failures": [
+    {
+      "phase": "platform",
+      "report": {
+        "path": "rust/pipeline/evidence/hosted-cd4f865-current-qualification-20261208/official-platform-artifact-1/platform/cloudflare-runtime.json",
+        "bytes": 1264562,
+        "sha256": "60d2555ce99559f16a905abb3cbc6993a2112a028c6865da8f8dd4d751b6285f",
+        "mode": 420
+      },
+      "passed": false,
+      "retained_failures": [
+        {
+          "id": "static-routing",
+          "error": "AssertionError [ERR_ASSERTION]: /LICENSE\n\n404 !== 200\n\n    at file:///home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/research/platform-runner/verify-cloudflare.mjs:252:14\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+        }
+      ],
+      "comparison_cases": 253,
+      "exit_code": 1,
+      "timed_out": false,
+      "preceding_command": [
+        "node",
+        "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/research/platform-runner/verify-cloudflare.mjs",
+        "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/cloudflare/dist/project-final",
+        "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/cloudflare-runtime.json",
+        "--worker-root=/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/cloudflare/dist/dry-run-output",
+        "--timeouts"
+      ],
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/evidence/hosted-cd4f865-current-qualification-20261208/official-platform-artifact-1/platform/022.stdout",
+          "bytes": 534,
+          "sha256": "1b243ec78650b3e1e8cea351d9f2d2286b5738b05c87a2751ffc5658d0c912ee",
+          "mode": 420
+        },
+        "stderr": {
+          "path": "rust/pipeline/evidence/hosted-cd4f865-current-qualification-20261208/official-platform-artifact-1/platform/022.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mode": 420
+        }
+      }
+    },
+    {
+      "phase": "default-platforms",
+      "report": {
+        "path": "rust/pipeline/evidence/hosted-cd4f865-current-qualification-20261208/official-platform-artifact-1/default-platforms/default-vercel-runtime.json",
+        "bytes": 1139011,
+        "sha256": "cb28c8b460f7cdea4a5cf56eda5c8bff1a5e87120c5b22fadd887ed99c53723d",
+        "mode": 420
+      },
+      "passed": false,
+      "retained_failures": [
+        {
+          "id": "static-routing",
+          "error": "AssertionError [ERR_ASSERTION]: /home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/default-vercel-source/rust/default-build/.vercel/output/static/public/CHANGELOG.md\n    at seal (file:///home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/workspace/rust/research/platform-runner/upstream-runtime-fixtures.mjs:27:10)\n    at async manifestRoutes (file:///home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/workspace/rust/research/platform-runner/upstream-runtime-fixtures.mjs:168:22)\n    at async file:///home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/workspace/rust/research/platform-runner/verify-vercel.mjs:274:23"
+        }
+      ],
+      "comparison_cases": 253,
+      "exit_code": 1,
+      "timed_out": false,
+      "preceding_command": [
+        "node",
+        "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/workspace/rust/research/platform-runner/verify-vercel.mjs",
+        "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/default-vercel-source/rust/default-build",
+        "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/default-vercel-runtime.json",
+        "--timeouts"
+      ],
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/evidence/hosted-cd4f865-current-qualification-20261208/official-platform-artifact-1/default-platforms/012.stdout",
+          "bytes": 507,
+          "sha256": "4eef1b082f5e15572893ed386a12da8df789d59bbf70c380d2ceb00cd57418f9",
+          "mode": 420
+        },
+        "stderr": {
+          "path": "rust/pipeline/evidence/hosted-cd4f865-current-qualification-20261208/official-platform-artifact-1/default-platforms/012.stderr",
+          "bytes": 1231,
+          "sha256": "e7194721d48b8280f01e34bab88582dbfbc453d60b6e23c758037f6c359e74a3",
+          "mode": 420
+        }
+      }
+    },
+    {
+      "phase": "default-bootstrap",
+      "report": {
+        "path": "rust/pipeline/evidence/hosted-cd4f865-current-qualification-20261208/official-platform-artifact-1/default-bootstrap/bootstrap-vercel-runtime.json",
+        "bytes": 1138999,
+        "sha256": "e980a24e1771f7dba6308d4316df83b000903843bda7e6f28d5457b211ad2eba",
+        "mode": 420
+      },
+      "passed": false,
+      "retained_failures": [
+        {
+          "id": "static-routing",
+          "error": "AssertionError [ERR_ASSERTION]: /home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/default-build/.vercel/output/static/public/CHANGELOG.md\n    at seal (file:///home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/research/platform-runner/upstream-runtime-fixtures.mjs:27:10)\n    at async manifestRoutes (file:///home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/research/platform-runner/upstream-runtime-fixtures.mjs:168:22)\n    at async file:///home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/research/platform-runner/verify-vercel.mjs:274:23"
+        }
+      ],
+      "comparison_cases": 253,
+      "exit_code": 1,
+      "timed_out": false,
+      "preceding_command": [
+        "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/research/platform-runner/verify-vercel.mjs",
+        "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/default-build",
+        "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/bootstrap-vercel-runtime.json",
+        "--timeouts"
+      ],
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/evidence/hosted-cd4f865-current-qualification-20261208/official-platform-artifact-1/default-bootstrap/016.stdout",
+          "bytes": 509,
+          "sha256": "4b8833cedc91afb901dbe39bde77286f387c758fdf061c79e2d55bac04d43209",
+          "mode": 420
+        },
+        "stderr": {
+          "path": "rust/pipeline/evidence/hosted-cd4f865-current-qualification-20261208/official-platform-artifact-1/default-bootstrap/016.stderr",
+          "bytes": 1231,
+          "sha256": "1ff8ea6d9231a193bb5bd0a40cf1edb2f19a00cfc167a47e3636e76611356e6c",
+          "mode": 420
+        }
+      }
+    }
+  ],
+  "vercel_official_complete_runtime_passed": true,
+  "external_preview_internal_build_log_obtained": false,
+  "fixes_pending": true
+}

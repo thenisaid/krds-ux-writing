@@ -2,21 +2,36 @@
 
 ## Philosophy
 
-100% test coverage is the key to great vibe coding. Tests let you move fast, trust your instincts, and ship with confidence — without them, vibe coding is just yolo coding. With tests, it's a superpower.
+Keep original behavior and every existing assertion. Rust product checks,
+immutable original recordings and packaged browser/platform comparisons are
+separate evidence. A passing subset does not establish whole-service completion.
 
 ## Framework
 
-**vitest** v1.x — Node.js unit test runner compatible with ESM and CommonJS.
+Rust 1.99.1 runs native tests, strict Clippy and target checks. Vitest 4.1.12 and
+Node 22.23.5 run only the unchanged original reference suite.
 
 ## Running Tests
 
 ```bash
-# Run all tests once (CI mode)
+# Stage all 231 original Git blobs with their own index, then run all 1966 tests
 npm test
 
-# Watch mode (development)
-npm run test:watch
+# Equivalent native reference driver (each invocation creates a fresh view)
+cargo +1.99.1 run --locked --manifest-path rust/pipeline/Cargo.toml -- reference-tests --source .
+
+# Strict Rust products and immutable proof gates, with private target caches
+cargo +1.99.1 run --locked --manifest-path rust/pipeline/Cargo.toml -- checks --profile core --source . --out rust/build/core-checks
+cargo +1.99.1 run --locked --manifest-path rust/pipeline/Cargo.toml -- gates --source . --out rust/build/proof-gates
 ```
+
+Use new `--out` paths for another run. The generated reference-source directory
+can run `npm run test:watch`; running Vitest directly in the mixed migration root
+would include generated verification HTML and caches in original site walkers.
+Original test filenames and assertions below describe the preserved source view.
+The root product runtime is native Rust plus browser `WASM`. Full build, byte audit,
+interpreter-free process replay, desktop and platform commands are in
+[`rust/README.md`](rust/%52%45%41%44%4D%45.md) and [`release/README.md`](rust/release/%52%45%41%44%4D%45.md).
 
 ## Test Directory
 
@@ -50,11 +65,11 @@ tests/
 ### Unit Tests (`tests/*.test.js`)
 - **What**: Pure logic tests for `krds-lint.js` — jargon detection, pattern rules, score computation, public API shape
 - **Where**: `tests/` directory
-- **When**: Every commit. CI runs `npm test` automatically on every PR via `krds-lint.yml`
+- **When**: Every commit. `test.yml` runs the exact original suite; `rust-validation.yml` checks the Rust products and final platform artifacts on PRs.
 
 ### Integration Tests
 - `tests/cli.test.js`: `bin/krds-lint` directory recursion, exit codes, single-file JSON compatibility, aggregate JSON schema
-- `tests/generate-api.test.js`: `api/generate.js` + `functions/api/generate.js` validation, allowed agency types, CORS headers, streaming happy path with mocked `fetch`
+- `tests/generate-api.test.js`: `api/generate.js` + `functions/api/generate.js` validation, allowed agency types, `CORS` headers, streaming happy path with mocked `fetch`
 - `tests/server-config.test.js`: static path normalization and preview/deploy route handling in `tools/local-server.js`
 - `tests/content-counts.test.js`: hand-maintained archive/dictionary counters stay aligned with source content
 - `tests/css-token-contracts.test.js`: 모든 HTML이 fallback 없는 CSS 커스텀 속성을 실제 정의 토큰에만 연결하는지 검증
@@ -81,7 +96,7 @@ tests/
 | `index.html` | ✅ Yes (token contract) | 홈 페이지 토큰 누락이 CI에서 바로 걸리도록 HTML+로컬 CSS 계약 테스트가 돈다 |
 | `scripts/switch-ai-mode.sh` | ✅ Yes (spawned shell) | 로컬/클라우드 전환이 임시 `.env` fixture에서 회귀 테스트된다 |
 | `scripts/lint-delta.js` | ✅ Yes | 순수 판정 함수 + CLI. PR 린트 게이트의 신규 오류 계산을 단위·child process 테스트로 검증 |
-| `archive.js` | ✅ Yes (VM DOM harness) | Browser-DOM IIFE, verified with mocked tabs/search/fetch via `vm.runInNewContext` |
+| `archive.js` | ✅ Yes (VM DOM harness) | Browser-DOM `IIFE`, verified with mocked tabs/search/fetch via `vm.runInNewContext` |
 | `dictionary/dict.js` | ✅ Yes (VM DOM harness) | Browser-DOM filter/search logic covered with mocked DOM state |
 | `shared/nav.js` | ✅ Yes (VM DOM harness) | Path rewriting, Ctrl+K behavior, and shared theme logic are exercised directly |
 | `script.js` | ✅ Yes (VM DOM harness) | Live index page behavior (theme, mobile menu, skip link) is tested with a lightweight DOM harness |
@@ -122,5 +137,5 @@ The dictionary stores **full banned phrases** (e.g., `"명일까지 제출"`) an
 - When writing new functions in `krds-lint.js`, write a corresponding test
 - When fixing a bug, write a regression test first, then fix
 - When adding error handling, write a test that triggers the error
-- When adding a conditional (if/else), write tests for BOTH paths
+- When adding a conditional (if/else), write tests for **both** paths
 - Never commit code that makes existing tests fail

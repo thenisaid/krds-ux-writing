@@ -1,0 +1,82 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "name": "fmt",
+      "passed": false,
+      "detail": "run `cargo fmt`\n",
+      "fix": "cargo fmt --manifest-path /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-common/tooling/graph-boundary-rs/Cargo.toml"
+    },
+    {
+      "name": "clippy",
+      "passed": false,
+      "detail": "    Checking krds-web-common v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-common)\n    Checking common-graph-boundary-rs v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-common/tooling/graph-boundary-rs)\nerror: this creates an owned instance just for comparison\n  --> src/port.rs:62:37\n   |\n62 |     let result = if field(\"fn\")? == JsValue::from(\"buildVisNode\") {\n   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `\"buildVisNode\"`\n   |\n   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#cmp_owned\n   = note: `-D clippy::cmp-owned` implied by `-D warnings`\n   = help: to override `-D warnings` add `#[allow(clippy::cmp_owned)]`\nerror: could not compile `common-graph-boundary-rs` (lib) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\nerror: could not compile `common-graph-boundary-rs` (lib test) due to 1 previous error",
+      "fix": "cargo clippy --all-targets --manifest-path /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-common/tooling/graph-boundary-rs/Cargo.toml -- -D warnings, then fix each warning"
+    },
+    {
+      "name": "cargo test",
+      "passed": true,
+      "detail": "passed"
+    },
+    {
+      "name": "unsafe",
+      "passed": true,
+      "detail": "0 unsafe uses, each with a `// SAFETY:` comment"
+    },
+    {
+      "name": "lockfile",
+      "passed": true,
+      "detail": "Cargo.lock matches Cargo.toml"
+    },
+    {
+      "name": "ported",
+      "passed": true,
+      "detail": "nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`"
+    },
+    {
+      "name": "size",
+      "passed": true,
+      "detail": "85 lines of Rust for 49 lines of TypeScript/JavaScript (1.7x)"
+    },
+    {
+      "name": "literals",
+      "passed": true,
+      "detail": "no recorded values written into the port"
+    },
+    {
+      "name": "tests",
+      "passed": true,
+      "detail": "0 tests, 0 assertions; saved as the baseline once gate passes"
+    },
+    {
+      "name": "error cases",
+      "passed": true,
+      "detail": "the original fails on purpose nowhere"
+    },
+    {
+      "name": "panics",
+      "passed": true,
+      "detail": "no unwrap, expect or panic where the original returns an error"
+    },
+    {
+      "name": "build",
+      "passed": true,
+      "detail": "built /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-common/tooling/graph-boundary-rs/pkg/common_graph_boundary_rs.js"
+    },
+    {
+      "name": "coverage",
+      "passed": true,
+      "detail": "the recorded cases ran 39 of the original's 52 lines (75%); never ran: reference.cjs: 13-17, 22-28; graph-boundary-reference.cjs: 8 (add inputs that reach them, e.g. `record --from-tests`)"
+    },
+    {
+      "name": "api",
+      "passed": true,
+      "detail": "exports graphBoundary"
+    },
+    {
+      "name": "behavior",
+      "passed": true,
+      "detail": "46/46 recorded cases match"
+    }
+  ]
+}

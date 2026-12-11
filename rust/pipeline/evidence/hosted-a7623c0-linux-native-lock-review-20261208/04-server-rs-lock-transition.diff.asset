@@ -1,0 +1,173 @@
+--- rust/server-rs/Cargo.lock:published-before
++++ rust/server-rs/Cargo.lock:actual-linux-after
+@@ -81,15 +81,6 @@
+ ]
+ 
+ [[package]]
+-name = "convert_case"
+-version = "0.12.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1af709f1f33454bf52eadfc8c78b3b9ef9cb26fb54d16dc9cd9a7299f899fd1b"
+-dependencies = [
+- "unicode-segmentation",
+-]
+-
+-[[package]]
+ name = "core_detect"
+ version = "1.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -102,15 +93,6 @@
+ checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
+ dependencies = [
+  "libc",
+-]
+-
+-[[package]]
+-name = "ctor"
+-version = "1.0.14"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ea691ed9f36489d087419b8b2ba3ef27d89621380b4178c73e2445a379e4e0f4"
+-dependencies = [
+- "link-section",
+ ]
+ 
+ [[package]]
+@@ -132,7 +114,6 @@
+  "regress",
+  "serde",
+  "serde_json",
+- "wasm-bindgen",
+ ]
+ 
+ [[package]]
+@@ -539,22 +520,6 @@
+ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+ 
+ [[package]]
+-name = "libloading"
+-version = "0.9.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a1832accd5a4ca2795ace4d05d15c4039be15b62d3b950eff99746a990e3cc10"
+-dependencies = [
+- "cfg-if",
+- "windows-link",
+-]
+-
+-[[package]]
+-name = "link-section"
+-version = "0.19.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4d9aae57673c1a235149777a74d152f3210ebd3e3b13346d2cdb6809e566bd3c"
+-
+-[[package]]
+ name = "litemap"
+ version = "0.8.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -594,71 +559,6 @@
+ version = "1.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
+-
+-[[package]]
+-name = "napi"
+-version = "3.16.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3638796ff28754eaeca96cda32e0c4e2e30b83d0e53f32a4537d6a8bcf15f532"
+-dependencies = [
+- "bitflags",
+- "ctor",
+- "futures",
+- "libc",
+- "napi-build",
+- "napi-sys",
+- "nohash-hasher",
+- "rustc-hash",
+- "tokio",
+-]
+-
+-[[package]]
+-name = "napi-build"
+-version = "2.7.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "adb4c45ca811160461dba7eccc68b66702ddb5c9f30afb16007caac3c0eb6e2a"
+-
+-[[package]]
+-name = "napi-derive"
+-version = "3.7.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d3f284288c8a2a4a66519e24dcc0cbfa1b7e0abc37bdd073185c68276f08f3d3"
+-dependencies = [
+- "convert_case",
+- "napi-derive-backend",
+- "proc-macro2",
+- "quote",
+- "syn",
+- "unicode-ident",
+-]
+-
+-[[package]]
+-name = "napi-derive-backend"
+-version = "8.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "32477ed34450779386e6aaa3b33bcf3916035b7de0fee68b73716f65a3894003"
+-dependencies = [
+- "convert_case",
+- "proc-macro2",
+- "quote",
+- "semver",
+- "syn",
+-]
+-
+-[[package]]
+-name = "napi-sys"
+-version = "3.4.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d153beb7d5c973f4b9395be8a83054a28968b61188f1dd1a2cc2321af22daea2"
+-dependencies = [
+- "libloading",
+-]
+-
+-[[package]]
+-name = "nohash-hasher"
+-version = "0.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2bf50223579dc7cdcfb3bfcacf7069ff68243f8c363f62ffa99cf000a6b9c451"
+ 
+ [[package]]
+ name = "once_cell"
+@@ -917,12 +817,6 @@
+ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
+ 
+ [[package]]
+-name = "semver"
+-version = "1.0.28"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
+-
+-[[package]]
+ name = "serde"
+ version = "1.0.229"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -987,9 +881,6 @@
+  "futures",
+  "futures-util",
+  "indexmap",
+- "napi",
+- "napi-build",
+- "napi-derive",
+  "reqwest",
+  "serde",
+  "serde_json",
+@@ -1224,12 +1115,6 @@
+ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+ 
+ [[package]]
+-name = "unicode-segmentation"
+-version = "1.13.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+-
+-[[package]]
+ name = "untrusted"
+ version = "0.9.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"

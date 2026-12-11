@@ -1,0 +1,1002 @@
+{
+  "proofs": [
+    {
+      "unit": "functional",
+      "cases": 322,
+      "passed": true,
+      "casesSha256": "616157aa8aec5ca579fabc57f13a6eaf53e690a263a2e1d33998389a06fb9e95",
+      "gateSha256": "c770d1f73454b0d74bfe0ca8e203eff90690f94a44b614180bbc55d841e5ec03"
+    },
+    {
+      "unit": "utf16",
+      "cases": 33,
+      "passed": true,
+      "casesSha256": "f3b1b76e851d3eb14199abeee292bc6ec750b4d9e49f9e0bc9616cc4e38125c7",
+      "gateSha256": "29917b369e3c266ca8c2a47d7cc41021155f3bc5af467aa43cf6ee167ea243f5"
+    },
+    {
+      "unit": "native",
+      "cases": 657,
+      "passed": true,
+      "casesSha256": "6d561128e0ab851efb40450e2e9700e0639422441582f7c8c508a956f9302a86",
+      "gateSha256": "58e53753a4be7c19556705609b446877bb2268dfa921a7bac40630332a63efed"
+    },
+    {
+      "unit": "graph-boundary",
+      "cases": 46,
+      "passed": true,
+      "casesSha256": "12dab91aa9ed2d0eb04a9d04db5540c010ce0f8144ef71ed041686611c493c08",
+      "gateSha256": "aef2bf777efb196a7c759a52e75b9a1f750ab5f08f17bae0058a8a98d3db321a"
+    }
+  ],
+  "proofCases": 1058,
+  "shadow": [
+    {
+      "unit": "functional-rs",
+      "cases": 322,
+      "shadowCalls": 320,
+      "throwingCasesComparedDirectly": 2,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "unit": "utf16-rs",
+      "cases": 33,
+      "shadowCalls": 32,
+      "throwingCasesComparedDirectly": 1,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "unit": "native-rs",
+      "cases": 657,
+      "shadowCalls": 657,
+      "throwingCasesComparedDirectly": 0,
+      "mismatches": 0,
+      "passed": true
+    },
+    {
+      "unit": "graph-boundary-rs",
+      "cases": 46,
+      "shadowCalls": 46,
+      "throwingCasesComparedDirectly": 0,
+      "mismatches": 0,
+      "passed": true
+    }
+  ],
+  "radar": [
+    {
+      "file": "radar-interactions-diff.json",
+      "states": 5,
+      "pixels": 266805,
+      "changed": 0,
+      "passed": true
+    },
+    {
+      "file": "radar-pointer-boundaries-diff.json",
+      "states": 42,
+      "pixels": 2241162,
+      "changed": 0,
+      "passed": true
+    },
+    {
+      "file": "radar-pointer-coalesced-diff.json",
+      "states": 7,
+      "pixels": 373527,
+      "changed": 0,
+      "passed": true
+    }
+  ],
+  "radarStates": 54,
+  "radarPixels": 2881494,
+  "graph": {
+    "graph-layout-seed": {
+      "full": {
+        "passed": true,
+        "pixels": 1024000,
+        "changed": 0,
+        "maximumChannelDifference": 0,
+        "totalChannelDifference": 0,
+        "bounds": null
+      },
+      "graph": {
+        "passed": true,
+        "pixels": 739500,
+        "changed": 0,
+        "maximumChannelDifference": 0,
+        "totalChannelDifference": 0,
+        "bounds": null
+      },
+      "sidebar": {
+        "passed": true,
+        "pixels": 188500,
+        "changed": 0,
+        "maximumChannelDifference": 0,
+        "totalChannelDifference": 0,
+        "bounds": null
+      }
+    },
+    "graph-pointer-state": {
+      "full": {
+        "passed": true,
+        "pixels": 1024000,
+        "changed": 0,
+        "maximumChannelDifference": 0,
+        "totalChannelDifference": 0,
+        "bounds": null
+      },
+      "graph": {
+        "passed": true,
+        "pixels": 739500,
+        "changed": 0,
+        "maximumChannelDifference": 0,
+        "totalChannelDifference": 0,
+        "bounds": null
+      },
+      "sidebar": {
+        "passed": true,
+        "pixels": 188500,
+        "changed": 0,
+        "maximumChannelDifference": 0,
+        "totalChannelDifference": 0,
+        "bounds": null
+      }
+    }
+  },
+  "strictDirectSweep": {
+    "scenarios": 33,
+    "passed": 32,
+    "states": 229,
+    "failures": [
+      {
+        "name": "index-direct",
+        "states": 14,
+        "passed": false,
+        "differences": 1
+      }
+    ]
+  },
+  "qualification": {
+    "frozenComparison": [
+      {
+        "name": "index-direct",
+        "states": 14,
+        "passed": false,
+        "differences": [
+          {
+            "path": "$.2.elements.#gnb.0.attrs.class",
+            "original": "gnb",
+            "rust": "gnb scrolled"
+          }
+        ]
+      }
+    ],
+    "original30ms": [
+      {
+        "label": "clear-30ms",
+        "ms": 33.09999990463257,
+        "scrollY": 2,
+        "gnb": "gnb",
+        "focus": "sectionSearchInput",
+        "status": "4개 섹션이 준비되어 있어요.",
+        "inputTop": 880.421875
+      },
+      {
+        "label": "clear-30ms",
+        "ms": 34.60000014305115,
+        "scrollY": 11,
+        "gnb": "gnb scrolled",
+        "focus": "sectionSearchInput",
+        "status": "4개 섹션이 준비되어 있어요.",
+        "inputTop": 871.421875
+      }
+    ],
+    "rust30ms": {
+      "label": "clear-30ms",
+      "ms": 33.799999952316284,
+      "scrollY": 11,
+      "gnb": "gnb scrolled",
+      "focus": "sectionSearchInput",
+      "status": "4개 섹션이 준비되어 있어요.",
+      "inputTop": 871.421875
+    },
+    "settled": [
+      {
+        "scrollY": 494,
+        "gnb": "gnb scrolled",
+        "focus": "sectionSearchInput",
+        "status": "4개 섹션이 준비되어 있어요.",
+        "inputTop": 388.421875
+      },
+      {
+        "scrollY": 494,
+        "gnb": "gnb scrolled",
+        "focus": "sectionSearchInput",
+        "status": "4개 섹션이 준비되어 있어요.",
+        "inputTop": 388.421875
+      },
+      {
+        "scrollY": 494,
+        "gnb": "gnb scrolled",
+        "focus": "sectionSearchInput",
+        "status": "4개 섹션이 준비되어 있어요.",
+        "inputTop": 388.421875
+      }
+    ],
+    "settledPassed": true,
+    "scrollHandlerPassed": true,
+    "qualification": "The original itself differs at the 30ms native smooth-scroll sample; the immutable index-direct comparison remains one mismatch, with matching event-driven class rules and settled state."
+  },
+  "sourceCheckSha256": "e64f7e458c6b3228654c48220842857b45436fe3bc1bb28c2b77e294883211b6",
+  "binaries": [
+    {
+      "file": "wasm-harness/target/wasm32-unknown-unknown/release/common_dom_characterization.wasm",
+      "sha256": "b3dd7806e61450710c6eb61fe6d15f3aa36940eaca76f707ba94b98a0416b9ff"
+    },
+    {
+      "file": "wasm-harness/target/wasm32-unknown-unknown/release/krds_web_common.wasm",
+      "sha256": "0955fd5e26ffce4504f22dda9d2c14eb0983e07d38a42aaeac132066e848f626"
+    },
+    {
+      "file": "wasm-harness/pkg/common_dom_characterization.js",
+      "sha256": "4a1b72023f661f6cea121af92023859f6807be098e3ea57ed69fd0699e38a49e"
+    },
+    {
+      "file": "wasm-harness/pkg/common_dom_characterization_bg.wasm",
+      "sha256": "85517cb408161f435b9c1f824b71c881de0e87d52647ff8e9b37870609b995f9"
+    }
+  ],
+  "evidence": [
+    {
+      "file": "browser/original/radar-interactions.json",
+      "sha256": "2d5f28eb34ac94bc217a7be8aaf9ab8a257d9cd4a3cf6c682c10dd769c4a727d"
+    },
+    {
+      "file": "browser/rust/radar-interactions.json",
+      "sha256": "2d5f28eb34ac94bc217a7be8aaf9ab8a257d9cd4a3cf6c682c10dd769c4a727d"
+    },
+    {
+      "file": "browser/screenshots/original-radar-initial.png",
+      "sha256": "7432b57d63b303b1c8a0e3daff3eb59895b701f7959be489acc25173642e1fc2"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-initial.png",
+      "sha256": "7432b57d63b303b1c8a0e3daff3eb59895b701f7959be489acc25173642e1fc2"
+    },
+    {
+      "file": "browser/screenshots/original-radar-legend-hidden.png",
+      "sha256": "bf7de4c75db30a59f3149d84be1f2261f3f1db33013a9323e44c11a0dfa51622"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-legend-hidden.png",
+      "sha256": "bf7de4c75db30a59f3149d84be1f2261f3f1db33013a9323e44c11a0dfa51622"
+    },
+    {
+      "file": "browser/screenshots/original-radar-legend-restored.png",
+      "sha256": "7432b57d63b303b1c8a0e3daff3eb59895b701f7959be489acc25173642e1fc2"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-legend-restored.png",
+      "sha256": "7432b57d63b303b1c8a0e3daff3eb59895b701f7959be489acc25173642e1fc2"
+    },
+    {
+      "file": "browser/screenshots/original-radar-point-hover.png",
+      "sha256": "430d0778f33c1c74da39306416af20364a37c410a83aa946f13ff70ec678287b"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-point-hover.png",
+      "sha256": "430d0778f33c1c74da39306416af20364a37c410a83aa946f13ff70ec678287b"
+    },
+    {
+      "file": "browser/screenshots/original-radar-point-out.png",
+      "sha256": "7432b57d63b303b1c8a0e3daff3eb59895b701f7959be489acc25173642e1fc2"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-point-out.png",
+      "sha256": "7432b57d63b303b1c8a0e3daff3eb59895b701f7959be489acc25173642e1fc2"
+    },
+    {
+      "file": "browser/original/radar-pointer-boundaries.json",
+      "sha256": "f64866206170dcb62b7e096cef0cca2bcf97ff6615c2e6fa123bf404324f488c"
+    },
+    {
+      "file": "browser/rust/radar-pointer-boundaries.json",
+      "sha256": "f64866206170dcb62b7e096cef0cca2bcf97ff6615c2e6fa123bf404324f488c"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-initial.png",
+      "sha256": "64745d722272edb56e74fe016326e1bfac3486df55ddfcc503d321063637f22d"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-initial.png",
+      "sha256": "64745d722272edb56e74fe016326e1bfac3486df55ddfcc503d321063637f22d"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-0-0.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-0-0.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-0-1.png",
+      "sha256": "17f64acb89f20e8085620a5d3b6219227f98acf6fbb0c9462bfe93e4a0445c9f"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-0-1.png",
+      "sha256": "17f64acb89f20e8085620a5d3b6219227f98acf6fbb0c9462bfe93e4a0445c9f"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-0-2.png",
+      "sha256": "9fe795d0e3cc51fd36798464d93fd0f765591e41eac33eddb0fb5204ee8b98d7"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-0-2.png",
+      "sha256": "9fe795d0e3cc51fd36798464d93fd0f765591e41eac33eddb0fb5204ee8b98d7"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-0-3.png",
+      "sha256": "a52ea32c3a90ea7da4b84cbe393285040cab7fcbf563c171b3c4dd335e4760de"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-0-3.png",
+      "sha256": "a52ea32c3a90ea7da4b84cbe393285040cab7fcbf563c171b3c4dd335e4760de"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-0-4.png",
+      "sha256": "b03dd280134356d045c8d72e9e8707f247610ddebbd6846f402e2c29139a8f2f"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-0-4.png",
+      "sha256": "b03dd280134356d045c8d72e9e8707f247610ddebbd6846f402e2c29139a8f2f"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-1-0.png",
+      "sha256": "14c360e0f79a606b2bb4f780ce8e61e576c2a28995620801b6403a3eb3c640b1"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-1-0.png",
+      "sha256": "14c360e0f79a606b2bb4f780ce8e61e576c2a28995620801b6403a3eb3c640b1"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-1-1.png",
+      "sha256": "4e693bedb9a6dc121207ecacdb33e80ce80790b3203d0aef63abc048315458f0"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-1-1.png",
+      "sha256": "4e693bedb9a6dc121207ecacdb33e80ce80790b3203d0aef63abc048315458f0"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-1-2.png",
+      "sha256": "8254a8bbed16f7104822b471b417656465e2f76fe2fa7138149aefc3bcc4d11b"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-1-2.png",
+      "sha256": "8254a8bbed16f7104822b471b417656465e2f76fe2fa7138149aefc3bcc4d11b"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-1-3.png",
+      "sha256": "a52ea32c3a90ea7da4b84cbe393285040cab7fcbf563c171b3c4dd335e4760de"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-1-3.png",
+      "sha256": "a52ea32c3a90ea7da4b84cbe393285040cab7fcbf563c171b3c4dd335e4760de"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-1-4.png",
+      "sha256": "05beb2283c3b30fd053b85ebaf5c758089c0a11ed89378b545a01a7004a1feb0"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-1-4.png",
+      "sha256": "05beb2283c3b30fd053b85ebaf5c758089c0a11ed89378b545a01a7004a1feb0"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-2-0.png",
+      "sha256": "802e6082f016de51f1f76c80bcceb503410d03ecf76082b5632fed0f5ed3b28e"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-2-0.png",
+      "sha256": "802e6082f016de51f1f76c80bcceb503410d03ecf76082b5632fed0f5ed3b28e"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-2-1.png",
+      "sha256": "60f5957d6699aae217453b9207631a74f494da85872503cad218e7b37f82219d"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-2-1.png",
+      "sha256": "60f5957d6699aae217453b9207631a74f494da85872503cad218e7b37f82219d"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-2-2.png",
+      "sha256": "8254a8bbed16f7104822b471b417656465e2f76fe2fa7138149aefc3bcc4d11b"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-2-2.png",
+      "sha256": "8254a8bbed16f7104822b471b417656465e2f76fe2fa7138149aefc3bcc4d11b"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-2-3.png",
+      "sha256": "a52ea32c3a90ea7da4b84cbe393285040cab7fcbf563c171b3c4dd335e4760de"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-2-3.png",
+      "sha256": "a52ea32c3a90ea7da4b84cbe393285040cab7fcbf563c171b3c4dd335e4760de"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-2-4.png",
+      "sha256": "95b7558dbe84da4b3019ac5dd6c6f9920fc9d85c5871de24f083c17d4e64b8d8"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-2-4.png",
+      "sha256": "95b7558dbe84da4b3019ac5dd6c6f9920fc9d85c5871de24f083c17d4e64b8d8"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-rounded-inside.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-rounded-inside.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-rounded-outside.png",
+      "sha256": "64745d722272edb56e74fe016326e1bfac3486df55ddfcc503d321063637f22d"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-rounded-outside.png",
+      "sha256": "64745d722272edb56e74fe016326e1bfac3486df55ddfcc503d321063637f22d"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-before-outside.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-before-outside.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-outside-chart-area.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-outside-chart-area.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-outside-canvas.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-outside-canvas.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-return-to-chart.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-return-to-chart.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-touch-start.png",
+      "sha256": "802e6082f016de51f1f76c80bcceb503410d03ecf76082b5632fed0f5ed3b28e"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-touch-start.png",
+      "sha256": "802e6082f016de51f1f76c80bcceb503410d03ecf76082b5632fed0f5ed3b28e"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-touch-move.png",
+      "sha256": "60f5957d6699aae217453b9207631a74f494da85872503cad218e7b37f82219d"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-touch-move.png",
+      "sha256": "60f5957d6699aae217453b9207631a74f494da85872503cad218e7b37f82219d"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-touch-empty.png",
+      "sha256": "60f5957d6699aae217453b9207631a74f494da85872503cad218e7b37f82219d"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-touch-empty.png",
+      "sha256": "60f5957d6699aae217453b9207631a74f494da85872503cad218e7b37f82219d"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-touch-end.png",
+      "sha256": "60f5957d6699aae217453b9207631a74f494da85872503cad218e7b37f82219d"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-touch-end.png",
+      "sha256": "60f5957d6699aae217453b9207631a74f494da85872503cad218e7b37f82219d"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-point-click.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-point-click.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-explicit-offset.png",
+      "sha256": "95b7558dbe84da4b3019ac5dd6c6f9920fc9d85c5871de24f083c17d4e64b8d8"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-explicit-offset.png",
+      "sha256": "95b7558dbe84da4b3019ac5dd6c6f9920fc9d85c5871de24f083c17d4e64b8d8"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-native-property.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-native-property.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-mouseout.png",
+      "sha256": "64745d722272edb56e74fe016326e1bfac3486df55ddfcc503d321063637f22d"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-mouseout.png",
+      "sha256": "64745d722272edb56e74fe016326e1bfac3486df55ddfcc503d321063637f22d"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-tie-7-initial.png",
+      "sha256": "e754fd5f1ecb1a750a875e67cf80f65501dbb5482e5287825698f1d94f67385b"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-tie-7-initial.png",
+      "sha256": "e754fd5f1ecb1a750a875e67cf80f65501dbb5482e5287825698f1d94f67385b"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-tie-7-hover.png",
+      "sha256": "09bbc802fa3b9cb3b2aff7741d171d566d9834420c5ac816f37f47b5d42b8428"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-tie-7-hover.png",
+      "sha256": "09bbc802fa3b9cb3b2aff7741d171d566d9834420c5ac816f37f47b5d42b8428"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-tie-7-touch.png",
+      "sha256": "09bbc802fa3b9cb3b2aff7741d171d566d9834420c5ac816f37f47b5d42b8428"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-tie-7-touch.png",
+      "sha256": "09bbc802fa3b9cb3b2aff7741d171d566d9834420c5ac816f37f47b5d42b8428"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-tie-7-hidden.png",
+      "sha256": "1b31721c22b41a333d75a493ee047dd015304021c8fd283407310cfd54170835"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-tie-7-hidden.png",
+      "sha256": "1b31721c22b41a333d75a493ee047dd015304021c8fd283407310cfd54170835"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-tie-7-visible-hover.png",
+      "sha256": "b69b4e3b7dcc917b38fd852e4aa367b657e39582d9cf3394836bc0aca4ffbe17"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-tie-7-visible-hover.png",
+      "sha256": "b69b4e3b7dcc917b38fd852e4aa367b657e39582d9cf3394836bc0aca4ffbe17"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-tie-7-out.png",
+      "sha256": "916f2d6d76a84c0d183d1aad58f0b4b5ae92ca777b167c8d2fc9bb22d25e4e8c"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-tie-7-out.png",
+      "sha256": "916f2d6d76a84c0d183d1aad58f0b4b5ae92ca777b167c8d2fc9bb22d25e4e8c"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-tie-0-initial.png",
+      "sha256": "ba1600cde8b3bdd1a5d1392787bc0805d0cac976301b879edd7a1dc615a51c0d"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-tie-0-initial.png",
+      "sha256": "ba1600cde8b3bdd1a5d1392787bc0805d0cac976301b879edd7a1dc615a51c0d"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-tie-0-hover.png",
+      "sha256": "2cd796f0b76c878699e80eeab2577555391bb1f4e066a779cf4a1ad54134c424"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-tie-0-hover.png",
+      "sha256": "2cd796f0b76c878699e80eeab2577555391bb1f4e066a779cf4a1ad54134c424"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-tie-0-touch.png",
+      "sha256": "2cd796f0b76c878699e80eeab2577555391bb1f4e066a779cf4a1ad54134c424"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-tie-0-touch.png",
+      "sha256": "2cd796f0b76c878699e80eeab2577555391bb1f4e066a779cf4a1ad54134c424"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-tie-0-hidden.png",
+      "sha256": "b19b4651aff91502a5618d590f0ae54384b2538032a9cf97083c566f7f0cdbe7"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-tie-0-hidden.png",
+      "sha256": "b19b4651aff91502a5618d590f0ae54384b2538032a9cf97083c566f7f0cdbe7"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-tie-0-visible-hover.png",
+      "sha256": "f26c9e06e6600ec8845e213bee2aac87f4018c4c47da0e0d5b3dbaed1e8a52b0"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-tie-0-visible-hover.png",
+      "sha256": "f26c9e06e6600ec8845e213bee2aac87f4018c4c47da0e0d5b3dbaed1e8a52b0"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-tie-0-out.png",
+      "sha256": "e11e0220397c5f10788433bc8f7441d04f2bb809806f858121bda0cb35e626b7"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-tie-0-out.png",
+      "sha256": "e11e0220397c5f10788433bc8f7441d04f2bb809806f858121bda0cb35e626b7"
+    },
+    {
+      "file": "browser/original/radar-pointer-coalesced.json",
+      "sha256": "2e8983710302553b4b54cfe96dc8ca030d26d8decb0b0f6e10272724b2e1596a"
+    },
+    {
+      "file": "browser/rust/radar-pointer-coalesced.json",
+      "sha256": "2e8983710302553b4b54cfe96dc8ca030d26d8decb0b0f6e10272724b2e1596a"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-coalesced-initial.png",
+      "sha256": "64745d722272edb56e74fe016326e1bfac3486df55ddfcc503d321063637f22d"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-coalesced-initial.png",
+      "sha256": "64745d722272edb56e74fe016326e1bfac3486df55ddfcc503d321063637f22d"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-coalesced-before.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-coalesced-before.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-coalesced-same-type-last-outside.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-coalesced-same-type-last-outside.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-coalesced-same-type-last-point.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-coalesced-same-type-last-point.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-coalesced-touch-type-last-outside.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-coalesced-touch-type-last-outside.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-coalesced-cross-type-order.png",
+      "sha256": "64745d722272edb56e74fe016326e1bfac3486df55ddfcc503d321063637f22d"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-coalesced-cross-type-order.png",
+      "sha256": "64745d722272edb56e74fe016326e1bfac3486df55ddfcc503d321063637f22d"
+    },
+    {
+      "file": "browser/screenshots/original-radar-pointer-coalesced-after.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/rust-radar-pointer-coalesced-after.png",
+      "sha256": "d3aeda902523d604c8a6c1cf9d55488b693cfe76ce06191e5dbeda2d341a9241"
+    },
+    {
+      "file": "browser/screenshots/original-graph-layout-seed.png",
+      "sha256": "613dccd2a2f5e275a01b69d5853725c86d074035d4049b903f9264987644ad60"
+    },
+    {
+      "file": "browser/screenshots/rust-graph-layout-seed.png",
+      "sha256": "613dccd2a2f5e275a01b69d5853725c86d074035d4049b903f9264987644ad60"
+    },
+    {
+      "file": "browser/screenshots/original-graph-pointer-state.png",
+      "sha256": "5917326c13e8d83cb87a69bc458f1bb3b346bba6f37bd05daa77ce63ee830163"
+    },
+    {
+      "file": "browser/screenshots/rust-graph-pointer-state.png",
+      "sha256": "5917326c13e8d83cb87a69bc458f1bb3b346bba6f37bd05daa77ce63ee830163"
+    },
+    {
+      "file": "browser/original/index-direct.json",
+      "sha256": "19af110f16dcd10b15c6c5d6a0e0ed9aab56e97e51672bdd2ec1c6cbe366483d"
+    },
+    {
+      "file": "browser/rust/index-direct.json",
+      "sha256": "5db77a89ca3294295a961a770dd4596ca7af116571011279e86da26a7c88732c"
+    },
+    {
+      "file": "browser/original/index-theme-dark-direct.json",
+      "sha256": "8d2a57e9a5d578ae54538854d24ef3c0962fb2972aba536c5eee7b52556596dc"
+    },
+    {
+      "file": "browser/rust/index-theme-dark-direct.json",
+      "sha256": "8d2a57e9a5d578ae54538854d24ef3c0962fb2972aba536c5eee7b52556596dc"
+    },
+    {
+      "file": "browser/original/index-theme-unexpected-direct.json",
+      "sha256": "b103aa641ccaccac8c51b16676139ebe4993c35aec3aa0320bc814627504c1b3"
+    },
+    {
+      "file": "browser/rust/index-theme-unexpected-direct.json",
+      "sha256": "b103aa641ccaccac8c51b16676139ebe4993c35aec3aa0320bc814627504c1b3"
+    },
+    {
+      "file": "browser/original/navigation-tree-direct.json",
+      "sha256": "ff97782d40e7bd3fa1a7fe3bc4a1a322c2eb503b5f87ed022194f2cf23dfa25d"
+    },
+    {
+      "file": "browser/rust/navigation-tree-direct.json",
+      "sha256": "ff97782d40e7bd3fa1a7fe3bc4a1a322c2eb503b5f87ed022194f2cf23dfa25d"
+    },
+    {
+      "file": "browser/original/navigation-system-theme-direct.json",
+      "sha256": "11f54b2d54efdc1b31122216bafee2c61b0da02c4d414090f1d994cc2c9234fa"
+    },
+    {
+      "file": "browser/rust/navigation-system-theme-direct.json",
+      "sha256": "11f54b2d54efdc1b31122216bafee2c61b0da02c4d414090f1d994cc2c9234fa"
+    },
+    {
+      "file": "browser/original/drawer-mobile-direct.json",
+      "sha256": "584d9cd220723161f36edc665cb625c18718a6ffdba0b22a0b8a50700560b501"
+    },
+    {
+      "file": "browser/rust/drawer-mobile-direct.json",
+      "sha256": "584d9cd220723161f36edc665cb625c18718a6ffdba0b22a0b8a50700560b501"
+    },
+    {
+      "file": "browser/original/prompt-library-direct.json",
+      "sha256": "4bebe15d43a58f2f9719c494689164b292a82c1ce7abf356427b75ea16335139"
+    },
+    {
+      "file": "browser/rust/prompt-library-direct.json",
+      "sha256": "4bebe15d43a58f2f9719c494689164b292a82c1ce7abf356427b75ea16335139"
+    },
+    {
+      "file": "browser/original/prompt-fallback-direct.json",
+      "sha256": "781fad2067c36cb8bd4f4e10af2d0fd3e67866b9e999b273d2017ef0e1277f4d"
+    },
+    {
+      "file": "browser/rust/prompt-fallback-direct.json",
+      "sha256": "781fad2067c36cb8bd4f4e10af2d0fd3e67866b9e999b273d2017ef0e1277f4d"
+    },
+    {
+      "file": "browser/original/prompt-race-direct.json",
+      "sha256": "af36c6be2dc71b744b968d3543c9eb41734e917976eacf582d80b41471bcbec4"
+    },
+    {
+      "file": "browser/rust/prompt-race-direct.json",
+      "sha256": "af36c6be2dc71b744b968d3543c9eb41734e917976eacf582d80b41471bcbec4"
+    },
+    {
+      "file": "browser/original/before-after-direct.json",
+      "sha256": "ad787381630b472582beb9e3c8c0a7c0ffc377f7773f9cc30c11f7cd7f8d76b5"
+    },
+    {
+      "file": "browser/rust/before-after-direct.json",
+      "sha256": "ad787381630b472582beb9e3c8c0a7c0ffc377f7773f9cc30c11f7cd7f8d76b5"
+    },
+    {
+      "file": "browser/original/sema-p1-direct.json",
+      "sha256": "596d5ac4ac5c9b1554b33d8f8eaf87adc5af0eb3e798c39f33cb628482f339bb"
+    },
+    {
+      "file": "browser/rust/sema-p1-direct.json",
+      "sha256": "596d5ac4ac5c9b1554b33d8f8eaf87adc5af0eb3e798c39f33cb628482f339bb"
+    },
+    {
+      "file": "browser/original/sema-p2-direct.json",
+      "sha256": "c0a93b5fc781836701bf9859dbdbd2c864dd2b932a6d3e654964a72b4c91ecd7"
+    },
+    {
+      "file": "browser/rust/sema-p2-direct.json",
+      "sha256": "c0a93b5fc781836701bf9859dbdbd2c864dd2b932a6d3e654964a72b4c91ecd7"
+    },
+    {
+      "file": "browser/original/sema-p3-direct.json",
+      "sha256": "ff2bf4988fea8ec740acb3ce1effc2ee08e8f31bc1d0e934d4b76670095e826c"
+    },
+    {
+      "file": "browser/rust/sema-p3-direct.json",
+      "sha256": "ff2bf4988fea8ec740acb3ce1effc2ee08e8f31bc1d0e934d4b76670095e826c"
+    },
+    {
+      "file": "browser/original/sema-p4-direct.json",
+      "sha256": "119d830d0c72e712f824ca5ab9122d8d5a730752ca7b6c43706c621eaf64fd31"
+    },
+    {
+      "file": "browser/rust/sema-p4-direct.json",
+      "sha256": "119d830d0c72e712f824ca5ab9122d8d5a730752ca7b6c43706c621eaf64fd31"
+    },
+    {
+      "file": "browser/original/sema-invalid-NaN-direct.json",
+      "sha256": "21f397f12db4eb06352876b8a57861745f2d01eefe98b0be00d861952a7c187f"
+    },
+    {
+      "file": "browser/rust/sema-invalid-NaN-direct.json",
+      "sha256": "21f397f12db4eb06352876b8a57861745f2d01eefe98b0be00d861952a7c187f"
+    },
+    {
+      "file": "browser/original/sema-invalid-1.5-direct.json",
+      "sha256": "21f397f12db4eb06352876b8a57861745f2d01eefe98b0be00d861952a7c187f"
+    },
+    {
+      "file": "browser/rust/sema-invalid-1.5-direct.json",
+      "sha256": "21f397f12db4eb06352876b8a57861745f2d01eefe98b0be00d861952a7c187f"
+    },
+    {
+      "file": "browser/original/sema-invalid-null-direct.json",
+      "sha256": "21f397f12db4eb06352876b8a57861745f2d01eefe98b0be00d861952a7c187f"
+    },
+    {
+      "file": "browser/rust/sema-invalid-null-direct.json",
+      "sha256": "21f397f12db4eb06352876b8a57861745f2d01eefe98b0be00d861952a7c187f"
+    },
+    {
+      "file": "browser/original/sema-invalid-undefined-direct.json",
+      "sha256": "21f397f12db4eb06352876b8a57861745f2d01eefe98b0be00d861952a7c187f"
+    },
+    {
+      "file": "browser/rust/sema-invalid-undefined-direct.json",
+      "sha256": "21f397f12db4eb06352876b8a57861745f2d01eefe98b0be00d861952a7c187f"
+    },
+    {
+      "file": "browser/original/demo-direct.json",
+      "sha256": "18c8760ae52418ac74138a9bc15518d75bc8d818899a77e8a571c30547d1458a"
+    },
+    {
+      "file": "browser/rust/demo-direct.json",
+      "sha256": "18c8760ae52418ac74138a9bc15518d75bc8d818899a77e8a571c30547d1458a"
+    },
+    {
+      "file": "browser/original/guide-intro-direct.json",
+      "sha256": "7f4b8e2c0ef89e63a249feaba8119c4aa11c63485b31008a8ee696685e5bd1d4"
+    },
+    {
+      "file": "browser/rust/guide-intro-direct.json",
+      "sha256": "7f4b8e2c0ef89e63a249feaba8119c4aa11c63485b31008a8ee696685e5bd1d4"
+    },
+    {
+      "file": "browser/original/ontology-direct.json",
+      "sha256": "6879e3ad83497d312a78be5c499c2b509516c4a65cab4bccb47efc2d4ac4bdcc"
+    },
+    {
+      "file": "browser/rust/ontology-direct.json",
+      "sha256": "6879e3ad83497d312a78be5c499c2b509516c4a65cab4bccb47efc2d4ac4bdcc"
+    },
+    {
+      "file": "browser/original/ontology-timeout-direct.json",
+      "sha256": "8624f1588a1c8f1cf74e657aa69251cb5267e740c16e401b24d2f3dd356ce91e"
+    },
+    {
+      "file": "browser/rust/ontology-timeout-direct.json",
+      "sha256": "8624f1588a1c8f1cf74e657aa69251cb5267e740c16e401b24d2f3dd356ce91e"
+    },
+    {
+      "file": "browser/original/ontology-offline-direct.json",
+      "sha256": "582fa58379a6eb32087551eac081c36a309fc73215e5f8af07c622dcb0eee098"
+    },
+    {
+      "file": "browser/rust/ontology-offline-direct.json",
+      "sha256": "582fa58379a6eb32087551eac081c36a309fc73215e5f8af07c622dcb0eee098"
+    },
+    {
+      "file": "browser/original/graph-interactions-direct.json",
+      "sha256": "fc7761a5e3c658d759183802c41f071f3608f1e3ca0dceccd0b75f728d63aac7"
+    },
+    {
+      "file": "browser/rust/graph-interactions-direct.json",
+      "sha256": "fc7761a5e3c658d759183802c41f071f3608f1e3ca0dceccd0b75f728d63aac7"
+    },
+    {
+      "file": "browser/original/prompt-utf16-direct.json",
+      "sha256": "f7b6239b7a56ac03fe7b737bb0328c8431421c1c4bad68e92e09efee6cef4845"
+    },
+    {
+      "file": "browser/rust/prompt-utf16-direct.json",
+      "sha256": "f7b6239b7a56ac03fe7b737bb0328c8431421c1c4bad68e92e09efee6cef4845"
+    },
+    {
+      "file": "browser/original/dictionary-utf16-direct.json",
+      "sha256": "c986b275cddb9c3dfa8e3561c8dc5d4b0633aa2707c2d7c734c1ed9b380007a5"
+    },
+    {
+      "file": "browser/rust/dictionary-utf16-direct.json",
+      "sha256": "c986b275cddb9c3dfa8e3561c8dc5d4b0633aa2707c2d7c734c1ed9b380007a5"
+    },
+    {
+      "file": "browser/original/index-utf16-direct.json",
+      "sha256": "38f01e0dff529abebbc7efee0ebbc6c9addf0fec40261488eec94ed4b7363618"
+    },
+    {
+      "file": "browser/rust/index-utf16-direct.json",
+      "sha256": "38f01e0dff529abebbc7efee0ebbc6c9addf0fec40261488eec94ed4b7363618"
+    },
+    {
+      "file": "browser/original/base-path-utf16-apis-direct.json",
+      "sha256": "ad7cf0349a87c1176be3f65255eeaf6edd7f36652c1c6a5c4692f9094f869602"
+    },
+    {
+      "file": "browser/rust/base-path-utf16-apis-direct.json",
+      "sha256": "ad7cf0349a87c1176be3f65255eeaf6edd7f36652c1c6a5c4692f9094f869602"
+    },
+    {
+      "file": "browser/original/index-scroll-boundary-direct.json",
+      "sha256": "e17911525bdbf1330261452c8f8f938f9c34e8c7714fcccec92fdc84a6f61bd4"
+    },
+    {
+      "file": "browser/rust/index-scroll-boundary-direct.json",
+      "sha256": "e17911525bdbf1330261452c8f8f938f9c34e8c7714fcccec92fdc84a6f61bd4"
+    },
+    {
+      "file": "browser/original/before-after-seminar-utf16-direct.json",
+      "sha256": "44561258af9514292e739ffb630aeff42fe712251cc0f62fb8faf5eb78395fbe"
+    },
+    {
+      "file": "browser/rust/before-after-seminar-utf16-direct.json",
+      "sha256": "44561258af9514292e739ffb630aeff42fe712251cc0f62fb8faf5eb78395fbe"
+    },
+    {
+      "file": "browser/original/ontology-utf16-direct.json",
+      "sha256": "7c9f687e59c53268327b29ced4e42002b7610666ca5393dd718b76dc6f72ee7a"
+    },
+    {
+      "file": "browser/rust/ontology-utf16-direct.json",
+      "sha256": "7c9f687e59c53268327b29ced4e42002b7610666ca5393dd718b76dc6f72ee7a"
+    },
+    {
+      "file": "browser/original/graph-loading-direct.json",
+      "sha256": "ec52e2e6ed25aec4bd99ced38b876ab93a9cb90e60b9c3955b95aeee2382fb1d"
+    },
+    {
+      "file": "browser/rust/graph-loading-direct.json",
+      "sha256": "ec52e2e6ed25aec4bd99ced38b876ab93a9cb90e60b9c3955b95aeee2382fb1d"
+    },
+    {
+      "file": "browser/original/ontology-prefix-direct.json",
+      "sha256": "37dc34daf0c3b2bc32ff03cb108fe54bc74646f0e8bf214170c3b24dd33ede57"
+    },
+    {
+      "file": "browser/rust/ontology-prefix-direct.json",
+      "sha256": "37dc34daf0c3b2bc32ff03cb108fe54bc74646f0e8bf214170c3b24dd33ede57"
+    },
+    {
+      "file": "browser/original/index-scroll-timing-1.json",
+      "sha256": "4da75c3bd8883eabab44dbd9ddc3fc1c245efbd0a790c52ab67ca4aad6fb2c9d"
+    },
+    {
+      "file": "browser/original/index-scroll-timing-2.json",
+      "sha256": "b61642e1b4a0d7ff0c7091e313a65388694e28781b40a50f2429f26519ea4712"
+    },
+    {
+      "file": "browser/rust/index-scroll-timing-1.json",
+      "sha256": "292ee848f102ca9e235dcaca189701cfee22505f829eb0a7a5c4340bad3904df"
+    }
+  ],
+  "gatedProofsPassed": true,
+  "deterministicPixelComparisonsPassed": true,
+  "status": "completed with the retained native smooth-scroll timing qualification"
+}

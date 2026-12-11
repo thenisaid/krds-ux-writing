@@ -1,0 +1,907 @@
+{
+  "total": 286,
+  "passed": 237,
+  "failed": 49,
+  "missing": [],
+  "mismatches": [
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "| 제목 | 값 |\n| 1 |\n| 2 | 3 | 4 |"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [테이블불일치] 2번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n❌ [테이블불일치] 3번째 줄: 헤더(2열) vs 데이터(3열) 불일치\n\n❌ 2개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [테이블불일치] 2줄: 헤더(2열) vs 데이터(1열) 불일치\n❌ [테이블불일치] 3줄: 헤더(2열) vs 데이터(3열) 불일치\n\n❌ 2개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 1,
+        "column": 13,
+        "offset": {
+          "char": 12,
+          "byte": 26
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 106,
+        "actual_len": 100,
+        "context": {
+          "expected": "❌ [테이블불일치] 2⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "❌ [테이블불일치] 2⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "|a|b|\n| | |\n|c|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [테이블불일치] 3번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 1개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [테이블불일치] 3줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 1개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 1,
+        "column": 13,
+        "offset": {
+          "char": 12,
+          "byte": 26
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 66,
+        "actual_len": 63,
+        "context": {
+          "expected": "❌ [테이블불일치] 3⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "❌ [테이블불일치] 3⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "| a | b |\ntext\n| c |\n| d | e |"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [테이블불일치] 4번째 줄: 헤더(1열) vs 데이터(2열) 불일치\n\n❌ 1개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [테이블불일치] 4줄: 헤더(1열) vs 데이터(2열) 불일치\n\n❌ 1개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 1,
+        "column": 13,
+        "offset": {
+          "char": 12,
+          "byte": 26
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 66,
+        "actual_len": 63,
+        "context": {
+          "expected": "❌ [테이블불일치] 4⟨번⟩째 줄: 헤더(1열) vs 데…",
+          "actual": "❌ [테이블불일치] 4⟨줄⟩: 헤더(1열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "|가|나| |다|라|마|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [테이블불일치] 2번째 줄: 헤더(2열) vs 데이터(3열) 불일치\n\n❌ 1개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [테이블불일치] 2줄: 헤더(2열) vs 데이터(3열) 불일치\n\n❌ 1개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 1,
+        "column": 13,
+        "offset": {
+          "char": 12,
+          "byte": 26
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 66,
+        "actual_len": 63,
+        "context": {
+          "expected": "❌ [테이블불일치] 2⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "❌ [테이블불일치] 2⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "# 제목\n# 제목\n---\n---\n|a|b|\n|c|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 3,
+        "column": 13,
+        "offset": {
+          "char": 82,
+          "byte": 168
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 136,
+        "actual_len": 133,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 6⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 6⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "# 제목\r# 제목\r---\r---\r|a|b|\r|c|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 3,
+        "column": 13,
+        "offset": {
+          "char": 82,
+          "byte": 168
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 136,
+        "actual_len": 133,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 6⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 6⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "# 제목\r\n# 제목\r\n---\r\n---\r\n|a|b|\r\n|c|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 3,
+        "column": 13,
+        "offset": {
+          "char": 82,
+          "byte": 168
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 136,
+        "actual_len": 133,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 6⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 6⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "# 제목\u000b# 제목\u000b---\u000b---\u000b|a|b|\u000b|c|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 3,
+        "column": 13,
+        "offset": {
+          "char": 82,
+          "byte": 168
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 136,
+        "actual_len": 133,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 6⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 6⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "# 제목\f# 제목\f---\f---\f|a|b|\f|c|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 3,
+        "column": 13,
+        "offset": {
+          "char": 82,
+          "byte": 168
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 136,
+        "actual_len": 133,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 6⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 6⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "# 제목\u001c# 제목\u001c---\u001c---\u001c|a|b|\u001c|c|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 3,
+        "column": 13,
+        "offset": {
+          "char": 82,
+          "byte": 168
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 136,
+        "actual_len": 133,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 6⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 6⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "# 제목\u001d# 제목\u001d---\u001d---\u001d|a|b|\u001d|c|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 3,
+        "column": 13,
+        "offset": {
+          "char": 82,
+          "byte": 168
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 136,
+        "actual_len": 133,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 6⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 6⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "# 제목\u001e# 제목\u001e---\u001e---\u001e|a|b|\u001e|c|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 3,
+        "column": 13,
+        "offset": {
+          "char": 82,
+          "byte": 168
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 136,
+        "actual_len": 133,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 6⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 6⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "# 제목# 제목------|a|b||c|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 3,
+        "column": 13,
+        "offset": {
+          "char": 82,
+          "byte": 168
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 136,
+        "actual_len": 133,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 6⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 6⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "# 제목 # 제목 --- --- |a|b| |c|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 3,
+        "column": 13,
+        "offset": {
+          "char": 82,
+          "byte": 168
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 136,
+        "actual_len": 133,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 6⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 6⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "# 제목 # 제목 --- --- |a|b| |c|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 3번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] '제목' — 1번째 줄과 2번째 줄 중복\n❌ [테이블불일치] 6줄: 헤더(2열) vs 데이터(1열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 3,
+        "column": 13,
+        "offset": {
+          "char": 82,
+          "byte": 168
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 136,
+        "actual_len": 133,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 6⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 6⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "\u001f--- #  a  #　제목  #　제목 ##### a |a|b| |:--:|| ## a ###   |a|b| |a|b|c| ## a # a\t # a |a|b|c| ## a"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [중복헤더] '제목' — 3번째 줄과 5번째 줄 중복\n❌ [중복헤더] 'a' — 9번째 줄과 13번째 줄 중복\n❌ [중복헤더] 'a' — 2번째 줄과 14번째 줄 중복\n❌ [중복헤더] 'a' — 2번째 줄과 15번째 줄 중복\n❌ [중복헤더] 'a' — 9번째 줄과 17번째 줄 중복\n❌ [테이블불일치] 12번째 줄: 헤더(2열) vs 데이터(3열) 불일치\n\n❌ 6개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [중복헤더] '제목' — 3번째 줄과 5번째 줄 중복\n❌ [중복헤더] 'a' — 9번째 줄과 13번째 줄 중복\n❌ [중복헤더] 'a' — 2번째 줄과 14번째 줄 중복\n❌ [중복헤더] 'a' — 2번째 줄과 15번째 줄 중복\n❌ [중복헤더] 'a' — 9번째 줄과 17번째 줄 중복\n❌ [테이블불일치] 12줄: 헤더(2열) vs 데이터(3열) 불일치\n\n❌ 6개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 6,
+        "column": 14,
+        "offset": {
+          "char": 173,
+          "byte": 341
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 227,
+        "actual_len": 224,
+        "context": {
+          "expected": "…중복\n❌ [테이블불일치] 12⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "…중복\n❌ [테이블불일치] 12⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": " --- \r\n|a|b|\r\n##### a\r\n# a\r\n본문\r\n#　제목\r\n###  \r\n|a|\r\n|a|b|c|\r\n#### 😀\r\n###  \r\n#　제목\r\n본문\r\n## a\r\n본문\r\n\u001f---\r\n# a\t\r\n| | |\r\n\r\n## a\r\n\r\n|a|b|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [중복헤더] '' — 7번째 줄과 11번째 줄 중복\n❌ [중복헤더] '제목' — 6번째 줄과 12번째 줄 중복\n❌ [중복헤더] 'a' — 4번째 줄과 17번째 줄 중복\n❌ [중복헤더] 'a' — 14번째 줄과 20번째 줄 중복\n❌ [테이블불일치] 9번째 줄: 헤더(1열) vs 데이터(3열) 불일치\n\n❌ 5개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [중복헤더] '' — 7번째 줄과 11번째 줄 중복\n❌ [중복헤더] '제목' — 6번째 줄과 12번째 줄 중복\n❌ [중복헤더] 'a' — 4번째 줄과 17번째 줄 중복\n❌ [중복헤더] 'a' — 14번째 줄과 20번째 줄 중복\n❌ [테이블불일치] 9줄: 헤더(1열) vs 데이터(3열) 불일치\n\n❌ 5개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 5,
+        "column": 13,
+        "offset": {
+          "char": 141,
+          "byte": 279
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 195,
+        "actual_len": 192,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 9⟨번⟩째 줄: 헤더(1열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 9⟨줄⟩: 헤더(1열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "|a|b|c|\n|a|\n# a\t\n|a|b|\n|:--:||\n# a\n본문\n| | |\n##### a\n# a\n##### a\n---\n\n# a"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [중복헤더] 'a' — 3번째 줄과 6번째 줄 중복\n❌ [중복헤더] 'a' — 3번째 줄과 10번째 줄 중복\n❌ [중복헤더] 'a' — 3번째 줄과 14번째 줄 중복\n❌ [테이블불일치] 2번째 줄: 헤더(3열) vs 데이터(1열) 불일치\n\n❌ 4개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [중복헤더] 'a' — 3번째 줄과 6번째 줄 중복\n❌ [중복헤더] 'a' — 3번째 줄과 10번째 줄 중복\n❌ [중복헤더] 'a' — 3번째 줄과 14번째 줄 중복\n❌ [테이블불일치] 2줄: 헤더(3열) vs 데이터(1열) 불일치\n\n❌ 4개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 4,
+        "column": 13,
+        "offset": {
+          "char": 107,
+          "byte": 211
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 161,
+        "actual_len": 158,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 2⟨번⟩째 줄: 헤더(3열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 2⟨줄⟩: 헤더(3열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": "본문\n|a|b|\n\n|a|b|\n본문\n## a\n --- \n| | |\n|a|b|c|\n| | |\n\n---\n#  a \n#### 😀\n# a\t\n|a|b|\n# a\t\n#　제목\n|:--:||\n---\n|:--:||\n\u001f---"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [중복헤더] 'a' — 13번째 줄과 15번째 줄 중복\n❌ [중복헤더] 'a' — 13번째 줄과 17번째 줄 중복\n❌ [테이블불일치] 9번째 줄: 헤더(2열) vs 데이터(3열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [중복헤더] 'a' — 13번째 줄과 15번째 줄 중복\n❌ [중복헤더] 'a' — 13번째 줄과 17번째 줄 중복\n❌ [테이블불일치] 9줄: 헤더(2열) vs 데이터(3열) 불일치\n\n❌ 3개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 3,
+        "column": 13,
+        "offset": {
+          "char": 78,
+          "byte": 152
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 132,
+        "actual_len": 129,
+        "context": {
+          "expected": "… 중복\n❌ [테이블불일치] 9⟨번⟩째 줄: 헤더(2열) vs 데…",
+          "actual": "… 중복\n❌ [테이블불일치] 9⟨줄⟩: 헤더(2열) vs 데이터(…"
+        }
+      }
+    },
+    {
+      "fn": "scenario",
+      "args": [
+        {
+          "mode": "lint",
+          "content": " | | |  ---  ---  #### 😀 |a|b|c| | | |  ## a  # a  |a|b| #  a  |a| |a|b|c| #### 😀 #  a  |a|b|  |a|"
+        }
+      ],
+      "expected": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 4번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] 'a' — 12번째 줄과 15번째 줄 중복\n❌ [중복헤더] '😀' — 6번째 줄과 18번째 줄 중복\n❌ [중복헤더] 'a' — 12번째 줄과 19번째 줄 중복\n❌ [테이블불일치] 17번째 줄: 헤더(1열) vs 데이터(3열) 불일치\n\n❌ 5개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "actual": {
+        "ok": {
+          "stdout": "❌ [이중구분선] 4번째 줄: 연속된 '---' — 하나 제거 필요\n❌ [중복헤더] 'a' — 12번째 줄과 15번째 줄 중복\n❌ [중복헤더] '😀' — 6번째 줄과 18번째 줄 중복\n❌ [중복헤더] 'a' — 12번째 줄과 19번째 줄 중복\n❌ [테이블불일치] 17줄: 헤더(1열) vs 데이터(3열) 불일치\n\n❌ 5개 오류 발견 — 수정 후 재실행하세요\n",
+          "stderr": "",
+          "code": 1
+        }
+      },
+      "at": {
+        "channel": "return",
+        "path": "$.stdout",
+        "kind": "value",
+        "line": 5,
+        "column": 14,
+        "offset": {
+          "char": 149,
+          "byte": 294
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 203,
+        "actual_len": 200,
+        "context": {
+          "expected": "…중복\n❌ [테이블불일치] 17⟨번⟩째 줄: 헤더(1열) vs 데…",
+          "actual": "…중복\n❌ [테이블불일치] 17⟨줄⟩: 헤더(1열) vs 데이터(…"
+        }
+      }
+    }
+  ],
+  "trend": {
+    "passed": [
+      237
+    ],
+    "total": 286,
+    "stalled": false
+  },
+  "groups": [
+    {
+      "id": "cc4ce5e8",
+      "fn": "scenario",
+      "channel": "return",
+      "path": "$.stdout",
+      "kind": "value",
+      "cases": 49,
+      "example": {
+        "fn": "scenario",
+        "args": [
+          {
+            "mode": "lint",
+            "content": "| 제목 | 값 |\n| 1 |\n| 2 | 3 | 4 |"
+          }
+        ],
+        "expected": {
+          "ok": {
+            "stdout": "❌ [테이블불일치] 2번째 줄: 헤더(2열) vs 데이터(1열) 불일치\n❌ [테이블불일치] 3번째 줄: 헤더(2열) vs 데이터(3열) 불일치\n\n❌ 2개 오류 발견 — 수정 후 재실행하세요\n",
+            "stderr": "",
+            "code": 1
+          }
+        },
+        "actual": {
+          "ok": {
+            "stdout": "❌ [테이블불일치] 2줄: 헤더(2열) vs 데이터(1열) 불일치\n❌ [테이블불일치] 3줄: 헤더(2열) vs 데이터(3열) 불일치\n\n❌ 2개 오류 발견 — 수정 후 재실행하세요\n",
+            "stderr": "",
+            "code": 1
+          }
+        },
+        "at": {
+          "channel": "return",
+          "path": "$.stdout",
+          "kind": "value",
+          "line": 1,
+          "column": 13,
+          "offset": {
+            "char": 12,
+            "byte": 26
+          },
+          "expected_type": "string",
+          "actual_type": "string",
+          "expected_len": 106,
+          "actual_len": 100,
+          "context": {
+            "expected": "❌ [테이블불일치] 2⟨번⟩째 줄: 헤더(2열) vs 데…",
+            "actual": "❌ [테이블불일치] 2⟨줄⟩: 헤더(2열) vs 데이터(…"
+          }
+        }
+      }
+    }
+  ]
+}

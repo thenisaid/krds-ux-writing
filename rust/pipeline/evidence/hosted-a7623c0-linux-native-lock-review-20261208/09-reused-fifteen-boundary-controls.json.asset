@@ -1,0 +1,1140 @@
+{
+  "schema": "krds/affected-native-custody-check@1",
+  "command": [
+    "env",
+    "CARGO_TARGET_DIR=/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+    "cargo",
+    "+1.99.1",
+    "test",
+    "--release",
+    "--locked",
+    "--manifest-path",
+    "rust/pipeline/Cargo.toml",
+    "--lib",
+    "native_lock_sync",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+  "started_utc": "2026-12-07T19:44:15.076085+00:00",
+  "elapsed_seconds": 6.760396416066214,
+  "timeout_seconds": 600,
+  "exit_code": 0,
+  "error": null,
+  "timed_out": false,
+  "streams": {
+    "stdout": {
+      "path": "rust/build/hosted-a7623c0-1/86-focused-native-lock-custody-controls.stdout",
+      "bytes": 1897,
+      "sha256": "38551cfd66e21b5f580e086eb26c51a725b66e6d843bfd1ebaa4afd43210b4f6",
+      "mode": 420
+    },
+    "stderr": {
+      "path": "rust/build/hosted-a7623c0-1/86-focused-native-lock-custody-controls.stderr",
+      "bytes": 272,
+      "sha256": "633062a55ed84ef9b83688487dc320ad4e10ddd3ad86cdfbe2a72a815fc233fb",
+      "mode": 420
+    }
+  },
+  "source_before": {
+    "rust/api-rs/Cargo.lock": {
+      "bytes": 39385,
+      "sha256": "51218f49d3da9186a68da2ff63999c08b3308da34badf863794f98c16f35444e",
+      "mode": 420
+    },
+    "rust/api-shared-rs/Cargo.lock": {
+      "bytes": 17083,
+      "sha256": "aba6f2869b0be461e3de7311490b5561a0c6cdedb51c05139188b46295ce1df1",
+      "mode": 420
+    },
+    "rust/app/Cargo.lock": {
+      "bytes": 47095,
+      "sha256": "9212cd0bf6022da622b0660057f26a519a6ed593359f9ab3c62f93eccd3595a1",
+      "mode": 420
+    },
+    "rust/app/Cargo.toml": {
+      "bytes": 343,
+      "sha256": "03b1188edffb6f29b9b6b436e10f81ad0b446ad374f29d860f94d823d737f0a4",
+      "mode": 420
+    },
+    "rust/ci-core/Cargo.lock": {
+      "bytes": 42435,
+      "sha256": "6bb26e01cd85d606190863c12a7210d41c8245f2c527f217552429e1ecf54cda",
+      "mode": 420
+    },
+    "rust/ci-ops-rs/Cargo.lock": {
+      "bytes": 46344,
+      "sha256": "bb4bc063b4be460b6a009762fc60d4953f426eb2d2e7039b0b29d9aff5136042",
+      "mode": 420
+    },
+    "rust/ci-rs/Cargo.lock": {
+      "bytes": 46340,
+      "sha256": "30a0bf79ccbe014140c65168e4b4403b55a3666143d3359c631d34c8446a681f",
+      "mode": 420
+    },
+    "rust/ci-shell-rs/Cargo.lock": {
+      "bytes": 46346,
+      "sha256": "11532dc19c23778d20c1ac26c9892962613783e34d7fff3b73c61d47bfd9341c",
+      "mode": 420
+    },
+    "rust/cli/Cargo.lock": {
+      "bytes": 16290,
+      "sha256": "b042027baaa484824417309564d1b6b7b4b914636b087f8c06fe6b63e4449678",
+      "mode": 420
+    },
+    "rust/cli-bridge/Cargo.lock": {
+      "bytes": 20648,
+      "sha256": "d55c8de54a5f7ad7291ee1a4011715ab8a68df99207c75be5a9387c255636879",
+      "mode": 420
+    },
+    "rust/cloudflare/Cargo.lock": {
+      "bytes": 40305,
+      "sha256": "b689eb75d24a1746bd04c3ab01efcc1c462e0d741d7a2583704050fc41030578",
+      "mode": 420
+    },
+    "rust/deep-json-rs/Cargo.lock": {
+      "bytes": 39391,
+      "sha256": "b3a85901ea99a7242ef27c90aa34ce0f1ab8bcd57b4bee54cd87988f19f0f789",
+      "mode": 420
+    },
+    "rust/default-build/Cargo.lock": {
+      "bytes": 14378,
+      "sha256": "c6e15649b64ade20c4d0e129ad6e7f73e838c3bb5cd9a3f28828ede77d8072ea",
+      "mode": 420
+    },
+    "rust/desktop/Cargo.lock": {
+      "bytes": 65130,
+      "sha256": "9149e9a729335bd592e87fbc74a9db1df2270e5458b95b641c263439e393eae2",
+      "mode": 420
+    },
+    "rust/desktop/diagnostic/Cargo.lock": {
+      "bytes": 4910,
+      "sha256": "ce941fd63c35700313cc787849afccf32f0cec0b4849bbd57fceab5f9281d215",
+      "mode": 420
+    },
+    "rust/desktop/main-check/Cargo.lock": {
+      "bytes": 17195,
+      "sha256": "469cf710977f8a3eddd07403a3d5b89b19cea96f0e2210370f34699672ca2e47",
+      "mode": 420
+    },
+    "rust/domain/Cargo.lock": {
+      "bytes": 5968,
+      "sha256": "5b0d1b90a6c93664a6c2a4613e3ed471b049d253a9cd2bbf4de2780ef1f39fe6",
+      "mode": 420
+    },
+    "rust/domain/tooling/extract-files-rs/Cargo.lock": {
+      "bytes": 12364,
+      "sha256": "76fc3bc12475f4fa16fc3830b58c125b936f93b191ed706397b98342a98bf3fb",
+      "mode": 420
+    },
+    "rust/domain/tooling/extract-rs/Cargo.lock": {
+      "bytes": 12172,
+      "sha256": "c2cecc35a351384046617bcd3789fcbef1cf5da9c30cf86f4bb287f92da234b1",
+      "mode": 420
+    },
+    "rust/domain-core/Cargo.lock": {
+      "bytes": 5669,
+      "sha256": "675e15bee074d77a56209489f8e646dace25502c6e094242b0d3d2d699c6fb73",
+      "mode": 420
+    },
+    "rust/domain-core/Cargo.toml": {
+      "bytes": 674,
+      "sha256": "960c53c6b5b82440a7d372c834f01c50540c7fbbcd96b03133e41c63e2004c22",
+      "mode": 420
+    },
+    "rust/extension/Cargo.lock": {
+      "bytes": 28795,
+      "sha256": "5f2430c667f34eb2078c25e70899a435c17c05b985b087e33601949a26b3f9cd",
+      "mode": 420
+    },
+    "rust/extension/content-check/Cargo.lock": {
+      "bytes": 25840,
+      "sha256": "ca4dc2965ed474a7ec9edb307a62dda1728ea0afe83a1912273012e7f0356701",
+      "mode": 420
+    },
+    "rust/extension/icons-check/Cargo.lock": {
+      "bytes": 30522,
+      "sha256": "4ab6f0d4f4bb504e7333e9aeddf72b70048b0e5c2f20101ed591d627217d36a0",
+      "mode": 420
+    },
+    "rust/extension/popup-check/Cargo.lock": {
+      "bytes": 30511,
+      "sha256": "86d91f4b42d15ce5da4b84f165d5dfe20f445010e797e401d4fb2f772a0bc5b4",
+      "mode": 420
+    },
+    "rust/final-audit/probes/Cargo.lock": {
+      "bytes": 39702,
+      "sha256": "8ba62a7a92688c287d57e703c728bed4b589ba7a8f19af51027d646a12a336e2",
+      "mode": 420
+    },
+    "rust/final-integration-audit/final-source-review/asset-probe/Cargo.lock": {
+      "bytes": 39682,
+      "sha256": "f2df41604269c69f65f81a07ec00aa81208c8f6db55bf653a698b3fed70e6796",
+      "mode": 420
+    },
+    "rust/final-integration-audit/final-source-review/asset-probe-pinned/Cargo.lock": {
+      "bytes": 39682,
+      "sha256": "ec0be0fd3ddc8426c346b013087be55e5b7feff25393fc144950ec176fb11804",
+      "mode": 420
+    },
+    "rust/final-integration-audit/final-source-review/asset-seal-probe/Cargo.lock": {
+      "bytes": 47152,
+      "sha256": "7fa075947e6ca53397051c38388fa24b0e2309a6194084bfe332a54a92ca25b0",
+      "mode": 420
+    },
+    "rust/fixture-assets/Cargo.lock": {
+      "bytes": 12090,
+      "sha256": "4c31201bc83cffcc8be715fdf5b80da4e9d18470030c9b9d1a2ab27eaf7c6af6",
+      "mode": 420
+    },
+    "rust/functions-rs/Cargo.lock": {
+      "bytes": 39391,
+      "sha256": "f3d3eaaca8e722b01c562b6786de067707f81f2f418059f6bc307df6b2cb8de8",
+      "mode": 420
+    },
+    "rust/generation-core/Cargo.lock": {
+      "bytes": 35734,
+      "sha256": "4a94e4e15042896f3b44781c005cf6e1cb8746e16e8b6e45c5b4dd9de5b82821",
+      "mode": 420
+    },
+    "rust/generation-core/Cargo.toml": {
+      "bytes": 928,
+      "sha256": "733237c397753fa43639eb909e891913e8fd9c6d0e9516ff7137a1387a8a9722",
+      "mode": 420
+    },
+    "rust/http-host/Cargo.lock": {
+      "bytes": 46995,
+      "sha256": "0693d27f802a82fb33e7cd5d83466acf08124cd598bb5f7be97ba27f994b238b",
+      "mode": 420
+    },
+    "rust/http-host/Cargo.toml": {
+      "bytes": 975,
+      "sha256": "550ab526078c4c88289b99e35cc838673148e1e5170183acb45719e302f84dbe",
+      "mode": 420
+    },
+    "rust/native-support/Cargo.lock": {
+      "bytes": 20786,
+      "sha256": "2f12fc57b6670a6ce519043a2f08cc6015763136337c4fb4429ba7ff5ba0fbce",
+      "mode": 420
+    },
+    "rust/native-support/host-profiles/Cargo.lock": {
+      "bytes": 8383,
+      "sha256": "31a8b302e961dec0620a99b3e2a9801a0213ba7d95a05701e77a388aa73f186d",
+      "mode": 420
+    },
+    "rust/native-support/proof/chrome-rs/Cargo.lock": {
+      "bytes": 25175,
+      "sha256": "d475b5c165c4be444dcb1bffc285322377b1f019910476a436deac6dbad5f453",
+      "mode": 420
+    },
+    "rust/native-support/proof/owl-error-rs/Cargo.lock": {
+      "bytes": 10182,
+      "sha256": "1915940c05a6b83a40b39b6873da11c90e059edccbd274b7f01339d315a7f1c7",
+      "mode": 420
+    },
+    "rust/native-support/proof/owl-json-rs/Cargo.lock": {
+      "bytes": 10181,
+      "sha256": "3db461dff11ef21137e7edb1218efb7616650769cb551329d19daa656e33ae5f",
+      "mode": 420
+    },
+    "rust/native-support/proof/owl-rs/Cargo.lock": {
+      "bytes": 25172,
+      "sha256": "cab318f9ad0afee5d2762a653b2d6500b140b4144636a94d77e1fbb165e4b2cd",
+      "mode": 420
+    },
+    "rust/native-support/proof/switch-linux-rs/Cargo.lock": {
+      "bytes": 25582,
+      "sha256": "883592394c5b2d967fc489a3a232d2d0afa45dd74c641b2bb8a607c3567b63b7",
+      "mode": 420
+    },
+    "rust/native-support/proof/switch-rs/Cargo.lock": {
+      "bytes": 25175,
+      "sha256": "94a81e3c11dac9c59336230881bc7f60e4283a979bd0963d443f878fb35f0dbd",
+      "mode": 420
+    },
+    "rust/package/Cargo.lock": {
+      "bytes": 13832,
+      "sha256": "5fdadf82db9c20fb08f09f359d10879b74e9abbe0fc0e3095c14e3414002f83a",
+      "mode": 420
+    },
+    "rust/package/Cargo.toml": {
+      "bytes": 285,
+      "sha256": "e46a2779073c04299b2467522abce6932bb50fac77f6c00e62513f877b29ae30",
+      "mode": 420
+    },
+    "rust/pipeline/Cargo.lock": {
+      "bytes": 46523,
+      "sha256": "49c4fcf1ab2e6240ac0560c9399dffad06645327b632f739cade76e94bc9429f",
+      "mode": 420
+    },
+    "rust/pipeline/Cargo.toml": {
+      "bytes": 1045,
+      "sha256": "16194a570e164424ffa83c93dfa7a2553f9e7d3d915368847db56b1e28856a8b",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/app.Cargo.lock.asset": {
+      "bytes": 47078,
+      "sha256": "5b8f40e2a39a9a9dd192c3b3559e83b66588d0762109ca1a64175502482de140",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/app.Cargo.toml.asset": {
+      "bytes": 425,
+      "sha256": "81fce1404e7f7674d403f0c012270ced9f2fcb528b6548cb91cd57d2b02d5624",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/domain-core.Cargo.lock.asset": {
+      "bytes": 3976,
+      "sha256": "2a1473a776fa6ae473329f57a2593d71cec124d65419858289d21c1447f97eef",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/domain-core.Cargo.toml.asset": {
+      "bytes": 609,
+      "sha256": "dd959a23a35880cc078376e90d22d46e268bfd8871f2f8ed29059faa2ba2a980",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/generation-core.Cargo.lock.asset": {
+      "bytes": 35717,
+      "sha256": "319ba3e72c840439202932648cac60efd709abff9d6ce84b166c53e2f3a4c3e5",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/http-host.Cargo.lock.asset": {
+      "bytes": 46978,
+      "sha256": "07dcb31e026b069d2e6382d5dd4d53fb14578246c2b18adc36b1083dd8b9639e",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/reviewed-actual-native-lock-transition.json": {
+      "bytes": 157854,
+      "sha256": "001c39ad2e36640cedb556924a29a4d345cd86cb0e5480432caa1f79ba9b3c19",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/server-rs.Cargo.lock.asset": {
+      "bytes": 36095,
+      "sha256": "b35893550e4ed94f35ecce77ee54e017db15c3a94a7816429ea5329959cdbdb3",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/server-rs.Cargo.toml.asset": {
+      "bytes": 827,
+      "sha256": "4aea53d460c8599267a57eb3dc2aa7b40535077539aee8f952191ee60caee59b",
+      "mode": 420
+    },
+    "rust/pipeline/src/app.rs": {
+      "bytes": 41175,
+      "sha256": "0962dc243044d5e3f5447b4a565bff4412083eb7f700c99c209c78870d7433c8",
+      "mode": 420
+    },
+    "rust/pipeline/src/behavior_diagnostics.rs": {
+      "bytes": 3592,
+      "sha256": "ce2ccf6e02aa9b89fefa35be5a274ee22cb4a1603e09726097d3d8884ed01b4c",
+      "mode": 420
+    },
+    "rust/pipeline/src/bootstrap.rs": {
+      "bytes": 37854,
+      "sha256": "c92298a10c8e64c85d3477b2c81ee80884a7b554f2f4a62ff0452d0f09882c78",
+      "mode": 420
+    },
+    "rust/pipeline/src/bytes.rs": {
+      "bytes": 8252,
+      "sha256": "566ed6a424d0913d22578c685945e2623856c63787eadb4e375ad95341d9bcc9",
+      "mode": 420
+    },
+    "rust/pipeline/src/checks.rs": {
+      "bytes": 23128,
+      "sha256": "71b8f7b19c0701cd15a8afdee2c1a371826054d9ff7c6e23bfce254c4091112b",
+      "mode": 420
+    },
+    "rust/pipeline/src/cli.rs": {
+      "bytes": 10810,
+      "sha256": "d0d72587e5d85247cdd50229056018a49188da4c99818b6252836dc5d13f35ab",
+      "mode": 420
+    },
+    "rust/pipeline/src/coverage.rs": {
+      "bytes": 52244,
+      "sha256": "ea147c11928d7823d9258133d5e09712e54af9139ada89385b68468e1e257fc1",
+      "mode": 420
+    },
+    "rust/pipeline/src/defaults.rs": {
+      "bytes": 12230,
+      "sha256": "ce4942ce358347fe46f5e832525f08edb645561588a24eebde798bb4a3e4f4b1",
+      "mode": 420
+    },
+    "rust/pipeline/src/desktop.rs": {
+      "bytes": 15382,
+      "sha256": "c5f6d9611687c25e50ae24e7ec6b6b9c225544ced2d978761d4fe655ece34904",
+      "mode": 420
+    },
+    "rust/pipeline/src/diagnostics.rs": {
+      "bytes": 15739,
+      "sha256": "faa3a51d24352d6e6370896fa332bd2819d85c187a48277723526918c4f0ef5b",
+      "mode": 420
+    },
+    "rust/pipeline/src/files.rs": {
+      "bytes": 8919,
+      "sha256": "74ce28957d57741fb3228acb7b4826b368811dab9e6f85c7f5fc57c6e4f199f8",
+      "mode": 420
+    },
+    "rust/pipeline/src/fixtures.rs": {
+      "bytes": 5865,
+      "sha256": "8c4b6ff9b39e9ddc801c8de62fb36e6cb3c806a2218f51e7586ccd651e6cd517",
+      "mode": 420
+    },
+    "rust/pipeline/src/lib.rs": {
+      "bytes": 864,
+      "sha256": "3e9839d2e77af40f0b5f868fdf3d7fdabb24d1d3b94edd1f833bbe778c5199df",
+      "mode": 420
+    },
+    "rust/pipeline/src/lift_fixture_custody.rs": {
+      "bytes": 85577,
+      "sha256": "c16bfadf52d58092d1b3800139061514b6b456fded911a47431470e4d9bf7ed5",
+      "mode": 420
+    },
+    "rust/pipeline/src/macos_display.rs": {
+      "bytes": 18319,
+      "sha256": "ab1c71f78262ab44c34edc72f090aa7bf8ef0858f71050c4355ae94ee16348b9",
+      "mode": 420
+    },
+    "rust/pipeline/src/main.rs": {
+      "bytes": 482,
+      "sha256": "40d7142874f825bbc3f57923a03c9d3c624eb8cf3ab55816ca0e3d91017fc4dd",
+      "mode": 420
+    },
+    "rust/pipeline/src/native_lock_sync/qualification.rs": {
+      "bytes": 58841,
+      "sha256": "ad3c011c4ee8a6a8551710c4cf0609bf02ffa3cd848baa31460eb16c9e9afc58",
+      "mode": 420
+    },
+    "rust/pipeline/src/native_lock_sync.rs": {
+      "bytes": 16671,
+      "sha256": "5ab9d43babd8cea129d2c224df2f6d4c4c916f44135ef24181df2b343b45f153",
+      "mode": 420
+    },
+    "rust/pipeline/src/native_prerequisite.rs": {
+      "bytes": 12066,
+      "sha256": "f2708680378c74f769d56e6459d88d6a71bb0c0ef995f59d17a5cff697c1b2bb",
+      "mode": 420
+    },
+    "rust/pipeline/src/platform.rs": {
+      "bytes": 9768,
+      "sha256": "bc032cb6ccca3032aadb53a2875002b4a010bcd37a69c5692a1fb15a18b44bcb",
+      "mode": 420
+    },
+    "rust/pipeline/src/products.rs": {
+      "bytes": 22561,
+      "sha256": "a636e47dd198a6cb7584a7591b0f5468ea40734bbe9071d065425f0899d8a560",
+      "mode": 420
+    },
+    "rust/pipeline/src/proofs.rs": {
+      "bytes": 20914,
+      "sha256": "fd229aa3e0328da8428f63c24c47f13bd1a5b0df5e5d8a3c1fb4e31e480c1387",
+      "mode": 420
+    },
+    "rust/pipeline/src/reference.rs": {
+      "bytes": 8765,
+      "sha256": "c820c82a355fd1834411d4033c412e69a2d403ba3752a4f00d56b8a0d7c541a9",
+      "mode": 420
+    },
+    "rust/pipeline/src/runner.rs": {
+      "bytes": 7967,
+      "sha256": "f6bb571f1700d082a1f83055522ce55f8b4962a1759bfced6522374e74c4042a",
+      "mode": 420
+    },
+    "rust/pipeline/src/stage.rs": {
+      "bytes": 42774,
+      "sha256": "c54664b9c0efe8054522ed733640cdb640a5872f7073a0502e2b8fa406c053f7",
+      "mode": 420
+    },
+    "rust/quality-core/Cargo.lock": {
+      "bytes": 3697,
+      "sha256": "c402b621f84a80f00eb0487bd8ca291c0793edb133b21eb8d933d668f3f0adf8",
+      "mode": 420
+    },
+    "rust/quality-rs/Cargo.lock": {
+      "bytes": 10284,
+      "sha256": "fa91082e938cf799e15e0628db99c09a1397b065041d313dba8f93d8915b4699",
+      "mode": 420
+    },
+    "rust/release/Cargo.lock": {
+      "bytes": 43000,
+      "sha256": "7c1058443dbfd5cbd538e7ab26d11ca40928fb7ccb805e7eccfe9cd4dff31d7b",
+      "mode": 420
+    },
+    "rust/research/platform-runner/Cargo.lock": {
+      "bytes": 14222,
+      "sha256": "8f9d0441d57271fe68120bd68b759d6f398b79aa4e0fdd4f988ab0ff89e75f5f",
+      "mode": 420
+    },
+    "rust/server-rs/Cargo.lock": {
+      "bytes": 38982,
+      "sha256": "3d2256d528eb256be61559191dcdd53a44537e888be9eb5605ded71c365cb7eb",
+      "mode": 420
+    },
+    "rust/server-rs/Cargo.toml": {
+      "bytes": 970,
+      "sha256": "12b12fb2aa48d6a1c40e8cbef028676a9f4ec8410d9012bde6fe62b19add89e4",
+      "mode": 420
+    },
+    "rust/tools/Cargo.lock": {
+      "bytes": 55087,
+      "sha256": "6c67fb41ec7ee7bc5023848cbd398c88528f74f689675b9a736d790a26a0bf76",
+      "mode": 420
+    },
+    "rust/tools-core/Cargo.lock": {
+      "bytes": 37714,
+      "sha256": "567525edac8450384520d1b623ef65bd556fb5d2250ba509cf123cc8f4142d76",
+      "mode": 420
+    },
+    "rust/tools-rs/Cargo.lock": {
+      "bytes": 41625,
+      "sha256": "e137899a47b72172f579b7d47c2e8d3b2ad7beefeb258505cf92bd83e206fb2c",
+      "mode": 420
+    },
+    "rust/vercel/Cargo.lock": {
+      "bytes": 52142,
+      "sha256": "a2dfbbef359c1f2d59b7a90c3d5567a960e980ea847e78908206f6f010479676",
+      "mode": 420
+    },
+    "rust/verification/sealed-site/probe/Cargo.lock": {
+      "bytes": 47146,
+      "sha256": "a11af4c21a2c2147bf95b2e2e71ad9d4ad6526ec4b74cf472f50d440ddd639da",
+      "mode": 420
+    },
+    "rust/web/Cargo.lock": {
+      "bytes": 24533,
+      "sha256": "8a4997637549cf06556789aa51cfdf2499c1d86e74372c6fe5bc03e8d9251270",
+      "mode": 420
+    },
+    "rust/web-common/Cargo.lock": {
+      "bytes": 7313,
+      "sha256": "007cb179b3c5852ecd9912ea1c6c35b40b2dfeda4e7703109f12e7c0b150a717",
+      "mode": 420
+    },
+    "rust/web-common/characterization/wasm-harness/Cargo.lock": {
+      "bytes": 8161,
+      "sha256": "03f1a8215698b889cfcb565180b58db51289b26f35d918ca8f2c93a28159f0ef",
+      "mode": 420
+    },
+    "rust/web-common/tooling/functional-rs/Cargo.lock": {
+      "bytes": 7442,
+      "sha256": "80734c0c38dfa0d0b0271a22941011eb4d083578db570a60e0dbec07651d6847",
+      "mode": 420
+    },
+    "rust/web-common/tooling/graph-boundary-rs/Cargo.lock": {
+      "bytes": 7445,
+      "sha256": "63850784e21105066c29d3fb8441c1c27da10c2796cfb7a8c260c95cb377d100",
+      "mode": 420
+    },
+    "rust/web-common/tooling/native/Cargo.lock": {
+      "bytes": 12670,
+      "sha256": "aa310f9e6d71efc7acdd4eba51b997c625567a5dfff7a8c20cd050dcac9451c9",
+      "mode": 420
+    },
+    "rust/web-common/tooling/native-rs/Cargo.lock": {
+      "bytes": 17658,
+      "sha256": "103d1f1a927826f131bfe697909c3963ee8526bd388d02c0fa2bb54e3dd18e41",
+      "mode": 420
+    },
+    "rust/web-common/tooling/utf16-rs/Cargo.lock": {
+      "bytes": 7446,
+      "sha256": "17cf405c56a8d4ae93e4779f47b4de5aa1b39553b86f95e0abbbee2ab86a875f",
+      "mode": 420
+    },
+    "rust/web-product/Cargo.lock": {
+      "bytes": 27280,
+      "sha256": "3365d27d41baf830d6dca8299f56e4d2081d66f408b1973488c10aa708d26904",
+      "mode": 420
+    },
+    "rust/web-product/generator-check/Cargo.lock": {
+      "bytes": 29002,
+      "sha256": "1024d457e4ddbfbe69d21642b5eaf64b6377979d062a2249090fe4bb0177a503",
+      "mode": 420
+    },
+    "rust/web-product/lint-check/Cargo.lock": {
+      "bytes": 28997,
+      "sha256": "39e81c4f48923f682bd09b5752c7a96a4ba6ba9225323d13ad5a89d91a6a50e8",
+      "mode": 420
+    },
+    "rust/web-product/offline-check/Cargo.lock": {
+      "bytes": 29000,
+      "sha256": "d547761ba6a5d15ae7b63ae653c449ed6cbf68fde7298994d84c60d171e7eade",
+      "mode": 420
+    },
+    "rust/web-product/tooling/Cargo.lock": {
+      "bytes": 24521,
+      "sha256": "2402733467377d79651b634148820b2f945c647392599fa91bb09b4db52b6ab8",
+      "mode": 420
+    },
+    "rust/web-product/tooling/build-check/Cargo.lock": {
+      "bytes": 29330,
+      "sha256": "0c97b670a32cac56bc54c836a9578483d51a3eb74b291ffb39ef6956db0f05be",
+      "mode": 420
+    },
+    "rust/web-product/tooling/offline-check/Cargo.lock": {
+      "bytes": 24659,
+      "sha256": "9cd91faa74f049316b5ccfcc7493801b2bac1c7ca983f07f2416b16be1a434c0",
+      "mode": 420
+    },
+    "rust/web-product/tooling/release-check/Cargo.lock": {
+      "bytes": 24644,
+      "sha256": "4c0e9fae5cc70dfc28aa71056c2ca98f486c1b8adfb57c3a2a09ad376665d7e3",
+      "mode": 420
+    }
+  },
+  "source_after": {
+    "rust/api-rs/Cargo.lock": {
+      "bytes": 39385,
+      "sha256": "51218f49d3da9186a68da2ff63999c08b3308da34badf863794f98c16f35444e",
+      "mode": 420
+    },
+    "rust/api-shared-rs/Cargo.lock": {
+      "bytes": 17083,
+      "sha256": "aba6f2869b0be461e3de7311490b5561a0c6cdedb51c05139188b46295ce1df1",
+      "mode": 420
+    },
+    "rust/app/Cargo.lock": {
+      "bytes": 47095,
+      "sha256": "9212cd0bf6022da622b0660057f26a519a6ed593359f9ab3c62f93eccd3595a1",
+      "mode": 420
+    },
+    "rust/app/Cargo.toml": {
+      "bytes": 343,
+      "sha256": "03b1188edffb6f29b9b6b436e10f81ad0b446ad374f29d860f94d823d737f0a4",
+      "mode": 420
+    },
+    "rust/ci-core/Cargo.lock": {
+      "bytes": 42435,
+      "sha256": "6bb26e01cd85d606190863c12a7210d41c8245f2c527f217552429e1ecf54cda",
+      "mode": 420
+    },
+    "rust/ci-ops-rs/Cargo.lock": {
+      "bytes": 46344,
+      "sha256": "bb4bc063b4be460b6a009762fc60d4953f426eb2d2e7039b0b29d9aff5136042",
+      "mode": 420
+    },
+    "rust/ci-rs/Cargo.lock": {
+      "bytes": 46340,
+      "sha256": "30a0bf79ccbe014140c65168e4b4403b55a3666143d3359c631d34c8446a681f",
+      "mode": 420
+    },
+    "rust/ci-shell-rs/Cargo.lock": {
+      "bytes": 46346,
+      "sha256": "11532dc19c23778d20c1ac26c9892962613783e34d7fff3b73c61d47bfd9341c",
+      "mode": 420
+    },
+    "rust/cli/Cargo.lock": {
+      "bytes": 16290,
+      "sha256": "b042027baaa484824417309564d1b6b7b4b914636b087f8c06fe6b63e4449678",
+      "mode": 420
+    },
+    "rust/cli-bridge/Cargo.lock": {
+      "bytes": 20648,
+      "sha256": "d55c8de54a5f7ad7291ee1a4011715ab8a68df99207c75be5a9387c255636879",
+      "mode": 420
+    },
+    "rust/cloudflare/Cargo.lock": {
+      "bytes": 40305,
+      "sha256": "b689eb75d24a1746bd04c3ab01efcc1c462e0d741d7a2583704050fc41030578",
+      "mode": 420
+    },
+    "rust/deep-json-rs/Cargo.lock": {
+      "bytes": 39391,
+      "sha256": "b3a85901ea99a7242ef27c90aa34ce0f1ab8bcd57b4bee54cd87988f19f0f789",
+      "mode": 420
+    },
+    "rust/default-build/Cargo.lock": {
+      "bytes": 14378,
+      "sha256": "c6e15649b64ade20c4d0e129ad6e7f73e838c3bb5cd9a3f28828ede77d8072ea",
+      "mode": 420
+    },
+    "rust/desktop/Cargo.lock": {
+      "bytes": 65130,
+      "sha256": "9149e9a729335bd592e87fbc74a9db1df2270e5458b95b641c263439e393eae2",
+      "mode": 420
+    },
+    "rust/desktop/diagnostic/Cargo.lock": {
+      "bytes": 4910,
+      "sha256": "ce941fd63c35700313cc787849afccf32f0cec0b4849bbd57fceab5f9281d215",
+      "mode": 420
+    },
+    "rust/desktop/main-check/Cargo.lock": {
+      "bytes": 17195,
+      "sha256": "469cf710977f8a3eddd07403a3d5b89b19cea96f0e2210370f34699672ca2e47",
+      "mode": 420
+    },
+    "rust/domain/Cargo.lock": {
+      "bytes": 5968,
+      "sha256": "5b0d1b90a6c93664a6c2a4613e3ed471b049d253a9cd2bbf4de2780ef1f39fe6",
+      "mode": 420
+    },
+    "rust/domain/tooling/extract-files-rs/Cargo.lock": {
+      "bytes": 12364,
+      "sha256": "76fc3bc12475f4fa16fc3830b58c125b936f93b191ed706397b98342a98bf3fb",
+      "mode": 420
+    },
+    "rust/domain/tooling/extract-rs/Cargo.lock": {
+      "bytes": 12172,
+      "sha256": "c2cecc35a351384046617bcd3789fcbef1cf5da9c30cf86f4bb287f92da234b1",
+      "mode": 420
+    },
+    "rust/domain-core/Cargo.lock": {
+      "bytes": 5669,
+      "sha256": "675e15bee074d77a56209489f8e646dace25502c6e094242b0d3d2d699c6fb73",
+      "mode": 420
+    },
+    "rust/domain-core/Cargo.toml": {
+      "bytes": 674,
+      "sha256": "960c53c6b5b82440a7d372c834f01c50540c7fbbcd96b03133e41c63e2004c22",
+      "mode": 420
+    },
+    "rust/extension/Cargo.lock": {
+      "bytes": 28795,
+      "sha256": "5f2430c667f34eb2078c25e70899a435c17c05b985b087e33601949a26b3f9cd",
+      "mode": 420
+    },
+    "rust/extension/content-check/Cargo.lock": {
+      "bytes": 25840,
+      "sha256": "ca4dc2965ed474a7ec9edb307a62dda1728ea0afe83a1912273012e7f0356701",
+      "mode": 420
+    },
+    "rust/extension/icons-check/Cargo.lock": {
+      "bytes": 30522,
+      "sha256": "4ab6f0d4f4bb504e7333e9aeddf72b70048b0e5c2f20101ed591d627217d36a0",
+      "mode": 420
+    },
+    "rust/extension/popup-check/Cargo.lock": {
+      "bytes": 30511,
+      "sha256": "86d91f4b42d15ce5da4b84f165d5dfe20f445010e797e401d4fb2f772a0bc5b4",
+      "mode": 420
+    },
+    "rust/final-audit/probes/Cargo.lock": {
+      "bytes": 39702,
+      "sha256": "8ba62a7a92688c287d57e703c728bed4b589ba7a8f19af51027d646a12a336e2",
+      "mode": 420
+    },
+    "rust/final-integration-audit/final-source-review/asset-probe/Cargo.lock": {
+      "bytes": 39682,
+      "sha256": "f2df41604269c69f65f81a07ec00aa81208c8f6db55bf653a698b3fed70e6796",
+      "mode": 420
+    },
+    "rust/final-integration-audit/final-source-review/asset-probe-pinned/Cargo.lock": {
+      "bytes": 39682,
+      "sha256": "ec0be0fd3ddc8426c346b013087be55e5b7feff25393fc144950ec176fb11804",
+      "mode": 420
+    },
+    "rust/final-integration-audit/final-source-review/asset-seal-probe/Cargo.lock": {
+      "bytes": 47152,
+      "sha256": "7fa075947e6ca53397051c38388fa24b0e2309a6194084bfe332a54a92ca25b0",
+      "mode": 420
+    },
+    "rust/fixture-assets/Cargo.lock": {
+      "bytes": 12090,
+      "sha256": "4c31201bc83cffcc8be715fdf5b80da4e9d18470030c9b9d1a2ab27eaf7c6af6",
+      "mode": 420
+    },
+    "rust/functions-rs/Cargo.lock": {
+      "bytes": 39391,
+      "sha256": "f3d3eaaca8e722b01c562b6786de067707f81f2f418059f6bc307df6b2cb8de8",
+      "mode": 420
+    },
+    "rust/generation-core/Cargo.lock": {
+      "bytes": 35734,
+      "sha256": "4a94e4e15042896f3b44781c005cf6e1cb8746e16e8b6e45c5b4dd9de5b82821",
+      "mode": 420
+    },
+    "rust/generation-core/Cargo.toml": {
+      "bytes": 928,
+      "sha256": "733237c397753fa43639eb909e891913e8fd9c6d0e9516ff7137a1387a8a9722",
+      "mode": 420
+    },
+    "rust/http-host/Cargo.lock": {
+      "bytes": 46995,
+      "sha256": "0693d27f802a82fb33e7cd5d83466acf08124cd598bb5f7be97ba27f994b238b",
+      "mode": 420
+    },
+    "rust/http-host/Cargo.toml": {
+      "bytes": 975,
+      "sha256": "550ab526078c4c88289b99e35cc838673148e1e5170183acb45719e302f84dbe",
+      "mode": 420
+    },
+    "rust/native-support/Cargo.lock": {
+      "bytes": 20786,
+      "sha256": "2f12fc57b6670a6ce519043a2f08cc6015763136337c4fb4429ba7ff5ba0fbce",
+      "mode": 420
+    },
+    "rust/native-support/host-profiles/Cargo.lock": {
+      "bytes": 8383,
+      "sha256": "31a8b302e961dec0620a99b3e2a9801a0213ba7d95a05701e77a388aa73f186d",
+      "mode": 420
+    },
+    "rust/native-support/proof/chrome-rs/Cargo.lock": {
+      "bytes": 25175,
+      "sha256": "d475b5c165c4be444dcb1bffc285322377b1f019910476a436deac6dbad5f453",
+      "mode": 420
+    },
+    "rust/native-support/proof/owl-error-rs/Cargo.lock": {
+      "bytes": 10182,
+      "sha256": "1915940c05a6b83a40b39b6873da11c90e059edccbd274b7f01339d315a7f1c7",
+      "mode": 420
+    },
+    "rust/native-support/proof/owl-json-rs/Cargo.lock": {
+      "bytes": 10181,
+      "sha256": "3db461dff11ef21137e7edb1218efb7616650769cb551329d19daa656e33ae5f",
+      "mode": 420
+    },
+    "rust/native-support/proof/owl-rs/Cargo.lock": {
+      "bytes": 25172,
+      "sha256": "cab318f9ad0afee5d2762a653b2d6500b140b4144636a94d77e1fbb165e4b2cd",
+      "mode": 420
+    },
+    "rust/native-support/proof/switch-linux-rs/Cargo.lock": {
+      "bytes": 25582,
+      "sha256": "883592394c5b2d967fc489a3a232d2d0afa45dd74c641b2bb8a607c3567b63b7",
+      "mode": 420
+    },
+    "rust/native-support/proof/switch-rs/Cargo.lock": {
+      "bytes": 25175,
+      "sha256": "94a81e3c11dac9c59336230881bc7f60e4283a979bd0963d443f878fb35f0dbd",
+      "mode": 420
+    },
+    "rust/package/Cargo.lock": {
+      "bytes": 13832,
+      "sha256": "5fdadf82db9c20fb08f09f359d10879b74e9abbe0fc0e3095c14e3414002f83a",
+      "mode": 420
+    },
+    "rust/package/Cargo.toml": {
+      "bytes": 285,
+      "sha256": "e46a2779073c04299b2467522abce6932bb50fac77f6c00e62513f877b29ae30",
+      "mode": 420
+    },
+    "rust/pipeline/Cargo.lock": {
+      "bytes": 46523,
+      "sha256": "49c4fcf1ab2e6240ac0560c9399dffad06645327b632f739cade76e94bc9429f",
+      "mode": 420
+    },
+    "rust/pipeline/Cargo.toml": {
+      "bytes": 1045,
+      "sha256": "16194a570e164424ffa83c93dfa7a2553f9e7d3d915368847db56b1e28856a8b",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/app.Cargo.lock.asset": {
+      "bytes": 47078,
+      "sha256": "5b8f40e2a39a9a9dd192c3b3559e83b66588d0762109ca1a64175502482de140",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/app.Cargo.toml.asset": {
+      "bytes": 425,
+      "sha256": "81fce1404e7f7674d403f0c012270ced9f2fcb528b6548cb91cd57d2b02d5624",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/domain-core.Cargo.lock.asset": {
+      "bytes": 3976,
+      "sha256": "2a1473a776fa6ae473329f57a2593d71cec124d65419858289d21c1447f97eef",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/domain-core.Cargo.toml.asset": {
+      "bytes": 609,
+      "sha256": "dd959a23a35880cc078376e90d22d46e268bfd8871f2f8ed29059faa2ba2a980",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/generation-core.Cargo.lock.asset": {
+      "bytes": 35717,
+      "sha256": "319ba3e72c840439202932648cac60efd709abff9d6ce84b166c53e2f3a4c3e5",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/http-host.Cargo.lock.asset": {
+      "bytes": 46978,
+      "sha256": "07dcb31e026b069d2e6382d5dd4d53fb14578246c2b18adc36b1083dd8b9639e",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/reviewed-actual-native-lock-transition.json": {
+      "bytes": 157854,
+      "sha256": "001c39ad2e36640cedb556924a29a4d345cd86cb0e5480432caa1f79ba9b3c19",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/server-rs.Cargo.lock.asset": {
+      "bytes": 36095,
+      "sha256": "b35893550e4ed94f35ecce77ee54e017db15c3a94a7816429ea5329959cdbdb3",
+      "mode": 420
+    },
+    "rust/pipeline/fixtures/native-lock-sync/server-rs.Cargo.toml.asset": {
+      "bytes": 827,
+      "sha256": "4aea53d460c8599267a57eb3dc2aa7b40535077539aee8f952191ee60caee59b",
+      "mode": 420
+    },
+    "rust/pipeline/src/app.rs": {
+      "bytes": 41175,
+      "sha256": "0962dc243044d5e3f5447b4a565bff4412083eb7f700c99c209c78870d7433c8",
+      "mode": 420
+    },
+    "rust/pipeline/src/behavior_diagnostics.rs": {
+      "bytes": 3592,
+      "sha256": "ce2ccf6e02aa9b89fefa35be5a274ee22cb4a1603e09726097d3d8884ed01b4c",
+      "mode": 420
+    },
+    "rust/pipeline/src/bootstrap.rs": {
+      "bytes": 37854,
+      "sha256": "c92298a10c8e64c85d3477b2c81ee80884a7b554f2f4a62ff0452d0f09882c78",
+      "mode": 420
+    },
+    "rust/pipeline/src/bytes.rs": {
+      "bytes": 8252,
+      "sha256": "566ed6a424d0913d22578c685945e2623856c63787eadb4e375ad95341d9bcc9",
+      "mode": 420
+    },
+    "rust/pipeline/src/checks.rs": {
+      "bytes": 23128,
+      "sha256": "71b8f7b19c0701cd15a8afdee2c1a371826054d9ff7c6e23bfce254c4091112b",
+      "mode": 420
+    },
+    "rust/pipeline/src/cli.rs": {
+      "bytes": 10810,
+      "sha256": "d0d72587e5d85247cdd50229056018a49188da4c99818b6252836dc5d13f35ab",
+      "mode": 420
+    },
+    "rust/pipeline/src/coverage.rs": {
+      "bytes": 52244,
+      "sha256": "ea147c11928d7823d9258133d5e09712e54af9139ada89385b68468e1e257fc1",
+      "mode": 420
+    },
+    "rust/pipeline/src/defaults.rs": {
+      "bytes": 12230,
+      "sha256": "ce4942ce358347fe46f5e832525f08edb645561588a24eebde798bb4a3e4f4b1",
+      "mode": 420
+    },
+    "rust/pipeline/src/desktop.rs": {
+      "bytes": 15382,
+      "sha256": "c5f6d9611687c25e50ae24e7ec6b6b9c225544ced2d978761d4fe655ece34904",
+      "mode": 420
+    },
+    "rust/pipeline/src/diagnostics.rs": {
+      "bytes": 15739,
+      "sha256": "faa3a51d24352d6e6370896fa332bd2819d85c187a48277723526918c4f0ef5b",
+      "mode": 420
+    },
+    "rust/pipeline/src/files.rs": {
+      "bytes": 8919,
+      "sha256": "74ce28957d57741fb3228acb7b4826b368811dab9e6f85c7f5fc57c6e4f199f8",
+      "mode": 420
+    },
+    "rust/pipeline/src/fixtures.rs": {
+      "bytes": 5865,
+      "sha256": "8c4b6ff9b39e9ddc801c8de62fb36e6cb3c806a2218f51e7586ccd651e6cd517",
+      "mode": 420
+    },
+    "rust/pipeline/src/lib.rs": {
+      "bytes": 864,
+      "sha256": "3e9839d2e77af40f0b5f868fdf3d7fdabb24d1d3b94edd1f833bbe778c5199df",
+      "mode": 420
+    },
+    "rust/pipeline/src/lift_fixture_custody.rs": {
+      "bytes": 85577,
+      "sha256": "c16bfadf52d58092d1b3800139061514b6b456fded911a47431470e4d9bf7ed5",
+      "mode": 420
+    },
+    "rust/pipeline/src/macos_display.rs": {
+      "bytes": 18319,
+      "sha256": "ab1c71f78262ab44c34edc72f090aa7bf8ef0858f71050c4355ae94ee16348b9",
+      "mode": 420
+    },
+    "rust/pipeline/src/main.rs": {
+      "bytes": 482,
+      "sha256": "40d7142874f825bbc3f57923a03c9d3c624eb8cf3ab55816ca0e3d91017fc4dd",
+      "mode": 420
+    },
+    "rust/pipeline/src/native_lock_sync/qualification.rs": {
+      "bytes": 58841,
+      "sha256": "ad3c011c4ee8a6a8551710c4cf0609bf02ffa3cd848baa31460eb16c9e9afc58",
+      "mode": 420
+    },
+    "rust/pipeline/src/native_lock_sync.rs": {
+      "bytes": 16671,
+      "sha256": "5ab9d43babd8cea129d2c224df2f6d4c4c916f44135ef24181df2b343b45f153",
+      "mode": 420
+    },
+    "rust/pipeline/src/native_prerequisite.rs": {
+      "bytes": 12066,
+      "sha256": "f2708680378c74f769d56e6459d88d6a71bb0c0ef995f59d17a5cff697c1b2bb",
+      "mode": 420
+    },
+    "rust/pipeline/src/platform.rs": {
+      "bytes": 9768,
+      "sha256": "bc032cb6ccca3032aadb53a2875002b4a010bcd37a69c5692a1fb15a18b44bcb",
+      "mode": 420
+    },
+    "rust/pipeline/src/products.rs": {
+      "bytes": 22561,
+      "sha256": "a636e47dd198a6cb7584a7591b0f5468ea40734bbe9071d065425f0899d8a560",
+      "mode": 420
+    },
+    "rust/pipeline/src/proofs.rs": {
+      "bytes": 20914,
+      "sha256": "fd229aa3e0328da8428f63c24c47f13bd1a5b0df5e5d8a3c1fb4e31e480c1387",
+      "mode": 420
+    },
+    "rust/pipeline/src/reference.rs": {
+      "bytes": 8765,
+      "sha256": "c820c82a355fd1834411d4033c412e69a2d403ba3752a4f00d56b8a0d7c541a9",
+      "mode": 420
+    },
+    "rust/pipeline/src/runner.rs": {
+      "bytes": 7967,
+      "sha256": "f6bb571f1700d082a1f83055522ce55f8b4962a1759bfced6522374e74c4042a",
+      "mode": 420
+    },
+    "rust/pipeline/src/stage.rs": {
+      "bytes": 42774,
+      "sha256": "c54664b9c0efe8054522ed733640cdb640a5872f7073a0502e2b8fa406c053f7",
+      "mode": 420
+    },
+    "rust/quality-core/Cargo.lock": {
+      "bytes": 3697,
+      "sha256": "c402b621f84a80f00eb0487bd8ca291c0793edb133b21eb8d933d668f3f0adf8",
+      "mode": 420
+    },
+    "rust/quality-rs/Cargo.lock": {
+      "bytes": 10284,
+      "sha256": "fa91082e938cf799e15e0628db99c09a1397b065041d313dba8f93d8915b4699",
+      "mode": 420
+    },
+    "rust/release/Cargo.lock": {
+      "bytes": 43000,
+      "sha256": "7c1058443dbfd5cbd538e7ab26d11ca40928fb7ccb805e7eccfe9cd4dff31d7b",
+      "mode": 420
+    },
+    "rust/research/platform-runner/Cargo.lock": {
+      "bytes": 14222,
+      "sha256": "8f9d0441d57271fe68120bd68b759d6f398b79aa4e0fdd4f988ab0ff89e75f5f",
+      "mode": 420
+    },
+    "rust/server-rs/Cargo.lock": {
+      "bytes": 38982,
+      "sha256": "3d2256d528eb256be61559191dcdd53a44537e888be9eb5605ded71c365cb7eb",
+      "mode": 420
+    },
+    "rust/server-rs/Cargo.toml": {
+      "bytes": 970,
+      "sha256": "12b12fb2aa48d6a1c40e8cbef028676a9f4ec8410d9012bde6fe62b19add89e4",
+      "mode": 420
+    },
+    "rust/tools/Cargo.lock": {
+      "bytes": 55087,
+      "sha256": "6c67fb41ec7ee7bc5023848cbd398c88528f74f689675b9a736d790a26a0bf76",
+      "mode": 420
+    },
+    "rust/tools-core/Cargo.lock": {
+      "bytes": 37714,
+      "sha256": "567525edac8450384520d1b623ef65bd556fb5d2250ba509cf123cc8f4142d76",
+      "mode": 420
+    },
+    "rust/tools-rs/Cargo.lock": {
+      "bytes": 41625,
+      "sha256": "e137899a47b72172f579b7d47c2e8d3b2ad7beefeb258505cf92bd83e206fb2c",
+      "mode": 420
+    },
+    "rust/vercel/Cargo.lock": {
+      "bytes": 52142,
+      "sha256": "a2dfbbef359c1f2d59b7a90c3d5567a960e980ea847e78908206f6f010479676",
+      "mode": 420
+    },
+    "rust/verification/sealed-site/probe/Cargo.lock": {
+      "bytes": 47146,
+      "sha256": "a11af4c21a2c2147bf95b2e2e71ad9d4ad6526ec4b74cf472f50d440ddd639da",
+      "mode": 420
+    },
+    "rust/web/Cargo.lock": {
+      "bytes": 24533,
+      "sha256": "8a4997637549cf06556789aa51cfdf2499c1d86e74372c6fe5bc03e8d9251270",
+      "mode": 420
+    },
+    "rust/web-common/Cargo.lock": {
+      "bytes": 7313,
+      "sha256": "007cb179b3c5852ecd9912ea1c6c35b40b2dfeda4e7703109f12e7c0b150a717",
+      "mode": 420
+    },
+    "rust/web-common/characterization/wasm-harness/Cargo.lock": {
+      "bytes": 8161,
+      "sha256": "03f1a8215698b889cfcb565180b58db51289b26f35d918ca8f2c93a28159f0ef",
+      "mode": 420
+    },
+    "rust/web-common/tooling/functional-rs/Cargo.lock": {
+      "bytes": 7442,
+      "sha256": "80734c0c38dfa0d0b0271a22941011eb4d083578db570a60e0dbec07651d6847",
+      "mode": 420
+    },
+    "rust/web-common/tooling/graph-boundary-rs/Cargo.lock": {
+      "bytes": 7445,
+      "sha256": "63850784e21105066c29d3fb8441c1c27da10c2796cfb7a8c260c95cb377d100",
+      "mode": 420
+    },
+    "rust/web-common/tooling/native/Cargo.lock": {
+      "bytes": 12670,
+      "sha256": "aa310f9e6d71efc7acdd4eba51b997c625567a5dfff7a8c20cd050dcac9451c9",
+      "mode": 420
+    },
+    "rust/web-common/tooling/native-rs/Cargo.lock": {
+      "bytes": 17658,
+      "sha256": "103d1f1a927826f131bfe697909c3963ee8526bd388d02c0fa2bb54e3dd18e41",
+      "mode": 420
+    },
+    "rust/web-common/tooling/utf16-rs/Cargo.lock": {
+      "bytes": 7446,
+      "sha256": "17cf405c56a8d4ae93e4779f47b4de5aa1b39553b86f95e0abbbee2ab86a875f",
+      "mode": 420
+    },
+    "rust/web-product/Cargo.lock": {
+      "bytes": 27280,
+      "sha256": "3365d27d41baf830d6dca8299f56e4d2081d66f408b1973488c10aa708d26904",
+      "mode": 420
+    },
+    "rust/web-product/generator-check/Cargo.lock": {
+      "bytes": 29002,
+      "sha256": "1024d457e4ddbfbe69d21642b5eaf64b6377979d062a2249090fe4bb0177a503",
+      "mode": 420
+    },
+    "rust/web-product/lint-check/Cargo.lock": {
+      "bytes": 28997,
+      "sha256": "39e81c4f48923f682bd09b5752c7a96a4ba6ba9225323d13ad5a89d91a6a50e8",
+      "mode": 420
+    },
+    "rust/web-product/offline-check/Cargo.lock": {
+      "bytes": 29000,
+      "sha256": "d547761ba6a5d15ae7b63ae653c449ed6cbf68fde7298994d84c60d171e7eade",
+      "mode": 420
+    },
+    "rust/web-product/tooling/Cargo.lock": {
+      "bytes": 24521,
+      "sha256": "2402733467377d79651b634148820b2f945c647392599fa91bb09b4db52b6ab8",
+      "mode": 420
+    },
+    "rust/web-product/tooling/build-check/Cargo.lock": {
+      "bytes": 29330,
+      "sha256": "0c97b670a32cac56bc54c836a9578483d51a3eb74b291ffb39ef6956db0f05be",
+      "mode": 420
+    },
+    "rust/web-product/tooling/offline-check/Cargo.lock": {
+      "bytes": 24659,
+      "sha256": "9cd91faa74f049316b5ccfcc7493801b2bac1c7ca983f07f2416b16be1a434c0",
+      "mode": 420
+    },
+    "rust/web-product/tooling/release-check/Cargo.lock": {
+      "bytes": 24644,
+      "sha256": "4c0e9fae5cc70dfc28aa71056c2ca98f486c1b8adfb57c3a2a09ad376665d7e3",
+      "mode": 420
+    }
+  },
+  "changed_source_paths": [],
+  "formatter_may_change_only_authored_layout": false,
+  "canonical_lock_count": 67,
+  "all_67_canonical_locks_unchanged": true,
+  "shared_index_before": {
+    "bytes": 1866723,
+    "sha256": "f9de3e251ef18262c65470f8b66560a17a1e9dcad80b6d9eace4de66e0f8e45e",
+    "mode": 420
+  },
+  "shared_index_after": {
+    "bytes": 1866723,
+    "sha256": "f9de3e251ef18262c65470f8b66560a17a1e9dcad80b6d9eace4de66e0f8e45e",
+    "mode": 420
+  },
+  "shared_index_unchanged": true,
+  "all_existing_native_lock_test_body_bytes_unchanged": true,
+  "affected_checks_only_no_actual_host_producer_or_path_dependent_proof": true
+}

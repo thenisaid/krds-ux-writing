@@ -1,0 +1,15 @@
+--- .github/workflows/rust-validation.yml-before
++++ .github/workflows/rust-validation.yml-after
+@@ -324,6 +324,12 @@
+         shell: pwsh
+     steps:
+       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++        # Retained callback evidence contains paths beyond Windows MAX_PATH.
++        # Apply long-path support to this checkout's Git processes.
++        env:
++          GIT_CONFIG_COUNT: '1'
++          GIT_CONFIG_KEY_0: core.longpaths
++          GIT_CONFIG_VALUE_0: 'true'
+         with:
+           fetch-depth: 0
+           persist-credentials: false

@@ -1,0 +1,14 @@
+{
+  "lifted": false,
+  "blockers": [
+    "src/main.rs was changed and still calls the original: remove `mod original`, `original::report_fallbacks()` and `original::run` by hand, then lift again",
+    "the front door does not build: `/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/build/lift-staging/workspace/rust/app/target/debug/krds-server` exited (exit status: 101) before listening on port 61152:\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n    at Module._load (node:internal/modules/cjs/loader:1216:25)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v22.23.5\n\nthread 'main' (120559172) panicked at src/original.rs:110:17:\nthe original exited (exit status: 1) before listening on port 61182\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+    "server-rs: gate fails (behavior): run `rust-anything gate /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/build/lift-staging/workspace/rust/server-rs`"
+  ],
+  "checklist": [],
+  "units": [],
+  "removed": [],
+  "binary": null,
+  "replay": null,
+  "stage": null
+}

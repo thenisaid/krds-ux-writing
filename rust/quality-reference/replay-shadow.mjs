@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {scenario,shadowStats,onMismatch} from '../quality-rs/shadow/quality.shadow.ts';
+const mismatches=[];
+onMismatch(value=>mismatches.push(value));
+const cases=fs.readFileSync(new URL('../quality-rs/cases.jsonl',import.meta.url),'utf8').split('\n').filter(Boolean).map(JSON.parse);
+for(const [index,record] of cases.entries()) assert.deepEqual(scenario(record.args[0]),record.ok,`case=${index}`);
+assert.equal(shadowStats.calls,cases.length,'every case actually reached the Rust shadow');
+assert.equal(shadowStats.mismatches,0);
+const report={passed:true,...shadowStats,mismatches};
+fs.writeFileSync(new URL('shadow-replay.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify(report));

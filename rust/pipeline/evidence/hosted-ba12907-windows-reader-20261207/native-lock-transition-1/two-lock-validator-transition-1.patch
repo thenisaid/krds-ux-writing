@@ -1,0 +1,934 @@
+--- a/rust/pipeline/src/lift_fixture_custody.rs
++++ b/rust/pipeline/src/lift_fixture_custody.rs
+@@ -19,6 +19,10 @@
+     manifest_sha256: &'a str,
+     targets: &'a [&'a str],
+     fixtures: usize,
++    lock_bytes: u64,
++    lock_sha256: &'a str,
++    native_lock_bytes: u64,
++    native_lock_sha256: &'a str,
+ }
+ 
+ const ANCHORS: &[Anchor<'_>] = &[
+@@ -29,6 +33,10 @@
+         manifest_sha256: "733237c397753fa43639eb909e891913e8fd9c6d0e9516ff7137a1387a8a9722",
+         targets: &["deep_json", "json_records"],
+         fixtures: 5,
++        lock_bytes: 35734,
++        lock_sha256: "4a94e4e15042896f3b44781c005cf6e1cb8746e16e8b6e45c5b4dd9de5b82821",
++        native_lock_bytes: 35717,
++        native_lock_sha256: "319ba3e72c840439202932648cac60efd709abff9d6ce84b166c53e2f3a4c3e5",
+     },
+     Anchor {
+         directory: "rust/http-host",
+@@ -37,6 +45,10 @@
+         manifest_sha256: "550ab526078c4c88289b99e35cc838673148e1e5170183acb45719e302f84dbe",
+         targets: &["asset_root", "body_order", "settings", "transport"],
+         fixtures: 4,
++        lock_bytes: 46995,
++        lock_sha256: "0693d27f802a82fb33e7cd5d83466acf08124cd598bb5f7be97ba27f994b238b",
++        native_lock_bytes: 46978,
++        native_lock_sha256: "07dcb31e026b069d2e6382d5dd4d53fb14578246c2b18adc36b1083dd8b9639e",
+     },
+ ];
+ 
+@@ -87,6 +99,8 @@
+     contract: Contract,
+     inputs: BTreeMap<String, Seal>,
+     copied_fixture_records: Vec<Value>,
++    #[serde(skip_serializing)]
++    lock_bytes: Vec<u8>,
+ }
+ 
+ #[derive(Deserialize)]
+@@ -215,6 +229,27 @@
+ }
+ 
+ fn capture(source: &Path, anchor: &Anchor<'_>) -> Result<PackageInputs> {
++    capture_phase(source, anchor, false)
++}
++
++fn lock_seal(anchor: &Anchor<'_>, native: bool) -> Seal {
++    Seal {
++        bytes: if native {
++            anchor.native_lock_bytes
++        } else {
++            anchor.lock_bytes
++        },
++        sha256: if native {
++            anchor.native_lock_sha256
++        } else {
++            anchor.lock_sha256
++        }
++        .into(),
++        mode: 0o644,
++    }
++}
++
++fn capture_phase(source: &Path, anchor: &Anchor<'_>, native: bool) -> Result<PackageInputs> {
+     let contract_path = format!("{}/tests/fixture-contract.json", anchor.directory);
+     let manifest_path = format!("{}/Cargo.toml", anchor.directory);
+     let (bytes, contract_seal) = ordinary_file(source, &contract_path)?;
+@@ -239,15 +274,18 @@
+         format!("retained fixture native manifest seal changed: {manifest_path}"),
+     )?;
+     let lock_path = format!("{}/Cargo.lock", anchor.directory);
+-    let (_, lock_seal) = ordinary_file(source, &lock_path)?;
+-    require(
+-        lock_seal.mode == 0o644,
+-        format!("retained Cargo lock mode changed: {lock_path}"),
++    let (lock_bytes, lock_seal_observed) = ordinary_file(source, &lock_path)?;
++    let expected_lock = lock_seal(anchor, native);
++    require(
++        lock_seal_observed == expected_lock,
++        format!(
++            "retained Cargo lock identity changed: {lock_path}; expected {expected_lock:?}; consumed {lock_seal_observed:?}"
++        ),
+     )?;
+     let mut inputs = BTreeMap::from([
+         (contract_path, contract_seal),
+         (manifest_path, manifest_seal),
+-        (lock_path, lock_seal),
++        (lock_path, lock_seal_observed),
+     ]);
+     let expected_names: BTreeSet<_> = anchor.targets.iter().copied().collect();
+     let names: BTreeSet<_> = contract
+@@ -354,6 +392,7 @@
+         contract,
+         inputs,
+         copied_fixture_records: fixture_records,
++        lock_bytes,
+     })
+ }
+ 
+@@ -472,10 +511,14 @@
+ }
+ 
+ fn recapture(source: &Path, before: &PackageInputs) -> Recaptured {
++    recapture_files(source, &before.inputs)
++}
++
++fn recapture_files(source: &Path, before: &BTreeMap<String, Seal>) -> Recaptured {
+     let mut inputs = BTreeMap::new();
+     let mut errors = BTreeMap::new();
+     let mut changed_inputs = Vec::new();
+-    for (path, expected) in &before.inputs {
++    for (path, expected) in before {
+         match ordinary_file(source, path) {
+             Ok((_, observed)) => {
+                 if &observed != expected {
+@@ -537,6 +580,261 @@
+         )?;
+     }
+     Ok(())
++}
++
++fn native_lock_bytes(before: &[u8]) -> Result<Vec<u8>> {
++    let header = b"[[package]]\nname = \"domain-core\"\n";
++    let starts: Vec<_> = before
++        .windows(header.len())
++        .enumerate()
++        .filter_map(|(index, bytes)| (bytes == header).then_some(index))
++        .collect();
++    require(
++        starts.len() == 1,
++        "native lock cleanup needs one exact domain-core package",
++    )?;
++    let start = starts[0];
++    let tail = &before[start + header.len()..];
++    let end = tail
++        .windows(b"[[package]]\n".len())
++        .position(|bytes| bytes == b"[[package]]\n")
++        .map_or(before.len(), |offset| start + header.len() + offset);
++    let section = &before[start..end];
++    require(
++        section
++            .windows(b"version = \"0.1.0\"\n".len())
++            .any(|bytes| bytes == b"version = \"0.1.0\"\n"),
++        "native lock cleanup changed domain-core version",
++    )?;
++    let dependencies = b"dependencies = [\n";
++    let deps = section
++        .windows(dependencies.len())
++        .position(|bytes| bytes == dependencies)
++        .ok_or("native lock cleanup omitted domain-core dependencies")?;
++    let close = section[deps + dependencies.len()..]
++        .windows(2)
++        .position(|bytes| bytes == b"]\n")
++        .map(|offset| deps + dependencies.len() + offset)
++        .ok_or("native lock cleanup dependencies are incomplete")?;
++    let edge = b" \"wasm-bindgen\",\n";
++    let matches: Vec<_> = section
++        .windows(edge.len())
++        .enumerate()
++        .filter_map(|(index, bytes)| (bytes == edge).then_some(index))
++        .collect();
++    require(
++        matches.len() == 1 && matches[0] >= deps + dependencies.len() && matches[0] < close,
++        "native lock cleanup needs only the domain-core wasm-bindgen edge",
++    )?;
++    let position = start + matches[0];
++    let mut after = before[..position].to_vec();
++    after.extend_from_slice(&before[position + edge.len()..]);
++    Ok(after)
++}
++
++fn qualified_native_packages(
++    before: &[PackageInputs],
++    after: &BTreeMap<String, Recaptured>,
++) -> Result<(Vec<PackageInputs>, Vec<Value>)> {
++    require(
++        before.len() == ANCHORS.len() && after.len() == ANCHORS.len(),
++        "native lock cleanup requires both complete original fixture packages",
++    )?;
++    let mut native = Vec::new();
++    let mut transitions = Vec::new();
++    for anchor in ANCHORS {
++        let packages: Vec<_> = before
++            .iter()
++            .filter(|package| package.directory == anchor.directory)
++            .collect();
++        require(
++            packages.len() == 1,
++            "native lock cleanup duplicated or omitted a fixture package",
++        )?;
++        let original = packages[0];
++        let path = format!("{}/Cargo.lock", anchor.directory);
++        let original_seal = lock_seal(anchor, false);
++        let native_seal = lock_seal(anchor, true);
++        require(
++            original.inputs.get(&path) == Some(&original_seal)
++                && original.lock_bytes.len() as u64 == original_seal.bytes
++                && files::hash(&original.lock_bytes) == original_seal.sha256,
++            format!("native lock cleanup lost original locked input custody: {path}"),
++        )?;
++        let bytes = native_lock_bytes(&original.lock_bytes)?;
++        require(
++            bytes.len() as u64 == native_seal.bytes && files::hash(&bytes) == native_seal.sha256,
++            format!(
++                "native lock cleanup differs from the independently sealed one-edge candidate: {path}"
++            ),
++        )?;
++        let mut expected = original.clone();
++        expected.inputs.insert(path.clone(), native_seal.clone());
++        expected.lock_bytes = bytes;
++        unchanged_package(
++            &expected,
++            after
++                .get(anchor.directory)
++                .ok_or("native lock cleanup missing its complete recapture")?,
++        )?;
++        transitions.push(
++            json!({"path":path,"original":original_seal,"qualified_native":native_seal,
++            "cleanup":"domain-core -> wasm-bindgen only","all_other_lock_bytes_unchanged":true,
++            "all_versions_sources_checksums_and_other_edges_unchanged":true,
++            "proposal_sha256":"5a083bd5782915d4388de2da4b0fc545adee30c05fb5aa3f39f114721633f436"}),
++        );
++        native.push(expected);
++    }
++    Ok((native, transitions))
++}
++
++fn native_manifest_inputs(source: &Path) -> Result<BTreeMap<String, Seal>> {
++    let mut inputs = BTreeMap::new();
++    for directory in [
++        "app",
++        "server-rs",
++        "domain-core",
++        "generation-core",
++        "http-host",
++        "package",
++    ] {
++        let path = format!("rust/{directory}/Cargo.toml");
++        let (_, observed) = ordinary_file(source, &path)?;
++        require(
++            observed.mode == 0o644,
++            format!("resolved native manifest mode changed: {path}"),
++        )?;
++        inputs.insert(path, observed);
++    }
++    Ok(inputs)
++}
++
++fn unchanged_manifests(before: &BTreeMap<String, Seal>, after: &Recaptured) -> Result<()> {
++    require(
++        after.errors.is_empty() && before == &after.inputs,
++        format!(
++            "resolved native manifest source changed during metadata: {:?}",
++            after.changed_inputs
++        ),
++    )
++}
++
++fn validate_resolved_metadata(
++    source: &Path,
++    inputs: &PackageInputs,
++    bytes: &[u8],
++) -> Result<Value> {
++    let full: Value = serde_json::from_slice(bytes).map_err(|error| error.to_string())?;
++    let packages = full["packages"]
++        .as_array()
++        .ok_or("full resolved metadata packages missing")?;
++    let roots: Vec<_> = packages
++        .iter()
++        .filter(|package| {
++            package["name"] == inputs.package
++                && package["manifest_path"]
++                    == json!(source.join(&inputs.directory).join("Cargo.toml"))
++        })
++        .collect();
++    require(
++        roots.len() == 1,
++        "full resolved metadata omitted or duplicated its actual root package",
++    )?;
++    let subset = json!({"version":full["version"],"workspace_root":full["workspace_root"],
++        "workspace_members":full["workspace_members"],"packages":[roots[0]]});
++    let targets = validate_metadata(
++        source,
++        inputs,
++        &serde_json::to_vec(&subset).map_err(|error| error.to_string())?,
++    )?;
++    require(
++        full["resolve"]["root"] == roots[0]["id"],
++        "full resolved metadata consumed a different root",
++    )?;
++    let mut ids = BTreeMap::new();
++    for package in packages {
++        let id = package["id"]
++            .as_str()
++            .filter(|id| !id.is_empty())
++            .ok_or("resolved package identity missing")?;
++        require(
++            ids.insert(id, package).is_none(),
++            "resolved package identity duplicated",
++        )?;
++    }
++    let nodes = full["resolve"]["nodes"]
++        .as_array()
++        .ok_or("full dependency resolution is absent")?;
++    let mut node_ids = BTreeSet::new();
++    for node in nodes {
++        let id = node["id"]
++            .as_str()
++            .ok_or("resolved dependency node identity missing")?;
++        require(
++            ids.contains_key(id) && node_ids.insert(id),
++            "resolved dependency node is unknown or duplicated",
++        )?;
++        for dependency in node["dependencies"]
++            .as_array()
++            .ok_or("resolved node dependencies missing")?
++        {
++            require(
++                dependency.as_str().is_some_and(|id| ids.contains_key(id)),
++                "resolved dependency identity is unknown",
++            )?;
++        }
++    }
++    require(
++        node_ids == ids.keys().copied().collect(),
++        "full resolved metadata omitted dependency nodes",
++    )?;
++    let domains: Vec<_> = packages
++        .iter()
++        .filter(|package| package["name"] == "domain-core")
++        .collect();
++    require(
++        domains.len() == 1
++            && domains[0]["version"] == "0.1.0"
++            && domains[0]["source"].is_null()
++            && domains[0]["manifest_path"] == json!(source.join("rust/domain-core/Cargo.toml")),
++        "resolved domain-core source or version is ambiguous or changed",
++    )?;
++    let (_, manifest) = ordinary_file(source, "rust/domain-core/Cargo.toml")?;
++    let domain_nodes: Vec<_> = nodes
++        .iter()
++        .filter(|node| node["id"] == domains[0]["id"])
++        .collect();
++    require(
++        domain_nodes.len() == 1,
++        "resolved domain-core node missing or duplicated",
++    )?;
++    let dependencies = domain_nodes[0]["deps"]
++        .as_array()
++        .ok_or("resolved domain-core dependency edges missing")?;
++    let mut names = BTreeSet::new();
++    for dependency in dependencies {
++        let id = dependency["pkg"]
++            .as_str()
++            .ok_or("resolved domain dependency identity missing")?;
++        let package = ids.get(id).ok_or("resolved domain dependency is unknown")?;
++        let name = package["name"]
++            .as_str()
++            .ok_or("resolved domain dependency name missing")?;
++        require(
++            names.insert(name),
++            "resolved domain dependency edge duplicated",
++        )?;
++    }
++    let expected = BTreeSet::from(["aho-corasick", "regress", "serde", "serde_json"]);
++    require(
++        names == expected && dependencies.len() == expected.len(),
++        "resolved native domain-core graph is stale or differs from the one-edge cleanup",
++    )?;
++    Ok(
++        json!({"root":roots[0]["id"],"target_custody":targets,"resolved_packages":packages.len(),
++        "resolved_nodes":nodes.len(),"domain_core_manifest":manifest,"domain_core_dependencies":names,
++        "wasm_bindgen_edge_removed":true,"fully_resolved_locked_metadata_required":true}),
++    )
+ }
+ 
+ pub struct BridgeAccounting {
+@@ -608,6 +906,46 @@
+     pub fn report(&self) -> &Value {
+         &self.report
+     }
++
++    /// Projects only the two independently qualified native fixture locks.
++    /// Every other protected row remains exactly as supplied by its owner.
++    pub fn expected_protected_inputs(
++        &self,
++        original: &BTreeMap<String, Value>,
++    ) -> Result<BTreeMap<String, Value>> {
++        require(
++            self.report["phase"] == "after-lift"
++                && self.report["passed"] == true
++                && self.report["completed"] == true
++                && self.report["native_lock_cleanup_qualified"] == true
++                && self.report["resolved_dependency_reports"]
++                    .as_array()
++                    .is_some_and(|rows| rows.len() == ANCHORS.len()),
++            "native protected rows require the successful opaque after-lift dependency proof",
++        )?;
++        let mut expected = original.clone();
++        for anchor in ANCHORS {
++            let path = format!("{}/Cargo.lock", anchor.directory);
++            require(
++                original.get(&path) == Some(&json!(lock_seal(anchor, false))),
++                format!("native guard projection lost its exact original lock row: {path}"),
++            )?;
++            let native = lock_seal(anchor, true);
++            let packages: Vec<_> = self
++                .inputs
++                .iter()
++                .filter(|package| package.directory == anchor.directory)
++                .collect();
++            require(
++                packages.len() == 1
++                    && packages[0].inputs.get(&path) == Some(&native)
++                    && ordinary_file(&self.source, &path)?.1 == native,
++                format!("native guard projection lost its consumed after-lift lock row: {path}"),
++            )?;
++            expected.insert(path, json!(native));
++        }
++        Ok(expected)
++    }
+ }
+ 
+ pub fn run(source: &Path, runner: &mut Runner) -> Result<ExecutedFixtureCustody> {
+@@ -709,6 +1047,9 @@
+     let mut attempts = Vec::new();
+     let mut captured = Vec::new();
+     let previous_recapture = previous.map(|proof| recapture_packages(source, &proof.inputs));
++    let mut native_transitions = Vec::new();
++    let mut manifest_inputs = None;
++    let mut resolved_reports = Vec::new();
+     let validation = (|| {
+         if let Some(previous) = previous {
+             checked(
+@@ -716,16 +1057,22 @@
+                 "successful same-run before-lift fixture prerequisite",
+                 previous_run(source, previous, runner),
+             )?;
+-            checked(
++            let (_, transitions) = checked(
+                 &mut checks,
+-                "complete retained package inputs unchanged after pinned lift",
+-                unchanged_packages(
++                "complete frozen fixture inputs and exact native lock cleanup after pinned lift",
++                qualified_native_packages(
+                     &previous.inputs,
+                     previous_recapture
+                         .as_ref()
+                         .ok_or("missing after-lift recapture")?,
+                 ),
+             )?;
++            native_transitions = transitions;
++            manifest_inputs = Some(checked(
++                &mut checks,
++                "full resolved native manifest source custody",
++                native_manifest_inputs(source),
++            )?);
+         }
+         before.as_ref().map_err(Clone::clone)?;
+         ordinary_root(source)?;
+@@ -733,7 +1080,11 @@
+             captured.push(checked(
+                 &mut checks,
+                 &format!("{} exact contracts and files", anchor.directory),
+-                capture(source, anchor),
++                if previous.is_some() {
++                    capture_phase(source, anchor, true)
++                } else {
++                    capture(source, anchor)
++                },
+             )?);
+         }
+         for (anchor, inputs) in ANCHORS.iter().zip(&captured) {
+@@ -774,13 +1125,22 @@
+                 "event_index":event_index,"event":runner.events.get(event_index),"process_error":output.as_ref().err()}));
+             // Every producer must preserve both complete maps, including the other package.
+             let inputs_after = recapture_packages(source, &captured);
++            let manifests_after = manifest_inputs
++                .as_ref()
++                .map(|inputs| recapture_files(source, inputs));
+             let package_unchanged = checked(
+                 &mut checks,
+                 &format!(
+                     "complete retained package maps after {} metadata",
+                     anchor.directory
+                 ),
+-                unchanged_packages(&captured, &inputs_after),
++                unchanged_packages(&captured, &inputs_after).and_then(|()| {
++                    match (&manifest_inputs, &manifests_after) {
++                        (Some(before), Some(after)) => unchanged_manifests(before, after),
++                        (None, None) => Ok(()),
++                        _ => Err("resolved native manifest recapture absent".into()),
++                    }
++                }),
+             );
+             let metadata = output.and_then(|output| {
+                 require(
+@@ -799,22 +1159,112 @@
+             );
+             packages.push(
+                 json!({"sources":inputs,"complete_recapture_after_metadata":inputs_after,
++                "complete_native_manifest_recapture_after_metadata":manifests_after,
+                 "package_source_error":package_unchanged.as_ref().err(),
+                 "metadata":metadata.as_ref().ok(),"metadata_error":metadata.as_ref().err()}),
+             );
+             metadata?;
+             package_unchanged?;
+         }
++        if previous.is_some() {
++            for (anchor, inputs) in ANCHORS.iter().zip(&captured) {
++                let args = vec![
++                    format!("+{}", crate::RUST_VERSION),
++                    "metadata".into(),
++                    "--locked".into(),
++                    "--format-version".into(),
++                    "1".into(),
++                    "--manifest-path".into(),
++                    files::p(&source.join(anchor.directory).join("Cargo.toml"))?,
++                ];
++                let event_index = runner.events.len();
++                let mut target = None;
++                let output = (|| {
++                    target = Some(files::reserve(&runner.out.join(format!(
++                        "lift-fixture-{phase}-resolved-target-{}",
++                        anchor.package
++                    )))?);
++                    let mut command = runner.command("cargo", &args, source)?;
++                    command
++                        .env(
++                            "CARGO_TARGET_DIR",
++                            target
++                                .as_ref()
++                                .ok_or("missing fresh resolved fixture target")?,
++                        )
++                        .env("RUSTUP_TOOLCHAIN", crate::RUST_VERSION);
++                    runner.observe(
++                        &format!(
++                            "required resolved locked native fixture dependencies: {}",
++                            anchor.directory
++                        ),
++                        &mut command,
++                    )
++                })();
++                attempts.push(json!({"package":anchor.package,"args":args,"cargo_target_dir":target,
++                    "event_index":event_index,"event":runner.events.get(event_index),"process_error":output.as_ref().err()}));
++                let inputs_after = recapture_packages(source, &captured);
++                let manifests_after = manifest_inputs
++                    .as_ref()
++                    .map(|inputs| recapture_files(source, inputs));
++                let unchanged = checked(
++                    &mut checks,
++                    &format!(
++                        "complete retained maps after {} full resolved metadata",
++                        anchor.directory
++                    ),
++                    unchanged_packages(&captured, &inputs_after).and_then(|()| {
++                        unchanged_manifests(
++                            manifest_inputs
++                                .as_ref()
++                                .ok_or("resolved native manifest snapshot missing")?,
++                            manifests_after
++                                .as_ref()
++                                .ok_or("resolved native manifest recapture missing")?,
++                        )
++                    }),
++                );
++                let mut raw_report = None;
++                let metadata = output.and_then(|output| {
++                    let bytes = output.stdout.decode()?;
++                    let path = runner.out.join(format!("lift-fixture-{phase}-resolved-{}.json", anchor.package));
++                    files::create(&path, &bytes)?;
++                    raw_report = Some(json!({"path":path,"bytes":bytes.len(),"sha256":files::hash(&bytes)}));
++                    require(output.exit_code == Some(0) && !output.timed_out && output.signal.is_none(),
++                        format!("full resolved locked native metadata failed: {}; exit {:?}, timeout {}", anchor.directory, output.exit_code, output.timed_out))?;
++                    validate_resolved_metadata(source, inputs, &bytes)
++                });
++                let metadata = checked(
++                    &mut checks,
++                    &format!("{} full resolved locked dependencies", anchor.directory),
++                    metadata,
++                );
++                resolved_reports.push(json!({"package":anchor.package,"raw_report":raw_report,
++                    "summary":metadata.as_ref().ok(),"error":metadata.as_ref().err(),
++                    "complete_package_recapture_after_metadata":inputs_after,"native_manifest_recapture_after_metadata":manifests_after,
++                    "source_error":unchanged.as_ref().err()}));
++                metadata?;
++                unchanged?;
++            }
++        }
+         Ok(())
+     })();
+     let after = stage::guarded(source);
+     let final_recapture = recapture_packages(source, &captured);
++    let final_manifests = manifest_inputs
++        .as_ref()
++        .map(|inputs| recapture_files(source, inputs));
+     let guarded_unchanged = before
+         .as_ref()
+         .is_ok_and(|inputs| after.as_ref().is_ok_and(|other| inputs == other));
+     let unchanged = guarded_unchanged
+         && captured.len() == ANCHORS.len()
+-        && unchanged_packages(&captured, &final_recapture).is_ok();
++        && unchanged_packages(&captured, &final_recapture).is_ok()
++        && match (&manifest_inputs, &final_manifests) {
++            (Some(before), Some(after)) => unchanged_manifests(before, after).is_ok(),
++            (None, None) => previous.is_none(),
++            _ => false,
++        };
+     let source_validation = checked(
+         &mut checks,
+         "all retained source inputs unchanged",
+@@ -826,15 +1276,23 @@
+     let validation = validation.and(source_validation);
+     let passed = validation.is_ok()
+         && packages.len() == ANCHORS.len()
+-        && checks.len() == 7 + 2 * usize::from(previous.is_some())
++        && checks.len() == 7 + 7 * usize::from(previous.is_some())
+         && checks.iter().all(|row| row["passed"] == true)
+-        && runner.events.len() == first_event + ANCHORS.len();
++        && runner.events.len()
++            == first_event + ANCHORS.len() * (1 + usize::from(previous.is_some()))
++        && resolved_reports.len() == ANCHORS.len() * usize::from(previous.is_some());
+     let report = json!({"schema":"krds/lift-fixture-custody@1","phase":phase,"source_root":source,
+         "completed":passed,"passed":passed,"error":validation.as_ref().err(),"checks":checks,
+         "required_contracts":2,"required_original_test_targets":6,"required_fixture_inputs":9,
+         "packages":packages,"attempts":attempts,"first_event":first_event,"next_event":runner.events.len(),
+         "complete_package_inputs_before":captured,"complete_package_inputs_after":final_recapture,
+         "complete_package_inputs_after_pinned_lift":previous_recapture,
++        "native_lock_transitions":native_transitions,
++        "native_lock_cleanup_qualified":previous.is_some() && native_transitions.len() == ANCHORS.len(),
++        "original_fixture_lock_inputs_unchanged":if passed { json!(previous.is_none()) } else { Value::Null },
++        "source_input_identity_scope":"unchanged across this phase's metadata commands; qualified native locks are explicit transformed inputs",
++        "native_manifest_inputs_before_metadata":manifest_inputs,"native_manifest_inputs_after_metadata":final_manifests,
++        "resolved_dependency_reports":resolved_reports,
+         "source_inputs_before":before.as_ref().ok(),"source_inputs_after":after.as_ref().ok(),
+         "source_before_error":before.as_ref().err(),"source_after_error":after.as_ref().err(),
+         "changed_source_inputs":before.as_ref().ok().zip(after.as_ref().ok()).map(|(old,new)| crate::proofs::input_changes(old,new)),
+@@ -875,6 +1333,7 @@
+         contract: Contract,
+         contract_hash: String,
+         manifest_hash: String,
++        lock_hash: String,
+     }
+ 
+     impl Model {
+@@ -947,6 +1406,7 @@
+                 contract,
+                 contract_hash: files::hash(&contract_bytes),
+                 manifest_hash: files::hash(manifest),
++                lock_hash: files::hash(b"private model lock\n"),
+             }
+         }
+ 
+@@ -958,6 +1418,10 @@
+                 manifest_sha256: &self.manifest_hash,
+                 targets: ANCHORS[0].targets,
+                 fixtures: 5,
++                lock_bytes: 19,
++                lock_sha256: &self.lock_hash,
++                native_lock_bytes: 19,
++                native_lock_sha256: &self.lock_hash,
+             }
+         }
+ 
+@@ -1291,6 +1755,264 @@
+         assert_eq!(fs::read(&path).unwrap(), bytes);
+         let another = Runner::new(&private.path().join("another"), None).unwrap();
+         assert!(previous_run(&model.root, &failed, &another).is_err());
++    }
++
++    fn original_lock_model() -> (Model, Vec<PackageInputs>) {
++        let model = Model::new();
++        let template = model.inputs();
++        let originals: [&[u8]; 2] = [
++            include_bytes!("../../generation-core/Cargo.lock"),
++            include_bytes!("../../http-host/Cargo.lock"),
++        ];
++        let mut packages = Vec::new();
++        for (anchor, bytes) in ANCHORS.iter().zip(originals) {
++            let mut package = template.clone();
++            package.directory = anchor.directory.into();
++            package.package = anchor.package.into();
++            package.inputs.remove("rust/generation-core/Cargo.lock");
++            let path = format!("{}/Cargo.lock", anchor.directory);
++            let file = model.root.join(&path);
++            if file.exists() {
++                fs::write(&file, bytes).unwrap();
++            } else {
++                files::create(&file, bytes).unwrap();
++            }
++            package.inputs.insert(path, lock_seal(anchor, false));
++            package.lock_bytes = bytes.to_vec();
++            packages.push(package);
++        }
++        (model, packages)
++    }
++
++    fn write_native_lock_model(model: &Model, packages: &[PackageInputs]) {
++        for package in packages {
++            fs::write(
++                model.root.join(&package.directory).join("Cargo.lock"),
++                native_lock_bytes(&package.lock_bytes).unwrap(),
++            )
++            .unwrap();
++        }
++    }
++
++    #[test]
++    fn native_fixture_locks_require_exact_one_edge_cleanup_and_all_other_frozen_inputs() {
++        let (model, before) = original_lock_model();
++        assert!(
++            qualified_native_packages(&before, &recapture_packages(&model.root, &before)).is_err()
++        );
++        write_native_lock_model(&model, &before);
++        let (native, transitions) =
++            qualified_native_packages(&before, &recapture_packages(&model.root, &before)).unwrap();
++        assert_eq!(transitions.len(), 2);
++        for (anchor, package) in ANCHORS.iter().zip(&native) {
++            let path = model.root.join(&anchor.directory).join("Cargo.lock");
++            assert_eq!(
++                package.inputs[&format!("{}/Cargo.lock", anchor.directory)],
++                lock_seal(anchor, true)
++            );
++            assert_eq!(
++                package.lock_bytes.len() + 17,
++                before
++                    .iter()
++                    .find(|row| row.directory == anchor.directory)
++                    .unwrap()
++                    .lock_bytes
++                    .len()
++            );
++            let actual = fs::read(&path).unwrap();
++            fs::write(
++                &path,
++                String::from_utf8(actual.clone()).unwrap().replacen(
++                    "version =",
++                    "changed_version =",
++                    1,
++                ),
++            )
++            .unwrap();
++            assert!(
++                qualified_native_packages(&before, &recapture_packages(&model.root, &before))
++                    .is_err()
++            );
++            fs::write(&path, &actual).unwrap();
++            #[cfg(unix)]
++            {
++                use std::os::unix::fs::PermissionsExt;
++                fs::set_permissions(&path, fs::Permissions::from_mode(0o444)).unwrap();
++                assert!(
++                    qualified_native_packages(&before, &recapture_packages(&model.root, &before))
++                        .is_err()
++                );
++                fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).unwrap();
++            }
++        }
++        for path in [
++            "rust/generation-core/Cargo.toml",
++            "rust/generation-core/tests/fixture-contract.json",
++            "rust/generation-core/tests/shipped/src/deep_json.rs",
++            "reference/fixture-0.json",
++        ] {
++            let file = model.root.join(path);
++            let original = fs::read(&file).unwrap();
++            fs::write(&file, b"changed frozen private input\n").unwrap();
++            assert!(
++                qualified_native_packages(&before, &recapture_packages(&model.root, &before))
++                    .is_err()
++            );
++            fs::write(file, original).unwrap();
++        }
++        let mut omitted = before.clone();
++        omitted.pop();
++        assert!(
++            qualified_native_packages(&omitted, &recapture_packages(&model.root, &omitted))
++                .is_err()
++        );
++        let mut duplicate = before.clone();
++        duplicate[1] = duplicate[0].clone();
++        assert!(
++            qualified_native_packages(&duplicate, &recapture_packages(&model.root, &duplicate))
++                .is_err()
++        );
++    }
++
++    #[test]
++    fn opaque_native_guard_projection_changes_only_the_two_qualified_fixture_rows() {
++        let (model, before) = original_lock_model();
++        write_native_lock_model(&model, &before);
++        let (native, _) =
++            qualified_native_packages(&before, &recapture_packages(&model.root, &before)).unwrap();
++        // The private handle model exercises projection only; it is not actual producer qualification.
++        let mut proof = ExecutedFixtureCustody {
++            report: json!({"phase":"after-lift","passed":true,"completed":true,
++                "native_lock_cleanup_qualified":true,"resolved_dependency_reports":[{},{}]}),
++            source: model.root.clone(),
++            out: model.root.clone(),
++            inputs: native,
++            receipt_sha256: "private model".into(),
++        };
++        let mut original = BTreeMap::new();
++        for anchor in ANCHORS {
++            original.insert(
++                format!("{}/Cargo.lock", anchor.directory),
++                json!(lock_seal(anchor, false)),
++            );
++        }
++        original.insert(
++            "rust/app/Cargo.lock".into(),
++            json!({"bytes":1,"sha256":"still unqualified","mode":0o644}),
++        );
++        let projected = proof.expected_protected_inputs(&original).unwrap();
++        assert_eq!(projected.len(), original.len());
++        assert_eq!(
++            projected["rust/app/Cargo.lock"],
++            original["rust/app/Cargo.lock"]
++        );
++        for anchor in ANCHORS {
++            assert_eq!(
++                projected[&format!("{}/Cargo.lock", anchor.directory)],
++                json!(lock_seal(anchor, true))
++            );
++        }
++        assert!(proof.expected_protected_inputs(&projected).is_err());
++        proof.report["passed"] = json!(false);
++        assert!(proof.expected_protected_inputs(&original).is_err());
++        proof.report["passed"] = json!(true);
++        proof.report["resolved_dependency_reports"] = json!([]);
++        assert!(proof.expected_protected_inputs(&original).is_err());
++    }
++
++    #[test]
++    fn full_resolved_dependency_metadata_refuses_stale_missing_duplicate_or_changed_native_graphs()
++    {
++        let model = Model::new();
++        let inputs = model.inputs();
++        files::create(
++            &model.root.join("rust/domain-core/Cargo.toml"),
++            b"private native domain manifest\n",
++        )
++        .unwrap();
++        let mut full = model.metadata();
++        let root_id = full["packages"][0]["id"].clone();
++        let names = ["aho-corasick", "regress", "serde", "serde_json"];
++        full["packages"].as_array_mut().unwrap().push(json!({"id":"private-domain","name":"domain-core",
++            "version":"0.1.0","source":null,"manifest_path":model.root.join("rust/domain-core/Cargo.toml")}));
++        for name in names {
++            full["packages"]
++                .as_array_mut()
++                .unwrap()
++                .push(json!({"id":name,"name":name}));
++        }
++        let mut nodes = vec![
++            json!({"id":root_id,"dependencies":["private-domain"],"deps":[]}),
++            json!({"id":"private-domain","dependencies":names,"deps":names.iter().map(|name| json!({"pkg":name})).collect::<Vec<_>>()}),
++        ];
++        nodes.extend(
++            names
++                .iter()
++                .map(|name| json!({"id":name,"dependencies":[],"deps":[]})),
++        );
++        full["resolve"] = json!({"root":root_id,"nodes":nodes});
++        assert!(
++            validate_resolved_metadata(&model.root, &inputs, &serde_json::to_vec(&full).unwrap())
++                .is_ok()
++        );
++        let mut missing = full.clone();
++        missing["resolve"] = Value::Null;
++        assert!(
++            validate_metadata(
++                &model.root,
++                &inputs,
++                &serde_json::to_vec(&model.metadata()).unwrap()
++            )
++            .is_ok()
++        );
++        assert!(
++            validate_resolved_metadata(
++                &model.root,
++                &inputs,
++                &serde_json::to_vec(&missing).unwrap()
++            )
++            .is_err()
++        );
++        let mut duplicate = full.clone();
++        let node = duplicate["resolve"]["nodes"][1].clone();
++        duplicate["resolve"]["nodes"]
++            .as_array_mut()
++            .unwrap()
++            .push(node);
++        assert!(
++            validate_resolved_metadata(
++                &model.root,
++                &inputs,
++                &serde_json::to_vec(&duplicate).unwrap()
++            )
++            .is_err()
++        );
++        let mut stale = full.clone();
++        stale["resolve"]["nodes"][1]["deps"][0]["pkg"] = json!(root_id);
++        assert!(
++            validate_resolved_metadata(&model.root, &inputs, &serde_json::to_vec(&stale).unwrap())
++                .is_err()
++        );
++        let mut changed = full.clone();
++        changed["packages"][1]["version"] = json!("9.0.0");
++        assert!(
++            validate_resolved_metadata(
++                &model.root,
++                &inputs,
++                &serde_json::to_vec(&changed).unwrap()
++            )
++            .is_err()
++        );
++        let mut omitted = full;
++        omitted["resolve"]["nodes"].as_array_mut().unwrap().pop();
++        assert!(
++            validate_resolved_metadata(
++                &model.root,
++                &inputs,
++                &serde_json::to_vec(&omitted).unwrap()
++            )
++            .is_err()
++        );
+     }
+ 
+     #[test]

@@ -1,0 +1,55 @@
+{
+  "issues": [
+    {
+      "type": "subjective-adverb",
+      "severity": "warning",
+      "category": "주관적 부사",
+      "line": 57,
+      "col": 33,
+      "match": "빠른",
+      "message": "주관적 부사 \"빠른\" — 수치 또는 구체적 사실로 대체하세요.",
+      "suggestion": "→ \"3초 안에\", \"2단계로\", \"99.9% 정확도\" 등 수치 기반 표현",
+      "applyable": false
+    },
+    {
+      "type": "standalone-error-retry",
+      "severity": "warning",
+      "category": "에러 메시지: 단독 재시도 요청",
+      "line": 100,
+      "col": 43,
+      "match": "다시 시도해 주세요.",
+      "message": "에러 메시지 금지 표현 — 3단 구조(상황+원인+행동)로 대체하세요.",
+      "suggestion": "→ 1단(상황) + 2단(원인) + 3단(행동) 구조",
+      "applyable": false
+    },
+    {
+      "type": "standalone-error-retry",
+      "severity": "warning",
+      "category": "에러 메시지: 단독 재시도 요청",
+      "line": 101,
+      "col": 31,
+      "match": "오류가 발생했습니다.",
+      "message": "에러 메시지 금지 표현 — 3단 구조(상황+원인+행동)로 대체하세요.",
+      "suggestion": "→ 1단(상황) + 2단(원인) + 3단(행동) 구조",
+      "applyable": false
+    },
+    {
+      "type": "error-no-action",
+      "severity": "error",
+      "category": "에러 메시지: 행동 지침 누락",
+      "line": 101,
+      "col": 31,
+      "match": "오류가 발생했습니다.",
+      "message": "에러 메시지에 행동 지침(\"~하세요\")이 없습니다. 상황+원인+행동 3단 구조로 완성하세요.",
+      "suggestion": "→ \"파일 크기가 초과되었습니다. 5MB 이하로 줄여 다시 업로드해 주세요.\"",
+      "applyable": false
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "errors": 1,
+    "warnings": 3,
+    "infos": 0
+  },
+  "score": 82
+}

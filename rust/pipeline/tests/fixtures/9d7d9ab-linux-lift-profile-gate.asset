@@ -1,0 +1,232 @@
+{
+  "selected_slot": {
+    "original": {
+      "proof": "rust/native-support/proof/switch-rs",
+      "case_path": "rust/native-support/proof/switch-rs/cases.jsonl",
+      "cases": 27,
+      "error_cases": 1,
+      "case_bytes": 4222419,
+      "cases_sha256": "b2c4c68373ef842492cc148251dcbe6f5d8d64ea1e5d31a6171f45cbf1c7d5eb",
+      "unit": "api-switch.js",
+      "language": "ts",
+      "kind": "napi",
+      "exports": [
+        "switchAi"
+      ]
+    },
+    "selected_proof": "rust/native-support/proof/switch-linux-rs",
+    "case_path": "rust/native-support/proof/switch-linux-rs/cases.jsonl",
+    "cases_sha256": "67f5ae3ef6e75c06d76cc266c490141136dff82b9eff6db03efbf51b57c678fa",
+    "cases": 27,
+    "error_cases": 1,
+    "required_host": "linux"
+  },
+  "complete_inventory_sha256": "b58a7df9a257fe4042cd2a0ef3c9b988a0316bff18c6c9f0f631c3dc89e9b02f",
+  "complete_original_slots": 33,
+  "complete_original_cases": 6239,
+  "gate_processes_started": 1,
+  "cargo_target_dir": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/app-lift/lift-linux-profile-target",
+  "gate": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "fmt",
+        "passed": true,
+        "detail": "formatted"
+      },
+      {
+        "name": "clippy",
+        "passed": true,
+        "detail": "no warnings"
+      },
+      {
+        "name": "cargo test",
+        "passed": true,
+        "detail": "passed"
+      },
+      {
+        "name": "unsafe",
+        "passed": true,
+        "detail": "5 unsafe uses, each with a `// SAFETY:` comment"
+      },
+      {
+        "name": "lockfile",
+        "passed": true,
+        "detail": "Cargo.lock matches Cargo.toml"
+      },
+      {
+        "name": "ported",
+        "passed": true,
+        "detail": "nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`"
+      },
+      {
+        "name": "size",
+        "passed": true,
+        "detail": "108 lines of Rust for 65 lines of TypeScript/JavaScript (1.7x)"
+      },
+      {
+        "name": "literals",
+        "passed": false,
+        "detail": "the port names the recording (cases.jsonl, known-diffs.jsonl, recorded-from.json) at src/port_tests.rs:10: compute results, never look them up",
+        "fix": "compute these values the way the original does; a constant the original takes from a library can stay with a `// recorded-literal:` comment"
+      },
+      {
+        "name": "tests",
+        "passed": true,
+        "detail": "3 tests, 7 assertions; saved as the baseline once gate passes"
+      },
+      {
+        "name": "error cases",
+        "passed": true,
+        "detail": "the 1 function that fails in the original has a recorded failing case"
+      },
+      {
+        "name": "panics",
+        "passed": true,
+        "detail": "no unwrap, expect or panic where the original returns an error"
+      },
+      {
+        "name": "build",
+        "passed": true,
+        "detail": "built /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support/proof/switch-linux-rs/native_switch_linux_proof.node"
+      },
+      {
+        "name": "api",
+        "passed": true,
+        "detail": "exports switchAi"
+      },
+      {
+        "name": "behavior",
+        "passed": true,
+        "detail": "27/27 recorded cases match"
+      }
+    ]
+  },
+  "gate_error": "app profile gate failed: exit Some(1), timeout false",
+  "process_error": null,
+  "inputs_before": {
+    "proof": "rust/native-support/proof/switch-linux-rs",
+    "files": {
+      "rust/native-support/proof/switch-linux-rs/Cargo.lock": {
+        "bytes": 25582,
+        "sha256": "883592394c5b2d967fc489a3a232d2d0afa45dd74c641b2bb8a607c3567b63b7",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/Cargo.toml": {
+        "bytes": 707,
+        "sha256": "e1a95273cf0846049665928ce429f3db62d876564cb9d98d71dd778e6564e577",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/build.rs": {
+        "bytes": 39,
+        "sha256": "fcbd1ff3f627a7553fa1704dc6f558998daff8bc256015c37aace62cc49ce584",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/cases.jsonl": {
+        "bytes": 4222735,
+        "sha256": "67f5ae3ef6e75c06d76cc266c490141136dff82b9eff6db03efbf51b57c678fa",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/recorded-from.json": {
+        "bytes": 132,
+        "sha256": "1ead5dacacbd6849ff30c5cc8c668fd7d5773806e1caf07f6a8df18cccdb2907",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/rust-anything.json": {
+        "bytes": 717,
+        "sha256": "9b10cd1ca0a70c2f3426af561d360bea42030a6be2fd825d75faaa382232b900",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/src/js.rs": {
+        "bytes": 9011,
+        "sha256": "8f794d8b2a512f4e3dbc8c3f1c563d719fc1e9c3fe02695c5544e020a4f9ad2c",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/src/lib.rs": {
+        "bytes": 5263,
+        "sha256": "aabdecbd7aa207a95b1d5a17470cedde1fd8a5b79094196ab9843a3eae9520c6",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/src/port.rs": {
+        "bytes": 2712,
+        "sha256": "052468da0201f117e9f936fcf1241c8ebd1425ff1a2500379a0a74f4b3fcdb03",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/src/port_tests.rs": {
+        "bytes": 1831,
+        "sha256": "30548011cd2e439ffc0efe64dbe375b446b4fc2df09b1db11c4b1b704c8a9131",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/src/wire.rs": {
+        "bytes": 19630,
+        "sha256": "99df4f9b25562e760b88b1916b33a4e7de126006e258c10f9dba78b3544caf80",
+        "mode": 420
+      }
+    }
+  },
+  "inputs_after": {
+    "proof": "rust/native-support/proof/switch-linux-rs",
+    "files": {
+      "rust/native-support/proof/switch-linux-rs/Cargo.lock": {
+        "bytes": 25582,
+        "sha256": "883592394c5b2d967fc489a3a232d2d0afa45dd74c641b2bb8a607c3567b63b7",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/Cargo.toml": {
+        "bytes": 707,
+        "sha256": "e1a95273cf0846049665928ce429f3db62d876564cb9d98d71dd778e6564e577",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/build.rs": {
+        "bytes": 39,
+        "sha256": "fcbd1ff3f627a7553fa1704dc6f558998daff8bc256015c37aace62cc49ce584",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/cases.jsonl": {
+        "bytes": 4222735,
+        "sha256": "67f5ae3ef6e75c06d76cc266c490141136dff82b9eff6db03efbf51b57c678fa",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/recorded-from.json": {
+        "bytes": 132,
+        "sha256": "1ead5dacacbd6849ff30c5cc8c668fd7d5773806e1caf07f6a8df18cccdb2907",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/rust-anything.json": {
+        "bytes": 717,
+        "sha256": "9b10cd1ca0a70c2f3426af561d360bea42030a6be2fd825d75faaa382232b900",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/src/js.rs": {
+        "bytes": 9011,
+        "sha256": "8f794d8b2a512f4e3dbc8c3f1c563d719fc1e9c3fe02695c5544e020a4f9ad2c",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/src/lib.rs": {
+        "bytes": 5263,
+        "sha256": "aabdecbd7aa207a95b1d5a17470cedde1fd8a5b79094196ab9843a3eae9520c6",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/src/port.rs": {
+        "bytes": 2712,
+        "sha256": "052468da0201f117e9f936fcf1241c8ebd1425ff1a2500379a0a74f4b3fcdb03",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/src/port_tests.rs": {
+        "bytes": 1831,
+        "sha256": "30548011cd2e439ffc0efe64dbe375b446b4fc2df09b1db11c4b1b704c8a9131",
+        "mode": 420
+      },
+      "rust/native-support/proof/switch-linux-rs/src/wire.rs": {
+        "bytes": 19630,
+        "sha256": "99df4f9b25562e760b88b1916b33a4e7de126006e258c10f9dba78b3544caf80",
+        "mode": 420
+      }
+    }
+  },
+  "input_error": null,
+  "guard_error": null,
+  "inputs_unchanged": true,
+  "passed": false,
+  "complete_host_matrices_remain_separate_required_checks": true
+}

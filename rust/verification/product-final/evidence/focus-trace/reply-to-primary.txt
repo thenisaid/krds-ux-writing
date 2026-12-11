@@ -1,0 +1,4 @@
+The requested six disjoint native traces are in rust/verification/product-final/evidence/focus-trace, with an analysis in analysis.md and untouched original parity files.
+Both implementations set the same native disabled property and hide issuesCard with the same old/new style, keep the button connected and focused in the synchronous task, and then emit native blur/focusout without a JavaScript blur/focus call; passive events occur at2.9ms original and4.3ms Rust, and both body states match by the16ms and36ms snapshots.
+The original assigns style.display while Rust calls CSSStyleDeclaration.setProperty, but both produce the same ancestor mutation and computed visibility; forced native rectangle reads make both lose focus before the0ms snapshot.
+No Rust-only triggering operation was identified, and the earlier35ms discrepancy was not reproduced with these observers, so I have retained it as a rendering-timing qualification instead of proposing a focus workaround.

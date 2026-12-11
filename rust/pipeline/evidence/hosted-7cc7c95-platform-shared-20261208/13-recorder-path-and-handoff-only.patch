@@ -1,0 +1,23 @@
+--- reviewed-recorder.asset
++++ current-recorder.py
+@@ -11,9 +11,9 @@
+ ROOT = Path(__file__).resolve().parents[4]
+ OUT = Path(__file__).resolve().parent
+ PRIOR = ROOT / "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/12-final-delivery.json"
+-REVIEW_BASELINE = json.loads((OUT / "01-review-baseline.json").read_bytes())
++REVIEW_BASELINE = json.loads((ROOT / "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/01-review-baseline.json").read_bytes())
+ OLD = json.loads(PRIOR.read_bytes())
+-EXPECTED = json.loads((OUT / "13-authored-type-alias-source-identities.json").read_bytes())["expected_and_verified"]
++EXPECTED = json.loads((OUT / "13-final-platform-shared-source-handoff.json").read_bytes())["expected_and_verified"]
+ BOUNDARY = ROOT / "rust/build/hosted-a7623c0-1/86-focused-native-lock-custody-controls.json"
+ CLI = ROOT / "rust/pipeline/target/release/krds-pipeline"
+ BASE_PATHS = {row["path"] for row in OLD["source_table"]} | set(EXPECTED)
+@@ -155,7 +155,7 @@
+               "original_proofs_locks_historical_receipts_bootstrap_after": originals_after,
+               "all_original_and_bootstrap_inputs_unchanged": originals_before == originals_after,
+               "cli_before": cli_before, "cli_after": cli_after,
+-              "actual_source_identity_handoff": seal(OUT / "13-authored-type-alias-source-identities.json"),
++              "actual_source_identity_handoff": seal(OUT / "13-final-platform-shared-source-handoff.json"),
+               "custody_recorder": seal(Path(__file__)),
+               "actual_host_runtime_or_path_dependent_gate_invoked": False}
+     receipt = save(label + ".json", (json.dumps(record, indent=2) + "\n").encode())

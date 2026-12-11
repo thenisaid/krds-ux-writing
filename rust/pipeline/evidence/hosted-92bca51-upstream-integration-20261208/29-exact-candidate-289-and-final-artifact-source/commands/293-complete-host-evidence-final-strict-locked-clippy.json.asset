@@ -1,0 +1,55 @@
+{
+  "schema": "krds/current-upstream-integration-command@1",
+  "command": [
+    "env",
+    "CARGO_TARGET_DIR=rust/build/upstream-integrated-build-target-1",
+    "cargo",
+    "+1.99.1",
+    "clippy",
+    "--manifest-path",
+    "rust/pipeline/Cargo.toml",
+    "--locked",
+    "--release",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "command_sha256": "1c5ba2bca9660d18d633290aed3ecc3abf271dc70ac052a505f0760fe9631cd1",
+  "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+  "started_utc": "2026-12-08T05:51:51.150514+00:00",
+  "elapsed_seconds": 3.2840275410562754,
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 900,
+  "streams": {
+    "stdout": {
+      "path": "rust/build/hosted-a7623c0-1/293-complete-host-evidence-final-strict-locked-clippy.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    "stderr": {
+      "path": "rust/build/hosted-a7623c0-1/293-complete-host-evidence-final-strict-locked-clippy.stderr",
+      "bytes": 171,
+      "sha256": "5bf45a76ebeb56cf1c42f1d35e67fc1644842bfd3c919b4a95bb20faee77bbae",
+      "mode": 420
+    }
+  },
+  "observed_inputs_unchanged": true,
+  "source_observation_scope": "current integration inputs and immediate crate locks; final closure qualification is separate",
+  "source_observations": {
+    "source-before.json": {
+      "path": "rust/build/hosted-a7623c0-1/293-complete-host-evidence-final-strict-locked-clippy.source-before.json",
+      "bytes": 12189,
+      "sha256": "3b901875e57b6e9f1efeb0c8a6fc2e8dcb0a1f55d47e3ebd2f6fdaa3a06b2c2b",
+      "mode": 420
+    },
+    "source-after.json": {
+      "path": "rust/build/hosted-a7623c0-1/293-complete-host-evidence-final-strict-locked-clippy.source-after.json",
+      "bytes": 12189,
+      "sha256": "3b901875e57b6e9f1efeb0c8a6fc2e8dcb0a1f55d47e3ebd2f6fdaa3a06b2c2b",
+      "mode": 420
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "nodeVersion": "v22.23.5",
+  "compatibilityDate": "2026-12-05",
+  "cases": [
+    {
+      "boms": 0,
+      "node": {
+        "parsed": {
+          "한국어": "서울😀시",
+          "lone": "\ud800"
+        },
+        "error": null
+      },
+      "workerd": {
+        "firstUnits": [
+          123,
+          34,
+          54620,
+          44397
+        ],
+        "parsed": {
+          "한국어": "서울😀시",
+          "lone": "\ud800"
+        },
+        "error": null
+      }
+    },
+    {
+      "boms": 1,
+      "node": {
+        "parsed": {
+          "한국어": "서울😀시",
+          "lone": "\ud800"
+        },
+        "error": null
+      },
+      "workerd": {
+        "firstUnits": [
+          123,
+          34,
+          54620,
+          44397
+        ],
+        "parsed": {
+          "한국어": "서울😀시",
+          "lone": "\ud800"
+        },
+        "error": null
+      }
+    },
+    {
+      "boms": 2,
+      "node": {
+        "parsed": {
+          "한국어": "서울😀시",
+          "lone": "\ud800"
+        },
+        "error": null
+      },
+      "workerd": {
+        "firstUnits": [
+          65279,
+          123,
+          34,
+          54620
+        ],
+        "parsed": null,
+        "error": "Unexpected token '﻿', \"﻿{\"한국어\":\"서\"... is not valid JSON"
+      }
+    },
+    {
+      "boms": 3,
+      "node": {
+        "parsed": null,
+        "error": "Unexpected token '﻿', \"﻿{\"한국어\":\"서\"... is not valid JSON"
+      },
+      "workerd": {
+        "firstUnits": [
+          65279,
+          65279,
+          123,
+          34
+        ],
+        "parsed": null,
+        "error": "Unexpected token '﻿', \"﻿﻿{\"한국어\":\"\"... is not valid JSON"
+      }
+    }
+  ]
+}

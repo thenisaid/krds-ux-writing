@@ -1,0 +1,18 @@
+profile = { release.lto = true, release.codegen-units = 1 }
+[package]
+name = "krds-server"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "KRDS native server using the shared Rust HTTP runtime"
+rust-version = "1.97"
+
+[[bin]]
+name = "krds-server"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+krds-http-host = { path = "../http-host" }
+
+[workspace]

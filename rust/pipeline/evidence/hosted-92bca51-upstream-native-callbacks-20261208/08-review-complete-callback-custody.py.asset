@@ -1,0 +1,197 @@
+import collections
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+exec(compile((HERE / "audit_helpers.py.asset").read_bytes(), str(HERE / "audit_helpers.py.asset"), "exec"), globals())
+baseline = parse(read(EVIDENCE / "00-private-candidate-source-ready.json")[0])
+binding = parse(read(EVIDENCE / "04-private-native-build-binding-4.json")[0])
+full_raw, full_seal = read(EVIDENCE / "06-full-native-comparison-1/native-callback-comparison.json")
+full = parse(full_raw)
+contract = parse(read(VERSION / "oracle-contract.json")[0])
+corpus = [parse(line) for line in read(VERSION / "oracle-corpus.jsonl")[0].splitlines()]
+original = {(row["case_id"], row["handler"], row["trial"]): row for row in corpus}
+scenarios = {row["id"]: row for row in contract["scenarios"]}
+check("all immutable handler/scenario/trial keys remain complete", len(original) == 1376)
+check("full comparison remains an actual failure, not a qualified runtime", full["full_corpus_run"] and
+      not full["exact_complete_callback_qualification_passed"])
+outer = parse(read(EVIDENCE / "06-full-native-comparison-command-1.json")[0])
+check("actual complete comparator exit one retained without timeout", outer["exit_code"] == 1 and not outer["timed_out"])
+check("actual consumed private command sources stable", outer["input_before"] == outer["input_after"])
+for stream in ["stdout", "stderr"]:
+    check("exact outer command stream: " + stream, same(file_seal(ROOT / outer[stream]["path"]), outer[stream]))
+check("outer comparator stderr is empty after its authored loop correction", outer["stderr"]["bytes"] == 0)
+native_pairs = {}
+counter = collections.Counter()
+gap_reasons = collections.Counter()
+body_mismatches = []
+effect_difference_records = []
+raw_warning_streams = []
+comparison_inputs = []
+
+
+def decoded(value):
+    data = base64.b64decode(value["base64"], validate=True)
+    if len(data) != value["bytes"] or ("sha256" in value and sha(data) != value["sha256"]):
+        raise ValueError("bad retained literal byte identity")
+    return data
+
+
+def input_matches_contract(actual, scenario, handler):
+    if actual["protocol"] != "krds/native-callback-probe@1" or actual["id"] != scenario["id"] or actual["handler"] != handler:
+        return False
+    if actual["initial_clock_ms"] != contract["clock"]["initial_ms"] or actual["host"]["request_json_bom_count"] != 2 or actual["host"]["provider_dispatch"]:
+        return False
+    if actual["host"]["abort_timeout_ms"] != 30000 or len(actual["steps"]) != len(scenario["steps"]):
+        return False
+    for actual_step, source_step in zip(actual["steps"], scenario["steps"]):
+        request = {key: value for key, value in actual_step["request"].items() if key != "effective_headers"}
+        if request != source_step["request"] or any(actual_step[key] != source_step[key] for key in ["service_env", "advance_fixed_clock_ms", "mock"]):
+            return False
+        if "expected_statuses" in actual_step or "expected_response" in actual_step or "actual_callback_observation" in actual_step:
+            return False
+    return True
+
+
+for result in full["records"]:
+    identity_key = (result["case_id"], result["handler"], result["trial"])
+    row = original[identity_key]
+    comparison_raw, comparison_seal = read(ROOT / result["comparison"]["path"])
+    check("retained exact comparison receipt: " + str(identity_key), same(comparison_seal, result["comparison"]))
+    comparison = parse(comparison_raw)
+    command_raw, command_seal = read(ROOT / comparison["native_command"]["path"])
+    check("retained exact native invocation receipt: " + str(identity_key), same(command_seal, comparison["native_command"]))
+    command = parse(command_raw)
+    streams = {}
+    for stream in ["stdin", "stdout", "stderr"]:
+        data, stream_seal = read(ROOT / command[stream]["path"])
+        check("exact native " + stream + " bytes/mode: " + str(identity_key), same(stream_seal, command[stream]))
+        streams[stream] = data
+    for stream in ["stdout", "stderr"]:
+        data, stream_seal = read(ROOT / row[stream]["path"])
+        check("exact original " + stream + " bytes/mode: " + str(identity_key), same(stream_seal, row[stream]))
+        streams["original_" + stream] = data
+    check("original stdout exactly equals stored immutable observation: " + str(identity_key), parse(streams["original_stdout"]) == row["actual_callback_observation"])
+    native_input = parse(streams["stdin"])
+    check("native protocol carries only immutable request/env/clock/mocks, without expected output: " + str(identity_key),
+          input_matches_contract(native_input, scenarios[result["case_id"]], result["handler"]))
+    native_output = parse(streams["stdout"])
+    check("actual private invocation succeeded without timeout/refusal: " + str(identity_key),
+          command["exit_code"] == 0 and not command["timed_out"] and command["signal"] is None and
+          command["process_error"] is None and comparison["comparison_refusal"] is None)
+    check("native output binds requested scenario/handler and separate native origin policy: " + str(identity_key),
+          native_output["id"] == result["case_id"] and native_output["handler"] == result["handler"] and
+          native_output["native_policy_accepts_Vercel_production_origin"] is False and native_output["provider_dispatch"] is False and
+          native_output["external_network_performed"] is False)
+    check("exact actual invocation binary identity: " + str(identity_key), same(command["native_binary"], binding["native_binary"]))
+    expected_observations = row["actual_callback_observation"]["observations"]
+    actual_observations = comparison["projected_observation"]
+    check("stored observation equality verdict is exact: " + str(identity_key),
+          comparison["exact_recorded_observation_equal"] == (actual_observations == expected_observations))
+    check("every recorded missing counterpart forces failure: " + str(identity_key),
+          comparison["passed"] == (actual_observations == expected_observations and not comparison["missing_counterparts"]))
+    check("complete native and original step counterparts: " + str(identity_key),
+          len(actual_observations) == len(expected_observations) == len(native_output["observations"]))
+    for offset, (actual, expected, native_step) in enumerate(zip(actual_observations, expected_observations, native_output["observations"])):
+        counter["step_observations"] += 1
+        counter["exact_status"] += actual["response"]["status"] == expected["response"]["status"]
+        counter["exact_response_header_fields_and_bytes"] += actual["response"]["headers"] == expected["response"]["headers"]
+        counter["exact_request_metadata_clock_env_headers_body"] += actual["request"] == expected["request"]
+        counter["exact_request_body_use_after"] += actual["request_body_used_after"] == expected["request_body_used_after"]
+        native_body = decoded(native_step["response"]["body"])
+        check("native body equals exact concatenated native SSE/output chunks: " + str(identity_key) + "/" + str(offset),
+              native_body == b"".join(decoded(chunk) for chunk in native_step["response"]["body_chunks"]))
+        check("actual host projection preserves every raw native output byte/chunk: " + str(identity_key) + "/" + str(offset),
+              native_body == decoded(actual["response"]["body"]) and
+              [decoded(v) for v in native_step["response"]["body_chunks"]] == [decoded(v) for v in actual["response"]["body_chunks"]])
+        body_equal = decoded(actual["response"]["body"]) == decoded(expected["response"]["body"])
+        chunks_equal = actual["response"]["body_chunks"] == expected["response"]["body_chunks"]
+        counter["exact_body_bytes"] += body_equal
+        counter["exact_output_chunks"] += chunks_equal
+        if not body_equal or not chunks_equal:
+            body_mismatches.append({"case_id": result["case_id"], "handler": result["handler"], "trial": result["trial"],
+                                    "step": offset + 1, "expected_body": expected["response"]["body"], "actual_body": actual["response"]["body"],
+                                    "comparison": comparison_seal})
+        original_fetch = [effect for effect in expected["ordered_local_mock_effects"] if effect["kind"].endswith("-fetch")]
+        actual_fetch = [effect for effect in actual["ordered_local_mock_effects"] if effect["kind"].endswith("-fetch")]
+        check("all outbound declarations have exact byte/count/order counterparts: " + str(identity_key) + "/" + str(offset),
+              original_fetch == actual_fetch)
+        counter["exact_outbound_fetches"] += len(original_fetch)
+        counter["api_mock_fetches"] += sum(value["kind"] == "mock-api-fetch" for value in actual_fetch)
+        counter["KV_mock_fetches"] += sum(value["kind"].startswith("mock-kv-") for value in actual_fetch)
+        counter["actual_KV_loopback_wire_requests"] += len(native_step["actual_native_KV_loopback_wire"])
+        if actual["ordered_local_mock_effects"] != expected["ordered_local_mock_effects"]:
+            effect_difference_records.append({"case_id": result["case_id"], "handler": result["handler"], "trial": result["trial"],
+                                               "step": offset + 1, "comparison": comparison_seal})
+    warning_source = (VERSION / "source" / contract["handlers"][result["handler"]]["source"]).resolve()
+    warning_package = (VERSION / "source/package.json").resolve()
+    warning = (r"\(node:\d+\) \[MODULE_TYPELESS_PACKAGE_JSON\] Warning: Module type of file://" + re.escape(str(warning_source)) +
+               r" is not specified and it doesn't parse as CommonJS\.\nReparsing as ES module because module syntax was detected\. This incurs a performance overhead\.\n" +
+               r"To eliminate this warning, add \"type\": \"module\" to " + re.escape(str(warning_package)) +
+               r"\.\n\(Use `node --trace-warnings \.\.\.` to show where the warning was created\)\n")
+    only_module_warning = re.fullmatch(warning, streams["original_stderr"].decode()) is not None
+    check("all original stderr is the retained native Node module-type warning, with no API diagnostic dropped: " + str(identity_key), only_module_warning)
+    check("native process stderr has no unmodeled meaningful output: " + str(identity_key), streams["stderr"] == b"")
+    raw_warning_streams.append({"case_id": result["case_id"], "handler": result["handler"], "trial": result["trial"],
+                                "original_stderr": row["stderr"], "native_stderr": command["stderr"],
+                                "raw_bytes_equal": streams["original_stderr"] == streams["stderr"],
+                                "module_type_warning_only": only_module_warning})
+    gap_reasons.update(value["reason"] for value in comparison["missing_counterparts"])
+    pair_key = identity_key[:2]
+    native_pairs.setdefault(pair_key, {})[result["trial"]] = native_output
+    comparison_inputs.append({"identity": list(identity_key), "native_command": command_seal, "comparison": comparison_seal,
+                              "native_stdin": command["stdin"], "native_stdout": command["stdout"], "native_stderr": command["stderr"],
+                              "original_stdout": row["stdout"], "original_stderr": row["stderr"]})
+check("all 688 native raw callback trial pairs exact", len(native_pairs) == 688 and
+      all(len(value) == 2 and value[1] == value[2] for value in native_pairs.values()))
+check("only the eight exact original null-event body/chunk records fail", len(body_mismatches) == 8 and
+      all(value["case_id"] in ["production-1-stream-null-json-event", "production-2-stream-null-json-event"] for value in body_mismatches))
+check("exact status/header/request body-use counterpart count", all(counter[key] == counter["step_observations"] for key in
+      ["exact_status", "exact_response_header_fields_and_bytes", "exact_request_metadata_clock_env_headers_body", "exact_request_body_use_after"]))
+check("explicit Node 30-second host metadata does not qualify native timers or vendor routing", not full["vendor_runtime_or_production_deadline_qualified"])
+current_protected = {}
+for category, rows in baseline["original_protected_inputs"].items():
+    current_protected[category] = {}
+    for name, expected in rows.items():
+        actual = file_seal(ROOT / name)
+        check("original protected input after callback qualification: " + name, same(actual, expected))
+        current_protected[category][name] = actual
+index_raw, index_seal = read(pathlib.Path(baseline["current_shared_index"]["path"]))
+check("current fe25 shared index byte/mode unchanged across this entire private callback task", same(index_seal, baseline["current_shared_index"]))
+check("current fe25 bytes still equal initial ordinary raw snapshot", index_raw == read(ROOT / baseline["current_shared_index_raw_snapshot"]["path"])[0])
+final_index = save(EVIDENCE / "08-final-current-shared-index.asset", index_raw, index_seal["mode"])
+for row in binding["file_seals"]:
+    check("actual private production and probe source remains sealed after complete callback run: " + row["path"], same(file_seal(ROOT / row["path"]), row))
+check("actual private binary remains sealed after complete callback run", same(file_seal(ROOT / binding["native_binary"]["path"]), binding["native_binary"]))
+check("stable handed-off comparator remains sealed after complete callback run", same(file_seal(ROOT / full["verifier"]["path"]), full["verifier"]))
+historical = []
+for name in ["04-private-build-binding-command.json", "04-private-build-binding-command-2.json", "04-private-build-binding-command-3.json", "05-null-event-native-comparison-command-1.json"]:
+    raw, command_seal = read(EVIDENCE / name)
+    value = parse(raw)
+    check("retained first actual authored audit refusal: " + name, value["exit_code"] == 1 and not value["timed_out"])
+    streams = {key: file_seal(ROOT / value[key]["path"]) for key in ["stdout", "stderr"]}
+    check("exact first audit command streams: " + name, all(same(streams[key], value[key]) for key in streams))
+    historical.append({"command": command_seal, "streams": streams})
+archive_inventory = {str(p.relative_to(EVIDENCE)): file_seal(p) for p in sorted(EVIDENCE.rglob("*")) if p.is_file()}
+check("every new owned evidence file is ordinary and below the hosted file size limit", all(row["bytes"] < 100 * 1024 * 1024 for row in archive_inventory.values()))
+result = {"schema": "krds/native-callback-complete-custody-review@1", "upstream": UPSTREAM,
+          "private_build": file_seal(EVIDENCE / "04-private-native-build-binding-4.json"), "complete_comparison": full_seal,
+          "counts": dict(counter), "exact_native_records": full["native_observations_equal_to_original"],
+          "complete_records_with_no_missing_counterpart": full["native_records_fully_passed"],
+          "whole_qualification_failed": True, "native_process_refusals": 0, "native_repeat_pairs": 688,
+          "body_and_SSE_mismatches": body_mismatches, "ordered_effect_difference_records": effect_difference_records,
+          "missing_counterpart_reasons_and_counts": dict(gap_reasons), "original_and_native_command_stream_custody": comparison_inputs,
+          "raw_Node_warning_stderr_retained_without_equality_or_normalization_claim": raw_warning_streams,
+          "meaningful_error_stacks_remain_explicit_missing_counterparts": True,
+          "current_original_protected_inputs": current_protected, "current_shared_index": index_seal, "final_index_raw_snapshot": final_index,
+          "historical_f9de_to_fe25_original_index_refusal_is_not_overridden": True,
+          "all_old_head_audits_and_merged_Rust_three_of_six_failure_remain_historical": True,
+          "prior_first_authored_audit_refusals": historical, "owned_archival_inventory_before_delivery": archive_inventory,
+          "no_canonical_source_or_case_capture_replay_producer_or_index_operation_performed": True,
+          "primary_owned_root_qualifier_package_bootstrap_provider_and_CI_changes_not_claimed_unchanged": True,
+          "limitations": ["Direct local mock callbacks only; actual provider dispatch/deadline/workerd runtime remains unqualified",
+                          "Only original before/after request body-use states and effect order are observed; finer subscription timing is not captured by the upstream oracle",
+                          "Raw Node module warning PID bytes differ from empty Rust process stderr; all original diagnostic bytes are retained and no process-stderr equivalence is asserted",
+                          "Initial fresh-only private freeze was invoked directly and its outer result is retained in IDE tool history, not reconstructed as a raw command stream"]}
+sys.exit(0 if write_report("08-complete-native-callback-custody-review.json", result) else 1)

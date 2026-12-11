@@ -1,0 +1,534 @@
+{
+  "schema": "krds/a67-prerequisite-owned-review@1",
+  "published_parent": "a67e1874d29d5ae8fbf019418b5d7af5426e779e",
+  "source_ready_for_review": true,
+  "actual_new_head_qualification": false,
+  "source_receipt": {
+    "path": "rust/pipeline/evidence/hosted-a67-prerequisites-20261207/consumed-source-2.json",
+    "bytes": 109476,
+    "sha256": "470586cdc3e8499b9363340fd816e33309b83a1908ea82c17f59986b030c5064",
+    "mode": 420
+  },
+  "sources": 130,
+  "sources_sha256": "35d468a8533ad6d286a0bfc5635395be0eb25724c4804fe51d071758be8bf825",
+  "source_patch": {
+    "path": "rust/pipeline/evidence/hosted-a67-prerequisites-20261207/source.patch",
+    "bytes": 570698,
+    "sha256": "9d4e36c6d444356554cc070bc32d8c888d78c7ba034afca62a78b458c31649f9",
+    "mode": 420
+  },
+  "patch_checks": {
+    "path": "rust/pipeline/evidence/hosted-a67-prerequisites-20261207/patch-checks.json",
+    "bytes": 1872,
+    "sha256": "e6269e60081b16491aa130b662ab1897b98244023ce3e220da45ff1005dd88f0",
+    "mode": 420
+  },
+  "new_owned_source_paths": [
+    "rust/pipeline/src/behavior_diagnostics.rs",
+    "rust/pipeline/src/diagnostics.rs",
+    "rust/pipeline/src/native_prerequisite.rs",
+    "rust/pipeline/tests/fixtures/a67-linux-capture-failures.asset",
+    "rust/pipeline/tests/fixtures/a67-linux-gates.asset",
+    "rust/pipeline/tests/hosted_diagnostic_boundaries.rs",
+    "rust/pipeline/tests/job_diagnostics.rs",
+    "rust/pipeline/tests/native_prerequisite.rs",
+    "rust/pipeline/tests/recorder_contract.rs",
+    "rust/pipeline/tests/recording_clock_custody.rs"
+  ],
+  "report": {
+    "path": "rust/pipeline-report.md",
+    "bytes": 92458,
+    "sha256": "94698ab517d5bf729861d81157ff4bd6c1582278fdab3f289ef6acf9a274f581",
+    "mode": 420
+  },
+  "report_bytes_unchanged_in_this_task": true,
+  "historical_diagnostics_delivery": {
+    "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/delivery.json",
+    "bytes": 4581,
+    "sha256": "7330127666f6f9c5c709facbd92715048454ff30da2db28b4c661ecbccb063fd",
+    "mode": 420
+  },
+  "historical_transition_delivery": {
+    "path": "rust/pipeline/evidence/hosted-a67-fix-20261207/delivery.json",
+    "bytes": 6049,
+    "sha256": "139df33a8580707c2885d47d199c7eb228faba90cb4851ac652cf8b08760d813",
+    "mode": 420
+  },
+  "diagnostics": {
+    "source_report_bound": true,
+    "maximum_json_line_bytes": 32768,
+    "actual_linux_rendered_rows": 34,
+    "actual_linux_maximum_line_bytes": 2681,
+    "actual_linux_job_log": {
+      "path": "rust/pipeline/target/a67-diagnostics-local-1/34-actual-linux-matrix-diagnostics.stderr",
+      "bytes": 66209,
+      "sha256": "89154d585eba968001e458267c107741a0fccb9d546369ff2abbf7bef5016db4",
+      "mode": 420
+    },
+    "qualification_unchanged": true,
+    "failed_checks_behavior_counts_and_changed_input_seals": "faithful fields from the actual saved report; no inference of missing cases",
+    "owned_stderr": "numbered ordinary streams under the exact canonical caller-owned output; byte count and SHA256 must match before exposing at most 4096 raw bytes",
+    "behavior_diff": "after an actual failed behavior check, run pinned diff --json in the same exclusive view and Cargo target; retain exact streams and source guards; its result never qualifies the failed gate"
+  },
+  "recorder": {
+    "version": "5.0.2",
+    "node": "22.23.5",
+    "actual_cli": "record NEW_CAPTURE_DIR --count 0 --inputs SEALED_INPUTS_JSONL",
+    "removed_rejected_json_flag_only": true,
+    "stdout": "authored human-readable output retained unchanged, not parsed as JSON",
+    "structured_files": [
+      "cases.jsonl",
+      "recorded-from.json",
+      ".rust-anything/timed-out.json",
+      ".rust-anything/coverage/*.json"
+    ],
+    "all_27_ordered_inputs_26_returns_and_one_error_required": true,
+    "ambiguous_result_channels_nonempty_timeouts_and_partial_output_refused": true,
+    "strict_original_byte_source_repeat_and_independent_coverage_checks_unchanged": true,
+    "fresh_same_run_command_timeout_and_stream_identities_revalidated_before_consumption": true,
+    "all_six_a67_cli_refusals_before_original_execution_retained": true,
+    "new_original_execution_performed_locally": false
+  },
+  "owl_native_prerequisite": {
+    "source_observation": {
+      "path": "rust/pipeline/evidence/hosted-a67-prerequisites-20261207/native-prerequisite-source-inputs.json",
+      "bytes": 29779,
+      "sha256": "8620bcecf10d33ab3927f1b94664eb731b350d4e3f85b827802c1c26aec369df",
+      "mode": 420
+    },
+    "observed_source_entries": 161,
+    "observation_was_read_only": true,
+    "declared_manifest": "rust/native-support/Cargo.toml",
+    "binary": "krds-native-support",
+    "declared_location": "rust/native-support/target/release/krds-native-support",
+    "build": "cargo +1.99.1 build --locked --release --manifest-path STAGED_MANIFEST --bin krds-native-support --target-dir UNIQUE_OWNED_TARGET",
+    "same_run_successful_source_build_required": true,
+    "only_verified_native_output_bytes_and_modes_installed_into_fresh_declared_location": true,
+    "unknown_collisions_aliases_other_host_images_changed_inputs_events_streams_and_executables_refused": true,
+    "binary_identity_before_after_both_gates_and_failed_behavior_diagnostics": true,
+    "local_inert_controls_are_not_genuine_process_or_replay_qualification": true
+  },
+  "clock_custody": {
+    "path": "rust/web-common/tooling/native-rs/src/recording-clock.json",
+    "bytes": 1102,
+    "sha256": "4cca6fa1220619a367b0a72b41a6e46f200e069c86bdaf030bfa72c102d9fbcb",
+    "actual_staging_selection_and_both_proof_and_global_guard_maps_verified": true,
+    "missing_changed_or_aliased_input_fails_or_changes_the_guard_map": true,
+    "original_recording_instant_unknown": true,
+    "original_corpus_config_and_metadata_not_edited": true
+  },
+  "pipeline_lock": {
+    "path": "rust/pipeline/Cargo.lock",
+    "bytes": 46523,
+    "sha256": "49c4fcf1ab2e6240ac0560c9399dffad06645327b632f739cade76e94bc9429f",
+    "mode": 420
+  },
+  "pipeline_lock_edge_custody": {
+    "path": "rust/pipeline/evidence/hosted-a67-prerequisites-20261207/pipeline-lock-edge.json",
+    "bytes": 1093,
+    "sha256": "0665d968801f7473839b622bcb5185fd5b8d54a2e3d7ffe7f106251167677ba2",
+    "mode": 420
+  },
+  "resolved_locked_metadata": {
+    "label": "18-full-resolved-locked-metadata",
+    "receipt": {
+      "path": "rust/pipeline/target/a67-diagnostics-local-1/18-full-resolved-locked-metadata.json",
+      "bytes": 25286,
+      "sha256": "4ad5701b71f6a9fe654ccdbd278128d7a00e534b868835fb2ae44ee1ce5ceaad",
+      "mode": 420
+    },
+    "command": {
+      "argv": [
+        "cargo",
+        "+1.99.1",
+        "metadata",
+        "--locked",
+        "--format-version",
+        "1",
+        "--manifest-path",
+        "rust/pipeline/Cargo.toml"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "RUSTUP_TOOLCHAIN": "1.99.1",
+        "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+      }
+    },
+    "command_sha256": "034b38d3954cd2d74f7b74ef5e1c699198628c5353b046b9e29a22cf9b7c3e95",
+    "exit_code": 0,
+    "sources_unchanged": true,
+    "streams": {
+      "stdout": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/18-full-resolved-locked-metadata.stdout",
+        "bytes": 956478,
+        "sha256": "312be7cc84452a749967bda20a347fb404c42658a506e4314000e00784e737e2"
+      },
+      "stderr": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/18-full-resolved-locked-metadata.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "lock_packages_versions_checksums_and_other_edges_unchanged": 201,
+  "only_new_lock_edge": "krds-extension -> libz-sys",
+  "new_libz_sys_libc_edge": false,
+  "pinned_lift_traversal": {
+    "path": "rust/pipeline/evidence/hosted-a67-prerequisites-20261207/pinned-lift-traversal.json",
+    "bytes": 5589,
+    "sha256": "f2e44662168cf9e4b67e847b683fdf2861421891bb24478bf31ce2a8c7fc5a24",
+    "mode": 420
+  },
+  "pinned_lift_consumption": {
+    "only_wired_units": [
+      "server-rs",
+      "krds-http-host"
+    ],
+    "staged_path_dependencies": [
+      "domain-core",
+      "generation-core",
+      "package"
+    ],
+    "inactive_mac_switch_linux_switch_and_both_owl_bridges_not_consumed_by_tool": true,
+    "copy_excludes_target": true,
+    "owl_native_cli_not_a_prerequisite_of_this_lift": true,
+    "explicit_linux_27_case_gate_and_coverage_prerequisite_remains_separate_mandatory_check": true,
+    "precursor_is_not_claimed_as_an_internal_linux_switch_gate_in_pinned_lift": true
+  },
+  "local_validation": {
+    "test_results": {
+      "23": {
+        "groups": [
+          7,
+          6,
+          5,
+          8,
+          2,
+          3,
+          5,
+          2,
+          3,
+          3
+        ],
+        "passed": 44,
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/23-prerequisite-regressions.stdout",
+          "bytes": 5143,
+          "sha256": "8e72293f9d35cf491b705027127d78da386c83bb495c615bf79d9e199191378a",
+          "mode": 420
+        }
+      },
+      "27": {
+        "groups": [
+          6,
+          3
+        ],
+        "passed": 9,
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/27-final-coverage-regressions.stdout",
+          "bytes": 1041,
+          "sha256": "d0932af31901a75842997cb9941d5adb596ec550c1c6f3227f59611e97aac531",
+          "mode": 420
+        }
+      },
+      "28": {
+        "groups": [
+          1
+        ],
+        "passed": 1,
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/28-final-coverage-receipt-controls.stdout",
+          "bytes": 230,
+          "sha256": "b6cfee920e4a5e20b907e7fefd1db73dd91f6118876bf5e2de57759886f30c6d",
+          "mode": 420
+        }
+      }
+    },
+    "distinct_focused_tests": 45,
+    "nine_coverage_regressions_rechecked_after_removing_unused_import": true,
+    "affected_library_receipt_control_passed": true,
+    "pinned_fmt_strict_locked_release_all_target_clippy_and_locked_release_cli_passed": true,
+    "original_migration_definitions": 55,
+    "published_a67_definitions": 80,
+    "unchanged_previous_bootstrap_controls": 6,
+    "unchanged_previous_diagnostic_controls": 8,
+    "new_controls": 16,
+    "full_source_definitions": 110,
+    "executed_host_test_counts_are_separate_from_full_source_definitions": true,
+    "all_existing_published_and_previously_consumed_test_bodies_unchanged": true,
+    "source_and_shared_index_guards_passed": true,
+    "commands": {
+      "path": "rust/pipeline/evidence/hosted-a67-prerequisites-20261207/commands.json",
+      "bytes": 29960,
+      "sha256": "997a622eb328937aaeffc5f1932d75c5e6cbe67d35ebaae2946b723c8bee9fb1",
+      "mode": 420
+    },
+    "archive": {
+      "path": "rust/pipeline/evidence/hosted-a67-prerequisites-20261207/local-validation.tar.gz",
+      "bytes": 149462,
+      "sha256": "94444a5002045e3a59bbcebb5c987290aab5df0783ede23bad4668f30ca93d73",
+      "mode": 420
+    },
+    "retained_nonzero_auxiliary_commands": [
+      {
+        "receipt": {
+          "label": "19-fixture-custody-first",
+          "receipt": {
+            "path": "rust/pipeline/target/a67-diagnostics-local-1/19-fixture-custody-first.json",
+            "bytes": 25205,
+            "sha256": "818da8f54b7e3f201883e7426b22c558ce73af2f4f00f30268c6497a9fcafcb2",
+            "mode": 420
+          },
+          "command": {
+            "argv": [
+              "python3",
+              "rust/pipeline/target/a67-diagnostics-local-1/prepare-regression-fixtures.py"
+            ],
+            "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+            "environment_overrides": {
+              "GIT_OPTIONAL_LOCKS": "0",
+              "RUSTUP_TOOLCHAIN": "1.99.1",
+              "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+            }
+          },
+          "command_sha256": "6e150ca13b6f9983eb7e16383079426d883272262169b8637392b3f1fcdf6149",
+          "exit_code": 1,
+          "sources_unchanged": true,
+          "streams": {
+            "stdout": {
+              "path": "rust/pipeline/target/a67-diagnostics-local-1/19-fixture-custody-first.stdout",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "path": "rust/pipeline/target/a67-diagnostics-local-1/19-fixture-custody-first.stderr",
+              "bytes": 350,
+              "sha256": "b49553a97e2c8bd31392796626d47ab71558ac76b206815df34981038091831b"
+            }
+          }
+        },
+        "explanation": "The first fixture custody utility incorrectly required authorized changed live pipeline sources to equal their prior snapshot; immutable snapshots and original Linux reports stayed exact, and the corrected observation is receipt 20"
+      },
+      {
+        "receipt": {
+          "label": "25-final-source-custody",
+          "receipt": {
+            "path": "rust/pipeline/target/a67-diagnostics-local-1/25-final-source-custody.json",
+            "bytes": 26718,
+            "sha256": "b3b3226f7e7593ccc99867ad6815af347641efd37d54ef541af14d8fb8597e8c",
+            "mode": 420
+          },
+          "command": {
+            "argv": [
+              "python3",
+              "rust/pipeline/target/a67-diagnostics-local-1/seal-prerequisite-source.py",
+              "consumed-source-1"
+            ],
+            "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+            "environment_overrides": {
+              "GIT_OPTIONAL_LOCKS": "0",
+              "RUSTUP_TOOLCHAIN": "1.99.1",
+              "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+            }
+          },
+          "command_sha256": "14d31f66e4b491eb3c934ec84819dcf1abc8dde4fcc40a9626ddc8cb9ac7053f",
+          "exit_code": 1,
+          "sources_unchanged": true,
+          "streams": {
+            "stdout": {
+              "path": "rust/pipeline/target/a67-diagnostics-local-1/25-final-source-custody.stdout",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "path": "rust/pipeline/target/a67-diagnostics-local-1/25-final-source-custody.stderr",
+              "bytes": 416,
+              "sha256": "10a434a292f2abeb01ad4620b75730e47f089cd3393cb825d141612f2bdd9427"
+            }
+          }
+        },
+        "explanation": "Integration test receipt 23 rebuilt the live CLI; historical native custody must use the immutable prior diagnostics native-cli.asset, which receipt 26 verifies without rewriting receipt 25"
+      },
+      {
+        "receipt": {
+          "label": "31-compile-source-observer",
+          "receipt": {
+            "path": "rust/pipeline/target/a67-diagnostics-local-1/31-compile-source-observer.json",
+            "bytes": 26964,
+            "sha256": "a361a3fc2625b67db1a980e3e1cbd362c60f09aa33bae7b3a3beac99f6f2f17e",
+            "mode": 420
+          },
+          "command": {
+            "argv": [
+              "rustc",
+              "+1.99.1",
+              "--edition=2024",
+              "rust/pipeline/target/a67-diagnostics-local-1/observe-final.rs",
+              "--extern",
+              "krds_pipeline=rust/pipeline/target/release/libkrds_pipeline.rlib",
+              "-L",
+              "dependency=rust/pipeline/target/release/deps",
+              "-o",
+              "rust/pipeline/target/a67-diagnostics-local-1/observe-final"
+            ],
+            "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+            "environment_overrides": {
+              "GIT_OPTIONAL_LOCKS": "0",
+              "RUSTUP_TOOLCHAIN": "1.99.1",
+              "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+            }
+          },
+          "command_sha256": "74813d007de6335bac1d907e8aaf7b6aa4d3d801aff3a46e1a41f153750ef33c",
+          "exit_code": 1,
+          "sources_unchanged": true,
+          "streams": {
+            "stdout": {
+              "path": "rust/pipeline/target/a67-diagnostics-local-1/31-compile-source-observer.stdout",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "path": "rust/pipeline/target/a67-diagnostics-local-1/31-compile-source-observer.stderr",
+              "bytes": 355,
+              "sha256": "180858bd9399e4c7086118171531eba8cd8961f76642d0369a9a15553eb32bb4"
+            }
+          }
+        },
+        "explanation": "The auxiliary observer could not link the stale top-level library artifact; receipt 32 explicitly binds the current Cargo dependency artifact without changing product sources or repeating the product build"
+      }
+    ],
+    "first_passing_integration_compile_warning": "receipt 23 retains the unused output_json import warning; only that unused import was removed, then strict Clippy and the affected coverage tests passed"
+  },
+  "current_native_cli": {
+    "live": {
+      "path": "rust/pipeline/target/release/krds-pipeline",
+      "bytes": 5045008,
+      "sha256": "42c8e5b9e887253f35fcb8f8894dc6f4e83cb14ed904d48d5bc05ef025f3b478",
+      "mode": 493
+    },
+    "snapshot": {
+      "path": "rust/pipeline/evidence/hosted-a67-prerequisites-20261207/native-cli.asset",
+      "bytes": 5045008,
+      "sha256": "42c8e5b9e887253f35fcb8f8894dc6f4e83cb14ed904d48d5bc05ef025f3b478",
+      "mode": 493
+    },
+    "consumed_source_table_sha256": "35d468a8533ad6d286a0bfc5635395be0eb25724c4804fe51d071758be8bf825",
+    "actual_locked_build": {
+      "label": "29-final-locked-release-cli",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/29-final-locked-release-cli.json",
+        "bytes": 26781,
+        "sha256": "a5ffab2c8f482243ea22f854eceea8e957eca84134171be221023b94472462ec",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "cargo",
+          "+1.99.1",
+          "build",
+          "--locked",
+          "--release",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml",
+          "--bin",
+          "krds-pipeline"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "b44acfe292af316b4332f07d72175e93ea63ff68023f4c6758fd8f0b01e3c66d",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/29-final-locked-release-cli.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/29-final-locked-release-cli.stderr",
+          "bytes": 62,
+          "sha256": "c2901d717a8126fbe5e38426d66c75fe57c2dffb464c4eb12a025c8c7f4ab824"
+        }
+      }
+    }
+  },
+  "prior_native_cli_snapshot": {
+    "path": "rust/pipeline/evidence/hosted-a67-prerequisites-20261207/diagnostics-only-cli.asset",
+    "bytes": 4934752,
+    "sha256": "59866490b9021f32b9ffcc727acb8c7e1cfcde4970cc708c4f58eb2114b36304",
+    "mode": 493
+  },
+  "source_observer": {
+    "source": {
+      "path": "rust/pipeline/target/a67-diagnostics-local-1/observe-final.rs",
+      "bytes": 2156,
+      "sha256": "8de3a4fd9c1f32d0b423e0d103f5d1e68677e59ce7d2757833bbc74fb4fce62f",
+      "mode": 420
+    },
+    "library": {
+      "path": "rust/pipeline/target/release/deps/libkrds_pipeline-eb91eacb76a24189.rlib",
+      "bytes": 3576168,
+      "sha256": "cd8d0f31eef95ec394c5034872e1742e11da7fdacf68e91630cfdaf9a4466e45",
+      "mode": 420
+    },
+    "executable": {
+      "path": "rust/pipeline/target/a67-diagnostics-local-1/observe-final",
+      "bytes": 1051664,
+      "sha256": "8461d971fdaf32534347f38fa36c1fe4d6c2c0ff2e1fdcd288ec66ef951d63f6",
+      "mode": 493
+    },
+    "used_only_for_read_only_source_and_retained_report_observations": true
+  },
+  "primary_readiness": {
+    "path": "rust/pipeline/evidence/hosted-a67-prerequisites-20261207/verified-primary-source.json",
+    "bytes": 5096,
+    "sha256": "6668b905ba335311cb2bded261ac82f7235b40decac867a728d1013f12ee19e9",
+    "mode": 420
+  },
+  "ready_bootstrap_manifest_sha256": "3576ab8655195462caa6ae1a3655e59a113e551e7a966e1b1521985637a93841",
+  "ready_bootstrap_executable_sha256": "50bd538dcdc023e61a13e4dd921590bfeb6fbd7758c342bd377dd1d868b964f6",
+  "all_13_primary_readiness_files_and_11_bootstrap_inputs_unchanged": true,
+  "authentic_a67_results": {
+    "run": 47747673441,
+    "macos_job": 146393134867,
+    "macos_qualified": 5224,
+    "linux_job": 146393134617,
+    "linux_qualified": 5190,
+    "cases": 6239,
+    "slots_each": 33,
+    "linux_artifact_id": 16031512507,
+    "linux_zip_bytes": 126545768,
+    "linux_zip_sha256": "498e13897774b53ecf6c0173c24225780f9feeec4017c9491fb6a2f4b317edc7",
+    "linux_entries": 628,
+    "linux_source_guards_unchanged": true,
+    "linux_failed_slots": {
+      "path": "rust/pipeline/evidence/hosted-a67-prerequisites-20261207/linux-failed-slot-summary.json",
+      "bytes": 6219,
+      "sha256": "8fddb2bd14f8c828ad8b882432c1ac43ce2359e1a55018e3ba3959f860759026",
+      "mode": 420
+    },
+    "macos_detailed_artifact_available": false,
+    "macos_limitation": "Upload reported 179 files, then CreateArtifact failed with ENOTFOUND; no detailed ZIP exists, so 1015 unqualified cases and their causes are not invented from totals or Linux results",
+    "all_first_raw_reports_streams_failed_capture_archives_and_download_limitations_retained": true,
+    "new_actual_host_success_claimed": false
+  },
+  "no_original_recording_expected_hash_assertion_schedule_or_deadline_changed": true,
+  "shared_index_unchanged": true,
+  "no_staging_commit_push_restore_account_dashboard_or_network_changes": true,
+  "remaining": [
+    "Primary review and publication of the combined source; no helper staging, commits or pushes occurred",
+    "Fresh actual Mac and Linux complete 33-slot/6239-case matrices with every existing check and immutable-source guard",
+    "Fresh actual Linux two-run original-only coverage captures and strict same-run sidecar consumption in the full matrix and app prerequisite",
+    "Actual source-built native CLI preparation and both genuine OWL process proofs with executable identity before/after consumption",
+    "Fresh actual-host icon/common behavior gates and retained failed-behavior diffs if any check still fails",
+    "Actual pinned Linux app lift and complete lifted native/runtime replay; its own wired-unit checks are separate from the selected Linux switch prerequisite",
+    "Both unchanged outer Vercel checks, actual shipped isolated bootstrap with initial tool absence, and full production runtime verifier (253 fixtures/344 requests/27 routes and all timeout cases)",
+    "Fresh affected Windows infrastructure and GUI qualification, with every existing 20-second GUI deadline unchanged"
+  ]
+}

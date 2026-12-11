@@ -1,0 +1,36 @@
+import hashlib
+import json
+import pathlib
+
+here = pathlib.Path(__file__).resolve().parent
+root = here.parents[3]
+first = here / '06-derive-source-stack-sites-v2.py.asset'
+old = "if actual_function not in [expected_function, inferred_function]:\n                continue"
+new = "if actual_function and actual_function not in [expected_function, inferred_function]:\n                continue"
+before = first.read_bytes()
+if before.decode().count(old) != 1:
+    raise ValueError('second selector correction must match exactly one owned research span')
+after = before.decode().replace(old, new).encode()
+target = here / '06-derive-source-stack-sites-v3.py.asset'
+with target.open('xb') as stream:
+    stream.write(after)
+target.chmod(0o644)
+spec = json.loads((here / '06-source-site-derivation-command-2-spec.json').read_bytes())
+spec['command'][1] = str(target)
+spec['bound_inputs'][0] = str(target.relative_to(root))
+spec['output_prefix'] = '06-source-site-derivation-command-3'
+spec_path = here / '06-source-site-derivation-command-3-spec.json'
+with spec_path.open('xb') as stream:
+    stream.write((json.dumps(spec, indent=2) + '\n').encode())
+spec_path.chmod(0o644)
+report = {'schema': 'krds/research-only-computed-method-compiler-selector-correction@1',
+          'prior_source': str(first.relative_to(root)), 'prior_source_sha256': hashlib.sha256(before).hexdigest(),
+          'new_source': str(target.relative_to(root)), 'new_source_sha256': hashlib.sha256(after).hexdigest(),
+          'exact_authored_change': [old, new],
+          'reason': 'actual unlinked V8 compilation leaves the computed kPull method name empty; its unique AST call/source position and actual unrecorded symbol method supply the runtime name',
+          'first_two_refusals_and_sources_preserved': True, 'oracle_stack_values_used': False,
+          'canonical_source_or_assertion_edits': False}
+with (here / '06-source-compiler-selector-correction-2.json').open('xb') as stream:
+    stream.write((json.dumps(report, indent=2) + '\n').encode())
+(here / '06-source-compiler-selector-correction-2.json').chmod(0o644)
+print(json.dumps(report))

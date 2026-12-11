@@ -1,0 +1,1489 @@
+{
+  "pattern": "Command::new|std::process::Command|child_process|original::|RUST_ANYTHING|include_bytes!|include_str!",
+  "prefix": "rust/",
+  "checked_at": "2026-12-05T16:14:39.147945+00:00",
+  "hits": [
+    {
+      "path": "rust/api-rs/src/port/pinned.rs",
+      "line": 6,
+      "text": "//! `RUST_ANYTHING_NOW_MS` (time zone UTC) and the numbers come from mulberry32 seeded with",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/api-rs/src/port/pinned.rs",
+      "line": 7,
+      "text": "//! `RUST_ANYTHING_SEED`, restarted at every case (the drivers change `RUST_ANYTHING_CASE` between",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/api-rs/src/port/pinned.rs",
+      "line": 47,
+      "text": "    var::<i64>(\"RUST_ANYTHING_NOW_MS\").map_or_else(|| real_ms().floor(), |ms| ms as f64)",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/api-rs/src/port/pinned.rs",
+      "line": 52,
+      "text": "    var::<i64>(\"RUST_ANYTHING_NOW_MS\").map_or_else(|| real_ms() / 1000.0, |ms| ms as f64 / 1000.0)",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/api-rs/src/port/pinned.rs",
+      "line": 57,
+      "text": "    let seed = var::<u32>(\"RUST_ANYTHING_SEED\");",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/api-rs/src/port/pinned.rs",
+      "line": 58,
+      "text": "    let case = var::<u64>(\"RUST_ANYTHING_CASE\");",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/app/src/main.rs",
+      "line": 8,
+      "text": "use original::shutdown_signal;",
+      "sha256": "41c1596f5464c9c661731f63cc39e2276650988abf9eb483300f996cfcc99bd9"
+    },
+    {
+      "path": "rust/app/src/main.rs",
+      "line": 12,
+      "text": "    original::report_fallbacks();",
+      "sha256": "41c1596f5464c9c661731f63cc39e2276650988abf9eb483300f996cfcc99bd9"
+    },
+    {
+      "path": "rust/app/src/main.rs",
+      "line": 13,
+      "text": "    let original = original::Original::start().await;",
+      "sha256": "41c1596f5464c9c661731f63cc39e2276650988abf9eb483300f996cfcc99bd9"
+    },
+    {
+      "path": "rust/app/src/original.rs",
+      "line": 14,
+      "text": "const ROOT: &str = match option_env!(\"RUST_ANYTHING_REPO\") {",
+      "sha256": "7e73d37c5886448b4ad5455615f6a1a2097ed1798e9c60d32c815e02c49627bf"
+    },
+    {
+      "path": "rust/app/src/original.rs",
+      "line": 19,
+      "text": "const FALLBACK_LOG: &str = \"RUST_ANYTHING_FALLBACK_LOG\";",
+      "sha256": "7e73d37c5886448b4ad5455615f6a1a2097ed1798e9c60d32c815e02c49627bf"
+    },
+    {
+      "path": "rust/app/src/original.rs",
+      "line": 64,
+      "text": "        let mut child = Command::new(resolve(program, port))",
+      "sha256": "7e73d37c5886448b4ad5455615f6a1a2097ed1798e9c60d32c815e02c49627bf"
+    },
+    {
+      "path": "rust/app/src/units/mod.rs",
+      "line": 9,
+      "text": "use crate::original::{self, Original};",
+      "sha256": "2063182398b30c6909d0f85247298a301d01ced4c54dcf5fb0cd4efde8808b25"
+    },
+    {
+      "path": "rust/app/src/units/mod.rs",
+      "line": 13,
+      "text": "/// `RUST_ANYTHING_UNIT_<NAME>=original` sends that unit back to the original.",
+      "sha256": "2063182398b30c6909d0f85247298a301d01ced4c54dcf5fb0cd4efde8808b25"
+    },
+    {
+      "path": "rust/app/src/units/mod.rs",
+      "line": 15,
+      "text": "    std::env::var(format!(\"RUST_ANYTHING_UNIT_{unit}\")).is_ok_and(|v| v == \"original\")",
+      "sha256": "2063182398b30c6909d0f85247298a301d01ced4c54dcf5fb0cd4efde8808b25"
+    },
+    {
+      "path": "rust/app/src/units/mod.rs",
+      "line": 24,
+      "text": "        return original::proxy(State(original), req).await;",
+      "sha256": "2063182398b30c6909d0f85247298a301d01ced4c54dcf5fb0cd4efde8808b25"
+    },
+    {
+      "path": "rust/ci-core/src/native.rs",
+      "line": 11,
+      "text": "    Command::new(\"git\")",
+      "sha256": "19c6e0b8f634d14396355560188b64af104bb994637d741204581112865b6edf"
+    },
+    {
+      "path": "rust/ci-core/src/native.rs",
+      "line": 32,
+      "text": "            let result = Command::new(custom)",
+      "sha256": "19c6e0b8f634d14396355560188b64af104bb994637d741204581112865b6edf"
+    },
+    {
+      "path": "rust/ci-core/src/ops.rs",
+      "line": 181,
+      "text": "        let result = Command::new(command)",
+      "sha256": "98d264aafd0d5fa46503f23c7ef9db3c07e0267055e378540cea98dd3ec6ceb2"
+    },
+    {
+      "path": "rust/ci-core/src/workflow.rs",
+      "line": 209,
+      "text": "            match Command::new(\"git\")",
+      "sha256": "0578afa1a21aa5d4d25eca585224dd680753de7e456c01d58e6c7de963b33f9d"
+    },
+    {
+      "path": "rust/ci-core/tests/ops.rs",
+      "line": 7,
+      "text": "    for (index, line) in include_str!(\"../../ci-ops-reference/original-cases.jsonl\")",
+      "sha256": "00f5032be773b4a0934f0edbff0e22e3738056ef7912e65bbea625c366d1d44e"
+    },
+    {
+      "path": "rust/ci-core/tests/ops.rs",
+      "line": 36,
+      "text": "    let result = Command::new(\"git\")",
+      "sha256": "00f5032be773b4a0934f0edbff0e22e3738056ef7912e65bbea625c366d1d44e"
+    },
+    {
+      "path": "rust/ci-core/tests/recordings.rs",
+      "line": 5,
+      "text": "    let records = include_str!(\"../../ci-reference/original-cases.jsonl\");",
+      "sha256": "4f8990cdf22e8554c27b424750e8fc3943623e278af39e5123e59c1a56e8e9bb"
+    },
+    {
+      "path": "rust/ci-core/tests/workflow.rs",
+      "line": 5,
+      "text": "    for line in include_str!(\"../../ci-shell-reference/original-cases.jsonl\").lines() {",
+      "sha256": "021a6dfc3d4c1fc284990dfeea3281925055056a6e3af8b6526c47a24883a7c2"
+    },
+    {
+      "path": "rust/ci-core/tests/workflow.rs",
+      "line": 45,
+      "text": "        let output = Command::new(\"git\")",
+      "sha256": "021a6dfc3d4c1fc284990dfeea3281925055056a6e3af8b6526c47a24883a7c2"
+    },
+    {
+      "path": "rust/ci-core/tests/workflow.rs",
+      "line": 106,
+      "text": "            include_str!(\"../../ci-shell-reference/collect-step.sh\"),",
+      "sha256": "021a6dfc3d4c1fc284990dfeea3281925055056a6e3af8b6526c47a24883a7c2"
+    },
+    {
+      "path": "rust/ci-core/tests/workflow.rs",
+      "line": 130,
+      "text": "        let expected = Command::new(\"/bin/bash\")",
+      "sha256": "021a6dfc3d4c1fc284990dfeea3281925055056a6e3af8b6526c47a24883a7c2"
+    },
+    {
+      "path": "rust/cli/tests/process_cases.rs",
+      "line": 75,
+      "text": "    let recording: Value = serde_json::from_str(include_str!(\"../fixtures/cli-cases.json\"))",
+      "sha256": "3d1681d8b0b8f358efecf82449bd553ad2e6859cd4d7d8deb5dc7115e242fce6"
+    },
+    {
+      "path": "rust/cli/tests/process_cases.rs",
+      "line": 88,
+      "text": "        serde_json::from_str(include_str!(\"../fixtures/seed.json\")).expect(\"recorded fixture seed\");",
+      "sha256": "3d1681d8b0b8f358efecf82449bd553ad2e6859cd4d7d8deb5dc7115e242fce6"
+    },
+    {
+      "path": "rust/cli/tests/process_cases.rs",
+      "line": 121,
+      "text": "        let mut child = Command::new(env!(\"CARGO_BIN_EXE_krds-lint\"))",
+      "sha256": "3d1681d8b0b8f358efecf82449bd553ad2e6859cd4d7d8deb5dc7115e242fce6"
+    },
+    {
+      "path": "rust/cloudflare/dist/project/rust/domain-core/src/port.rs",
+      "line": 25,
+      "text": "    asset(include_str!(\"../assets/jargon-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project/rust/domain-core/src/port.rs",
+      "line": 28,
+      "text": "    asset(include_str!(\"../assets/browser-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project/rust/domain-core/src/port.rs",
+      "line": 31,
+      "text": "    asset(include_str!(\"../assets/rulepack-schema.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project/rust/domain-core/src/port.rs",
+      "line": 34,
+      "text": "    asset(include_str!(\"../assets/compound-terms.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project/rust/domain-core/src/port.rs",
+      "line": 37,
+      "text": "    asset(include_str!(\"../assets/pattern-rules.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project/rust/domain-core/src/port.rs",
+      "line": 130,
+      "text": "    let fallback = asset(include_str!(\"../assets/inline-jargon.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project/rust/domain-core/src/port.rs",
+      "line": 273,
+      "text": "        let agency_assets = asset(include_str!(\"../assets/agency-rules.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project/rust/server-rs/src/port.rs",
+      "line": 463,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/cloudflare/dist/project/rust/server-rs/src/port.rs",
+      "line": 1256,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 25,
+      "text": "    asset(include_str!(\"../assets/jargon-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 28,
+      "text": "    asset(include_str!(\"../assets/browser-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 31,
+      "text": "    asset(include_str!(\"../assets/rulepack-schema.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 34,
+      "text": "    asset(include_str!(\"../assets/compound-terms.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 37,
+      "text": "    asset(include_str!(\"../assets/pattern-rules.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 130,
+      "text": "    let fallback = asset(include_str!(\"../assets/inline-jargon.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 273,
+      "text": "        let agency_assets = asset(include_str!(\"../assets/agency-rules.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-final/rust/server-rs/src/port.rs",
+      "line": 509,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "cb64ec999624899dcdfe050d7f38ad9afa6a9f8bf4c376507821598b412f2e98"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-final/rust/server-rs/src/port.rs",
+      "line": 1302,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "cb64ec999624899dcdfe050d7f38ad9afa6a9f8bf4c376507821598b412f2e98"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 25,
+      "text": "    asset(include_str!(\"../assets/jargon-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 28,
+      "text": "    asset(include_str!(\"../assets/browser-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 31,
+      "text": "    asset(include_str!(\"../assets/rulepack-schema.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 34,
+      "text": "    asset(include_str!(\"../assets/compound-terms.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 37,
+      "text": "    asset(include_str!(\"../assets/pattern-rules.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 130,
+      "text": "    let fallback = asset(include_str!(\"../assets/inline-jargon.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 273,
+      "text": "        let agency_assets = asset(include_str!(\"../assets/agency-rules.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-repro/rust/server-rs/src/port.rs",
+      "line": 509,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "cb64ec999624899dcdfe050d7f38ad9afa6a9f8bf4c376507821598b412f2e98"
+    },
+    {
+      "path": "rust/cloudflare/dist/project-repro/rust/server-rs/src/port.rs",
+      "line": 1302,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "cb64ec999624899dcdfe050d7f38ad9afa6a9f8bf4c376507821598b412f2e98"
+    },
+    {
+      "path": "rust/cloudflare/dist/source/rust/domain-core/src/port.rs",
+      "line": 25,
+      "text": "    asset(include_str!(\"../assets/jargon-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source/rust/domain-core/src/port.rs",
+      "line": 28,
+      "text": "    asset(include_str!(\"../assets/browser-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source/rust/domain-core/src/port.rs",
+      "line": 31,
+      "text": "    asset(include_str!(\"../assets/rulepack-schema.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source/rust/domain-core/src/port.rs",
+      "line": 34,
+      "text": "    asset(include_str!(\"../assets/compound-terms.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source/rust/domain-core/src/port.rs",
+      "line": 37,
+      "text": "    asset(include_str!(\"../assets/pattern-rules.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source/rust/domain-core/src/port.rs",
+      "line": 130,
+      "text": "    let fallback = asset(include_str!(\"../assets/inline-jargon.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source/rust/domain-core/src/port.rs",
+      "line": 273,
+      "text": "        let agency_assets = asset(include_str!(\"../assets/agency-rules.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source/rust/server-rs/src/port.rs",
+      "line": 463,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/cloudflare/dist/source/rust/server-rs/src/port.rs",
+      "line": 1256,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/cloudflare/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 25,
+      "text": "    asset(include_str!(\"../assets/jargon-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 28,
+      "text": "    asset(include_str!(\"../assets/browser-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 31,
+      "text": "    asset(include_str!(\"../assets/rulepack-schema.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 34,
+      "text": "    asset(include_str!(\"../assets/compound-terms.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 37,
+      "text": "    asset(include_str!(\"../assets/pattern-rules.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 130,
+      "text": "    let fallback = asset(include_str!(\"../assets/inline-jargon.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 273,
+      "text": "        let agency_assets = asset(include_str!(\"../assets/agency-rules.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/cloudflare/dist/source-before-workspace-fix/rust/server-rs/src/port.rs",
+      "line": 463,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/cloudflare/dist/source-before-workspace-fix/rust/server-rs/src/port.rs",
+      "line": 1256,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/desktop/src/shell.rs",
+      "line": 21,
+      "text": "            include_bytes!(concat!(env!(\"KRDS_DESKTOP_EMBEDDED_ASSETS\"), \"/index.html\")),",
+      "sha256": "248480b74ad82ad3d57035db62b35f1b48beeec679e84e1ac9dd36aaa943c8c9"
+    },
+    {
+      "path": "rust/desktop/src/shell.rs",
+      "line": 25,
+      "text": "            include_bytes!(concat!(",
+      "sha256": "248480b74ad82ad3d57035db62b35f1b48beeec679e84e1ac9dd36aaa943c8c9"
+    },
+    {
+      "path": "rust/desktop/src/shell.rs",
+      "line": 32,
+      "text": "            include_bytes!(concat!(",
+      "sha256": "248480b74ad82ad3d57035db62b35f1b48beeec679e84e1ac9dd36aaa943c8c9"
+    },
+    {
+      "path": "rust/desktop/src/shell.rs",
+      "line": 39,
+      "text": "            include_bytes!(concat!(",
+      "sha256": "248480b74ad82ad3d57035db62b35f1b48beeec679e84e1ac9dd36aaa943c8c9"
+    },
+    {
+      "path": "rust/desktop/src/shell.rs",
+      "line": 46,
+      "text": "            include_bytes!(concat!(",
+      "sha256": "248480b74ad82ad3d57035db62b35f1b48beeec679e84e1ac9dd36aaa943c8c9"
+    },
+    {
+      "path": "rust/domain/tests/extract_dates.rs",
+      "line": 6,
+      "text": "    let cases: Value = serde_json::from_str(include_str!(",
+      "sha256": "04eab4bf395abbba05eebf860dc782451cde06471fc09821a0736c259db35fab"
+    },
+    {
+      "path": "rust/domain/tests/extract_files.rs",
+      "line": 44,
+      "text": "        serde_json::from_str(include_str!(\"../tooling/extract-files-rs/pinned.json\"))",
+      "sha256": "0810f9f86fe5adb5da976ad28bebbec53b6bb5bf2cd0db5e734aa9e9d94e5396"
+    },
+    {
+      "path": "rust/domain/tests/extract_files.rs",
+      "line": 49,
+      "text": "    for line in include_str!(\"../tooling/extract-files-rs/cases.jsonl\").lines() {",
+      "sha256": "0810f9f86fe5adb5da976ad28bebbec53b6bb5bf2cd0db5e734aa9e9d94e5396"
+    },
+    {
+      "path": "rust/domain/tests/extract_recorded.rs",
+      "line": 7,
+      "text": "    let pinned: Value = serde_json::from_str(include_str!(\"../tooling/extract-rs/pinned.json\"))",
+      "sha256": "058d10ca765d30a11bdeb715ee8f71787c754d03674e24f8b5bc2915ce12a21f"
+    },
+    {
+      "path": "rust/domain/tests/extract_recorded.rs",
+      "line": 12,
+      "text": "    for (index, line) in include_str!(\"../tooling/extract-rs/cases.jsonl\")",
+      "sha256": "058d10ca765d30a11bdeb715ee8f71787c754d03674e24f8b5bc2915ce12a21f"
+    },
+    {
+      "path": "rust/domain/tooling/extract-files-rs/src/port/pinned.rs",
+      "line": 6,
+      "text": "//! `RUST_ANYTHING_NOW_MS` (time zone UTC) and the numbers come from mulberry32 seeded with",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/domain/tooling/extract-files-rs/src/port/pinned.rs",
+      "line": 7,
+      "text": "//! `RUST_ANYTHING_SEED`, restarted at every case (the drivers change `RUST_ANYTHING_CASE` between",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/domain/tooling/extract-files-rs/src/port/pinned.rs",
+      "line": 47,
+      "text": "    var::<i64>(\"RUST_ANYTHING_NOW_MS\").map_or_else(|| real_ms().floor(), |ms| ms as f64)",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/domain/tooling/extract-files-rs/src/port/pinned.rs",
+      "line": 52,
+      "text": "    var::<i64>(\"RUST_ANYTHING_NOW_MS\").map_or_else(|| real_ms() / 1000.0, |ms| ms as f64 / 1000.0)",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/domain/tooling/extract-files-rs/src/port/pinned.rs",
+      "line": 57,
+      "text": "    let seed = var::<u32>(\"RUST_ANYTHING_SEED\");",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/domain/tooling/extract-files-rs/src/port/pinned.rs",
+      "line": 58,
+      "text": "    let case = var::<u64>(\"RUST_ANYTHING_CASE\");",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/domain/tooling/extract-rs/src/port/pinned.rs",
+      "line": 6,
+      "text": "//! `RUST_ANYTHING_NOW_MS` (time zone UTC) and the numbers come from mulberry32 seeded with",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/domain/tooling/extract-rs/src/port/pinned.rs",
+      "line": 7,
+      "text": "//! `RUST_ANYTHING_SEED`, restarted at every case (the drivers change `RUST_ANYTHING_CASE` between",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/domain/tooling/extract-rs/src/port/pinned.rs",
+      "line": 47,
+      "text": "    var::<i64>(\"RUST_ANYTHING_NOW_MS\").map_or_else(|| real_ms().floor(), |ms| ms as f64)",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/domain/tooling/extract-rs/src/port/pinned.rs",
+      "line": 52,
+      "text": "    var::<i64>(\"RUST_ANYTHING_NOW_MS\").map_or_else(|| real_ms() / 1000.0, |ms| ms as f64 / 1000.0)",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/domain/tooling/extract-rs/src/port/pinned.rs",
+      "line": 57,
+      "text": "    let seed = var::<u32>(\"RUST_ANYTHING_SEED\");",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/domain/tooling/extract-rs/src/port/pinned.rs",
+      "line": 58,
+      "text": "    let case = var::<u64>(\"RUST_ANYTHING_CASE\");",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/domain-core/src/port.rs",
+      "line": 25,
+      "text": "    asset(include_str!(\"../assets/jargon-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/domain-core/src/port.rs",
+      "line": 28,
+      "text": "    asset(include_str!(\"../assets/browser-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/domain-core/src/port.rs",
+      "line": 31,
+      "text": "    asset(include_str!(\"../assets/rulepack-schema.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/domain-core/src/port.rs",
+      "line": 34,
+      "text": "    asset(include_str!(\"../assets/compound-terms.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/domain-core/src/port.rs",
+      "line": 37,
+      "text": "    asset(include_str!(\"../assets/pattern-rules.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/domain-core/src/port.rs",
+      "line": 130,
+      "text": "    let fallback = asset(include_str!(\"../assets/inline-jargon.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/domain-core/src/port.rs",
+      "line": 273,
+      "text": "        let agency_assets = asset(include_str!(\"../assets/agency-rules.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/domain-core/tests/json_boundaries.rs",
+      "line": 5,
+      "text": "    let cases: Vec<Value> = serde_json::from_str(include_str!(\"../fixtures/json-boundaries.json\"))",
+      "sha256": "2f4acf6510b69e0a89531b3abe5ad2a01c22b83fe72b7d582a3a541f915247db"
+    },
+    {
+      "path": "rust/domain-core/tests/recorded_cases.rs",
+      "line": 23,
+      "text": "    for (index, line) in include_str!(\"../cases.jsonl\").lines().enumerate() {",
+      "sha256": "b8686cee958f579efed370c8c940a3b654d741f5c6c04fed9c8ff0ae22339412"
+    },
+    {
+      "path": "rust/extension/src/core.rs",
+      "line": 6,
+      "text": "    serde_json::from_str(include_str!(\"../assets/routes.json\")).unwrap_or(Value::Null)",
+      "sha256": "7465bdc6d6c717b24000bff69e8246e33e9ff337647d223614a947689f7605c6"
+    },
+    {
+      "path": "rust/extension/src/core.rs",
+      "line": 9,
+      "text": "    serde_json::from_str(include_str!(\"../assets/search.json\")).unwrap_or(Value::Null)",
+      "sha256": "7465bdc6d6c717b24000bff69e8246e33e9ff337647d223614a947689f7605c6"
+    },
+    {
+      "path": "rust/extension/tests/browser.rs",
+      "line": 91,
+      "text": "    mount(include_str!(\"../../../krds-extension/popup.html\"));",
+      "sha256": "739beafb4d76f3c9b8e96c6cf113ef08e53fee3828e746f3ccc8f8d12396cad2"
+    },
+    {
+      "path": "rust/extension/tests/browser.rs",
+      "line": 163,
+      "text": "    prepare_hook(include_str!(\"../host/page-hook.js\"));",
+      "sha256": "739beafb4d76f3c9b8e96c6cf113ef08e53fee3828e746f3ccc8f8d12396cad2"
+    },
+    {
+      "path": "rust/extension/tests/browser.rs",
+      "line": 263,
+      "text": "    prepare_hook(include_str!(\"../host/page-hook.js\"));",
+      "sha256": "739beafb4d76f3c9b8e96c6cf113ef08e53fee3828e746f3ccc8f8d12396cad2"
+    },
+    {
+      "path": "rust/extension/tests/browser.rs",
+      "line": 311,
+      "text": "    mount(include_str!(\"../../../krds-extension/popup.html\"));",
+      "sha256": "739beafb4d76f3c9b8e96c6cf113ef08e53fee3828e746f3ccc8f8d12396cad2"
+    },
+    {
+      "path": "rust/functions-rs/src/port/pinned.rs",
+      "line": 6,
+      "text": "//! `RUST_ANYTHING_NOW_MS` (time zone UTC) and the numbers come from mulberry32 seeded with",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/functions-rs/src/port/pinned.rs",
+      "line": 7,
+      "text": "//! `RUST_ANYTHING_SEED`, restarted at every case (the drivers change `RUST_ANYTHING_CASE` between",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/functions-rs/src/port/pinned.rs",
+      "line": 47,
+      "text": "    var::<i64>(\"RUST_ANYTHING_NOW_MS\").map_or_else(|| real_ms().floor(), |ms| ms as f64)",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/functions-rs/src/port/pinned.rs",
+      "line": 52,
+      "text": "    var::<i64>(\"RUST_ANYTHING_NOW_MS\").map_or_else(|| real_ms() / 1000.0, |ms| ms as f64 / 1000.0)",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/functions-rs/src/port/pinned.rs",
+      "line": 57,
+      "text": "    let seed = var::<u32>(\"RUST_ANYTHING_SEED\");",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/functions-rs/src/port/pinned.rs",
+      "line": 58,
+      "text": "    let case = var::<u64>(\"RUST_ANYTHING_CASE\");",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/generation-core/tests/json_records.rs",
+      "line": 22,
+      "text": "                        include_str!(\"../../characterization/source-root.txt\").trim(),",
+      "sha256": "f09d7e2526048644c43dbedfdf569646f23d78b93d5474352b8f78ee6ae91c46"
+    },
+    {
+      "path": "rust/generation-core/tests/json_records.rs",
+      "line": 52,
+      "text": "    replay(include_str!(\"../../server-rs/cases.jsonl\"), None).await;",
+      "sha256": "f09d7e2526048644c43dbedfdf569646f23d78b93d5474352b8f78ee6ae91c46"
+    },
+    {
+      "path": "rust/generation-core/tests/json_records.rs",
+      "line": 57,
+      "text": "        include_str!(\"../../api-rs/cases.jsonl\"),",
+      "sha256": "f09d7e2526048644c43dbedfdf569646f23d78b93d5474352b8f78ee6ae91c46"
+    },
+    {
+      "path": "rust/generation-core/tests/json_records.rs",
+      "line": 65,
+      "text": "        include_str!(\"../../functions-rs/cases.jsonl\"),",
+      "sha256": "f09d7e2526048644c43dbedfdf569646f23d78b93d5474352b8f78ee6ae91c46"
+    },
+    {
+      "path": "rust/http-host/tests/settings.rs",
+      "line": 7,
+      "text": "        serde_json::from_str(include_str!(\"../../config-reference/dotenv.json\"))",
+      "sha256": "496402e0eb690007772863cf99a9f1b0b8e6950328adc99a28280e1967e04034"
+    },
+    {
+      "path": "rust/http-host/tests/settings.rs",
+      "line": 29,
+      "text": "        serde_json::from_str(include_str!(\"../../config-reference/ports.json\"))",
+      "sha256": "496402e0eb690007772863cf99a9f1b0b8e6950328adc99a28280e1967e04034"
+    },
+    {
+      "path": "rust/http-host/tests/settings.rs",
+      "line": 49,
+      "text": "        serde_json::from_str(include_str!(\"../../config-reference/startup.json\"))",
+      "sha256": "496402e0eb690007772863cf99a9f1b0b8e6950328adc99a28280e1967e04034"
+    },
+    {
+      "path": "rust/native-support/examples/guarded_chromium.rs",
+      "line": 12,
+      "text": "    let mut command = Command::new(executable);",
+      "sha256": "388f50e2f00a41e68b6e136c7d4b86c26d01438dbf190c9a0852db09f75eb24c"
+    },
+    {
+      "path": "rust/native-support/proof/chrome-rs/src/port.rs",
+      "line": 14,
+      "text": "        let records = include_str!(\"../cases.jsonl\");",
+      "sha256": "e5b53920c7fd7b69b1f69c2c45bd1c0c2fe0db17532fded1883993243744abf4"
+    },
+    {
+      "path": "rust/native-support/proof/owl-error-rs/src/port.rs",
+      "line": 15,
+      "text": "        let records = include_str!(\"../cases.jsonl\");",
+      "sha256": "d0772121e5534ec6d4d85753ea5b0dd9a1f2c8a810403fa051a14107fffa32b4"
+    },
+    {
+      "path": "rust/native-support/proof/owl-json-rs/src/port.rs",
+      "line": 15,
+      "text": "        let records = include_str!(\"../cases.jsonl\");",
+      "sha256": "95ac7c0f71c80744a84537f84d5c1f6f023f43a516424e2e84e8ab0d4e8e612a"
+    },
+    {
+      "path": "rust/native-support/proof/owl-rs/src/port.rs",
+      "line": 14,
+      "text": "        let records = include_str!(\"../cases.jsonl\");",
+      "sha256": "19cee4858fef550b46eaf7b05d66f48ddb2ebb513e9d87c0d05dce39a5543df8"
+    },
+    {
+      "path": "rust/native-support/proof/switch-rs/src/port.rs",
+      "line": 10,
+      "text": "        serde_json::from_str(include_str!(\"../../../assets/process-limits.json\"))",
+      "sha256": "027113e3a20bb261ab0f93d903ea692a951ca922508b59832906696c71b3af1c"
+    },
+    {
+      "path": "rust/native-support/proof/switch-rs/src/port.rs",
+      "line": 31,
+      "text": "        let records = include_str!(\"../cases.jsonl\");",
+      "sha256": "027113e3a20bb261ab0f93d903ea692a951ca922508b59832906696c71b3af1c"
+    },
+    {
+      "path": "rust/native-support/reference/native-owl-json.rs",
+      "line": 60,
+      "text": "    let mut command = Command::new(binary);",
+      "sha256": "848a4b9887d38773d81efe0e892da0436055f8cf01e13dadfc70dc0f9f1694c0"
+    },
+    {
+      "path": "rust/native-support/src/chrome.rs",
+      "line": 368,
+      "text": "        serde_json::from_str(include_str!(\"../assets/python-chrome-trace-frames.json\")).ok()?;",
+      "sha256": "4cee555ffad549616666157050a03ee905764bf88abaa6bfbee16c001d8682d7"
+    },
+    {
+      "path": "rust/native-support/src/chrome.rs",
+      "line": 484,
+      "text": "        serde_json::from_str(include_str!(\"../assets/playwright-chromium-args.json\"))",
+      "sha256": "4cee555ffad549616666157050a03ee905764bf88abaa6bfbee16c001d8682d7"
+    },
+    {
+      "path": "rust/native-support/src/chrome.rs",
+      "line": 486,
+      "text": "    let child = Command::new(&options.executable)",
+      "sha256": "4cee555ffad549616666157050a03ee905764bf88abaa6bfbee16c001d8682d7"
+    },
+    {
+      "path": "rust/native-support/src/owl.rs",
+      "line": 11,
+      "text": "        serde_json::from_str(include_str!(\"../assets/owl-constants.json\")).expect(\"OWL constants\")",
+      "sha256": "48d08f8c6a9b5e854d9504c014b227b8f8d6e642bd249e5b520cd5aacbc90015"
+    },
+    {
+      "path": "rust/native-support/src/pycompat.rs",
+      "line": 106,
+      "text": "        let value: Value = serde_json::from_str(include_str!(\"../assets/python-alnum.json\"))",
+      "sha256": "8839df8b0fff213ab4465dca71e98135979d0f1a3ca33e3191b2f114e09367bc"
+    },
+    {
+      "path": "rust/native-support/src/pydata.rs",
+      "line": 232,
+      "text": "        serde_json::from_str::<serde_json::Value>(include_str!(\"../assets/python-printable.json\"))",
+      "sha256": "2b76a734641d70eb71ecc63e47e67f608c6589e9231f76be14460ec5aed229da"
+    },
+    {
+      "path": "rust/native-support/src/trace.rs",
+      "line": 82,
+      "text": "    let assets: Value = serde_json::from_str(include_str!(\"../assets/python-trace-frames.json\"))",
+      "sha256": "ec1e5ec1a80d8af8d91d7061e67ed8b66a9e2a8a5c3a03e678c9b52dd367e782"
+    },
+    {
+      "path": "rust/native-support/src/trace.rs",
+      "line": 85,
+      "text": "        serde_json::from_str(include_str!(\"../assets/python-json-trace-frames.json\"))",
+      "sha256": "ec1e5ec1a80d8af8d91d7061e67ed8b66a9e2a8a5c3a03e678c9b52dd367e782"
+    },
+    {
+      "path": "rust/native-support/src/trace.rs",
+      "line": 159,
+      "text": "    let assets: Value = serde_json::from_str(include_str!(\"../assets/python-trace-frames.json\"))",
+      "sha256": "ec1e5ec1a80d8af8d91d7061e67ed8b66a9e2a8a5c3a03e678c9b52dd367e782"
+    },
+    {
+      "path": "rust/native-support/tests/chrome_errors.rs",
+      "line": 6,
+      "text": "    let records = include_str!(\"../reference/chrome-driver-errors.jsonl\");",
+      "sha256": "821492a02e160d41ef66fd8393e706d15770a47246026316e300151dca875f68"
+    },
+    {
+      "path": "rust/native-support/tests/owl_errors.rs",
+      "line": 6,
+      "text": "    let records = include_str!(\"../reference/owl-error-processes.jsonl\");",
+      "sha256": "1e203658e77931125c787963539ff128fc0f41a610673be9fe4cdf16a0520338"
+    },
+    {
+      "path": "rust/native-support/tests/owl_json.rs",
+      "line": 7,
+      "text": "    let records = include_str!(\"../reference/owl-json-processes.jsonl\");",
+      "sha256": "4f961332a7a3286b3f121d510337e15e7e49ca5d01a7a82a633547be9caeccbf"
+    },
+    {
+      "path": "rust/native-support/tests/processes.rs",
+      "line": 16,
+      "text": "            let launched = Command::new(env!(\"CARGO_BIN_EXE_krds-native-support\"))",
+      "sha256": "5df2bfc31549da024daac1c952b4a739dcf01f7c9d7687c3862703fdeede058a"
+    },
+    {
+      "path": "rust/native-support/tests/processes.rs",
+      "line": 124,
+      "text": "        let output = Command::new(env!(\"CARGO_BIN_EXE_krds-native-support\"))",
+      "sha256": "5df2bfc31549da024daac1c952b4a739dcf01f7c9d7687c3862703fdeede058a"
+    },
+    {
+      "path": "rust/package/src/lib.rs",
+      "line": 268,
+      "text": "        include_bytes!(\"../../web/host/boot.js\"),",
+      "sha256": "19e54c2ee08b8a5627921df888fc3d64fccf2a2d1057bb94161295a79acf009c"
+    },
+    {
+      "path": "rust/release/src/audit.rs",
+      "line": 34,
+      "text": "        (\"site/wasm/boot.js\", include_bytes!(\"../../web/host/boot.js\")),",
+      "sha256": "8e8c0e4d6152c9df98c086367f02353e4822e4046ba9551ca271575878e0752d"
+    },
+    {
+      "path": "rust/release/src/audit.rs",
+      "line": 35,
+      "text": "        (\"offline/dist/offline-loader.js\", include_bytes!(\"../../web-product/host/offline-loader.js\")),",
+      "sha256": "8e8c0e4d6152c9df98c086367f02353e4822e4046ba9551ca271575878e0752d"
+    },
+    {
+      "path": "rust/release/src/audit.rs",
+      "line": 36,
+      "text": "        (\"extension/page-hook.js\", include_bytes!(\"../../extension/host/page-hook.js\")),",
+      "sha256": "8e8c0e4d6152c9df98c086367f02353e4822e4046ba9551ca271575878e0752d"
+    },
+    {
+      "path": "rust/release/src/audit.rs",
+      "line": 37,
+      "text": "        (\"extension/content-loader.js\", include_bytes!(\"../../extension/host/content-loader.js\")),",
+      "sha256": "8e8c0e4d6152c9df98c086367f02353e4822e4046ba9551ca271575878e0752d"
+    },
+    {
+      "path": "rust/release/src/audit.rs",
+      "line": 38,
+      "text": "        (\"extension/popup-loader.js\", include_bytes!(\"../../extension/host/popup-loader.js\")),",
+      "sha256": "8e8c0e4d6152c9df98c086367f02353e4822e4046ba9551ca271575878e0752d"
+    },
+    {
+      "path": "rust/release/src/audit.rs",
+      "line": 180,
+      "text": "    if extension != include_bytes!(\"../../extension/manifest.json\") { return Err(\"MV3 manifest differs from the settled Rust extension contract\".into()); }",
+      "sha256": "8e8c0e4d6152c9df98c086367f02353e4822e4046ba9551ca271575878e0752d"
+    },
+    {
+      "path": "rust/release/src/process.rs",
+      "line": 94,
+      "text": "    let mut command = Command::new(executable);",
+      "sha256": "d9e635dac9bba5726f5253b78a4eea70f284c330aa376991e7e4b4e71d94be25"
+    },
+    {
+      "path": "rust/release/src/process.rs",
+      "line": 106,
+      "text": "    let mut command = Command::new(program);",
+      "sha256": "d9e635dac9bba5726f5253b78a4eea70f284c330aa376991e7e4b4e71d94be25"
+    },
+    {
+      "path": "rust/release/src/verify.rs",
+      "line": 73,
+      "text": "        let mut command = Command::new(release.join(if preview { \"krds-preview\" } else { \"krds-server\" }));",
+      "sha256": "8fdcab82dacc8d809a7c9bd05bf8e401e161d5f37a42fe7f4a68ad64099e0f4c"
+    },
+    {
+      "path": "rust/server-rs/src/port.rs",
+      "line": 509,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "cb64ec999624899dcdfe050d7f38ad9afa6a9f8bf4c376507821598b412f2e98"
+    },
+    {
+      "path": "rust/server-rs/src/port.rs",
+      "line": 1302,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "cb64ec999624899dcdfe050d7f38ad9afa6a9f8bf4c376507821598b412f2e98"
+    },
+    {
+      "path": "rust/server-rs/src/port/pinned.rs",
+      "line": 6,
+      "text": "//! `RUST_ANYTHING_NOW_MS` (time zone UTC) and the numbers come from mulberry32 seeded with",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/server-rs/src/port/pinned.rs",
+      "line": 7,
+      "text": "//! `RUST_ANYTHING_SEED`, restarted at every case (the drivers change `RUST_ANYTHING_CASE` between",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/server-rs/src/port/pinned.rs",
+      "line": 47,
+      "text": "    var::<i64>(\"RUST_ANYTHING_NOW_MS\").map_or_else(|| real_ms().floor(), |ms| ms as f64)",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/server-rs/src/port/pinned.rs",
+      "line": 52,
+      "text": "    var::<i64>(\"RUST_ANYTHING_NOW_MS\").map_or_else(|| real_ms() / 1000.0, |ms| ms as f64 / 1000.0)",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/server-rs/src/port/pinned.rs",
+      "line": 57,
+      "text": "    let seed = var::<u32>(\"RUST_ANYTHING_SEED\");",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/server-rs/src/port/pinned.rs",
+      "line": 58,
+      "text": "    let case = var::<u64>(\"RUST_ANYTHING_CASE\");",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/tools-core/tests/recordings.rs",
+      "line": 53,
+      "text": "    for (index, line) in include_str!(\"../../tools-rs/cases.jsonl\")",
+      "sha256": "7674c35f9e807742799d898673c10f51e1f2f5c7b0c8af182f5bb6df8ca023c6"
+    },
+    {
+      "path": "rust/tools-rs/src/port/pinned.rs",
+      "line": 6,
+      "text": "//! `RUST_ANYTHING_NOW_MS` (time zone UTC) and the numbers come from mulberry32 seeded with",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/tools-rs/src/port/pinned.rs",
+      "line": 7,
+      "text": "//! `RUST_ANYTHING_SEED`, restarted at every case (the drivers change `RUST_ANYTHING_CASE` between",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/tools-rs/src/port/pinned.rs",
+      "line": 47,
+      "text": "    var::<i64>(\"RUST_ANYTHING_NOW_MS\").map_or_else(|| real_ms().floor(), |ms| ms as f64)",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/tools-rs/src/port/pinned.rs",
+      "line": 52,
+      "text": "    var::<i64>(\"RUST_ANYTHING_NOW_MS\").map_or_else(|| real_ms() / 1000.0, |ms| ms as f64 / 1000.0)",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/tools-rs/src/port/pinned.rs",
+      "line": 57,
+      "text": "    let seed = var::<u32>(\"RUST_ANYTHING_SEED\");",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/tools-rs/src/port/pinned.rs",
+      "line": 58,
+      "text": "    let case = var::<u64>(\"RUST_ANYTHING_CASE\");",
+      "sha256": "fc3a519813cad63f4596e9d7c1c49701120648387321ea65da853d5c10506566"
+    },
+    {
+      "path": "rust/vercel/dist/build-output/build-work/rust/domain-core/src/port.rs",
+      "line": 25,
+      "text": "    asset(include_str!(\"../assets/jargon-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output/build-work/rust/domain-core/src/port.rs",
+      "line": 28,
+      "text": "    asset(include_str!(\"../assets/browser-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output/build-work/rust/domain-core/src/port.rs",
+      "line": 31,
+      "text": "    asset(include_str!(\"../assets/rulepack-schema.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output/build-work/rust/domain-core/src/port.rs",
+      "line": 34,
+      "text": "    asset(include_str!(\"../assets/compound-terms.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output/build-work/rust/domain-core/src/port.rs",
+      "line": 37,
+      "text": "    asset(include_str!(\"../assets/pattern-rules.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output/build-work/rust/domain-core/src/port.rs",
+      "line": 130,
+      "text": "    let fallback = asset(include_str!(\"../assets/inline-jargon.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output/build-work/rust/domain-core/src/port.rs",
+      "line": 273,
+      "text": "        let agency_assets = asset(include_str!(\"../assets/agency-rules.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output/build-work/rust/server-rs/src/port.rs",
+      "line": 463,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/vercel/dist/build-output/build-work/rust/server-rs/src/port.rs",
+      "line": 1256,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/vercel/dist/build-output-final/build-work/rust/domain-core/src/port.rs",
+      "line": 25,
+      "text": "    asset(include_str!(\"../assets/jargon-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output-final/build-work/rust/domain-core/src/port.rs",
+      "line": 28,
+      "text": "    asset(include_str!(\"../assets/browser-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output-final/build-work/rust/domain-core/src/port.rs",
+      "line": 31,
+      "text": "    asset(include_str!(\"../assets/rulepack-schema.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output-final/build-work/rust/domain-core/src/port.rs",
+      "line": 34,
+      "text": "    asset(include_str!(\"../assets/compound-terms.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output-final/build-work/rust/domain-core/src/port.rs",
+      "line": 37,
+      "text": "    asset(include_str!(\"../assets/pattern-rules.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output-final/build-work/rust/domain-core/src/port.rs",
+      "line": 130,
+      "text": "    let fallback = asset(include_str!(\"../assets/inline-jargon.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output-final/build-work/rust/domain-core/src/port.rs",
+      "line": 273,
+      "text": "        let agency_assets = asset(include_str!(\"../assets/agency-rules.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/build-output-final/build-work/rust/server-rs/src/port.rs",
+      "line": 509,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "cb64ec999624899dcdfe050d7f38ad9afa6a9f8bf4c376507821598b412f2e98"
+    },
+    {
+      "path": "rust/vercel/dist/build-output-final/build-work/rust/server-rs/src/port.rs",
+      "line": 1302,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "cb64ec999624899dcdfe050d7f38ad9afa6a9f8bf4c376507821598b412f2e98"
+    },
+    {
+      "path": "rust/vercel/dist/project/rust/domain-core/src/port.rs",
+      "line": 25,
+      "text": "    asset(include_str!(\"../assets/jargon-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project/rust/domain-core/src/port.rs",
+      "line": 28,
+      "text": "    asset(include_str!(\"../assets/browser-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project/rust/domain-core/src/port.rs",
+      "line": 31,
+      "text": "    asset(include_str!(\"../assets/rulepack-schema.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project/rust/domain-core/src/port.rs",
+      "line": 34,
+      "text": "    asset(include_str!(\"../assets/compound-terms.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project/rust/domain-core/src/port.rs",
+      "line": 37,
+      "text": "    asset(include_str!(\"../assets/pattern-rules.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project/rust/domain-core/src/port.rs",
+      "line": 130,
+      "text": "    let fallback = asset(include_str!(\"../assets/inline-jargon.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project/rust/domain-core/src/port.rs",
+      "line": 273,
+      "text": "        let agency_assets = asset(include_str!(\"../assets/agency-rules.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project/rust/server-rs/src/port.rs",
+      "line": 463,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/vercel/dist/project/rust/server-rs/src/port.rs",
+      "line": 1256,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/vercel/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 25,
+      "text": "    asset(include_str!(\"../assets/jargon-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 28,
+      "text": "    asset(include_str!(\"../assets/browser-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 31,
+      "text": "    asset(include_str!(\"../assets/rulepack-schema.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 34,
+      "text": "    asset(include_str!(\"../assets/compound-terms.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 37,
+      "text": "    asset(include_str!(\"../assets/pattern-rules.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 130,
+      "text": "    let fallback = asset(include_str!(\"../assets/inline-jargon.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-final/rust/domain-core/src/port.rs",
+      "line": 273,
+      "text": "        let agency_assets = asset(include_str!(\"../assets/agency-rules.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-final/rust/server-rs/src/port.rs",
+      "line": 509,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "cb64ec999624899dcdfe050d7f38ad9afa6a9f8bf4c376507821598b412f2e98"
+    },
+    {
+      "path": "rust/vercel/dist/project-final/rust/server-rs/src/port.rs",
+      "line": 1302,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "cb64ec999624899dcdfe050d7f38ad9afa6a9f8bf4c376507821598b412f2e98"
+    },
+    {
+      "path": "rust/vercel/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 25,
+      "text": "    asset(include_str!(\"../assets/jargon-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 28,
+      "text": "    asset(include_str!(\"../assets/browser-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 31,
+      "text": "    asset(include_str!(\"../assets/rulepack-schema.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 34,
+      "text": "    asset(include_str!(\"../assets/compound-terms.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 37,
+      "text": "    asset(include_str!(\"../assets/pattern-rules.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 130,
+      "text": "    let fallback = asset(include_str!(\"../assets/inline-jargon.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-repro/rust/domain-core/src/port.rs",
+      "line": 273,
+      "text": "        let agency_assets = asset(include_str!(\"../assets/agency-rules.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/project-repro/rust/server-rs/src/port.rs",
+      "line": 509,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "cb64ec999624899dcdfe050d7f38ad9afa6a9f8bf4c376507821598b412f2e98"
+    },
+    {
+      "path": "rust/vercel/dist/project-repro/rust/server-rs/src/port.rs",
+      "line": 1302,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "cb64ec999624899dcdfe050d7f38ad9afa6a9f8bf4c376507821598b412f2e98"
+    },
+    {
+      "path": "rust/vercel/dist/source/rust/domain-core/src/port.rs",
+      "line": 25,
+      "text": "    asset(include_str!(\"../assets/jargon-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source/rust/domain-core/src/port.rs",
+      "line": 28,
+      "text": "    asset(include_str!(\"../assets/browser-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source/rust/domain-core/src/port.rs",
+      "line": 31,
+      "text": "    asset(include_str!(\"../assets/rulepack-schema.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source/rust/domain-core/src/port.rs",
+      "line": 34,
+      "text": "    asset(include_str!(\"../assets/compound-terms.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source/rust/domain-core/src/port.rs",
+      "line": 37,
+      "text": "    asset(include_str!(\"../assets/pattern-rules.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source/rust/domain-core/src/port.rs",
+      "line": 130,
+      "text": "    let fallback = asset(include_str!(\"../assets/inline-jargon.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source/rust/domain-core/src/port.rs",
+      "line": 273,
+      "text": "        let agency_assets = asset(include_str!(\"../assets/agency-rules.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source/rust/server-rs/src/port.rs",
+      "line": 463,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/vercel/dist/source/rust/server-rs/src/port.rs",
+      "line": 1256,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/vercel/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 25,
+      "text": "    asset(include_str!(\"../assets/jargon-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 28,
+      "text": "    asset(include_str!(\"../assets/browser-dictionary.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 31,
+      "text": "    asset(include_str!(\"../assets/rulepack-schema.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 34,
+      "text": "    asset(include_str!(\"../assets/compound-terms.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 37,
+      "text": "    asset(include_str!(\"../assets/pattern-rules.json\"))",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 130,
+      "text": "    let fallback = asset(include_str!(\"../assets/inline-jargon.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source-before-workspace-fix/rust/domain-core/src/port.rs",
+      "line": 273,
+      "text": "        let agency_assets = asset(include_str!(\"../assets/agency-rules.json\"))?;",
+      "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+    },
+    {
+      "path": "rust/vercel/dist/source-before-workspace-fix/rust/server-rs/src/port.rs",
+      "line": 463,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/vercel/dist/source-before-workspace-fix/rust/server-rs/src/port.rs",
+      "line": 1256,
+      "text": "        serde_json::from_str(include_str!(\"../../characterization/generation-data.json\"))",
+      "sha256": "c5c6eb846e3dc77940d4cbe2f59b909e12a657253c60d1d8694daaf6c8eb4ffb"
+    },
+    {
+      "path": "rust/web-common/src/dictionary.rs",
+      "line": 120,
+      "text": "            raw = parse(include_str!(\"../assets/jargon-dictionary.json\"))?;",
+      "sha256": "053abc840958ad338e177a350a20ed44c206f4fb7a942ee8a6841e3b233014e6"
+    },
+    {
+      "path": "rust/web-common/src/functional.rs",
+      "line": 7,
+      "text": "pub const NAVIGATION: &str = include_str!(\"../assets/navigation.json\");",
+      "sha256": "7567d691b825c1e2733ac1aab9ce130ff9eb283b12c6fbb3dfa9ccefe85aed7b"
+    },
+    {
+      "path": "rust/web-common/src/graph.rs",
+      "line": 1547,
+      "text": "    let descriptions = parse(include_str!(\"../assets/behavior-descriptions.json\"))?;",
+      "sha256": "0e9b92ef8bf01b3d6c711aee26fbe47429e7918017f55d137ab3e4227a9fa740"
+    },
+    {
+      "path": "rust/web-common/src/ontology.rs",
+      "line": 6,
+      "text": "const CONTEXT: &str = include_str!(\"../assets/ontology-context.txt\");",
+      "sha256": "f30f0dc180ae7fdc1d745c2a83adbbf0d524ab244eba22bf463563bdf370db6e"
+    },
+    {
+      "path": "rust/web-common/tooling/native/src/nav.rs",
+      "line": 22,
+      "text": "        serde_json::from_str(include_str!(\"../../../assets/navigation.json\"))",
+      "sha256": "c66341fe6c060aebe5148b8a030989f42c77f2af9bcdd709fe9d1fe07122c460"
+    },
+    {
+      "path": "rust/web-product/src/core.rs",
+      "line": 429,
+      "text": "    serde_json::from_str(include_str!(\"../assets/modes.json\")).unwrap_or(Value::Null)",
+      "sha256": "37075954dbddc0f5120b23e1bdcb4de08273e0462e78a30df06090497c0f42c9"
+    },
+    {
+      "path": "rust/web-product/src/core.rs",
+      "line": 432,
+      "text": "    serde_json::from_str(include_str!(\"../assets/agency-samples.json\")).unwrap_or(Value::Null)",
+      "sha256": "37075954dbddc0f5120b23e1bdcb4de08273e0462e78a30df06090497c0f42c9"
+    },
+    {
+      "path": "rust/web-product/src/core.rs",
+      "line": 673,
+      "text": "    include_str!(\"../assets/standalone.html\")",
+      "sha256": "37075954dbddc0f5120b23e1bdcb4de08273e0462e78a30df06090497c0f42c9"
+    },
+    {
+      "path": "rust/web-product/tests/browser.rs",
+      "line": 37,
+      "text": "const GENERATOR: &str = include_str!(\"../../../generator/index.html\");",
+      "sha256": "b280062da7873cc211b0ca2ab999e9867533e180eb669fdf6a55abdf1c60ac5e"
+    },
+    {
+      "path": "rust/web-product/tests/browser.rs",
+      "line": 38,
+      "text": "const LINT: &str = include_str!(\"../../../lint.html\");",
+      "sha256": "b280062da7873cc211b0ca2ab999e9867533e180eb669fdf6a55abdf1c60ac5e"
+    },
+    {
+      "path": "rust/web-product/tests/browser.rs",
+      "line": 39,
+      "text": "const OFFLINE: &str = include_str!(\"../../../offline-app/index.html\");",
+      "sha256": "b280062da7873cc211b0ca2ab999e9867533e180eb669fdf6a55abdf1c60ac5e"
+    },
+    {
+      "path": "rust/web-product/tooling/src/runtime.rs",
+      "line": 323,
+      "text": "        include_str!(\"../../host/offline-loader.js\"),",
+      "sha256": "34eff0ca62a7f41a83ec48bc5d45c744bc0a0cf1785864490c1673699f1de18e"
+    }
+  ]
+}

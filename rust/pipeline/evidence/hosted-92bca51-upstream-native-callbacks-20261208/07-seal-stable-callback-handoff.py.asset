@@ -1,0 +1,41 @@
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+exec(compile((HERE / "audit_helpers.py.asset").read_bytes(), str(HERE / "audit_helpers.py.asset"), "exec"), globals())
+binding = parse(read(EVIDENCE / "04-private-native-build-binding-4.json")[0])
+full_raw, full_seal = read(EVIDENCE / "06-full-native-comparison-1/native-callback-comparison.json")
+full = parse(full_raw)
+probe = file_seal(ROOT / binding["probe_source"]["path"])
+verifier = file_seal(ROOT / full["verifier"]["path"])
+check("private probe still matches actual compiled source", same(probe, binding["probe_source"]))
+check("verifier still matches complete actual comparator execution", same(verifier, full["verifier"]))
+check("complete actual native executions and both repeat trials retained", full["native_records_compared"] == 1376 and
+      full["native_process_or_protocol_refusals"] == 0 and len(full["native_trial_pairs"]) == 688 and
+      all(row["complete"] and row["equal"] for row in full["native_trial_pairs"]))
+result = {"schema": "krds/native-callback-stable-private-handoff@1", "upstream": UPSTREAM,
+          "protocol": "krds/native-callback-probe@1", "probe_source": probe, "verifier_source": verifier,
+          "integration_destinations_owned_by_primary": ["rust/upstream-qualification/src/callback_probe.rs", "rust/upstream-qualification/verify-native-callbacks.mjs"],
+          "source_and_actual_private_build_binding": file_seal(EVIDENCE / "04-private-native-build-binding-4.json"),
+          "actual_private_binary": binding["native_binary"], "complete_comparison": full_seal,
+          "input_schema": {"protocol": "krds/native-callback-probe@1", "id": "immutable contract scenario id", "handler": "vercel or cloudflare",
+             "initial_clock_ms": "explicit finite clock from immutable contract", "host": {"request_json_bom_count": "2 for Node corpus, 1 remains without actual workerd counterpart",
+                 "provider_dispatch": False, "abort_timeout_ms": 30000, "runtime": "explicit host metadata only"},
+             "steps": [{"request": "literal contract method/url/header_fields/body plus actual host effective_headers",
+                         "service_env": "explicit contract environment", "advance_fixed_clock_ms": "explicit contract clock step",
+                         "mock": "literal contract API response/stream and KV mock descriptors", "mock_abi": "actual Node Response header metadata and recorder-defined local mock error class/message"}]},
+          "output_schema": "krds/native-callback-probe-observation@1, preserving each native step/status/raw_headers/body/chunks/request consumption/mock effect/KV wire/parser state",
+          "native_function": "pub fn run(value: serde_json::Value) -> Result<serde_json::Value, String>",
+          "verifier_cli": ["node", "verify-native-callbacks.mjs", "--root", "workspace", "--reference", "immutable fd64901 root",
+                            "--native", "actual source-bound binary", "--binding", "successful stable-source build receipt", "--out", "fresh owned evidence directory"],
+          "primary_entry_command_arguments": "binding.probe_args must identify the integrated callback command; private line entry uses an empty argument list",
+          "immutable_verifier_inputs": full["immutable_inputs"], "first_actual_production_mismatch": full["first_production_mismatch"],
+          "complete_callback_qualification_passed": False,
+          "limits": ["Eight null-event response/SSE mismatch records remain failed", "JavaScript error stack counterparts missing",
+                    "Native KV response lifecycle and physical JS fetch transport counterpart missing",
+                    "Actual production/vendor timer invocation and enforcement absent; explicit host deadline metadata alone does not qualify it",
+                    "Cloudflare wrong methods are direct callback observations, not provider dispatch", "Actual workerd one-BOM runtime comparisons remain primary-owned",
+                    "Request before/after body use and ordered effects are exact; oracle lacks finer subscription timing events"],
+          "canonical_qualifier_package_bootstrap_and_current_root_sources_are_primary_owned": True,
+          "canonical_assigned_file_copy_or_integration_performed_by_helper": False}
+sys.exit(0 if write_report("07-stable-private-callback-handoff.json", result) else 1)

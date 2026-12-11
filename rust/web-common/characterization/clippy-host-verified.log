@@ -1,0 +1,66 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling unicode-ident v1.0.27
+    Checking futures-core v0.3.34
+    Checking cfg-if v1.0.5
+    Checking slab v0.4.12
+    Checking pin-project-lite v0.2.19
+    Checking futures-task v0.3.34
+    Checking serde_core v1.0.229
+    Checking hashbrown v0.17.2
+    Checking equivalent v1.0.3
+    Checking zmij v1.0.23
+    Checking memchr v2.8.3
+    Checking itoa v1.0.19
+    Checking foldhash v0.2.0
+   Compiling proc-macro2 v1.0.107
+   Compiling wasm-bindgen-shared v0.2.130
+    Checking futures-util v0.3.34
+    Checking indexmap v2.14.2
+   Compiling quote v1.0.47
+   Compiling syn v3.0.10
+    Checking serde_json v1.0.154
+   Compiling wasm-bindgen-macro-support v0.2.130
+   Compiling serde_derive v1.0.229
+    Checking serde v1.0.229
+   Compiling wasm-bindgen-macro v0.2.130
+    Checking wasm-bindgen v0.2.130
+    Checking js-sys v0.3.107
+    Checking web-sys v0.3.107
+    Checking wasm-bindgen-futures v0.4.80
+    Checking krds-web-common v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-common)
+error: unneeded late initialization
+   --> src/before_after.rs:257:5
+    |
+257 |     let issue_html: JsValue;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_late_init
+    = note: `-D clippy::needless-late-init` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::needless_late_init)]`
+help: move the declaration `issue_html` here and remove the assignments from the branches
+    |
+257 ~     
+258 ~     let issue_html: JsValue = if lint_member(&lint_member(&result, "issues")?, "length")? == JsValue::from(0) {
+259 ~         "<div class=\"lint-empty\">원칙 위반이 없습니다. 잘 작성된 텍스트입니다!</div>".into()
+260 |     } else {
+...
+279 |         for_each.apply(&issues, &arguments)?;
+280 ~         &fragments.borrow().clone() + &JsValue::from("</div>")
+281 ~     };
+    |
+
+error: this creates an owned instance just for comparison
+   --> src/before_after.rs:258:68
+    |
+258 |     if lint_member(&lint_member(&result, "issues")?, "length")? == JsValue::from(0) {
+    |                                                                    ^^^^^^^^^^^^^^^^ help: try: `0`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#cmp_owned
+    = note: `-D clippy::cmp-owned` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::cmp_owned)]`
+
+error: could not compile `krds-web-common` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `krds-web-common` (lib test) due to 2 previous errors

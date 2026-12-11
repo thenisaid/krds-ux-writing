@@ -1,0 +1,89 @@
+{
+  "original_path": "server.js",
+  "original_sha256": "4faa48c9d273e24b25f31627d4948dde366d3404a688d26288629d1878dd57b8",
+  "harness": "actual handler body, early-return branches only; no service started",
+  "observations": [
+    {
+      "method": "OPTIONS",
+      "path": "/api/generate",
+      "body": "never finishes",
+      "status": 204,
+      "headers": {
+        "Vary": "Origin",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+      },
+      "response_body": "",
+      "body_listeners": 0
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/api/generate",
+      "body": "read error",
+      "status": 204,
+      "headers": {
+        "Vary": "Origin",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+      },
+      "response_body": "",
+      "body_listeners": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/generate",
+      "body": "never finishes",
+      "status": 403,
+      "headers": {
+        "Vary": "Origin",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+        "Content-Type": "application/json"
+      },
+      "response_body": "{\"error\":\"허용되지 않은 출처입니다.\"}",
+      "body_listeners": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/generate",
+      "body": "read error",
+      "status": 403,
+      "headers": {
+        "Vary": "Origin",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+        "Content-Type": "application/json"
+      },
+      "response_body": "{\"error\":\"허용되지 않은 출처입니다.\"}",
+      "body_listeners": 0
+    },
+    {
+      "method": "GET",
+      "path": "/.env",
+      "body": "never finishes",
+      "status": 404,
+      "headers": {
+        "Vary": "Origin",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "response_body": "Not Found",
+      "body_listeners": 0
+    },
+    {
+      "method": "GET",
+      "path": "/.env",
+      "body": "read error",
+      "status": 404,
+      "headers": {
+        "Vary": "Origin",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "response_body": "Not Found",
+      "body_listeners": 0
+    }
+  ]
+}

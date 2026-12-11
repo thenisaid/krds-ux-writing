@@ -1,0 +1,274 @@
+{
+  "Linux": {
+    "proof_slots": 34,
+    "passed_slots": 31,
+    "failed_slots": [
+      {
+        "proof": "rust/api-rs/rust-anything.json",
+        "passed": false,
+        "inputs_unchanged": true,
+        "failed_checks": [
+          {
+            "name": "recording",
+            "passed": false,
+            "detail": "api/ changed since it was recorded: re-run `rust-anything record /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/api-rs` so the port is checked against what the original does now",
+            "fix": "rust-anything record /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/api-rs"
+          }
+        ],
+        "missing_checks": [],
+        "behavior": [
+          {
+            "name": "behavior",
+            "passed": true,
+            "detail": "257/257 recorded cases match"
+          }
+        ],
+        "guard_error": null,
+        "gate_error": "required native gate process failed: exit Some(1), timeout false"
+      },
+      {
+        "proof": "rust/functions-rs/rust-anything.json",
+        "passed": false,
+        "inputs_unchanged": true,
+        "failed_checks": [
+          {
+            "name": "recording",
+            "passed": false,
+            "detail": "functions/api/ changed since it was recorded: re-run `rust-anything record /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/functions-rs` so the port is checked against what the original does now",
+            "fix": "rust-anything record /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/functions-rs"
+          }
+        ],
+        "missing_checks": [],
+        "behavior": [
+          {
+            "name": "behavior",
+            "passed": true,
+            "detail": "257/257 recorded cases match"
+          }
+        ],
+        "guard_error": null,
+        "gate_error": "required native gate process failed: exit Some(1), timeout false"
+      },
+      {
+        "proof": "rust/server-rs/rust-anything.json",
+        "passed": false,
+        "inputs_unchanged": true,
+        "failed_checks": [
+          {
+            "name": "fmt",
+            "passed": false,
+            "detail": "run `cargo fmt`\n",
+            "fix": "cargo fmt --manifest-path /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/server-rs/Cargo.toml"
+          },
+          {
+            "name": "clippy",
+            "passed": false,
+            "detail": "   |\n79 | /     pub async fn wait<T>(\n80 | |         &mut self,\n81 | |         phase: &str,\n82 | |         operation: impl std::future::Future<Output = T>,\n83 | |     ) -> Result<T, ()> {\n   | |______________________^\n   |\n   = help: use a custom `Error` type instead\n   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#result_unit_err\n   = note: `-D clippy::result-unit-err` implied by `-D warnings`\n   = help: to override `-D warnings` add `#[allow(clippy::result_unit_err)]`\nerror: could not compile `server-rs` (lib) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\nerror: could not compile `server-rs` (lib test) due to 1 previous error",
+            "fix": "cargo clippy --all-targets --manifest-path /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/server-rs/Cargo.toml -- -D warnings, then fix each warning"
+          },
+          {
+            "name": "literals",
+            "passed": false,
+            "detail": "18 recorded values are written into the port, and the original spells out none of them: \"localhost\" (src/shared.rs:145), \"127.0.0.1\" (src/shared.rs:145), \"https://api.anthropic.com/v1/messages\" (src/shared.rs:154), \"/v1/messages\" (src/shared.rs:161), \"local-llm\" (src/shared.rs:192), 13 more",
+            "fix": "compute these values the way the original does; a constant the original takes from a library can stay with a `// recorded-literal:` comment"
+          }
+        ],
+        "missing_checks": [
+          "size"
+        ],
+        "behavior": [
+          {
+            "name": "behavior",
+            "passed": true,
+            "detail": "308/308 recorded cases match"
+          }
+        ],
+        "guard_error": null,
+        "gate_error": "required native gate process failed: exit Some(1), timeout false"
+      }
+    ],
+    "errors": [
+      {
+        "line": 1162,
+        "text": "2026-12-08T06:31:41.9673921Z fmt generation-core failed (exit Some(1), timeout false); exact logs: /home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/checks"
+      },
+      {
+        "line": 1163,
+        "text": "2026-12-08T06:31:41.9721692Z ##[error]Process completed with exit code 2."
+      },
+      {
+        "line": 1273,
+        "text": "2026-12-08T07:02:12.2102335Z ##[error]Process completed with exit code 2."
+      },
+      {
+        "line": 1340,
+        "text": "2026-12-08T07:29:07.5158078Z {\"schema\":\"krds/pipeline-job-diagnostic@1\",\"kind\":\"validation-report\",\"report_path\":\"/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/app-lift/app-lift.json\",\"report_sha256\":\"822fec9dd7ca7f0f12372212f1e9fac08b00720ea0fa2cbf2dbcdf4f8502e14e\",\"report_read_error\":null,\"report_parse_error\":null,\"summary\":{\"schema\":\"krds/pipeline-app-lift@1\",\"passed\":false,\"complete\":false,\"errors\":[\"app lift failed with exit Some(1), timeout false; authored diagnostics retained\"],\"source_unchanged\":true},\"qualification_unchanged\":true}"
+      },
+      {
+        "line": 1341,
+        "text": "2026-12-08T07:29:07.5176007Z app lift did not qualify; unchanged source: Ok(true); diagnostics: [\"app lift failed with exit Some(1), timeout false; authored diagnostics retained\"]"
+      },
+      {
+        "line": 1342,
+        "text": "2026-12-08T07:29:07.5226081Z ##[error]Process completed with exit code 2."
+      }
+    ]
+  },
+  "Mac proofs": {
+    "proof_slots": 33,
+    "passed_slots": 30,
+    "failed_slots": [
+      {
+        "proof": "rust/api-rs/rust-anything.json",
+        "passed": false,
+        "inputs_unchanged": true,
+        "failed_checks": [
+          {
+            "name": "recording",
+            "passed": false,
+            "detail": "api/ changed since it was recorded: re-run `rust-anything record /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/api-rs` so the port is checked against what the original does now",
+            "fix": "rust-anything record /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/api-rs"
+          }
+        ],
+        "missing_checks": [],
+        "behavior": [
+          {
+            "name": "behavior",
+            "passed": true,
+            "detail": "257/257 recorded cases match"
+          }
+        ],
+        "guard_error": null,
+        "gate_error": "required native gate process failed: exit Some(1), timeout false"
+      },
+      {
+        "proof": "rust/functions-rs/rust-anything.json",
+        "passed": false,
+        "inputs_unchanged": true,
+        "failed_checks": [
+          {
+            "name": "recording",
+            "passed": false,
+            "detail": "functions/api/ changed since it was recorded: re-run `rust-anything record /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/functions-rs` so the port is checked against what the original does now",
+            "fix": "rust-anything record /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/functions-rs"
+          }
+        ],
+        "missing_checks": [],
+        "behavior": [
+          {
+            "name": "behavior",
+            "passed": true,
+            "detail": "257/257 recorded cases match"
+          }
+        ],
+        "guard_error": null,
+        "gate_error": "required native gate process failed: exit Some(1), timeout false"
+      },
+      {
+        "proof": "rust/server-rs/rust-anything.json",
+        "passed": false,
+        "inputs_unchanged": true,
+        "failed_checks": [
+          {
+            "name": "fmt",
+            "passed": false,
+            "detail": "run `cargo fmt`\n",
+            "fix": "cargo fmt --manifest-path /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/server-rs/Cargo.toml"
+          },
+          {
+            "name": "clippy",
+            "passed": false,
+            "detail": "   |\n79 | /     pub async fn wait<T>(\n80 | |         &mut self,\n81 | |         phase: &str,\n82 | |         operation: impl std::future::Future<Output = T>,\n83 | |     ) -> Result<T, ()> {\n   | |______________________^\n   |\n   = help: use a custom `Error` type instead\n   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#result_unit_err\n   = note: `-D clippy::result-unit-err` implied by `-D warnings`\n   = help: to override `-D warnings` add `#[allow(clippy::result_unit_err)]`\nerror: could not compile `server-rs` (lib) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\nerror: could not compile `server-rs` (lib test) due to 1 previous error",
+            "fix": "cargo clippy --all-targets --manifest-path /Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/server-rs/Cargo.toml -- -D warnings, then fix each warning"
+          },
+          {
+            "name": "literals",
+            "passed": false,
+            "detail": "18 recorded values are written into the port, and the original spells out none of them: \"/api/generate\" (src/port.rs:308), \"Content-Type\" (src/port.rs:381), \"application/json\" (src/port.rs:392), \"2023-06-01\" (src/port.rs:448), \"recording-only\" (src/port.rs:555), 13 more",
+            "fix": "compute these values the way the original does; a constant the original takes from a library can stay with a `// recorded-literal:` comment"
+          }
+        ],
+        "missing_checks": [
+          "size"
+        ],
+        "behavior": [
+          {
+            "name": "behavior",
+            "passed": true,
+            "detail": "308/308 recorded cases match"
+          }
+        ],
+        "guard_error": null,
+        "gate_error": "required native gate process failed: exit Some(1), timeout false"
+      }
+    ],
+    "errors": [
+      {
+        "line": 1211,
+        "text": "2026-12-08T07:22:40.1668880Z ##[error]Process completed with exit code 2."
+      }
+    ]
+  },
+  "Official platform": {
+    "proof_slots": 0,
+    "passed_slots": 0,
+    "failed_slots": [],
+    "errors": [
+      {
+        "line": 1378,
+        "text": "2026-12-08T06:44:13.4111883Z full actual final Wrangler WASM in workerd including real 30-second aborts failed (exit Some(1), timeout false); exact logs: /home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform"
+      },
+      {
+        "line": 1379,
+        "text": "2026-12-08T06:44:13.4164509Z ##[error]Process completed with exit code 2."
+      },
+      {
+        "line": 1401,
+        "text": "2026-12-08T06:49:27.1256027Z unchanged complete runtime verifier on default production Vercel ELF failed (exit Some(1), timeout false); exact logs: /home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms"
+      },
+      {
+        "line": 1402,
+        "text": "2026-12-08T06:49:27.1302423Z ##[error]Process completed with exit code 2."
+      },
+      {
+        "line": 1428,
+        "text": "2026-12-08T06:56:55.4074241Z unchanged complete Vercel runtime comparison on isolated bootstrap ELF failed (exit Some(1), timeout false); exact logs: /home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap"
+      },
+      {
+        "line": 1429,
+        "text": "2026-12-08T06:56:55.4126642Z ##[error]Process completed with exit code 2."
+      }
+    ]
+  },
+  "Windows": {
+    "proof_slots": 0,
+    "passed_slots": 0,
+    "failed_slots": [],
+    "errors": [
+      {
+        "line": 119,
+        "text": "2026-12-08T06:26:04.5152682Z ##[error]error: unable to create file rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/native-callbacks/native-command-streams/production-1-preflight-requested-delete-authorization-cloudflare-trial-1.comparison.json: Filename too long"
+      },
+      {
+        "line": 120,
+        "text": "2026-12-08T06:26:04.5162614Z ##[error]error: unable to create file rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/native-callbacks/native-command-streams/production-1-preflight-requested-delete-authorization-cloudflare-trial-2.comparison.json: Filename too long"
+      },
+      {
+        "line": 130,
+        "text": "2026-12-08T06:26:04.7837109Z ##[error]error: unable to create file rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/native-callbacks/native-command-streams/production-2-preflight-requested-delete-authorization-cloudflare-trial-1.comparison.json: Filename too long"
+      },
+      {
+        "line": 131,
+        "text": "2026-12-08T06:26:04.7843484Z ##[error]error: unable to create file rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/mandatory-current-gate-253/native-callbacks/native-command-streams/production-2-preflight-requested-delete-authorization-cloudflare-trial-2.comparison.json: Filename too long"
+      },
+      {
+        "line": 216,
+        "text": "2026-12-08T06:26:13.2225336Z ##[error]The process 'C:\\Program Files\\Git\\bin\\git.exe' failed with exit code 1"
+      },
+      {
+        "line": 240,
+        "text": "2026-12-08T06:26:13.4474802Z ##[error]No files were found with the provided path: rust/pipeline/target/ci/windows/*.json"
+      }
+    ]
+  }
+}

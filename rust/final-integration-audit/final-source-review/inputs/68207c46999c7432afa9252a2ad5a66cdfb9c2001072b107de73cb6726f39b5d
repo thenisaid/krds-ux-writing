@@ -1,0 +1,37 @@
+name: KRDS UX 라이팅 린팅 (수동 점검)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_file:
+        description: '검사할 파일 경로 (비우면 전체 md/txt/html 수동 점검)'
+        required: false
+        default: ''
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  krds-lint:
+    name: KRDS UX 라이팅 자동 검사
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 체크아웃
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: 고정 Rust 도구체인 준비
+        run: rustup toolchain install 1.99.1 --profile minimal
+      - name: 네이티브 도구 빌드
+        run: cargo +1.99.1 build --locked --release --bins --manifest-path rust/tools/Cargo.toml
+      - name: KRDS 린팅 실행
+        id: lint
+        env:
+          TARGET_FILE: ${{ inputs.target_file }}
+        run: rust/tools/target/release/krds-tools ci-manual
+      - name: 린팅 결과 요약 출력
+        if: always()
+        env:
+          KRDS_CI_SUMMARY_KIND: manual
+          OUT_lint_total_errors: ${{ steps.lint.outputs.total_errors }}
+          OUT_lint_total_warnings: ${{ steps.lint.outputs.total_warnings }}
+          OUT_lint_issue_files: ${{ steps.lint.outputs.issue_files }}
+        run: rust/tools/target/release/krds-tools ci-summary

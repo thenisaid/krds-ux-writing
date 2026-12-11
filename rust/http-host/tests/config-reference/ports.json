@@ -1,0 +1,242 @@
+[
+  {
+    "input": "",
+    "output": {
+      "kind": "tcp",
+      "port": 3000
+    }
+  },
+  {
+    "input": "0",
+    "output": {
+      "kind": "tcp",
+      "port": 0
+    }
+  },
+  {
+    "input": "3000",
+    "output": {
+      "kind": "tcp",
+      "port": 3000
+    }
+  },
+  {
+    "input": "65535",
+    "output": {
+      "kind": "tcp",
+      "port": 65535
+    }
+  },
+  {
+    "input": "65536",
+    "output": {
+      "error": "RangeError",
+      "message": "options.port should be >= 0 and < 65536. Received type string ('65536').",
+      "code": "ERR_SOCKET_BAD_PORT"
+    }
+  },
+  {
+    "input": "70000",
+    "output": {
+      "error": "RangeError",
+      "message": "options.port should be >= 0 and < 65536. Received type string ('70000').",
+      "code": "ERR_SOCKET_BAD_PORT"
+    }
+  },
+  {
+    "input": "1.5",
+    "output": {
+      "error": "RangeError",
+      "message": "options.port should be >= 0 and < 65536. Received type string ('1.5').",
+      "code": "ERR_SOCKET_BAD_PORT"
+    }
+  },
+  {
+    "input": "1e3",
+    "output": {
+      "kind": "tcp",
+      "port": 1000
+    }
+  },
+  {
+    "input": "0x10",
+    "output": {
+      "kind": "tcp",
+      "port": 16
+    }
+  },
+  {
+    "input": "0b10",
+    "output": {
+      "kind": "tcp",
+      "port": 2
+    }
+  },
+  {
+    "input": "0o10",
+    "output": {
+      "kind": "tcp",
+      "port": 8
+    }
+  },
+  {
+    "input": "-0",
+    "output": {
+      "kind": "tcp",
+      "port": 0
+    }
+  },
+  {
+    "input": "-1",
+    "output": {
+      "kind": "pipe",
+      "path": "-1"
+    }
+  },
+  {
+    "input": "-1.5",
+    "output": {
+      "kind": "pipe",
+      "path": "-1.5"
+    }
+  },
+  {
+    "input": "Infinity",
+    "output": {
+      "error": "RangeError",
+      "message": "options.port should be >= 0 and < 65536. Received type string ('Infinity').",
+      "code": "ERR_SOCKET_BAD_PORT"
+    }
+  },
+  {
+    "input": "-Infinity",
+    "output": {
+      "kind": "pipe",
+      "path": "-Infinity"
+    }
+  },
+  {
+    "input": "NaN",
+    "output": {
+      "kind": "pipe",
+      "path": "NaN"
+    }
+  },
+  {
+    "input": "abc",
+    "output": {
+      "kind": "pipe",
+      "path": "abc"
+    }
+  },
+  {
+    "input": "3e",
+    "output": {
+      "kind": "pipe",
+      "path": "3e"
+    }
+  },
+  {
+    "input": " ",
+    "output": {
+      "error": "RangeError",
+      "message": "options.port should be >= 0 and < 65536. Received type string (' ').",
+      "code": "ERR_SOCKET_BAD_PORT"
+    }
+  },
+  {
+    "input": "\t",
+    "output": {
+      "error": "RangeError",
+      "message": "options.port should be >= 0 and < 65536. Received type string ('\t').",
+      "code": "ERR_SOCKET_BAD_PORT"
+    }
+  },
+  {
+    "input": "﻿",
+    "output": {
+      "error": "RangeError",
+      "message": "options.port should be >= 0 and < 65536. Received type string ('﻿').",
+      "code": "ERR_SOCKET_BAD_PORT"
+    }
+  },
+  {
+    "input": "",
+    "output": {
+      "kind": "pipe",
+      "path": ""
+    }
+  },
+  {
+    "input": "+3",
+    "output": {
+      "kind": "tcp",
+      "port": 3
+    }
+  },
+  {
+    "input": "03",
+    "output": {
+      "kind": "tcp",
+      "port": 3
+    }
+  },
+  {
+    "input": ".5",
+    "output": {
+      "error": "RangeError",
+      "message": "options.port should be >= 0 and < 65536. Received type string ('.5').",
+      "code": "ERR_SOCKET_BAD_PORT"
+    }
+  },
+  {
+    "input": "1.",
+    "output": {
+      "kind": "tcp",
+      "port": 1
+    }
+  },
+  {
+    "input": "1_0",
+    "output": {
+      "kind": "pipe",
+      "path": "1_0"
+    }
+  },
+  {
+    "input": " 3000 ",
+    "output": {
+      "kind": "tcp",
+      "port": 3000
+    }
+  },
+  {
+    "input": "한국어 😀",
+    "output": {
+      "kind": "pipe",
+      "path": "한국어 😀"
+    }
+  },
+  {
+    "input": "0x",
+    "output": {
+      "kind": "pipe",
+      "path": "0x"
+    }
+  },
+  {
+    "input": "+0x1",
+    "output": {
+      "kind": "pipe",
+      "path": "+0x1"
+    }
+  },
+  {
+    "input": "1e1000",
+    "output": {
+      "error": "RangeError",
+      "message": "options.port should be >= 0 and < 65536. Received type string ('1e1000').",
+      "code": "ERR_SOCKET_BAD_PORT"
+    }
+  }
+]

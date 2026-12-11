@@ -1,0 +1,15 @@
+[package]
+name = "krds-quality-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+base64 = "0.22"
+
+[workspace]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

@@ -1,0 +1,39 @@
+# KRDS whole-service migration
+
+Base: `ba286e065f7cb1f27019db3e1518466ac60fe2b0`. Branch: `thenisaid/rust-service-migration`. Workspace: `/Users/7457948/orca/workspaces/KRDS/rust-service-migration`. Started 2026-12-05 by session 802cb04e-6a1f-43a3-bb18-79229c7fbb05; coordinator task 58.
+
+Goal: replace every authored product execution path with Rust native/WASM, preserve original assets and behavior, retain original sources only for reference. No main merge, production deployment, DNS change, or original retirement.
+
+Measured analyzer baseline: 20 units, 40 source files, 65 test files, 13,277 LOC, 2 packages, 2 blocked (UMD loaders mistaken for dynamic runtime code), 0 keep. Analyzer misses 32 inline executable HTML blocks (1,554 lines), extension/OWL Python tools, shell tools, offline dist copies and extensionless bin. These are supplementary inventory, never excluded.
+
+| Unit | Analyze wave | Analyze status | Claim | Evidence |
+|---|---:|---|---|---|
+| `api/` | 1 | ready | claimed: primary worker | pending |
+| `api/shared/` | 0 | ready | done: primary | gate passed; diff577/577; original+front-door replay41/41 | 
+| `archive.js` | 0 | ready | claimed: common UI worker | pending |
+| `dictionary/` | 0 | ready | claimed: common UI worker | pending |
+| `functions/api/` | 1 | ready | claimed: primary worker | pending |
+| `generator/` | 0 | caution | claimed: product UI worker | pending |
+| `jargon-dictionary.js` | 0 | ready | claimed: domain worker | pending |
+| `krds-extension/` | 0 | ready | claimed: product UI worker | pending |
+| `krds-extension/lib/` | 0 | blocked | claimed: domain worker | pending |
+| `krds-lint.js` | 0 | blocked | claimed: domain worker | pending |
+| `lint-ui.js` | 0 | caution | claimed: product UI worker | pending |
+| `offline-app/` | 0 | ready | claimed: product UI worker | pending |
+| `offline-app/electron/main.js` | 0 | ready | claimed: product UI worker | pending |
+| `offline-app/electron/preload.js` | 0 | ready | claimed: product UI worker | pending |
+| `rulepack-schema.js` | 0 | ready | claimed: domain worker | pending |
+| `rulepack-validator.js` | 1 | ready | claimed: domain worker | pending |
+| `script.js` | 0 | ready | claimed: common UI worker | pending |
+| `scripts/` | 1 | caution | claimed: primary worker | pending |
+| `server.js` | 0 | ready | claimed: primary worker | pending |
+| `shared/` | 0 | caution | claimed: common UI worker | pending |
+
+Supplementary claims: primary owns bin/krds-lint, scripts/export-owl.py, krds-extension/scripts/verify-real-chrome.py and shell entrypoints; common UI owns all executable inline HTML blocks (index, before-after, prompt-library, demo/slides, SeMA, guide introduction, term graph, ontology query); product UI owns offline dist replacement. Static data bundles become JSON assets.
+
+Planned waves: 0 characterization/data/shared domain; 1 native API/server/CLI and common DOM; 2 product DOM/extension/offline/desktop/tooling; 3 integration, lift, packaging, regression. Integration/wire/replay belongs to primary only.
+
+ADRs and names: [DECISIONS.md](DECISIONS.md), [GLOSSARY.md](GLOSSARY.md). Port rules: [RULES.md](RULES.md). Current restart instructions: [HANDOFF.md](HANDOFF.md). Machine-derived tool state: PORT_MAP.md (generated at checkpoints).
+
+Current verified completion: 1/20 baseline product units; supplemental behavior coverage pending; front-door fallback41/41 (100%); all product JS still original pending integration. Current analyzer also sees temporary reference/characterization JS, which are build-excluded test tooling rather than additional product behavior; PORT_MAP reports them explicitly. No claim of completion until all gate/replay/browser/runtime/target criteria pass.
+

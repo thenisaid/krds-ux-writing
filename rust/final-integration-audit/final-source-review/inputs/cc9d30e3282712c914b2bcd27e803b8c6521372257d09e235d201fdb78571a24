@@ -1,0 +1,30 @@
+{
+  "name": "krds-lint",
+  "version": "0.1.2",
+  "description": "KRDS UX Writing 자동화 린터 CLI — 공공기관 행정어 자동 감지",
+  "scripts": {
+    "lint": "cargo +1.99.1 run --locked --release --manifest-path rust/cli/Cargo.toml --",
+    "fetch:mcst": "cargo +1.99.1 run --locked --release --manifest-path rust/tools/Cargo.toml -- fetch-mcst-terms",
+    "score:mcst": "cargo +1.99.1 run --locked --release --manifest-path rust/tools/Cargo.toml -- score-mcst-candidates",
+    "test": "cargo +1.99.1 run --locked --manifest-path rust/pipeline/Cargo.toml -- reference-tests --source .",
+    "test:watch": "vitest",
+    "test:reference": "cargo +1.99.1 run --locked --manifest-path rust/pipeline/Cargo.toml -- reference-tests --source ."
+  },
+  "keywords": [
+    "krds",
+    "ux-writing",
+    "lint",
+    "korean",
+    "public-sector",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thenisaid/krds-ux-writing"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.6"
+  },
+  "private": true
+}

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/build/hosted-a7623c0-1/qualify-archive-only-candidate-271.py", line 65, in <module>
+    assert seal(workspace / row["path"]) == {key: row[key] for key in ["bytes", "sha256", "mode"]}, row["path"]
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/build/hosted-a7623c0-1/qualify-archive-only-candidate-271.py", line 19, in seal
+    info = path.lstat()
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 860, in lstat
+    return os.lstat(self)
+           ~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/archive-only-source-qualification-271/workspace/rust/domain/tooling/extract-files-rs/.rust-anything/bench-modules.json'

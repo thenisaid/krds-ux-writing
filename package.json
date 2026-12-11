@@ -3,22 +3,31 @@
   "version": "0.1.2",
   "description": "KRDS UX Writing 자동화 린터 CLI — 공공기관 행정어 자동 감지",
   "bin": {
-    "krds-lint": "bin/krds-lint"
+    "krds-lint": "rust/build/npm-cli/krds-lint.exe"
   },
   "files": [
-    "bin/",
-    "krds-lint.js",
+    "rust/build/npm-cli/krds-lint.exe",
+    "rust/build/npm-cli/package-integrity.json",
+    "rust/upstream-qualification/install-native-cli.mjs",
     "jargon-dictionary.json",
-    "scripts/fetch-mcst-terms.js",
-    "scripts/score-mcst-candidates.js",
     "NOTICE"
   ],
   "scripts": {
-    "lint": "node bin/krds-lint",
-    "test": "vitest run",
+    "preinstall": "node rust/upstream-qualification/install-native-cli.mjs",
+    "prepack": "cargo +1.99.1 run --quiet --locked --release --manifest-path rust/upstream-qualification/Cargo.toml --bin krds-npm-prepare -- --source .",
+    "build:rust": "cargo +1.99.1 run --locked --release --manifest-path rust/default-build/Cargo.toml -- build native --source .",
+    "start": "cargo +1.99.1 run --locked --release --manifest-path rust/default-build/Cargo.toml -- start --source .",
+    "preview": "cargo +1.99.1 run --locked --release --manifest-path rust/default-build/Cargo.toml -- preview --source .",
+    "start:reference": "node tools/local-server.js",
+    "vercel-build": "node rust/default-build/bootstrap-loader.mjs .",
+    "verciel-build": "node rust/default-build/bootstrap-loader.mjs .",
+    "build:cloudflare": "cargo +1.99.1 run --locked --release --manifest-path rust/default-build/Cargo.toml -- build cloudflare --source .",
+    "lint": "cargo +1.99.1 run --locked --release --manifest-path rust/cli/Cargo.toml --",
+    "fetch:mcst": "cargo +1.99.1 run --locked --release --manifest-path rust/tools/Cargo.toml -- fetch-mcst-terms",
+    "score:mcst": "cargo +1.99.1 run --locked --release --manifest-path rust/tools/Cargo.toml -- score-mcst-candidates",
+    "test": "cargo +1.99.1 run --locked --manifest-path rust/pipeline/Cargo.toml -- reference-tests --source .",
     "test:watch": "vitest",
-    "fetch:mcst": "node scripts/fetch-mcst-terms.js",
-    "score:mcst": "node scripts/score-mcst-candidates.js"
+    "test:reference": "cargo +1.99.1 run --locked --manifest-path rust/pipeline/Cargo.toml -- reference-tests --source ."
   },
   "keywords": [
     "krds",
@@ -33,10 +42,8 @@
     "type": "git",
     "url": "https://github.com/thenisaid/krds-ux-writing"
   },
-  "engines": {
-    "node": "^20.19.0 || >=22.12.0"
-  },
   "devDependencies": {
     "vitest": "^4.1.6"
-  }
+  },
+  "private": true
 }

@@ -1,0 +1,54 @@
+def rust_test_spans(data):
+    # Balanced lexical spans retain exact existing test bytes, including raw
+    # Rust strings, escaped characters and nested block comments.
+    text = data.decode('utf-8')
+    output = {}
+    pattern = r'#\[test\]\s*(?:#\[[^\n]+\]\s*)*(?:pub\s+)?fn\s+(\w+)\s*\('
+    for match in re.finditer(pattern, text):
+        start = text.index('{', match.end())
+        index, depth = start, 0
+        while index < len(text):
+            if text.startswith('//', index):
+                ending = text.find('\n', index)
+                index = len(text) if ending < 0 else ending
+                continue
+            if text.startswith('/*', index):
+                count = 1
+                index += 2
+                while count and index < len(text):
+                    if text.startswith('/*', index):
+                        count += 1
+                        index += 2
+                    elif text.startswith('*/', index):
+                        count -= 1
+                        index += 2
+                    else:
+                        index += 1
+                continue
+            raw = re.match(r'(?:br|r)(#*)"', text[index:])
+            if raw:
+                ending = '"' + raw.group(1)
+                index = text.index(ending, index + raw.end()) + len(ending)
+                continue
+            if text[index] == '"' or (text[index] == "'" and re.match(r"'(?:[^'\\]|\\(?:.|u\{[0-9a-fA-F]+\}))'", text[index:])):
+                quote = text[index]
+                index += 1
+                while index < len(text):
+                    if text[index] == '\\':
+                        index += 2
+                    elif text[index] == quote:
+                        index += 1
+                        break
+                    else:
+                        index += 1
+                continue
+            if text[index] == '{':
+                depth += 1
+            elif text[index] == '}':
+                depth -= 1
+                if depth == 0:
+                    index += 1
+                    break
+            index += 1
+        output[match.group(1)] = text[match.start():index].encode('utf-8')
+    return output

@@ -1,0 +1,177 @@
+{
+  "schema": "krds/historical-package-fixture-diagnostics@1",
+  "origin": "http://127.0.0.1:52442",
+  "historical_package": "rust/dist/final-coercion-internal",
+  "historical_package_git_head": "93b3153b78f6f1f8f72d8f32ddfcc0316c1ece85",
+  "current_head_product_qualification": false,
+  "node_version": "v22.23.5",
+  "guarded_inputs": {
+    "rust/verification/product-final/fixture.rs": {
+      "path": "rust/verification/product-final/fixture.rs",
+      "bytes": 10705,
+      "sha256": "537be413c3938036b8f6fbef329d2d70685c9993f3d68df599a1b5581b7cadcc",
+      "mode": 420
+    },
+    "rust/verification/product-final/inputs/host-sinks.js": {
+      "path": "rust/verification/product-final/inputs/host-sinks.js",
+      "bytes": 6493,
+      "sha256": "c09821218e0958310e2b66d15fea4a954ce3d96f50ee025eadba8d5f0bd18831",
+      "mode": 420
+    },
+    "rust/verification/product-final/inputs/reference-sources.json": {
+      "path": "rust/verification/product-final/inputs/reference-sources.json",
+      "bytes": 509757,
+      "sha256": "6bf77a5b706e9aae2e45d03438b71c419fa325b691e886ab20ba5b07d6c1460f",
+      "mode": 420
+    },
+    "rust/verification/product-final/scripts/browser-pairs.mjs": {
+      "path": "rust/verification/product-final/scripts/browser-pairs.mjs",
+      "bytes": 49087,
+      "sha256": "21d2951c3d8c201a8223ec2be85ec9042571cf093c0726225b18b7f3d13d10e7",
+      "mode": 420
+    },
+    "rust/build/hosted-a7623c0-1/product-fixture-server": {
+      "path": "rust/build/hosted-a7623c0-1/product-fixture-server",
+      "bytes": 594040,
+      "sha256": "ab341c203b035d030c9ed654aec07cad80578576684794a98da03c1cfcebdf96",
+      "mode": 493
+    }
+  },
+  "guarded_inputs_unchanged": true,
+  "package_files": 103,
+  "package_unchanged": true,
+  "commands": [
+    {
+      "label": "historical-preview",
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/final-coercion-internal/krds-preview"
+      ],
+      "pid": 36780,
+      "environment": {
+        "PORT": "52439",
+        "KRDS_ASSET_ROOT": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/final-coercion-internal/site"
+      }
+    },
+    {
+      "label": "current-native-fixture",
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/build/hosted-a7623c0-1/product-fixture-server",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/diagnostic-owner",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/final-coercion-internal",
+        "127.0.0.1:52439"
+      ],
+      "pid": 36781,
+      "environment": {}
+    },
+    {
+      "label": "hosted-a762-json-fixture-control",
+      "argv": [
+        "/opt/homebrew/opt/node@22/bin/node",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs",
+        "generator-http-error-coercion-"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.078361500054598,
+      "summary": {
+        "path": "rust/verification/product-final/evidence/hosted-a762-json-fixture-control/summary-generator-http-error-coercion-.json",
+        "bytes": 1047,
+        "sha256": "d94ee04a176e5b6c30aa3a6f1f4e0b2010225024855616d4b7201577fc11cd05",
+        "mode": 420
+      },
+      "expected_scenarios": 3,
+      "passing_scenarios": 3,
+      "passed": true,
+      "stdout": {
+        "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/diagnostic-owner/hosted-a762-json-fixture-control.stdout",
+        "bytes": 594,
+        "sha256": "1c53682471530761196698ab010c1928f7623a7726e1ff1068e444e464ddf5ec",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/diagnostic-owner/hosted-a762-json-fixture-control.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "environment": {
+        "PRODUCT_FINAL_RUN": "hosted-a762-json-fixture-control",
+        "PRODUCT_FINAL_FIXTURE_URL": "http://127.0.0.1:52442",
+        "PRODUCT_FINAL_PACKAGE": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/final-coercion-internal"
+      }
+    },
+    {
+      "label": "hosted-a762-focus-fixture-control",
+      "argv": [
+        "/opt/homebrew/opt/node@22/bin/node",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs",
+        "lint-ai-clear-stale-focus"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.0715555418282747,
+      "summary": {
+        "path": "rust/verification/product-final/evidence/hosted-a762-focus-fixture-control/summary-lint-ai-clear-stale-focus.json",
+        "bytes": 544,
+        "sha256": "2eef4561347777f315d0c888a0a29f1d763f8553fa30b5b0f78ee5e80fae0ec0",
+        "mode": 420
+      },
+      "expected_scenarios": 1,
+      "passing_scenarios": 1,
+      "passed": true,
+      "stdout": {
+        "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/diagnostic-owner/hosted-a762-focus-fixture-control.stdout",
+        "bytes": 239,
+        "sha256": "f3a495b5b138f2c2dd11c654d3964870901e73e981492b9243b21617c252a150",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/diagnostic-owner/hosted-a762-focus-fixture-control.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "environment": {
+        "PRODUCT_FINAL_RUN": "hosted-a762-focus-fixture-control",
+        "PRODUCT_FINAL_FIXTURE_URL": "http://127.0.0.1:52442",
+        "PRODUCT_FINAL_PACKAGE": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/final-coercion-internal"
+      }
+    },
+    {
+      "label": "current-native-fixture-owned-process-stop",
+      "pid": 36781,
+      "exit_code": -15,
+      "stdout": {
+        "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/diagnostic-owner/current-native-fixture.stdout",
+        "bytes": 67,
+        "sha256": "339bf9450c493484082aae32bd47bcfa606a2da6d7d39f979d0a78a1c774d860",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/diagnostic-owner/current-native-fixture.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "label": "historical-preview-owned-process-stop",
+      "pid": 36780,
+      "exit_code": -15,
+      "stdout": {
+        "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/diagnostic-owner/historical-preview.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/verification/product-final/evidence/hosted-a7623c0-fixture-source-20261208/diagnostic-owner/historical-preview.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    }
+  ],
+  "passed": true,
+  "error": null,
+  "policy": "diagnose corrected fixture construction only; original failed summaries remain unchanged; final-head complete product qualification is still required"
+}

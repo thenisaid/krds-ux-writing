@@ -1,0 +1,2369 @@
+{
+  "source": {
+    "path": "rust/final-integration-audit/closing-lint-blocking-paths.tsv",
+    "sha256": "7b501ee49b9e22d02d93ca79f672fe294d830bde81afdb45b880d7502244dd9a",
+    "bytes": 8207,
+    "role": "remaining-audit-blocker-input",
+    "snapshot": "rust/documentation-evidence/inputs/7b501ee49b9e22d02d93ca79f672fe294d830bde81afdb45b880d7502244dd9a"
+  },
+  "archive_manifest": {
+    "path": "rust/fixture-assets/bundle/manifest.json",
+    "sha256": "6c79a2fc50c7af2e824e062c7d4460e26b4da1cce8f1ccf96db62406adcf56b8",
+    "bytes": 20155,
+    "role": "remaining-path-archive-mapping",
+    "snapshot": "rust/documentation-evidence/inputs/6c79a2fc50c7af2e824e062c7d4460e26b4da1cce8f1ccf96db62406adcf56b8"
+  },
+  "binary": {
+    "path": "rust/cli/target/release/krds-lint",
+    "sha256": "7544134d2837122bdd34b8d9c04b341478c59e9c97af2e728f0f873b13e5e5ce",
+    "bytes": 3399536,
+    "role": "remaining-path-native-binary"
+  },
+  "rows": [
+    {
+      "path": "rust/characterization/orca-cli-guide.md",
+      "input": {
+        "path": "rust/characterization/orca-cli-guide.md",
+        "sha256": "615c74c8341188b9e0e6043bd86ac172551efc849ad6ca2403f0345a8686e3c8",
+        "bytes": 44858,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/615c74c8341188b9e0e6043bd86ac172551efc849ad6ca2403f0345a8686e3c8"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/characterization/orca-cli-guide.md"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 2,
+        "errors": 2,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 11,
+          "col": 23,
+          "match": "HTTP",
+          "message": "영문 단독 표기 \"HTTP\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 257,
+          "col": 74,
+          "match": "HTTP",
+          "message": "영문 단독 표기 \"HTTP\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "00a9dbe3cbb5e29ac1840345a4c7590d5937f9387a9be89044baccb40beaafbe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/cli/fixtures/input/--named.txt",
+      "input": {
+        "path": "rust/cli/fixtures/input/--named.txt",
+        "sha256": "2099cd7f323c38ac89f0ebc4dd140529ccb048fb87aa42935038b81b0325020d",
+        "bytes": 6,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/2099cd7f323c38ac89f0ebc4dd140529ccb048fb87aa42935038b81b0325020d"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/fixtures/input/--named.txt"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "admin-jargon",
+          "severity": "error",
+          "category": "행정 관습어",
+          "line": 1,
+          "col": 1,
+          "match": "귀하",
+          "message": "행정어/금지어: \"귀하\"",
+          "suggestion": "→ 고객님, 신청인",
+          "applyable": false,
+          "applyText": "고객님, 신청인"
+        }
+      ],
+      "stdout_sha256": "8eae97420c237687168bb050dc2691bb9f79182f340378c08e9aa4580daac90e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/cli/fixtures/input/one.txt",
+      "input": {
+        "path": "rust/cli/fixtures/input/one.txt",
+        "sha256": "1d711e6fa705b44e29fd2e16769f4b32e2f98182532f031a80173c8f6355db76",
+        "bytes": 48,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/1d711e6fa705b44e29fd2e16769f4b32e2f98182532f031a80173c8f6355db76"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/fixtures/input/one.txt"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "admin-jargon",
+          "severity": "error",
+          "category": "행정 관습어",
+          "line": 1,
+          "col": 3,
+          "match": "귀하",
+          "message": "행정어/금지어: \"귀하\"",
+          "suggestion": "→ 고객님, 신청인",
+          "applyable": false,
+          "applyText": "고객님, 신청인"
+        }
+      ],
+      "stdout_sha256": "e19d2fcf29c8917aa47e9bb3fe151c0b5c258d5557b85903c5e28a6e09cbe990",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/cloudflare/evidence/official-assets-headers.md",
+      "input": {
+        "path": "rust/cloudflare/evidence/official-assets-headers.md",
+        "sha256": "7cb20b83d14ce12bde8d580c59d8dc5aeb861f824ebe5ea41a5408fc8f071a39",
+        "bytes": 14855,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/7cb20b83d14ce12bde8d580c59d8dc5aeb861f824ebe5ea41a5408fc8f071a39"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cloudflare/evidence/official-assets-headers.md"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 10,
+        "errors": 10,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 26,
+          "col": 298,
+          "match": "MIME",
+          "message": "영문 단독 표기 \"MIME\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 157,
+          "col": 38,
+          "match": "CORS",
+          "message": "영문 단독 표기 \"CORS\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 166,
+          "col": 90,
+          "match": "CORS",
+          "message": "영문 단독 표기 \"CORS\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 166,
+          "col": 262,
+          "match": "CORS",
+          "message": "영문 단독 표기 \"CORS\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 192,
+          "col": 357,
+          "match": "CORS",
+          "message": "영문 단독 표기 \"CORS\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 194,
+          "col": 207,
+          "match": "HTTP",
+          "message": "영문 단독 표기 \"HTTP\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 196,
+          "col": 85,
+          "match": "HTTP",
+          "message": "영문 단독 표기 \"HTTP\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 198,
+          "col": 69,
+          "match": "HTTP",
+          "message": "영문 단독 표기 \"HTTP\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 200,
+          "col": 133,
+          "match": "HTTP",
+          "message": "영문 단독 표기 \"HTTP\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 202,
+          "col": 147,
+          "match": "HTTP",
+          "message": "영문 단독 표기 \"HTTP\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "f2f7cfca15b25fd76deaa9df78078b84a7b863a992b107425b6ce4c3fb19eb93",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/desktop/evidence/windows-pe-baseline.txt",
+      "input": {
+        "path": "rust/desktop/evidence/windows-pe-baseline.txt",
+        "sha256": "b4954ca27af88d81bd7f6cd5e23faa2c96a10dd004ccb9b28bf16b1a5d6d623b",
+        "bytes": 12740,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/b4954ca27af88d81bd7f6cd5e23faa2c96a10dd004ccb9b28bf16b1a5d6d623b"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/desktop/evidence/windows-pe-baseline.txt"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 2,
+        "errors": 2,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 3,
+          "col": 9,
+          "match": "COFF",
+          "message": "영문 단독 표기 \"COFF\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 77,
+          "col": 5,
+          "match": "IATRVA",
+          "message": "영문 단독 표기 \"IATRVA\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "06231cf402703ad1c69dc546c5134a636c3c35b3cb408c9f21a35424cd372e2b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/desktop/evidence/windows-pe.txt",
+      "input": {
+        "path": "rust/desktop/evidence/windows-pe.txt",
+        "sha256": "f4c6068779dd6bd8ba6bbc0c9b2d6f4f16745cdedfada99fef977aac2d1cbb85",
+        "bytes": 11449,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/f4c6068779dd6bd8ba6bbc0c9b2d6f4f16745cdedfada99fef977aac2d1cbb85"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/desktop/evidence/windows-pe.txt"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 2,
+        "errors": 2,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 3,
+          "col": 9,
+          "match": "COFF",
+          "message": "영문 단독 표기 \"COFF\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 77,
+          "col": 5,
+          "match": "IATRVA",
+          "message": "영문 단독 표기 \"IATRVA\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "06231cf402703ad1c69dc546c5134a636c3c35b3cb408c9f21a35424cd372e2b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/desktop/evidence/windows-toolchain.txt",
+      "input": {
+        "path": "rust/desktop/evidence/windows-toolchain.txt",
+        "sha256": "a8ca7fc8a0adc5de58cb78c6239ce1c18e8d086357d940607163325c8ff287d1",
+        "bytes": 369,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/a8ca7fc8a0adc5de58cb78c6239ce1c18e8d086357d940607163325c8ff287d1"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/desktop/evidence/windows-toolchain.txt"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 7,
+          "col": 1,
+          "match": "LLVM",
+          "message": "영문 단독 표기 \"LLVM\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "6792f8be1b5b6315e1f85b240ebcc4e6e2a2e4babf7f0461f9f93893bc6a4c53",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/domain-reference/extract/source/principles.md",
+      "status": "absent-in-current-checkout",
+      "previous_sha256": "cf6d39036ceff8c80f15dcc6a1a2fe39c1e9e7cb8e0eeb977a6aa5565b09f707",
+      "archive_manifest_entry": {
+        "path_base64": "cnVzdC9kb21haW4tcmVmZXJlbmNlL2V4dHJhY3Qvc291cmNlL3ByaW5jaXBsZXMubWQ=",
+        "path_utf8": "rust/domain-reference/extract/source/principles.md",
+        "kind": "file",
+        "mode": 420,
+        "bytes": 532301,
+        "sha256": "cf6d39036ceff8c80f15dcc6a1a2fe39c1e9e7cb8e0eeb977a6aa5565b09f707"
+      },
+      "archive_hash_matches_previous": true,
+      "known_asset_replacement": null
+    },
+    {
+      "path": "rust/final-audit/byte-path-regression-escalation.txt",
+      "input": {
+        "path": "rust/final-audit/byte-path-regression-escalation.txt",
+        "sha256": "c12f70f160b4a0f23329e0d9353006d4775a737ac4d86e2895c5fc0edf40c0dd",
+        "bytes": 1073,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/c12f70f160b4a0f23329e0d9353006d4775a737ac4d86e2895c5fc0edf40c0dd"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/byte-path-regression-escalation.txt"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 1,
+          "col": 167,
+          "match": "PATH",
+          "message": "영문 단독 표기 \"PATH\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "eb6665a490b7631eeb18ea0b6d5183b9ee0bf7e9147ac1e941ffee3be3a10359",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/final-audit/deep-json-regression-escalation.txt",
+      "input": {
+        "path": "rust/final-audit/deep-json-regression-escalation.txt",
+        "sha256": "116805efffa27beceb74ad5492d64a87772f19601ab82bd3cc99b7a750107883",
+        "bytes": 1487,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/116805efffa27beceb74ad5492d64a87772f19601ab82bd3cc99b7a750107883"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/deep-json-regression-escalation.txt"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 4,
+        "errors": 3,
+        "warnings": 1,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 1,
+          "col": 18,
+          "match": "HTTP",
+          "message": "영문 단독 표기 \"HTTP\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 1,
+          "col": 92,
+          "match": "POST",
+          "message": "영문 단독 표기 \"POST\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "forbidden-char-tilde",
+          "severity": "warning",
+          "category": "금지 문자: 물결표(~)",
+          "line": 1,
+          "col": 277,
+          "match": "~",
+          "message": "물결표(~) — \"부터\", \"까지\", \"-\" 또는 구체적 표현으로 대체하세요.",
+          "suggestion": "→ \"5만원부터 10만원까지\", \"5-10만원\"",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 1,
+          "col": 373,
+          "match": "SIGABRT",
+          "message": "영문 단독 표기 \"SIGABRT\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "60e2ffa59e1a942f0ed0531eb3f5365818bb11ca603fa7fa93fbd092ab4a90fe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/final-audit/orca-orca-cli-1.4.288.md",
+      "input": {
+        "path": "rust/final-audit/orca-orca-cli-1.4.288.md",
+        "sha256": "615c74c8341188b9e0e6043bd86ac172551efc849ad6ca2403f0345a8686e3c8",
+        "bytes": 44858,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/615c74c8341188b9e0e6043bd86ac172551efc849ad6ca2403f0345a8686e3c8"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/orca-orca-cli-1.4.288.md"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 2,
+        "errors": 2,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 11,
+          "col": 23,
+          "match": "HTTP",
+          "message": "영문 단독 표기 \"HTTP\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 257,
+          "col": 74,
+          "match": "HTTP",
+          "message": "영문 단독 표기 \"HTTP\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "00a9dbe3cbb5e29ac1840345a4c7590d5937f9387a9be89044baccb40beaafbe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/final-audit/orca-orchestration-1.4.288.md",
+      "input": {
+        "path": "rust/final-audit/orca-orchestration-1.4.288.md",
+        "sha256": "08d9613e7609d22e93795c23fb292c0831c700bc6bf414569d3258b4ccb2247b",
+        "bytes": 11326,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/08d9613e7609d22e93795c23fb292c0831c700bc6bf414569d3258b4ccb2247b"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/orca-orchestration-1.4.288.md"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 57,
+          "col": 42,
+          "match": "POSIX",
+          "message": "영문 단독 표기 \"POSIX\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "bf4c552a9c43f89616bc5bd15de2607b7ab8451eeda6a9e77d94bd0a4ddaeb5f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/final-audit/regression-escalation.txt",
+      "input": {
+        "path": "rust/final-audit/regression-escalation.txt",
+        "sha256": "34e704c2a9d56ca0e93508d89c19183ebd776960538da1bb8214326eaa53d1bc",
+        "bytes": 1477,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/34e704c2a9d56ca0e93508d89c19183ebd776960538da1bb8214326eaa53d1bc"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-audit/regression-escalation.txt"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 4,
+        "errors": 4,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 1,
+          "col": 112,
+          "match": "OPTIONS",
+          "message": "영문 단독 표기 \"OPTIONS\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 1,
+          "col": 387,
+          "match": "OPTIONS",
+          "message": "영문 단독 표기 \"OPTIONS\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 1,
+          "col": 427,
+          "match": "POST",
+          "message": "영문 단독 표기 \"POST\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 1,
+          "col": 526,
+          "match": "CORS",
+          "message": "영문 단독 표기 \"CORS\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "914729c786ad9f455a368db09608b8c8c7020a753e331795919f654c0bb62c4b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/final-integration-audit/lint-gate-escalation.txt",
+      "input": {
+        "path": "rust/final-integration-audit/lint-gate-escalation.txt",
+        "sha256": "b9868720aa5ea6b2d28be1c37d929dd7c66bca15e9728434387947721538f39d",
+        "bytes": 1857,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/b9868720aa5ea6b2d28be1c37d929dd7c66bca15e9728434387947721538f39d"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-integration-audit/lint-gate-escalation.txt"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 2,
+        "errors": 2,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 1,
+          "col": 148,
+          "match": "HEAD",
+          "message": "영문 단독 표기 \"HEAD\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 1,
+          "col": 457,
+          "match": "FAIL",
+          "message": "영문 단독 표기 \"FAIL\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "f20740f09a3a000ec89d0eb694ed0e8b383c507cd4d12049eb90704592c6bccb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/final-integration-audit/orca-orchestration-guide.md",
+      "input": {
+        "path": "rust/final-integration-audit/orca-orchestration-guide.md",
+        "sha256": "08d9613e7609d22e93795c23fb292c0831c700bc6bf414569d3258b4ccb2247b",
+        "bytes": 11326,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/08d9613e7609d22e93795c23fb292c0831c700bc6bf414569d3258b4ccb2247b"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-integration-audit/orca-orchestration-guide.md"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 57,
+          "col": 42,
+          "match": "POSIX",
+          "message": "영문 단독 표기 \"POSIX\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "bf4c552a9c43f89616bc5bd15de2607b7ab8451eeda6a9e77d94bd0a4ddaeb5f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/reference-cloudflare/suffix.txt",
+      "input": {
+        "path": "rust/reference-cloudflare/suffix.txt",
+        "sha256": "d42a94af284e1a745bdcc67e1ccc063cdbaa6c3ede56e214232aaaf1a616ed10",
+        "bytes": 3269,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/d42a94af284e1a745bdcc67e1ccc063cdbaa6c3ede56e214232aaaf1a616ed10"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/reference-cloudflare/suffix.txt"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 3,
+        "errors": 3,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 43,
+          "col": 36,
+          "match": "POST",
+          "message": "영문 단독 표기 \"POST\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 45,
+          "col": 43,
+          "match": "HEAD",
+          "message": "영문 단독 표기 \"HEAD\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 47,
+          "col": 32,
+          "match": "OPTIONS",
+          "message": "영문 단독 표기 \"OPTIONS\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "b8284aaef57ad35f6b5fdd2f94b23dab2499828d4fd45d1b5deaf3bae8aa7040",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/reference-edge/suffix.txt",
+      "input": {
+        "path": "rust/reference-edge/suffix.txt",
+        "sha256": "7cc67e0bb70501ecee02d202897018728fcc5d6c52054f4467ad0c7e63f069b0",
+        "bytes": 3172,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/7cc67e0bb70501ecee02d202897018728fcc5d6c52054f4467ad0c7e63f069b0"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/reference-edge/suffix.txt"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 2,
+        "errors": 2,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 43,
+          "col": 36,
+          "match": "POST",
+          "message": "영문 단독 표기 \"POST\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 45,
+          "col": 43,
+          "match": "HEAD",
+          "message": "영문 단독 표기 \"HEAD\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "50515acb06192035f4076bb5faba5f303e4a895dcbceb27064aaad0cd026f60f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/reference-native/suffix.txt",
+      "input": {
+        "path": "rust/reference-native/suffix.txt",
+        "sha256": "4ce26f69ce65faca7e871dc5e9301add78f5e225e690c73edc5c9be5e57fbe61",
+        "bytes": 4002,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/4ce26f69ce65faca7e871dc5e9301add78f5e225e690c73edc5c9be5e57fbe61"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/reference-native/suffix.txt"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 59,
+          "col": 45,
+          "match": "POST",
+          "message": "영문 단독 표기 \"POST\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "f33de3ecffb36ff4b842b97e0d620b7226d3832a7a83a5e83d550464fabaaeea",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/reference-project/.claude/commands/test-server.md",
+      "status": "absent-in-current-checkout",
+      "previous_sha256": "52637885ce9bc03d2966c071a801b4f8ba257e7a7e2aa5ce42f360ff23d74098",
+      "archive_manifest_entry": {
+        "path_base64": "cnVzdC9yZWZlcmVuY2UtcHJvamVjdC8uY2xhdWRlL2NvbW1hbmRzL3Rlc3Qtc2VydmVyLm1k",
+        "path_utf8": "rust/reference-project/.claude/commands/test-server.md",
+        "kind": "file",
+        "mode": 420,
+        "bytes": 1488,
+        "sha256": "52637885ce9bc03d2966c071a801b4f8ba257e7a7e2aa5ce42f360ff23d74098"
+      },
+      "archive_hash_matches_previous": true,
+      "known_asset_replacement": null
+    },
+    {
+      "path": "rust/reference-project/CLAUDE.md",
+      "status": "absent-in-current-checkout",
+      "previous_sha256": "978f72d6ab74fce146e6cc08490894d0279d418892a9f434a0c7073c9ade0d5f",
+      "archive_manifest_entry": {
+        "path_base64": "cnVzdC9yZWZlcmVuY2UtcHJvamVjdC9DTEFVREUubWQ=",
+        "path_utf8": "rust/reference-project/CLAUDE.md",
+        "kind": "file",
+        "mode": 420,
+        "bytes": 11088,
+        "sha256": "978f72d6ab74fce146e6cc08490894d0279d418892a9f434a0c7073c9ade0d5f"
+      },
+      "archive_hash_matches_previous": true,
+      "known_asset_replacement": null
+    },
+    {
+      "path": "rust/reference-project/TESTING.md",
+      "status": "absent-in-current-checkout",
+      "previous_sha256": "efe25739c412de227650af09953ead1bff95a29ccd19f72a9919f37eba73df92",
+      "archive_manifest_entry": {
+        "path_base64": "cnVzdC9yZWZlcmVuY2UtcHJvamVjdC9URVNUSU5HLm1k",
+        "path_utf8": "rust/reference-project/TESTING.md",
+        "kind": "file",
+        "mode": 420,
+        "bytes": 6806,
+        "sha256": "efe25739c412de227650af09953ead1bff95a29ccd19f72a9919f37eba73df92"
+      },
+      "archive_hash_matches_previous": true,
+      "known_asset_replacement": null
+    },
+    {
+      "path": "rust/research/platform-runner/evidence/official-cargo-workspaces.html",
+      "input": {
+        "path": "rust/research/platform-runner/evidence/official-cargo-workspaces.html",
+        "sha256": "08c04f7c0ab4234d1e69eb63d005c9fa2891f0e0faf1219b2f9f44378d391b93",
+        "bytes": 39294,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/08c04f7c0ab4234d1e69eb63d005c9fa2891f0e0faf1219b2f9f44378d391b93"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/evidence/official-cargo-workspaces.html"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 3,
+        "errors": 3,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 360,
+          "col": 12,
+          "match": "MSRV",
+          "message": "영문 단독 표기 \"MSRV\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 403,
+          "col": 12,
+          "match": "MSRV",
+          "message": "영문 단독 표기 \"MSRV\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 425,
+          "col": 12,
+          "match": "MSRV",
+          "message": "영문 단독 표기 \"MSRV\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "fc14f54b763ccdd515742feacbbeec2cf15512284eb8106a82f58ae73da59e79",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/research/posix-glob.html",
+      "input": {
+        "path": "rust/research/posix-glob.html",
+        "sha256": "186fe1dca2d0c5abcdbbccf7044aebee2869de6923d10d2b8353541f499c199f",
+        "bytes": 24957,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/186fe1dca2d0c5abcdbbccf7044aebee2869de6923d10d2b8353541f499c199f"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/posix-glob.html"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 34,
+        "errors": 34,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 13,
+          "col": 13,
+          "match": "NAVHEADER",
+          "message": "영문 단독 표기 \"NAVHEADER\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 25,
+          "col": 1,
+          "match": "IEEE",
+          "message": "영문 단독 표기 \"IEEE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 26,
+          "col": 27,
+          "match": "IEEE",
+          "message": "영문 단독 표기 \"IEEE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 29,
+          "col": 68,
+          "match": "NAME",
+          "message": "영문 단독 표기 \"NAME\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 31,
+          "col": 68,
+          "match": "SYNOPSIS",
+          "message": "영문 단독 표기 \"SYNOPSIS\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 41,
+          "col": 68,
+          "match": "DESCRIPTION",
+          "message": "영문 단독 표기 \"DESCRIPTION\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 190,
+          "col": 2,
+          "match": "EACCES",
+          "message": "영문 단독 표기 \"EACCES\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 190,
+          "col": 12,
+          "match": "ENAMETOOLONG",
+          "message": "영문 단독 표기 \"ENAMETOOLONG\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 190,
+          "col": 32,
+          "match": "ELOOP",
+          "message": "영문 단독 표기 \"ELOOP\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 193,
+          "col": 68,
+          "match": "RETURN VALUE",
+          "message": "영문 단독 표기 \"RETURN VALUE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 221,
+          "col": 68,
+          "match": "EXAMPLES",
+          "message": "영문 단독 표기 \"EXAMPLES\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 237,
+          "col": 39,
+          "match": "NULL",
+          "message": "영문 단독 표기 \"NULL\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 250,
+          "col": 39,
+          "match": "NULL",
+          "message": "영문 단독 표기 \"NULL\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 251,
+          "col": 51,
+          "match": "NULL",
+          "message": "영문 단독 표기 \"NULL\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 254,
+          "col": 68,
+          "match": "APPLICATION USAGE",
+          "message": "영문 단독 표기 \"APPLICATION USAGE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 271,
+          "col": 79,
+          "match": "XRAT",
+          "message": "영문 단독 표기 \"XRAT\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 277,
+          "col": 68,
+          "match": "RATIONALE",
+          "message": "영문 단독 표기 \"RATIONALE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 308,
+          "col": 29,
+          "match": "EACCES",
+          "message": "영문 단독 표기 \"EACCES\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 308,
+          "col": 39,
+          "match": "ENAMETOOLONG",
+          "message": "영문 단독 표기 \"ENAMETOOLONG\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 308,
+          "col": 59,
+          "match": "ELOOP",
+          "message": "영문 단독 표기 \"ELOOP\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 319,
+          "col": 2,
+          "match": "ENOENT",
+          "message": "영문 단독 표기 \"ENOENT\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 321,
+          "col": 6,
+          "match": "ENOTDIR",
+          "message": "영문 단독 표기 \"ENOTDIR\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 323,
+          "col": 68,
+          "match": "FUTURE DIRECTIONS",
+          "message": "영문 단독 표기 \"FUTURE DIRECTIONS\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 329,
+          "col": 72,
+          "match": "ALSO",
+          "message": "영문 단독 표기 \"ALSO\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 338,
+          "col": 68,
+          "match": "CHANGE HISTORY",
+          "message": "영문 단독 표기 \"CHANGE HISTORY\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 340,
+          "col": 57,
+          "match": "POSIX",
+          "message": "영문 단독 표기 \"POSIX\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 344,
+          "col": 44,
+          "match": "BASE",
+          "message": "영문 단독 표기 \"BASE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 356,
+          "col": 67,
+          "match": "EXAMPLES",
+          "message": "영문 단독 표기 \"EXAMPLES\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 368,
+          "col": 24,
+          "match": "UNIX",
+          "message": "영문 단독 표기 \"UNIX\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 369,
+          "col": 1,
+          "match": "POSIX",
+          "message": "영문 단독 표기 \"POSIX\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 369,
+          "col": 30,
+          "match": "IEEE",
+          "message": "영문 단독 표기 \"IEEE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 370,
+          "col": 27,
+          "match": "IEEE",
+          "message": "영문 단독 표기 \"IEEE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 372,
+          "col": 119,
+          "match": "XRAT",
+          "message": "영문 단독 표기 \"XRAT\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 375,
+          "col": 13,
+          "match": "NAVHEADER",
+          "message": "영문 단독 표기 \"NAVHEADER\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "020c8e716b9678e3e8e4467ddb71d8f548a7da947cb89373587778adf85d4019",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/research/posix-uselocale.html",
+      "input": {
+        "path": "rust/research/posix-uselocale.html",
+        "sha256": "160f8c7d8299468c01877be2760555c043d03d73e6b3f003bde44526c29e4e90",
+        "bytes": 7651,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/160f8c7d8299468c01877be2760555c043d03d73e6b3f003bde44526c29e4e90"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/posix-uselocale.html"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 23,
+        "errors": 23,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 13,
+          "col": 13,
+          "match": "NAVHEADER",
+          "message": "영문 단독 표기 \"NAVHEADER\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 26,
+          "col": 1,
+          "match": "IEEE",
+          "message": "영문 단독 표기 \"IEEE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 27,
+          "col": 27,
+          "match": "IEEE",
+          "message": "영문 단독 표기 \"IEEE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 30,
+          "col": 68,
+          "match": "NAME",
+          "message": "영문 단독 표기 \"NAME\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 32,
+          "col": 68,
+          "match": "SYNOPSIS",
+          "message": "영문 단독 표기 \"SYNOPSIS\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 39,
+          "col": 68,
+          "match": "DESCRIPTION",
+          "message": "영문 단독 표기 \"DESCRIPTION\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 64,
+          "col": 68,
+          "match": "RETURN VALUE",
+          "message": "영문 단독 표기 \"RETURN VALUE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 75,
+          "col": 6,
+          "match": "EINVAL",
+          "message": "영문 단독 표기 \"EINVAL\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 81,
+          "col": 68,
+          "match": "EXAMPLES",
+          "message": "영문 단독 표기 \"EXAMPLES\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 85,
+          "col": 68,
+          "match": "APPLICATION USAGE",
+          "message": "영문 단독 표기 \"APPLICATION USAGE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 92,
+          "col": 68,
+          "match": "RATIONALE",
+          "message": "영문 단독 표기 \"RATIONALE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 96,
+          "col": 68,
+          "match": "FUTURE DIRECTIONS",
+          "message": "영문 단독 표기 \"FUTURE DIRECTIONS\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 100,
+          "col": 72,
+          "match": "ALSO",
+          "message": "영문 단독 표기 \"ALSO\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 107,
+          "col": 68,
+          "match": "CHANGE HISTORY",
+          "message": "영문 단독 표기 \"CHANGE HISTORY\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 110,
+          "col": 4,
+          "match": "POSIX",
+          "message": "영문 단독 표기 \"POSIX\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 111,
+          "col": 4,
+          "match": "POSIX",
+          "message": "영문 단독 표기 \"POSIX\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 116,
+          "col": 1,
+          "match": "ALSO",
+          "message": "영문 단독 표기 \"ALSO\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 123,
+          "col": 24,
+          "match": "UNIX",
+          "message": "영문 단독 표기 \"UNIX\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 124,
+          "col": 1,
+          "match": "POSIX",
+          "message": "영문 단독 표기 \"POSIX\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 124,
+          "col": 30,
+          "match": "IEEE",
+          "message": "영문 단독 표기 \"IEEE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 125,
+          "col": 27,
+          "match": "IEEE",
+          "message": "영문 단독 표기 \"IEEE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 127,
+          "col": 119,
+          "match": "XRAT",
+          "message": "영문 단독 표기 \"XRAT\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 130,
+          "col": 13,
+          "match": "NAVHEADER",
+          "message": "영문 단독 표기 \"NAVHEADER\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "71853bbd3013d221ab1e603bef033b60cc38ddc7d10f885d3778e8d4e0494636",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/tools-core/fixtures/real/root/detail.md",
+      "status": "absent-in-current-checkout",
+      "previous_sha256": "ec625670e1af99a312d2001d99061df7da269dcfd163b5128d884fef69802dfe",
+      "archive_manifest_entry": {
+        "path_base64": "cnVzdC90b29scy1jb3JlL2ZpeHR1cmVzL3JlYWwvcm9vdC9kZXRhaWwubWQ=",
+        "path_utf8": "rust/tools-core/fixtures/real/root/detail.md",
+        "kind": "file",
+        "mode": 420,
+        "bytes": 87,
+        "sha256": "ec625670e1af99a312d2001d99061df7da269dcfd163b5128d884fef69802dfe"
+      },
+      "archive_hash_matches_previous": true,
+      "known_asset_replacement": null
+    },
+    {
+      "path": "rust/tools/tests/fixtures/raw-env-summary.md",
+      "input": {
+        "path": "rust/tools/tests/fixtures/raw-env-summary.md",
+        "sha256": "5853d54cbe768b770e4f286147d368586a80cb00b0be5f0b9607b2299792014b",
+        "bytes": 350,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/5853d54cbe768b770e4f286147d368586a80cb00b0be5f0b9607b2299792014b"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/tools/tests/fixtures/raw-env-summary.md"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 1,
+        "errors": 1,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 10,
+          "col": 9,
+          "match": "FAIL",
+          "message": "영문 단독 표기 \"FAIL\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "2b276225565f6e8ae6189863b42cb1589d55a2b90dd4f08baba4c9b05b92b10f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/vercel/evidence/official-build-output-config.html",
+      "input": {
+        "path": "rust/vercel/evidence/official-build-output-config.html",
+        "sha256": "ad0ddec1a165e4183e8d2088d067ccc4970df8ae49b065e6e3cb81db80ecc3f3",
+        "bytes": 4305,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/ad0ddec1a165e4183e8d2088d067ccc4970df8ae49b065e6e3cb81db80ecc3f3"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/vercel/evidence/official-build-output-config.html"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 14,
+        "errors": 14,
+        "warnings": 0,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 2,
+          "col": 2,
+          "match": "HEAD",
+          "message": "영문 단독 표기 \"HEAD\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 3,
+          "col": 3,
+          "match": "TITLE",
+          "message": "영문 단독 표기 \"TITLE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 3,
+          "col": 21,
+          "match": "TITLE",
+          "message": "영문 단독 표기 \"TITLE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 4,
+          "col": 3,
+          "match": "LINK REL",
+          "message": "영문 단독 표기 \"LINK REL\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 4,
+          "col": 25,
+          "match": "TYPE",
+          "message": "영문 단독 표기 \"TYPE\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 4,
+          "col": 41,
+          "match": "HREF",
+          "message": "영문 단독 표기 \"HREF\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 6,
+          "col": 3,
+          "match": "HEAD",
+          "message": "영문 단독 표기 \"HEAD\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 8,
+          "col": 2,
+          "match": "BODY LEFTMARGIN",
+          "message": "영문 단독 표기 \"BODY LEFTMARGIN\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 8,
+          "col": 22,
+          "match": "TOPMARGIN",
+          "message": "영문 단독 표기 \"TOPMARGIN\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 8,
+          "col": 36,
+          "match": "MARGINWIDTH",
+          "message": "영문 단독 표기 \"MARGINWIDTH\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 8,
+          "col": 52,
+          "match": "MARGINHEIGHT",
+          "message": "영문 단독 표기 \"MARGINHEIGHT\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 10,
+          "col": 2,
+          "match": "CENTER",
+          "message": "영문 단독 표기 \"CENTER\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 103,
+          "col": 3,
+          "match": "CENTER",
+          "message": "영문 단독 표기 \"CENTER\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 104,
+          "col": 3,
+          "match": "BODY",
+          "message": "영문 단독 표기 \"BODY\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "e69037ca98bfa38733f448eb455fd62a4b9595bc5945de5a109027432fd19bde",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    },
+    {
+      "path": "rust/web-common/assets/ontology-context.txt",
+      "status": "absent-in-current-checkout",
+      "previous_sha256": "701590418777019b8c7f8aa46029a5659b82084e842b90ca2047d7e25b88f94d",
+      "archive_manifest_entry": null,
+      "archive_hash_matches_previous": false,
+      "known_asset_replacement": "rust/web-common/assets/ontology-context.asset"
+    },
+    {
+      "path": "rust/web-product/evidence/wasm-result.txt",
+      "input": {
+        "path": "rust/web-product/evidence/wasm-result.txt",
+        "sha256": "ae0232dcec1e1c0279883c4e6c3b04eed43818984562285fffec8ecad7922369",
+        "bytes": 3768,
+        "role": "remaining-path-native-input",
+        "snapshot": "rust/documentation-evidence/inputs/ae0232dcec1e1c0279883c4e6c3b04eed43818984562285fffec8ecad7922369"
+      },
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/cli/target/release/krds-lint",
+        "--json",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-product/evidence/wasm-result.txt"
+      ],
+      "environment": {
+        "PATH": "",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TMPDIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/documentation-evidence/target/tmp"
+      },
+      "status": "lint-errors",
+      "exit": 1,
+      "summary": {
+        "total": 17,
+        "errors": 4,
+        "warnings": 13,
+        "infos": 0
+      },
+      "issues": [
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 1,
+          "col": 5,
+          "match": "BEGIN UNTRUSTED EXTERNAL CONTENT",
+          "message": "영문 단독 표기 \"BEGIN UNTRUSTED EXTERNAL CONTENT\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        },
+        {
+          "type": "subjective-adverb",
+          "severity": "warning",
+          "category": "주관적 부사",
+          "line": 44,
+          "col": 22,
+          "match": "빠르게",
+          "message": "주관적 부사 \"빠르게\" — 수치 또는 구체적 사실로 대체하세요.",
+          "suggestion": "→ \"3초 안에\", \"2단계로\", \"99.9% 정확도\" 등 수치 기반 표현",
+          "applyable": false
+        },
+        {
+          "type": "forbidden-char-tilde",
+          "severity": "warning",
+          "category": "금지 문자: 물결표(~)",
+          "line": 48,
+          "col": 17,
+          "match": "~",
+          "message": "물결표(~) — \"부터\", \"까지\", \"-\" 또는 구체적 표현으로 대체하세요.",
+          "suggestion": "→ \"5만원부터 10만원까지\", \"5-10만원\"",
+          "applyable": false
+        },
+        {
+          "type": "slash-parallel",
+          "severity": "warning",
+          "category": "슬래시 병렬 나열",
+          "line": 51,
+          "col": 1,
+          "match": "시청/군청",
+          "message": "슬래시 병렬 \"시청/군청\" — \"또는\"/\"과\"/\"및\"으로 풀어쓰세요.",
+          "suggestion": "→ \"신청 또는 이수\", \"신고 및 납부\" 등 명확한 접속사 사용",
+          "applyable": false
+        },
+        {
+          "type": "slash-parallel",
+          "severity": "warning",
+          "category": "슬래시 병렬 나열",
+          "line": 53,
+          "col": 9,
+          "match": "부/처",
+          "message": "슬래시 병렬 \"부/처\" — \"또는\"/\"과\"/\"및\"으로 풀어쓰세요.",
+          "suggestion": "→ \"신청 또는 이수\", \"신고 및 납부\" 등 명확한 접속사 사용",
+          "applyable": false
+        },
+        {
+          "type": "slash-parallel",
+          "severity": "warning",
+          "category": "슬래시 병렬 나열",
+          "line": 54,
+          "col": 1,
+          "match": "공공기관/공기업",
+          "message": "슬래시 병렬 \"공공기관/공기업\" — \"또는\"/\"과\"/\"및\"으로 풀어쓰세요.",
+          "suggestion": "→ \"신청 또는 이수\", \"신고 및 납부\" 등 명확한 접속사 사용",
+          "applyable": false
+        },
+        {
+          "type": "slash-parallel",
+          "severity": "warning",
+          "category": "슬래시 병렬 나열",
+          "line": 54,
+          "col": 11,
+          "match": "공사/공단",
+          "message": "슬래시 병렬 \"공사/공단\" — \"또는\"/\"과\"/\"및\"으로 풀어쓰세요.",
+          "suggestion": "→ \"신청 또는 이수\", \"신고 및 납부\" 등 명확한 접속사 사용",
+          "applyable": false
+        },
+        {
+          "type": "slash-parallel",
+          "severity": "warning",
+          "category": "슬래시 병렬 나열",
+          "line": 55,
+          "col": 7,
+          "match": "교육청/대학교",
+          "message": "슬래시 병렬 \"교육청/대학교\" — \"또는\"/\"과\"/\"및\"으로 풀어쓰세요.",
+          "suggestion": "→ \"신청 또는 이수\", \"신고 및 납부\" 등 명확한 접속사 사용",
+          "applyable": false
+        },
+        {
+          "type": "slash-parallel",
+          "severity": "warning",
+          "category": "슬래시 병렬 나열",
+          "line": 62,
+          "col": 1,
+          "match": "폼/입력",
+          "message": "슬래시 병렬 \"폼/입력\" — \"또는\"/\"과\"/\"및\"으로 풀어쓰세요.",
+          "suggestion": "→ \"신청 또는 이수\", \"신고 및 납부\" 등 명확한 접속사 사용",
+          "applyable": false
+        },
+        {
+          "type": "slash-parallel",
+          "severity": "warning",
+          "category": "슬래시 병렬 나열",
+          "line": 64,
+          "col": 1,
+          "match": "에러/경고",
+          "message": "슬래시 병렬 \"에러/경고\" — \"또는\"/\"과\"/\"및\"으로 풀어쓰세요.",
+          "suggestion": "→ \"신청 또는 이수\", \"신고 및 납부\" 등 명확한 접속사 사용",
+          "applyable": false
+        },
+        {
+          "type": "slash-parallel",
+          "severity": "warning",
+          "category": "슬래시 병렬 나열",
+          "line": 65,
+          "col": 1,
+          "match": "완료/성공",
+          "message": "슬래시 병렬 \"완료/성공\" — \"또는\"/\"과\"/\"및\"으로 풀어쓰세요.",
+          "suggestion": "→ \"신청 또는 이수\", \"신고 및 납부\" 등 명확한 접속사 사용",
+          "applyable": false
+        },
+        {
+          "type": "slash-parallel",
+          "severity": "warning",
+          "category": "슬래시 병렬 나열",
+          "line": 67,
+          "col": 1,
+          "match": "검색/탐색",
+          "message": "슬래시 병렬 \"검색/탐색\" — \"또는\"/\"과\"/\"및\"으로 풀어쓰세요.",
+          "suggestion": "→ \"신청 또는 이수\", \"신고 및 납부\" 등 명확한 접속사 사용",
+          "applyable": false
+        },
+        {
+          "type": "slash-parallel",
+          "severity": "warning",
+          "category": "슬래시 병렬 나열",
+          "line": 68,
+          "col": 1,
+          "match": "공지/배너",
+          "message": "슬래시 병렬 \"공지/배너\" — \"또는\"/\"과\"/\"및\"으로 풀어쓰세요.",
+          "suggestion": "→ \"신청 또는 이수\", \"신고 및 납부\" 등 명확한 접속사 사용",
+          "applyable": false
+        },
+        {
+          "type": "admin-jargon",
+          "severity": "error",
+          "category": "행정 관습어",
+          "line": 88,
+          "col": 1,
+          "match": "귀하",
+          "message": "행정어/금지어: \"귀하\"",
+          "suggestion": "→ 고객님, 신청인",
+          "applyable": false,
+          "applyText": "고객님, 신청인"
+        },
+        {
+          "type": "admin-jargon",
+          "severity": "error",
+          "category": "행정 관습어",
+          "line": 93,
+          "col": 1,
+          "match": "귀하",
+          "message": "행정어/금지어: \"귀하\"",
+          "suggestion": "→ 고객님, 신청인",
+          "applyable": false,
+          "applyText": "고객님, 신청인"
+        },
+        {
+          "type": "standalone-error-retry",
+          "severity": "warning",
+          "category": "에러 메시지: 단독 재시도 요청",
+          "line": 115,
+          "col": 8,
+          "match": "오류가 발생했습니다. 다시 시도해 주세요.",
+          "message": "에러 메시지 금지 표현 — 3단 구조(상황+원인+행동)로 대체하세요.",
+          "suggestion": "→ 1단(상황) + 2단(원인) + 3단(행동) 구조",
+          "applyable": false
+        },
+        {
+          "type": "english-only-label",
+          "severity": "error",
+          "category": "영문 단독 레이블",
+          "line": 119,
+          "col": 9,
+          "match": "UNTRUSTED EXTERNAL CONTENT",
+          "message": "영문 단독 표기 \"UNTRUSTED EXTERNAL CONTENT\" — 한국어로 번역하거나 병기하세요.",
+          "suggestion": "→ \"출시 예정\", \"신규\", \"인기\" 등 한국어 레이블 사용",
+          "applyable": false
+        }
+      ],
+      "stdout_sha256": "9750caa466e42a681b8b1a28a96bea4271a467af8abffb41a01717b0ea2973ac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 30,
+      "output_limit_bytes": null
+    }
+  ],
+  "scope_limit": "Former prospective audit blockers plus two known raw audit captures; not a full final-tree PR gate."
+}

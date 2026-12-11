@@ -1,0 +1,54 @@
+/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/node_modules/execa/lib/error.js:60
+		error = new Error(message);
+		        ^
+
+Error: Command failed with exit code 101: cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release
+error[E0463]: can't find crate for `core`
+  |
+  = note: the `x86_64-unknown-linux-gnu` target may not be installed
+  = help: consider downloading the target with `rustup target add x86_64-unknown-linux-gnu`
+
+For more information about this error, try `rustc --explain E0463`.
+error: could not compile `cfg-if` (lib) due to 1 previous error
+error: could not compile `pin-project-lite` (lib) due to 1 previous error
+error: could not compile `smallvec` (lib) due to 1 previous error
+error: could not compile `futures-core` (lib) due to 1 previous error
+error: could not compile `scopeguard` (lib) due to 1 previous error
+error: could not compile `bytes` (lib) due to 1 previous error
+error: could not compile `itoa` (lib) due to 1 previous error
+error: could not compile `memchr` (lib) due to 1 previous error
+    at makeError (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/node_modules/execa/lib/error.js:60:11)
+    at handlePromise (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/node_modules/execa/index.js:118:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async compileCargoBinary (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/node_modules/@vercel/rust/dist/index.js:808:5)
+    at async Object.buildHandler (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/node_modules/@vercel/rust/dist/index.js:1599:3)
+    at async buildVercel (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/build-vercel.mjs:45:17)
+    at async file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/research/platform-runner/build-vercel.mjs:112:18 {
+  shortMessage: 'Command failed with exit code 101: cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release',
+  command: 'cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release',
+  escapedCommand: 'cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release',
+  exitCode: 101,
+  signal: undefined,
+  signalDescription: undefined,
+  stdout: '',
+  stderr: "error[E0463]: can't find crate for `core`\n" +
+    '  |\n' +
+    '  = note: the `x86_64-unknown-linux-gnu` target may not be installed\n' +
+    '  = help: consider downloading the target with `rustup target add x86_64-unknown-linux-gnu`\n' +
+    '\n' +
+    'For more information about this error, try `rustc --explain E0463`.\n' +
+    'error: could not compile `cfg-if` (lib) due to 1 previous error\n' +
+    'error: could not compile `pin-project-lite` (lib) due to 1 previous error\n' +
+    'error: could not compile `smallvec` (lib) due to 1 previous error\n' +
+    'error: could not compile `futures-core` (lib) due to 1 previous error\n' +
+    'error: could not compile `scopeguard` (lib) due to 1 previous error\n' +
+    'error: could not compile `bytes` (lib) due to 1 previous error\n' +
+    'error: could not compile `itoa` (lib) due to 1 previous error\n' +
+    'error: could not compile `memchr` (lib) due to 1 previous error',
+  failed: true,
+  timedOut: false,
+  isCanceled: false,
+  killed: false
+}
+
+Node.js v22.23.5

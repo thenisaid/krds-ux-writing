@@ -1,0 +1,12 @@
+// Diagnostic only: repeated untouched original/Rust focus-scroll timing, never rebaseline.
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const directory=__dirname,mode=process.argv[2]||'original',round=process.argv[3]||'1';
+const cli='/Users/7457948/.claude/skills/gstack/browse/dist/browse';
+const env={...process.env,BROWSE_PORT:'54321',BROWSE_STATE_FILE:path.join(directory,'browse.json')};
+function browser(...args){const p=cp.spawnSync(cli,args,{env,encoding:'utf8',timeout:45000,maxBuffer:4*1024*1024});if(p.status!==0)throw Error(p.stderr||p.stdout);return p.stdout;}
+(async()=>{
+ const target=path.join(directory,mode,'index-scroll-timing-'+round+'.json');if(mode==='original'&&fs.existsSync(target)){console.log('REUSED='+target);return;}
+ await fetch('http://127.0.0.1:8437/_fixture/config',{method:'POST',body:JSON.stringify({mode})});browser('viewport','1280x800');browser('goto','about:blank');browser('goto','http://127.0.0.1:8437/fixture/index.html');
+ const script=path.join(directory,'index-scroll-current.js');fs.writeFileSync(script,`(async()=>{for(let i=0;${mode==='rust'?'!window.__fixtureRustReady':'false'}&&i<100;i++)await new Promise(r=>setTimeout(r,30));const sleep=ms=>new Promise(r=>setTimeout(r,ms));await sleep(320);const states=[],events=[],input=document.getElementById('sectionSearchInput'),gnb=document.getElementById('gnb');let start=performance.now();const state=label=>states.push({label,ms:performance.now()-start,scrollY:window.scrollY,gnb:gnb.className,focus:document.activeElement?.id||document.activeElement?.tagName,status:document.getElementById('sectionFilterStatus').textContent,inputTop:input.getBoundingClientRect().top});window.addEventListener('scroll',()=>events.push({ms:performance.now()-start,scrollY:window.scrollY,gnb:gnb.className}));state('initial');input.value='사 전';const begin=performance.now();input.dispatchEvent(new Event('input',{bubbles:true}));const inputHandlerMs=performance.now()-begin;await sleep(30);state('filtered');start=performance.now();const clearBegin=performance.now();document.getElementById('sectionSearchClear').click();const clearHandlerMs=performance.now()-clearBegin;await sleep(30);state('clear-30ms');await sleep(600);state('clear-settled');return {states,events,inputHandlerMs,clearHandlerMs,errors:window.__errors}})()`);
+ browser('eval',script,'--out',target,'--raw');console.log('SAVED='+target);console.log('GSTACK_STEP_OK');
+})().catch(error=>{console.error(error);process.exitCode=1});

@@ -1,0 +1,143 @@
+{
+  "schema": "krds/primary-native-lock-diagnostic-source-ready@1",
+  "parent": "ba129077b9572ee94983487795f2b9e54a6b5ff1",
+  "source_ready": true,
+  "additional_native_transitions_qualified": false,
+  "additional_native_transitions_accepted": false,
+  "scope": "Preserve every original guard, add all six original native lock rows, consume only the helper opaque two-lock handle, observe four further full resolved locked metadata commands and actual after modes in Linux; every extra transition continues to refuse.",
+  "sources": [
+    {
+      "path": "rust/pipeline/src/native_lock_sync.rs",
+      "bytes": 16569,
+      "sha256": "d24a4092d210a94b0e30ea14292b459d92338c497821393f4de52447076a30bf",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/src/app.rs",
+      "bytes": 40620,
+      "sha256": "d70c4f1d66dc310108e45fcbb8ca3de8346f80325e4f08eb53baa8c8533880ca",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/src/lib.rs",
+      "bytes": 864,
+      "sha256": "3e9839d2e77af40f0b5f868fdf3d7fdabb24d1d3b94edd1f833bbe778c5199df",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/src/lift_fixture_custody.rs",
+      "bytes": 83486,
+      "sha256": "ab9e66039d3dcb3abd346cc12a5a48c1d51bdc7e7fc42d3a8894f37fa05937ee",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/src/bootstrap.rs",
+      "bytes": 37854,
+      "sha256": "c92298a10c8e64c85d3477b2c81ee80884a7b554f2f4a62ff0452d0f09882c78",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/tests/lift_module_custody.rs",
+      "bytes": 2777,
+      "sha256": "6629529d69440049a6a8bc686890cd13c8628b6d3574b844446ce3e771ad19e3",
+      "mode": 420
+    },
+    {
+      "path": "rust/server-rs/src/port.rs",
+      "bytes": 62969,
+      "sha256": "29d54fc647a8df375756753d7a360553f9cf75f0e24d680b3f8a4373218c8d72",
+      "mode": 420
+    },
+    {
+      "path": "rust/server-rs/src/shared.rs",
+      "bytes": 12457,
+      "sha256": "7eb08c2c849af3640a46f59eece59ee84787602b142fbe42bc435530acac5bd5",
+      "mode": 420
+    },
+    {
+      "path": "rust/server-rs/src/generation-data.json",
+      "bytes": 6830,
+      "sha256": "27319cea5984f0061616043692e8929bc075453cf84723137c131b4bf91b1e5a",
+      "mode": 420
+    },
+    {
+      "path": "rust/package/src/lib.rs",
+      "bytes": 10766,
+      "sha256": "2dbc22c7607c06f59ae86aa15e559a203606097e82c56375984fb2ad5aa13d9e",
+      "mode": 420
+    },
+    {
+      "path": "rust/package/src/boot.asset",
+      "bytes": 125,
+      "sha256": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2",
+      "mode": 420
+    },
+    {
+      "path": "rust/generation-core/Cargo.toml",
+      "bytes": 928,
+      "sha256": "733237c397753fa43639eb909e891913e8fd9c6d0e9516ff7137a1387a8a9722",
+      "mode": 420
+    },
+    {
+      "path": "rust/http-host/Cargo.toml",
+      "bytes": 975,
+      "sha256": "550ab526078c4c88289b99e35cc838673148e1e5170183acb45719e302f84dbe",
+      "mode": 420
+    }
+  ],
+  "canonical_native_locks": [
+    {
+      "path": "rust/app/Cargo.lock",
+      "bytes": 47095,
+      "sha256": "9212cd0bf6022da622b0660057f26a519a6ed593359f9ab3c62f93eccd3595a1",
+      "mode": 420
+    },
+    {
+      "path": "rust/server-rs/Cargo.lock",
+      "bytes": 38982,
+      "sha256": "3d2256d528eb256be61559191dcdd53a44537e888be9eb5605ded71c365cb7eb",
+      "mode": 420
+    },
+    {
+      "path": "rust/domain-core/Cargo.lock",
+      "bytes": 5669,
+      "sha256": "675e15bee074d77a56209489f8e646dace25502c6e094242b0d3d2d699c6fb73",
+      "mode": 420
+    },
+    {
+      "path": "rust/generation-core/Cargo.lock",
+      "bytes": 35734,
+      "sha256": "4a94e4e15042896f3b44781c005cf6e1cb8746e16e8b6e45c5b4dd9de5b82821",
+      "mode": 420
+    },
+    {
+      "path": "rust/http-host/Cargo.lock",
+      "bytes": 46995,
+      "sha256": "0693d27f802a82fb33e7cd5d83466acf08124cd598bb5f7be97ba27f994b238b",
+      "mode": 420
+    },
+    {
+      "path": "rust/package/Cargo.lock",
+      "bytes": 13832,
+      "sha256": "5fdadf82db9c20fb08f09f359d10879b74e9abbe0fc0e3095c14e3414002f83a",
+      "mode": 420
+    }
+  ],
+  "controls": [
+    {
+      "receipt": "rust/build/hosted-ba12907-1/23-primary-native-lock-controls.json",
+      "passed": 5,
+      "filtered": 29
+    },
+    {
+      "receipt": "rust/build/hosted-ba12907-1/25-primary-app-custody-controls.json",
+      "passed": 4,
+      "filtered": 0
+    }
+  ],
+  "independent_original_audit": "rust/verification/app-lift/evidence/hosted-ba129-20261207/final-source-audit-1.json",
+  "actual_mac_producer": "rust/build/hosted-ba12907-1/native-producer-qualification-1/04-actual-pinned-app-lift.json",
+  "actual_mac_producer_qualified": false,
+  "actual_linux_pinned_lift_qualified": false,
+  "actual_windows_qualified": false
+}

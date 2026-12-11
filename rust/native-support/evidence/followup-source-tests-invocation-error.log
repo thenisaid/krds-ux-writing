@@ -1,0 +1,111 @@
+
+ RUN  v4.1.12 /Users/7457948/orca/workspaces/KRDS/rust-service-migration
+
+ ❯ rust/native-support/reference/source-tests/native.test.js (7 tests | 7 failed) 55ms
+     × switches to local mode and stores the previous cloud settings as a backup 15ms
+     × restores the previous cloud settings from backup when switching back to cloud mode 8ms
+     × restores the default cloud URL and removes the local fallback key when no backup exists 6ms
+     × does not overwrite the backup when switching to local mode while already on local URL 8ms
+     × keeps a non-local ANTHROPIC_API_KEY when restoring cloud defaults without a backup file 6ms
+     × returns a usage error for unsupported modes 5ms
+     × appends missing keys to an empty .env file when switching to local mode (upsert END branch) 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  rust/native-support/reference/source-tests/native.test.js > scripts/switch-ai-mode.sh > switches to local mode and stores the previous cloud settings as a backup
+TypeError: The "file" argument must be of type string. Received undefined
+ ❯ runScript rust/native-support/reference/source-tests/native.test.js:27:10
+     25|
+     26| function runScript(scriptPath, mode) {
+     27|   return spawnSync(process.env.KRDS_NATIVE_BINARY, ['--root', path.dir…
+       |          ^
+     28|     encoding: 'utf8',
+     29|     env: process.env,
+ ❯ rust/native-support/reference/source-tests/native.test.js:49:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  rust/native-support/reference/source-tests/native.test.js > scripts/switch-ai-mode.sh > restores the previous cloud settings from backup when switching back to cloud mode
+TypeError: The "file" argument must be of type string. Received undefined
+ ❯ runScript rust/native-support/reference/source-tests/native.test.js:27:10
+     25|
+     26| function runScript(scriptPath, mode) {
+     27|   return spawnSync(process.env.KRDS_NATIVE_BINARY, ['--root', path.dir…
+       |          ^
+     28|     encoding: 'utf8',
+     29|     env: process.env,
+ ❯ rust/native-support/reference/source-tests/native.test.js:70:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  rust/native-support/reference/source-tests/native.test.js > scripts/switch-ai-mode.sh > restores the default cloud URL and removes the local fallback key when no backup exists
+TypeError: The "file" argument must be of type string. Received undefined
+ ❯ runScript rust/native-support/reference/source-tests/native.test.js:27:10
+     25|
+     26| function runScript(scriptPath, mode) {
+     27|   return spawnSync(process.env.KRDS_NATIVE_BINARY, ['--root', path.dir…
+       |          ^
+     28|     encoding: 'utf8',
+     29|     env: process.env,
+ ❯ rust/native-support/reference/source-tests/native.test.js:89:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  rust/native-support/reference/source-tests/native.test.js > scripts/switch-ai-mode.sh > does not overwrite the backup when switching to local mode while already on local URL
+TypeError: The "file" argument must be of type string. Received undefined
+ ❯ runScript rust/native-support/reference/source-tests/native.test.js:27:10
+     25|
+     26| function runScript(scriptPath, mode) {
+     27|   return spawnSync(process.env.KRDS_NATIVE_BINARY, ['--root', path.dir…
+       |          ^
+     28|     encoding: 'utf8',
+     29|     env: process.env,
+ ❯ rust/native-support/reference/source-tests/native.test.js:107:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  rust/native-support/reference/source-tests/native.test.js > scripts/switch-ai-mode.sh > keeps a non-local ANTHROPIC_API_KEY when restoring cloud defaults without a backup file
+TypeError: The "file" argument must be of type string. Received undefined
+ ❯ runScript rust/native-support/reference/source-tests/native.test.js:27:10
+     25|
+     26| function runScript(scriptPath, mode) {
+     27|   return spawnSync(process.env.KRDS_NATIVE_BINARY, ['--root', path.dir…
+       |          ^
+     28|     encoding: 'utf8',
+     29|     env: process.env,
+ ❯ rust/native-support/reference/source-tests/native.test.js:123:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  rust/native-support/reference/source-tests/native.test.js > scripts/switch-ai-mode.sh > returns a usage error for unsupported modes
+TypeError: The "file" argument must be of type string. Received undefined
+ ❯ runScript rust/native-support/reference/source-tests/native.test.js:27:10
+     25|
+     26| function runScript(scriptPath, mode) {
+     27|   return spawnSync(process.env.KRDS_NATIVE_BINARY, ['--root', path.dir…
+       |          ^
+     28|     encoding: 'utf8',
+     29|     env: process.env,
+ ❯ rust/native-support/reference/source-tests/native.test.js:136:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  rust/native-support/reference/source-tests/native.test.js > scripts/switch-ai-mode.sh > appends missing keys to an empty .env file when switching to local mode (upsert END branch)
+TypeError: The "file" argument must be of type string. Received undefined
+ ❯ runScript rust/native-support/reference/source-tests/native.test.js:27:10
+     25|
+     26| function runScript(scriptPath, mode) {
+     27|   return spawnSync(process.env.KRDS_NATIVE_BINARY, ['--root', path.dir…
+       |          ^
+     28|     encoding: 'utf8',
+     29|     env: process.env,
+ ❯ rust/native-support/reference/source-tests/native.test.js:145:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  7 failed | 7 passed (14)
+   Start at  00:21:41
+   Duration  1.01s (transform 29ms, setup 0ms, import 51ms, tests 855ms, environment 0ms)
+

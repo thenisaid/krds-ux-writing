@@ -1,0 +1,27 @@
+name: Sync prompt snippets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'prompt-library.html'
+      - 'rust/web-common/tooling/native/src/prompts.rs'
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Prepare pinned Rust toolchain
+        run: rustup toolchain install 1.99.1 --profile minimal
+      - name: Build native maintenance tools
+        run: cargo +1.99.1 build --locked --release --bins --manifest-path rust/tools/Cargo.toml
+      - name: Run sync
+        run: rust/tools/target/release/krds-tools sync-prompts
+      - name: Commit if changed
+        run: rust/tools/target/release/krds-tools ci-sync-commit

@@ -1,0 +1,66 @@
+[
+  {
+    "input": {
+      "env": {},
+      "lan": null
+    },
+    "output": "\n✅ KRDS 가이드라인 생성기 실행 중\n\n  내 PC:   http://localhost:3000/generator/\n  AI 백엔드: Claude API (claude-sonnet-4-6)\n\n"
+  },
+  {
+    "input": {
+      "env": {},
+      "lan": "192.0.2.10"
+    },
+    "output": "\n✅ KRDS 가이드라인 생성기 실행 중\n\n  내 PC:   http://localhost:3000/generator/\n  팀 공유: 비활성화됨 — 켜려면 ALLOW_LAN_ACCESS=true node server.js\n           (같은 네트워크의 누구나 AI API 키를 쓸 수 있게 되니 신뢰하는 환경에서만 켜세요)\n  AI 백엔드: Claude API (claude-sonnet-4-6)\n\n"
+  },
+  {
+    "input": {
+      "env": {
+        "ALLOW_LAN_ACCESS": "true"
+      },
+      "lan": null
+    },
+    "output": "\n✅ KRDS 가이드라인 생성기 실행 중\n\n  내 PC:   http://localhost:3000/generator/\n  팀 공유: http://localhost:3000/generator/\n  ⚠️  같은 네트워크의 누구나 이 주소로 접속해 AI API 키를 사용할 수 있습니다.\n  AI 백엔드: Claude API (claude-sonnet-4-6)\n\n"
+  },
+  {
+    "input": {
+      "env": {
+        "PORT": "0",
+        "ALLOW_LAN_ACCESS": "true"
+      },
+      "lan": "192.0.2.10"
+    },
+    "output": "\n✅ KRDS 가이드라인 생성기 실행 중\n\n  내 PC:   http://localhost:0/generator/\n  팀 공유: http://192.0.2.10:0/generator/\n  ⚠️  같은 네트워크의 누구나 이 주소로 접속해 AI API 키를 사용할 수 있습니다.\n  AI 백엔드: Claude API (claude-sonnet-4-6)\n\n"
+  },
+  {
+    "input": {
+      "env": {
+        "OLLAMA_URL": " http://localhost:11434 ",
+        "OLLAMA_MODEL": "한국어 😀"
+      },
+      "lan": null
+    },
+    "output": "\n✅ KRDS 가이드라인 생성기 실행 중\n\n  내 PC:   http://localhost:3000/generator/\n  AI 백엔드: 로컬 Ollama (한국어 😀)\n\n"
+  },
+  {
+    "input": {
+      "env": {
+        "ALLOW_LAN_ACCESS": "TRUE",
+        "OLLAMA_URL": "﻿",
+        "OLLAMA_MODEL": ""
+      },
+      "lan": "192.0.2.10"
+    },
+    "output": "\n✅ KRDS 가이드라인 생성기 실행 중\n\n  내 PC:   http://localhost:3000/generator/\n  팀 공유: 비활성화됨 — 켜려면 ALLOW_LAN_ACCESS=true node server.js\n           (같은 네트워크의 누구나 AI API 키를 쓸 수 있게 되니 신뢰하는 환경에서만 켜세요)\n  AI 백엔드: Claude API (claude-sonnet-4-6)\n\n"
+  },
+  {
+    "input": {
+      "env": {
+        "PORT": "abc",
+        "OLLAMA_URL": ""
+      },
+      "lan": null
+    },
+    "output": "\n✅ KRDS 가이드라인 생성기 실행 중\n\n  내 PC:   http://localhost:abc/generator/\n  AI 백엔드: 로컬 Ollama (exaone3.5:32b)\n\n"
+  }
+]

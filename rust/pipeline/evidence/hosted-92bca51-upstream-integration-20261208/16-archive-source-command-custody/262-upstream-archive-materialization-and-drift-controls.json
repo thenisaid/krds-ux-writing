@@ -1,0 +1,54 @@
+{
+  "schema": "krds/current-upstream-integration-command@1",
+  "command": [
+    "env",
+    "CARGO_TARGET_DIR=rust/build/upstream-integrated-build-target-1",
+    "cargo",
+    "+1.99.1",
+    "test",
+    "--locked",
+    "--release",
+    "--manifest-path",
+    "rust/pipeline/Cargo.toml",
+    "upstream_source::tests",
+    "--",
+    "--nocapture"
+  ],
+  "command_sha256": "9880652cee3dec5af1c38d1e3f446d2c40f9271223a3fe56f2f087b24b8c64c5",
+  "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+  "started_utc": "2026-12-08T04:34:31.318888+00:00",
+  "elapsed_seconds": 23.884796166792512,
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 1200,
+  "streams": {
+    "stdout": {
+      "path": "rust/build/hosted-a7623c0-1/262-upstream-archive-materialization-and-drift-controls.stdout",
+      "bytes": 2657,
+      "sha256": "2abb0fa128c38bdf51e6e2444ff59694d424a780bc5499148e57632d5ad56e6b",
+      "mode": 420
+    },
+    "stderr": {
+      "path": "rust/build/hosted-a7623c0-1/262-upstream-archive-materialization-and-drift-controls.stderr",
+      "bytes": 2863,
+      "sha256": "d9c70554f88dc4d5d42b9703ddbf6bb13ae838345287c0da521163eebfb1006e",
+      "mode": 420
+    }
+  },
+  "observed_inputs_unchanged": true,
+  "source_observation_scope": "current integration inputs and immediate crate locks; final closure qualification is separate",
+  "source_observations": {
+    "source-before.json": {
+      "path": "rust/build/hosted-a7623c0-1/262-upstream-archive-materialization-and-drift-controls.source-before.json",
+      "bytes": 11449,
+      "sha256": "71d5c11b58a3828a18647c10a1dba0e6720b0987a058627e6b0977fd78019f2f",
+      "mode": 420
+    },
+    "source-after.json": {
+      "path": "rust/build/hosted-a7623c0-1/262-upstream-archive-materialization-and-drift-controls.source-after.json",
+      "bytes": 11449,
+      "sha256": "71d5c11b58a3828a18647c10a1dba0e6720b0987a058627e6b0977fd78019f2f",
+      "mode": 420
+    }
+  }
+}

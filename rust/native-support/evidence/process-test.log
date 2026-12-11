@@ -1,0 +1,23 @@
+   Compiling native-support v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/native-support)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.97s
+     Running tests/processes.rs (rust/native-support/target/debug/deps/processes-0aad3ce9459022cb)
+
+running 2 tests
+test actual_switch_cli_argv_stdout_stderr_exit_backup_bytes_and_modes ... FAILED
+test actual_owl_cli_stdout_stderr_exit_and_written_files ... ok
+
+failures:
+
+---- actual_switch_cli_argv_stdout_stderr_exit_backup_bytes_and_modes stdout ----
+
+thread 'actual_switch_cli_argv_stdout_stderr_exit_backup_bytes_and_modes' (112080387) panicked at tests/processes.rs:22:18:
+called `Result::unwrap()` on an `Err` value: Os { code: 7, kind: ArgumentListTooLong, message: "Argument list too long" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    actual_switch_cli_argv_stdout_stderr_exit_backup_bytes_and_modes
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.44s
+
+error: test failed, to rerun pass `--test processes`

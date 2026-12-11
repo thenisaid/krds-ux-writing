@@ -1,0 +1,16 @@
+[request]
+method = "GET"
+path = "/.env"
+
+[request.headers]
+Origin = "http://localhost:8300"
+
+[response]
+status = 404
+
+[response.headers]
+access-control-allow-headers = "Content-Type"
+access-control-allow-methods = "GET, POST, OPTIONS"
+access-control-allow-origin = "http://localhost:8300"
+content-type = "text/plain; charset=utf-8"
+vary = "Origin"

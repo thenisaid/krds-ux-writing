@@ -1,0 +1,321 @@
+from pathlib import Path, PurePosixPath
+import base64
+import collections
+import datetime
+import hashlib
+import json
+import stat
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[4]
+OUT = Path(__file__).resolve().parent
+LIFT = ROOT / "rust/build/hosted-a7623c0-1/linux-complete-artifact-1/app-lift"
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def seal(path):
+    st = path.lstat()
+    assert stat.S_ISREG(st.st_mode) and st.st_nlink == 1, path
+    raw = path.read_bytes()
+    return {"path": str(path.relative_to(ROOT)), "bytes": len(raw), "sha256": digest(raw),
+            "mode": stat.S_IMODE(st.st_mode)}
+
+
+def bare(row):
+    return {key: row[key] for key in ("bytes", "sha256", "mode")}
+
+
+def save(name, raw, mode=0o644):
+    path = OUT / name
+    with path.open("xb") as stream:
+        stream.write(raw)
+    path.chmod(mode)
+    return seal(path)
+
+
+def copy(path, name):
+    original = seal(path)
+    return {"original": original, "snapshot": save(name, path.read_bytes(), original["mode"])}
+
+
+def read(name):
+    return json.loads((LIFT / name).read_bytes())
+
+
+def confined(name):
+    assert isinstance(name, str) and not name.startswith("/") and "\\" not in name
+    assert all(part not in ("", ".", "..") for part in name.split("/")), name
+    return name
+
+
+source_review = json.loads((OUT / "03-source-archive-review.json").read_bytes())
+inventory = {base64.b64decode(row["path_base64"]).decode("utf-8", "surrogateescape"): row
+             for row in source_review["members"]}
+copies = source_review["native_source_payload_copies"]
+locks = json.loads((OUT / "04-native-lock-transition-review.json").read_bytes())["locks"]
+
+
+def matches(name, expected, require_ordinary=False):
+    confined(name)
+    actual = inventory[name]
+    assert actual["kind"] == expected.get("kind", "file") and actual["mode"] == expected["mode"], name
+    if actual["kind"] == "file":
+        assert bare(actual) == bare(expected), name
+    elif actual["kind"] == "symlink":
+        assert actual["target_base64"] == expected["target_base64"], name
+    if require_ordinary:
+        assert actual["kind"] == "file", name
+        parts = name.split("/")
+        for end in range(1, len(parts)):
+            assert inventory["/".join(parts[:end])]["kind"] == "directory", name
+
+
+def agrees(name, expected):
+    actual = inventory[name]
+    return (actual["kind"] == expected.get("kind", "file") and actual["mode"] == expected["mode"]
+            and (actual["kind"] != "file" or bare(actual) == bare(expected)))
+
+
+def payload(name):
+    path = ROOT / copies[name]["snapshot"]["path"]
+    assert seal(path) == copies[name]["snapshot"]
+    return path.read_bytes()
+
+
+command_report = read("commands.json")
+events = command_report["events"]
+assert len(events) == 34
+command_copies = []
+for index, event in enumerate(events, start=1):
+    streams = {}
+    for label in ("stdout", "stderr"):
+        path = LIFT / (format(index, "03d") + "." + label)
+        expected = event[label]
+        assert PurePosixPath(expected["path"]).name == path.name
+        observed = seal(path)
+        assert observed["bytes"] == expected["bytes"] and observed["sha256"] == expected["sha256"]
+        streams[label] = copy(path, "05-command-" + format(index, "03d") + "." + label + ".asset")
+    command_copies.append({"one_based_event": index, "actual_event": event, "streams": streams})
+
+
+def target_dir(event):
+    assert set(event["cargo_target_dir"]) == {"Unix"}
+    return bytes(event["cargo_target_dir"]["Unix"]).decode()
+
+
+def metadata_report(index, crate, full):
+    event = events[index]
+    prefix = read("app-lift.json")["execution_view"]
+    manifest = prefix + "/rust/" + crate + "/Cargo.toml"
+    expected = ["+1.99.1", "metadata", "--locked"]
+    if not full:
+        expected.append("--no-deps")
+    expected.extend(["--format-version", "1", "--manifest-path", manifest])
+    assert event["program"] == "cargo" and event["args"] == expected, index
+    assert event["exit_code"] == 0 and event["signal"] is None and event["timed_out"] is False
+    raw = (LIFT / (format(index + 1, "03d") + ".stdout")).read_bytes()
+    report = json.loads(raw)
+    assert report["version"] == 1 and report["workspace_root"] == prefix + "/rust/" + crate
+    assert report["target_directory"] == target_dir(event)
+    packages = report["packages"]
+    ids = {package["id"]: package for package in packages}
+    assert len(ids) == len(packages)
+    roots = [package for package in packages if package["manifest_path"] == manifest]
+    assert len(roots) == 1 and roots[0]["source"] is None
+    if full:
+        nodes = report["resolve"]["nodes"]
+        assert report["resolve"]["root"] == roots[0]["id"]
+        node_map = {node["id"]: node for node in nodes}
+        assert len(node_map) == len(nodes) == len(packages) and set(node_map) == set(ids)
+        for node in nodes:
+            assert len(node["dependencies"]) == len(set(node["dependencies"]))
+            assert set(node["dependencies"]) <= set(ids)
+            assert {dep["pkg"] for dep in node["deps"]} == set(node["dependencies"])
+        lock_packages = tomllib.loads(payload("rust/" + crate + "/Cargo.lock").decode())["package"]
+        identity = lambda package: (package["name"], package["version"], package.get("source"))
+        assert collections.Counter(identity(package) for package in packages) == collections.Counter(identity(package) for package in lock_packages)
+    else:
+        assert report["resolve"] is None
+    local_targets = []
+    for package in packages:
+        if package["source"] is not None:
+            continue
+        assert package["manifest_path"].startswith(prefix + "/")
+        relative_manifest = confined(package["manifest_path"][len(prefix) + 1:])
+        matches(relative_manifest, inventory[relative_manifest], require_ordinary=True)
+        for target in package["targets"]:
+            assert target["src_path"].startswith(prefix + "/")
+            relative_source = confined(target["src_path"][len(prefix) + 1:])
+            matches(relative_source, inventory[relative_source], require_ordinary=True)
+            local_targets.append({"package": package["name"], "manifest": relative_manifest,
+                                  "target": target, "relative_source": relative_source,
+                                  "source": bare(inventory[relative_source])})
+    return report, {"one_based_event": index + 1, "crate": crate, "root_package": roots[0]["name"],
+                    "packages": len(packages), "resolve_nodes": len(report["resolve"]["nodes"]) if full else None,
+                    "full_resolved_locked": full, "target_directory": target_dir(event),
+                    "raw_stdout": command_copies[index]["streams"]["stdout"],
+                    "raw_stderr": command_copies[index]["streams"]["stderr"], "all_local_targets": local_targets}
+
+
+producer = read("lift-tool-observation.json")
+tool = read("lift-report.json")
+wrapper = read("app-lift.json")
+assert producer["process"] == events[25]
+assert producer["exit_code"] == 0 and producer["signal"] is None and producer["timed_out"] is False and producer["parse_error"] is None
+assert producer["report"] == tool == json.loads((LIFT / "026.stdout").read_bytes())
+for label in ("stdout", "stderr"):
+    assert base64.b64decode(producer[label]["base64"]) == (LIFT / ("026." + label)).read_bytes()
+assert tool["lifted"] is True and tool["blockers"] == [] and tool["units"] == ["server-rs", "krds-http-host"]
+assert tool["replay"]["passed"] == tool["replay"]["total"] == 41 and tool["replay"]["skipped"] == 0 and tool["replay"]["failures"] == []
+assert tool["replay"]["fallback"]["cases"] == 0 and tool["replay"]["fallback"]["rate"] == 0
+required_checks = {crate + ": " + check for crate in ("server-rs", "krds-http-host", "domain-core", "generation-core", "package", "rust/app")
+                   for check in ("fmt", "clippy", "cargo test", "unsafe")}
+assert {row["name"] for row in tool["checklist"] if row["mark"] == "pass"} >= required_checks
+assert len({row["name"] for row in tool["checklist"]}) == len(tool["checklist"]) == 28
+assert wrapper["passed"] is False and wrapper["complete"] is False and wrapper["lift_result"] is None
+assert wrapper["errors"] == ["app lift changed protected recording/test/port input: rust/app/Cargo.lock"]
+
+before = read("lift-fixture-custody.json")
+after = read("lift-fixture-custody-after-lift.json")
+native = read("lift-native-lock-observations.json")
+projection = read("lift-qualified-native-fixture-protected-inputs.json")
+assert native["fixture_after_lift_proof"] == after
+assert native["qualification"] is False and native["additional_native_transitions_accepted"] is False
+fixture_reviews = []
+phase_maps = {}
+for phase, receipt in (("before-lift", before), ("after-lift", after)):
+    assert receipt["phase"] == phase and receipt["completed"] is True and receipt["passed"] is True and receipt["error"] is None
+    assert receipt["required_contracts"] == 2 and receipt["required_original_test_targets"] == 6 and receipt["required_fixture_inputs"] == 9
+    assert all(check["passed"] is True and check["error"] is None for check in receipt["checks"])
+    assert receipt["source_inputs_before"] == receipt["source_inputs_after"] and receipt["changed_source_inputs"] == {}
+    assert receipt["source_before_error"] is None and receipt["source_after_error"] is None
+    maps = {package["directory"]: package["inputs"] for package in receipt["complete_package_inputs_before"]}
+    assert len(maps) == 2
+    phase_maps[phase] = maps
+    for directory, recapture in receipt["complete_package_inputs_after"].items():
+        assert recapture["inputs"] == maps[directory] and recapture["errors"] == {} and recapture["changed_inputs"] == []
+    for package in receipt["packages"]:
+        sources = package["sources"]
+        directory = sources["directory"]
+        assert sources["inputs"] == maps[directory] and package["package_source_error"] is None and package["metadata_error"] is None
+        for recapture_dir, recapture in package["complete_recapture_after_metadata"].items():
+            assert recapture["inputs"] == maps[recapture_dir] and recapture["errors"] == {} and recapture["changed_inputs"] == []
+        if phase == "after-lift":
+            recapture = package["complete_native_manifest_recapture_after_metadata"]
+            assert recapture["inputs"] == receipt["native_manifest_inputs_before_metadata"] and recapture["errors"] == {} and recapture["changed_inputs"] == []
+        contract_path = directory + "/tests/fixture-contract.json"
+        contract = json.loads(payload(contract_path))
+        assert contract == sources["contract"] and contract["schema"] == "krds/retained-rust-test-fixtures@1"
+        matches(contract_path, sources["inputs"][contract_path], require_ordinary=True)
+        manifest = tomllib.loads(payload(directory + "/Cargo.toml").decode())
+        assert manifest["package"]["autotests"] is False
+        assert {target["name"]: target["path"] for target in manifest["test"]} == {target["name"]: target["cargo_path"] for target in contract["original_test_targets"]}
+        assert len(manifest["test"]) == len(contract["original_test_targets"])
+        for row in contract["original_test_targets"] + contract["fixtures"]:
+            matches(row["original"], row, require_ordinary=True)
+            matches(row["shipped"], row, require_ordinary=True)
+            assert bare(inventory[row["original"]]) == bare(inventory[row["shipped"]]) == bare(row)
+        attempt = next(attempt for attempt in receipt["attempts"] if attempt["package"] == sources["package"] and "--no-deps" in attempt["args"])
+        assert attempt["args"] == events[attempt["event_index"]]["args"] and attempt["process_error"] is None
+        assert attempt["cargo_target_dir"] == target_dir(events[attempt["event_index"]])
+        metadata, metadata_summary = metadata_report(attempt["event_index"], directory.split("/")[1], False)
+        root_package = next(package for package in metadata["packages"] if package["name"] == sources["package"])
+        targets = [target for target in root_package["targets"] if target["kind"] == ["test"]]
+        assert len(targets) == len(contract["original_test_targets"])
+        assert {target["name"]: target["src_path"] for target in targets} == {target["name"]: receipt["source_root"] + "/" + target["shipped"] for target in contract["original_test_targets"]}
+        for target in package["metadata"]["test_targets"]:
+            relative = target["src_path"].removeprefix(receipt["source_root"] + "/")
+            matches(relative, target["source"], require_ordinary=True)
+        fixture_reviews.append({"phase": phase, "directory": directory, "contract": bare(inventory[contract_path]),
+                                "original_targets": contract["original_test_targets"], "fixtures": contract["fixtures"],
+                                "metadata": metadata_summary, "all_complete_recaptures_exact": True,
+                                "copied_fixture_records": sources["copied_fixture_records"]})
+    for attempt in receipt["attempts"]:
+        assert events[attempt["event_index"]]["args"] == attempt["args"] and attempt["process_error"] is None
+    if phase == "after-lift":
+        recapture = receipt["native_manifest_inputs_after_metadata"]
+        assert recapture["inputs"] == receipt["native_manifest_inputs_before_metadata"] and recapture["errors"] == {} and recapture["changed_inputs"] == []
+        for path, row in receipt["source_inputs_after"].items():
+            matches(path, row)
+        for directory, recapture in receipt["complete_package_inputs_after_pinned_lift"].items():
+            assert recapture["inputs"] == maps[directory] and recapture["errors"] == {} and recapture["changed_inputs"] == []
+
+assert after["native_lock_cleanup_qualified"] is True and after["original_fixture_lock_inputs_unchanged"] is False
+assert len(after["native_lock_transitions"]) == 2
+for transition in after["native_lock_transitions"]:
+    assert transition["original"] == bare(locks[transition["path"]]["before"])
+    assert transition["qualified_native"] == bare(locks[transition["path"]]["after"])
+for directory in phase_maps["before-lift"]:
+    old, new = phase_maps["before-lift"][directory], phase_maps["after-lift"][directory]
+    assert set(old) == set(new)
+    assert [path for path in old if old[path] != new[path]] == [directory + "/Cargo.lock"]
+
+resolved_reviews = []
+resolved_reports = {}
+for index, crate in ((28, "generation-core"), (29, "http-host"), (30, "app"), (31, "server-rs"), (32, "domain-core"), (33, "package")):
+    report, review = metadata_report(index, crate, True)
+    resolved_reports[crate] = report
+    resolved_reviews.append(review)
+assert len({review["target_directory"] for review in resolved_reviews}) == 6
+for entry in after["resolved_dependency_reports"]:
+    assert entry["error"] is None and entry["source_error"] is None
+    for directory, recapture in entry["complete_package_recapture_after_metadata"].items():
+        assert recapture["inputs"] == phase_maps["after-lift"][directory] and recapture["errors"] == {} and recapture["changed_inputs"] == []
+    recapture = entry["native_manifest_recapture_after_metadata"]
+    assert recapture["inputs"] == after["native_manifest_inputs_before_metadata"] and recapture["errors"] == {} and recapture["changed_inputs"] == []
+    path = LIFT / PurePosixPath(entry["raw_report"]["path"]).name
+    assert seal(path)["sha256"] == entry["raw_report"]["sha256"] and seal(path)["bytes"] == entry["raw_report"]["bytes"]
+for entry in native["checks"]:
+    assert entry["before"] == entry["after"] == native["phase_inputs"] and len(entry["after"]) == 140
+    assert entry["before_error"] is None and entry["after_error"] is None and entry["error"] is None
+    assert entry["all_six_native_packages_unchanged"] is True and entry["candidate_is_accepted"] is False
+    assert entry["event"] == events[entry["event_index"]] and entry["cargo_target_dir"] == target_dir(entry["event"])
+    assert entry["resolved"]["stdout_sha256"] == entry["event"]["stdout"]["sha256"] and entry["resolved"]["full_resolution"] is True
+for path, row in native["phase_inputs"].items():
+    matches(path, row)
+
+original_map, projected_map = projection["original_protected_inputs"], projection["qualified_fixture_native_inputs"]
+assert set(original_map) == set(projected_map) and len(original_map) == 456
+actual_differences = sorted(path for path, row in original_map.items() if not agrees(path, row))
+assert actual_differences == sorted(path for path in locks if not locks[path]["unchanged_original_bytes"])
+projection_differences = sorted(path for path in original_map if original_map[path] != projected_map[path])
+assert projection_differences == ["rust/generation-core/Cargo.lock", "rust/http-host/Cargo.lock"]
+remaining_differences = sorted(path for path, row in projected_map.items() if not agrees(path, row))
+assert remaining_differences == ["rust/app/Cargo.lock", "rust/domain-core/Cargo.lock", "rust/server-rs/Cargo.lock"]
+
+report_copies = {name: copy(LIFT / name, "05-" + name + ".asset") for name in (
+    "commands.json", "app-lift.json", "lift-tool-observation.json", "lift-report.json", "lift-report.stdout",
+    "lift-fixture-custody.json", "lift-fixture-custody-after-lift.json", "lift-native-lock-observations.json",
+    "lift-qualified-native-fixture-protected-inputs.json", "lift-native-inputs-before.json", "lift-host-proof-plan-before.json")}
+record = {"schema": "krds/independent-actual-linux-producer-commands-and-fixtures@1",
+          "recorded_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          "published_source_head": "a7623c083f70c942c5574b1f55a88e2fff6357ff", "github_run": 47880214277,
+          "artifact_id": 16093458467, "source_archive_review": seal(OUT / "03-source-archive-review.json"),
+          "lock_transition_review": seal(OUT / "04-native-lock-transition-review.json"),
+          "reports": report_copies, "all_34_command_events_and_68_raw_streams": command_copies,
+          "producer_success_observed": True, "six_crate_native_checks_marked_pass": True,
+          "producer_replay": tool["replay"], "producer_checklist": tool["checklist"],
+          "required_original_fixture_contracts_targets_inputs": [2, 6, 9], "fixture_phases": fixture_reviews,
+          "opaque_after_fixture_receipt_matches_embedded_native_proof_exactly": True,
+          "all_two_package_maps_and_six_native_manifests_unchanged_across_each_metadata_process": True,
+          "all_four_complete_140_row_native_recaptures_unchanged": True,
+          "six_successful_complete_resolved_locked_metadata": resolved_reviews,
+          "six_distinct_actual_targets_bound_to_raw_commands": True,
+          "resolved_package_identities_match_each_actual_native_lock": True,
+          "protected_original_rows": len(original_map), "actual_changed_original_rows": actual_differences,
+          "fixture_only_projected_rows": projection_differences, "remaining_unqualified_rows": remaining_differences,
+          "all_other_original_protected_bytes_modes_and_types_match_actual_source_archive": True,
+          "failed_app_lift_qualification": {"passed": wrapper["passed"], "complete": wrapper["complete"], "errors": wrapper["errors"]},
+          "retained_execution_view": wrapper["execution_view"],
+          "actual_host": "Linux GitHub run; original-path string belongs to its exclusively owned private namespace",
+          "local_source_target_producer_replay_or_gate_invoked": False,
+          "production_qualification_or_canonical_source_modified": False,
+          "limitations": source_review["limitations"]}
+identity = save("05-producer-commands-fixtures-review.json", (json.dumps(record, indent=2) + "\n").encode())
+print(json.dumps({"receipt": identity, "full_resolved": [{"event": row["one_based_event"], "crate": row["crate"],
+                  "packages": row["packages"], "nodes": row["resolve_nodes"]} for row in resolved_reviews],
+                  "original_guard_changes": actual_differences, "remaining_unqualified_rows": remaining_differences,
+                  "actual_app_lift_passed": False}, indent=2))

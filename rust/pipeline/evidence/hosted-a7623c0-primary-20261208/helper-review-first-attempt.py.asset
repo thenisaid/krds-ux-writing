@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import hashlib
+import json
+import stat
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "rust/pipeline/evidence/hosted-a7623c0-primary-20261208"
+PATH = ROOT / "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/12-final-delivery.json"
+raw = PATH.read_bytes()
+assert len(raw) == 119645
+assert hashlib.sha256(raw).hexdigest() == "218b53a45fcdf81c5fed1a94815510af1d6aa7d756dfbef1d44c13999a68bea0"
+delivery = json.loads(raw)
+checked = {}
+
+def check(row):
+    path = ROOT / row["path"]
+    data = path.read_bytes()
+    actual = {"path": row["path"], "bytes": len(data),
+              "sha256": hashlib.sha256(data).hexdigest(), "mode": stat.S_IMODE(path.stat().st_mode)}
+    assert all(actual[key] == row[key] for key in ["bytes", "sha256", "mode"]), (row, actual)
+    assert path.is_file() and not path.is_symlink()
+    prior = checked.get(row["path"])
+    assert prior is None or prior == actual
+    checked[row["path"]] = actual
+    return actual
+
+for name in ["source_table", "required_combined_sources", "local_path_dependency_manifests",
+             "original_proof_inputs", "linux_profile_inputs", "canonical_locks",
+             "historical_deliveries", "bootstrap_bundle_inputs", "evidence_files"]:
+    for row in delivery[name]:
+        check(row)
+for name in ["current_source", "source_readiness", "patch", "patch_review", "report", "index_patch_observation"]:
+    check(delivery[name])
+check(delivery["published_source"]["snapshot"])
+check(delivery["cli_before"]["snapshot"])
+check(delivery["cli_after"]["original"])
+check(delivery["cli_after"]["snapshot"])
+for command in delivery["checks"]:
+    check(command["receipt"])
+    check(command["stdout"])
+    check(command["stderr"])
+    assert command["exit_code"] == 0 and command["sources_unchanged"] and command["shared_index_unchanged"]
+    if command["label"] != "04-final-affected-fixture":
+        receipt = json.loads((ROOT / command["receipt"]["path"]).read_bytes())
+        assert delivery["source_table_sha256"] in json.dumps(receipt)
+index = delivery["shared_index_after"]
+index_data = Path(index["absolute_path"]).read_bytes()
+assert len(index_data) == index["bytes"] and hashlib.sha256(index_data).hexdigest() == index["sha256"]
+assert delivery["shared_index_before"] == index
+assert delivery["original_proof_file_count"] == 99 and delivery["original_bridge_case_count"] == 6239
+assert delivery["linux_profile_case_count"] == 27 and delivery["canonical_lock_count"] == 67
+assert len(delivery["source_table"]) == 204
+assert not delivery["additional_native_transitions_accepted"] and not delivery["actual_windows_qualification"]
+assert delivery["production_prefix_unchanged"] and delivery["all_existing_negative_assertions_unchanged"]
+report = {"schema": "krds/primary-a762-helper-delivery-review@1",
+          "delivery": {"path": str(PATH.relative_to(ROOT)), "bytes": len(raw),
+                       "sha256": hashlib.sha256(raw).hexdigest()},
+          "checked_file_count": len(checked), "checked_files": list(checked.values()),
+          "consumed_source_count": 204, "helper_source_table_sha256": delivery["source_table_sha256"],
+          "exact_bytes_and_modes_match": True, "shared_index_unchanged": True,
+          "checks_reused_after_exact_source_and_stream_validation": [row["label"] for row in delivery["checks"]],
+          "current_native_cli": delivery["cli_after"]["original"],
+          "all_first_failures_and_original_proofs_preserved": True,
+          "hosted_runtime_and_windows_qualification": False,
+          "additional_native_transitions_accepted": False,
+          "policy": "independent read-only source, artifact and command custody review; do not repeat already verified builds; actual hosted gates and reviewed publication remain pending"}
+path = OUT / "helper-combined-source-review-1.json"
+path.open("x").write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+print(json.dumps({"review": str(path.relative_to(ROOT)), "bytes": path.stat().st_size,
+                  "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "checked_files": len(checked)}))

@@ -1,0 +1,34 @@
+{
+  "schema": "krds/byte-preserving-whitespace-review@1",
+  "source_and_other_staged_content_passed": true,
+  "full_diff_check_exit_code": 2,
+  "diagnostics": [
+    "rust/fixture-assets/supplemental/v1/validation/tests.log:34: new blank line at EOF.",
+    "rust/fixture-assets/supplemental/v2/validation/tests.log:34: new blank line at EOF.",
+    "rust/fixture-assets/supplemental/v4/validation/tests.log:36: new blank line at EOF.",
+    "rust/fixture-assets/supplemental/v4/validation/tools-raw-argv.log:198: new blank line at EOF."
+  ],
+  "captured_logs_preserved_exactly": [
+    {
+      "path": "rust/fixture-assets/supplemental/v1/validation/tests.log",
+      "bytes": 1648,
+      "sha256": "f09379fcbd1c8b4edcc731fc0c567915a5678149867b86b70aba39671ea57946"
+    },
+    {
+      "path": "rust/fixture-assets/supplemental/v2/validation/tests.log",
+      "bytes": 1648,
+      "sha256": "87ff4e9caf8cabae904106c7af5af80f488cbb73a03feffb31ff839222722795"
+    },
+    {
+      "path": "rust/fixture-assets/supplemental/v4/validation/tests.log",
+      "bytes": 1803,
+      "sha256": "072fe5081e892cdbd00bfe8ed49107b6b39d586b5225655e51930cc7be64fa81"
+    },
+    {
+      "path": "rust/fixture-assets/supplemental/v4/validation/tools-raw-argv.log",
+      "bytes": 8052,
+      "sha256": "df4c84c6ce43c5ac73bec0ce4a55d4e4e71eae9505083fa0a24c2adceada6a19"
+    }
+  ],
+  "reason": "Captured Cargo output retains its original EOF blank lines; no log byte is rewritten and no CI or lint policy is changed."
+}

@@ -1,0 +1,227 @@
+[
+  {
+    "label": "rustup-init",
+    "program": "curl",
+    "argv": [
+      "--disable",
+      "--fail",
+      "--silent",
+      "--show-error",
+      "--location",
+      "--proto",
+      "=https",
+      "--tlsv1.2",
+      "--connect-timeout",
+      "30",
+      "--max-time",
+      "600",
+      "--output",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/rustup-init",
+      "https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init"
+    ],
+    "exit": 0,
+    "launch_error": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "private pinned Rust toolchain",
+    "program": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/rustup-init",
+    "argv": [
+      "-y",
+      "--no-modify-path",
+      "--profile",
+      "minimal",
+      "--default-toolchain",
+      "1.99.1"
+    ],
+    "exit": 0,
+    "launch_error": null,
+    "stdout_sha256": "856218e00b9a992230a527669e550572b76e091a51fa478a6714de9e454ef08f",
+    "stderr_sha256": "f04f92f9ba8dbc6c45b8ceb6ae29deb2ab355d4ffe035a24c9c75237aecc7e63"
+  },
+  {
+    "label": "actual WASM and Linux Rust targets",
+    "program": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/cargo/bin/rustup",
+    "argv": [
+      "target",
+      "add",
+      "wasm32-unknown-unknown",
+      "x86_64-unknown-linux-gnu",
+      "--toolchain",
+      "1.99.1"
+    ],
+    "exit": 0,
+    "launch_error": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "6ed7a89c582eaca7e34999ef3c070f2699d011f25027a1c5d6a47ae96ade9c63"
+  },
+  {
+    "label": "wasm-bindgen-cli",
+    "program": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/cargo/bin/cargo",
+    "argv": [
+      "+1.99.1",
+      "install",
+      "wasm-bindgen-cli",
+      "--version",
+      "0.2.130",
+      "--locked",
+      "--root",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/tools"
+    ],
+    "exit": 0,
+    "launch_error": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "8c17910d14a0487fe7c97845acc3a70980973e86433d6fac7cff464538c50092"
+  },
+  {
+    "label": "cargo-zigbuild",
+    "program": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/cargo/bin/cargo",
+    "argv": [
+      "+1.99.1",
+      "install",
+      "cargo-zigbuild",
+      "--version",
+      "0.24.1",
+      "--locked",
+      "--root",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/tools"
+    ],
+    "exit": 0,
+    "launch_error": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "710cb00e8067cd8d02f5aa9e390a089c8861eec669190279a3e08bfdf72dbfe6"
+  },
+  {
+    "label": "node.tar.xz",
+    "program": "curl",
+    "argv": [
+      "--disable",
+      "--fail",
+      "--silent",
+      "--show-error",
+      "--location",
+      "--proto",
+      "=https",
+      "--tlsv1.2",
+      "--connect-timeout",
+      "30",
+      "--max-time",
+      "600",
+      "--output",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/node.tar.xz",
+      "https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz"
+    ],
+    "exit": 0,
+    "launch_error": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "unpack checksum-verified supplier archive",
+    "program": "tar",
+    "argv": [
+      "-xJf",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/node.tar.xz",
+      "-C",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1"
+    ],
+    "exit": 0,
+    "launch_error": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "zig.tar.xz",
+    "program": "curl",
+    "argv": [
+      "--disable",
+      "--fail",
+      "--silent",
+      "--show-error",
+      "--location",
+      "--proto",
+      "=https",
+      "--tlsv1.2",
+      "--connect-timeout",
+      "30",
+      "--max-time",
+      "600",
+      "--output",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/zig.tar.xz",
+      "https://ziglang.org/download/0.15.2/zig-x86_64-linux-0.15.2.tar.xz"
+    ],
+    "exit": 0,
+    "launch_error": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "unpack checksum-verified supplier archive",
+    "program": "tar",
+    "argv": [
+      "-xJf",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/zig.tar.xz",
+      "-C",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1"
+    ],
+    "exit": 0,
+    "launch_error": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "verify every installed pinned tool",
+    "program": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/cargo/bin/cargo",
+    "argv": [
+      "+1.99.1",
+      "run",
+      "--locked",
+      "--release",
+      "--manifest-path",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/default-build/Cargo.toml",
+      "--bin",
+      "krds-default-build",
+      "--",
+      "check-tools",
+      "vercel",
+      "--source",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace",
+      "--node",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/node-v22.23.5-linux-x64/bin/node",
+      "--zig",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/zig-x86_64-linux-0.15.2/zig"
+    ],
+    "exit": 0,
+    "launch_error": null,
+    "stdout_sha256": "d9ae731e6a38b4503be8975cc33868b445b6524db1ffad6e17461d48906fb163",
+    "stderr_sha256": "406f4daaeade10dbc4ee333a75c589fc8281b4b880da1a123bee4da2db151df4"
+  },
+  {
+    "label": "existing production Rust Vercel producer",
+    "program": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/cargo/bin/cargo",
+    "argv": [
+      "+1.99.1",
+      "run",
+      "--locked",
+      "--release",
+      "--manifest-path",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/default-build/Cargo.toml",
+      "--bin",
+      "krds-default-build",
+      "--",
+      "build",
+      "vercel",
+      "--source",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace",
+      "--node",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/node-v22.23.5-linux-x64/bin/node",
+      "--zig",
+      "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/zig-x86_64-linux-0.15.2/zig"
+    ],
+    "exit": 1,
+    "launch_error": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "2bd2f61620b4d321f1cb90785e4c39c63f58097bbeb297b6b9837dffea0b114e"
+  }
+]

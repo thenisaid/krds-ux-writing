@@ -1,0 +1,289 @@
+[
+  {
+    "input": {
+      "text": ""
+    },
+    "output": {}
+  },
+  {
+    "input": {
+      "text": "A=first\nA=second\nB=a=b=c\nEMPTY=\nBARE\n# ignored=x\n =missing"
+    },
+    "output": {
+      "A": "first",
+      "B": "a=b=c",
+      "EMPTY": "",
+      "BARE": ""
+    }
+  },
+  {
+    "input": {
+      "text": "A=from-file\nB=from-file",
+      "env": {
+        "A": "",
+        "B": "from-process",
+        "C": "kept"
+      }
+    },
+    "output": {
+      "A": "",
+      "B": "from-process",
+      "C": "kept"
+    }
+  },
+  {
+    "input": {
+      "text": "A=\"  한국어 😀 = preserved  \"\r\nB='x=y'\nC=\"half\nD=bare # retained\nexport E=x"
+    },
+    "output": {
+      "A": "  한국어 😀 = preserved  ",
+      "B": "x=y",
+      "C": "\"half",
+      "D": "bare # retained",
+      "export E": "x"
+    }
+  },
+  {
+    "input": {
+      "text": "﻿A﻿=﻿value﻿\nB=value"
+    },
+    "output": {
+      "A": "value",
+      "B": "value"
+    }
+  },
+  {
+    "input": {
+      "text": "A=�\nB=﻿"
+    },
+    "output": {
+      "A": "�",
+      "B": ""
+    }
+  },
+  {
+    "input": {
+      "text": "\tKEY\t=\t\"한글 😀\"\t"
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": "\nKEY\n=\n\"한글 😀\"\n"
+    },
+    "output": {
+      "KEY": "",
+      "\"한글 😀\"": ""
+    }
+  },
+  {
+    "input": {
+      "text": "\u000bKEY\u000b=\u000b\"한글 😀\"\u000b"
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": "\fKEY\f=\f\"한글 😀\"\f"
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": "\rKEY\r=\r\"한글 😀\"\r"
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": " KEY = \"한글 😀\" "
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": "　KEY　=　\"한글 😀\"　"
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": "﻿KEY﻿=﻿\"한글 😀\"﻿"
+    },
+    "output": {
+      "KEY": "한글 😀"
+    }
+  },
+  {
+    "input": {
+      "text": "KEY=\"한글 😀\""
+    },
+    "output": {
+      "KEY": "\"한글 😀\""
+    }
+  },
+  {
+    "input": {
+      "text": "᠎KEY᠎=᠎\"한글 😀\"᠎"
+    },
+    "output": {
+      "᠎KEY᠎": "᠎\"한글 😀\"᠎"
+    }
+  },
+  {
+    "input": {
+      "text": "​KEY​=​\"한글 😀\"​"
+    },
+    "output": {
+      "​KEY​": "​\"한글 😀\"​"
+    }
+  }
+]

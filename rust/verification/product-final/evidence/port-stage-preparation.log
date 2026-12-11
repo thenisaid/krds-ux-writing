@@ -1,0 +1,23 @@
+node:internal/fs/promises:621
+  return await PromisePrototypeThen(
+         ^
+
+Error: ENOSPC: no space left on device, copyfile '/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-product/verification-target/debug/deps/libregex_automata-05c7c12f77b2cb54.rmeta' -> '/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/inputs/port-stage/rust/web-product/verification-target/debug/deps/libregex_automata-05c7c12f77b2cb54.rmeta'
+    at async copyFile (node:internal/fs/promises:621:10)
+    at async _copyFile (node:internal/fs/cp/cp:260:3)
+    at async copyDir (node:internal/fs/cp/cp:329:19)
+    at async mkDirAndCopy (node:internal/fs/cp/cp:318:3)
+    at async copyDir (node:internal/fs/cp/cp:329:19)
+    at async mkDirAndCopy (node:internal/fs/cp/cp:318:3)
+    at async copyDir (node:internal/fs/cp/cp:329:19)
+    at async mkDirAndCopy (node:internal/fs/cp/cp:318:3)
+    at async copyDir (node:internal/fs/cp/cp:329:19)
+    at async mkDirAndCopy (node:internal/fs/cp/cp:318:3) {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'copyfile',
+  path: '/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-product/verification-target/debug/deps/libregex_automata-05c7c12f77b2cb54.rmeta',
+  dest: '/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/inputs/port-stage/rust/web-product/verification-target/debug/deps/libregex_automata-05c7c12f77b2cb54.rmeta'
+}
+
+Node.js v22.23.5

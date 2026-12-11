@@ -1,0 +1,36 @@
+[package]
+name = "krds-extension"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+icons-cli = []
+
+[[bin]]
+name = "generate-icons"
+path = "src/bin/generate-icons.rs"
+required-features = ["icons-cli"]
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+krds-web-product = { path = "../web-product" }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+flate2 = { version = "1", default-features = false, features = ["zlib"] }
+crc32fast = "1"
+base64 = "0.22"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+domain = { path = "../domain" }
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["CustomEvent", "CustomEventInit", "Event", "Element", "HtmlElement", "HtmlTextAreaElement", "Document", "KeyboardEvent", "ResizeObserver", "Window", "DomRect", "CssStyleDeclaration", "NodeList", "DomTokenList"] }
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"
+
+[workspace]

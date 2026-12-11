@@ -1,0 +1,50 @@
+//! One native command replaces every authored maintenance script.
+#![forbid(unsafe_code)]
+use std::{
+    io::Write,
+    path::{Path, PathBuf},
+};
+
+fn main() {
+    let mut args = std::env::args().skip(1).collect::<Vec<_>>();
+    let mut root = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+    if args.first().map(String::as_str) == Some("--root") && args.len() >= 2 {
+        root = PathBuf::from(args.remove(1));
+        args.remove(0);
+    }
+    if args.is_empty() {
+        eprintln!("사용법: krds-tools [--root PATH] <도구명> [옵션]");
+        std::process::exit(2);
+    }
+    let name = args.remove(0);
+    let tool = Path::new(&name)
+        .file_stem()
+        .and_then(|name| name.to_str())
+        .unwrap_or(&name);
+    let output = match tool {
+        "extract-jargon" => domain::port::run_tool(tool, &args, &root),
+        "sync-site-nav" | "sync-prompts" => krds_web_common_tooling::run_tool(tool, &args, &root),
+        "build-offline-app" | "verify-offline-app-bundle" | "verify-release-manifest" => {
+            krds_product_tooling::run_tool(tool, &args, &root)
+        }
+        "export-owl" | "switch-ai-mode" | "verify-real-chrome" => {
+            native_support::port::run_tool(tool, &args, &root)
+        }
+        "ci-manual" | "ci-comment" | "lint-delta-run" | "ci-changed-files" | "ci-summary"
+        | "ci-sync-commit" | "ci-deploy-capture" | "ci-deploy-summary" => {
+            krds_ci_core::run_tool(tool, &args, &root)
+        }
+        _ => krds_tools_core::run_tool(tool, &args, &root),
+    };
+    let (stdout, stderr, code) = match output {
+        Ok(output) => output,
+        Err(error) => (
+            String::new(),
+            krds_tools_core::diagnostics::uncaught(tool, &root, &error),
+            1,
+        ),
+    };
+    let _ = std::io::stdout().write_all(stdout.as_bytes());
+    let _ = std::io::stderr().write_all(stderr.as_bytes());
+    std::process::exit(code);
+}

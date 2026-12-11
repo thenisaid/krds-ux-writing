@@ -1,0 +1,57 @@
+# KRDS whole-service migration
+
+Base: `ba286e065f7cb1f27019db3e1518466ac60fe2b0`. Branch: `thenisaid/rust-service-migration`. Workspace: `/Users/7457948/orca/workspaces/KRDS/rust-service-migration`. Started 2026-12-05 by session 802cb04e-6a1f-43a3-bb18-79229c7fbb05; coordinator task 58.
+
+Goal: replace every authored product execution path with Rust native/WASM, preserve original assets and behavior, retain original sources only for reference. No main merge, production deployment, DNS change, or original retirement.
+
+2026-12-06 supplementary tooling: primary completed the Python programs embedded in `.claude/commands/principles-lint.md` and `deploy-krds.md`. Original programs and documents remain in `quality-reference` and `reference-project`; binding-free `quality-core` and scaffold `quality-rs` pass286/286 gate/diff,572 twice-original returns,286 shadow returns and288 actual PATH-empty native maintenance processes, plus5 native tests. Active quality/preview/deployment instructions now point at Rust artifacts. This supplements the original50-program inventory rather than excluding executable Markdown instructions. The combined release/CI/browser qualification is still outstanding; see quality-report.md.
+
+Measured analyzer baseline: 20 units, 40 source files, 65 test files, 13,277 LOC, 2 packages, 2 blocked (UMD loaders mistaken for dynamic runtime code), 0 keep. Analyzer misses 32 inline executable HTML blocks (1,554 lines), extension/OWL Python tools, shell tools, offline dist copies and extensionless bin. These are supplementary inventory, never excluded.
+
+| Unit | Analyze wave | Analyze status | Claim | Evidence |
+|---|---:|---|---|---|
+| `api/` | 1 | ready | done: primary, packaging pending | gate82/82; facade calls shared Rust engine |
+| `api/shared/` | 0 | ready | done: primary | gate passed; diff577/577; original+front-door replay41/41 | 
+| `archive.js` | 0 | ready | claimed: common UI worker | pending |
+| `dictionary/` | 0 | ready | claimed: common UI worker | pending |
+| `functions/api/` | 1 | ready | done: primary, platform packaging pending | gate82/82; Cloudflare contract in shared Rust engine |
+| `generator/` | 0 | caution | done: product UI worker, final bundle integration pending | generator-check gate141/141; product report |
+| `jargon-dictionary.js` | 0 | ready | done: domain worker | domain-core gate1715/1715; JSON runtime asset |
+| `krds-extension/` | 0 | ready | done: product UI worker, final bundle regression pending | popup57/57, content25/25, icons7/7; MV3 packaged9/9, extension WASM4/4 |
+| `krds-extension/lib/` | 0 | blocked | done: domain worker | identical original copies; shared domain-core gate1715/1715 |
+| `krds-lint.js` | 0 | blocked | done: domain worker | domain-core gate1715/1715; native/WASM facade |
+| `lint-ui.js` | 0 | caution | done: product UI worker, final bundle regression pending | lint-check112/112; product WASM10/10 |
+| `offline-app/` | 0 | ready | done: product UI worker, final bundle integration pending | offline-check10/10; tooling build20/20 and verifier46/46 |
+| `offline-app/electron/main.js` | 0 | ready | done: product UI worker, Windows execution pending | main-check12/12; macOS app smoke; Windows EXE/ZIP built |
+| `offline-app/electron/preload.js` | 0 | ready | done: product UI worker | original exposes no API; native shell has no IPC/preload runtime |
+| `rulepack-schema.js` | 0 | ready | done: domain worker | domain-core gate1715/1715; JSON schema |
+| `rulepack-validator.js` | 1 | ready | done: domain worker | domain-core gate1715/1715; exact native validator replay |
+| `script.js` | 0 | ready | claimed: common UI worker | pending |
+| `scripts/` | 1 | caution | claimed: primary worker | pending |
+| `server.js` | 0 | ready | done: primary, final host integration pending | gate133/133; wired HTTP replay41/41, fallback0/41 |
+| `shared/` | 0 | caution | claimed: common UI worker | pending |
+
+Supplementary claims: bin/krds-lint and scripts/extract-jargon.js are done by domain worker (gates43/43,216/216,24/24;42 exact native CLI fixtures). Primary owns scripts/fetch-mcst-terms.js, scripts/score-mcst-candidates.js, scripts/apply-mcst-approved.js and scripts/lint-delta.js (114 original records, native replay114/114; proof diff/gate in progress). Native-support follow-up worker owns scripts/export-owl.py, krds-extension/scripts/verify-real-chrome.py and scripts/switch-ai-mode.sh under rust/native-support only. Common UI owns scripts/sync-site-nav.js, scripts/sync-prompts.js and all executable inline HTML blocks (index, before-after, prompt-library, demo/slides, SeMA, guide introduction, term graph, ontology query). Product UI owns scripts/build-offline-app.js, scripts/verify-offline-app-bundle.js, scripts/verify-release-manifest.js and offline dist replacement. Static data bundles become JSON assets.
+
+CI supplement: primary claims `scripts/lint-delta-run.sh` and authored workflow inline logic in `.github/workflows/krds-lint.yml` and `ux-lint.yml` through `rust/ci-reference` → `rust/ci-core` / `rust/ci-rs`. Original CI process, report/comment construction, fail-closed comparisons and file effects are characterized with local process/API sinks. Third-party checkout/upload/cache actions remain infrastructure, not authored product logic.
+
+Active integration supplement (2026-12-05): primary has recorded 175 additional native/Edge/Cloudflare JSON/header boundary cases per adapter without changing any earlier expectation, and production native Rust replays all 822 cases (308+257+257). The matching native/Edge/Cloudflare diffs pass; refreshed gates/shadows/benchmarks and whole-process HTTP verification are being finalized. Common helper remains active on exact graph/browser parity. Native-support follow-up ctx_6e6aa5a6c39c owns its JSON/driver boundary verification. The Windows helper completed b22dbcc with an actual AMD64 EXE/ZIP and macOS smoke; its new platform follow-up exclusively claims rust/vercel/, rust/cloudflare/, rust/research/platform-runner/ and rust/platform-report.md via rust/workers/platform.md. Primary must not edit those directories until it settles.
+
+Planned waves: 0 characterization/data/shared domain; 1 native API/server/CLI and common DOM; 2 product DOM/extension/offline/desktop/tooling; 3 integration, lift, packaging, regression. Integration/wire/replay belongs to primary only.
+
+ADRs and names: [DECISIONS.md](DECISIONS.md), [GLOSSARY.md](GLOSSARY.md). Port rules: [RULES.md](RULES.md). Current restart instructions: [HANDOFF.md](HANDOFF.md). Machine-derived tool state: PORT_MAP.md (generated at checkpoints).
+
+Current verified unit completion:15/20 baseline units are gated; whole-service integration is incomplete. The four common UI baseline units and aggregate scripts unit remain claimed until their remaining validations settle. Last complete HTTP Rust front-door replay41/41 and fallback0/41 are not a claim about all browser/platform paths. Final shared native/Edge/Cloudflare gates pass308/308,257/257,257/257; all822 original records also replay directly through the production Rust library. Six local HTTP transport tests cover Latin-1 headers, Fetch null-body204/205, platform forwarded-IP separation and native TCP-peer enforcement, invalid outbound headers and post-headers30-second aborts. Existing immutable recordings remain unchanged.
+
+The 2026-12-06 map checkpoint, with extra nested crate folders, reports5/96 discovered units associated and no original changed upstream. The map fails to associate most nested facade proof crates and includes reference/verification programs as candidate original units; this is a discovery/association count, separate from the explicit20-unit product inventory. PORT_MAP is preserved as generated without replacing its output. The previous7/64 measurement was an earlier discovery set. Final manifest/build scanning and complete runtime inventory must prove zero original product-runtime fallback independently.
+
+Release tooling supplement: native-support follow-up finished d7a9578 (five gates467/467,446 OWL process fixtures, full original/native Chrome12 pairs and final-binary recheck). Its new follow-up ctx_149688a57297 exclusively claims new rust/release/** and rust/release-report.md for a native build/audit/runtime-verification CLI; primary still owns CI YAML, docs, app lift, browser integration and PR. No other worker may edit those release paths while the claim is active.
+
+Primary CI operations claim (2026-12-06): `rust/ci-ops-reference` retains 51 exact, twice-repeated original sync-commit/deploy-capture/deploy-summary process cases. Primary owns its new scaffold proof `rust/ci-ops-rs`, shared `ci-core/src/ops.rs` and final workflow wiring. Real Git and deployment executables are infrastructure; authored branching, output and summary construction move to Rust. Tests use local Git repositories and inert process sinks, never production deployment.
+
+Final independent review claim: ctx_8678d4c32548 owns only `rust/final-audit/**` and `rust/final-audit-report.md`. It reviews the original inventory, Rust coverage, operational JS, security and remaining qualification paths. Common UI ctx_45154c2ac254 and release ctx_149688a57297 keep their existing ownership. The official platform helper has settled 938c4d7 with 253 fixtures/344 requests on the official Vercel host and both workerd loaders; Linux production ELF execution and hosted account qualification are separate remaining checks.
+
+Release follow-up settled241f0ff: native build/audit and empty-PATH HTTP41, validation75, site12, CLI42 and maintenance process verification pass against named consumed inputs. The next pipeline follow-up claims only new `.github/workflows/rust-validation.yml`, `rust/pipeline/**` and `rust/pipeline-report.md`; the primary retains the old workflow migration, final source/UI rebuild and PR. Common and independent review ownership remain unchanged.
+
+2026-12-06 resume checkpoint at47fd563: independent review is settled; body-order/deep-JSON/argv/unused-env fixes are verified. The used-byte-summary-path fix now passes38/38 immutable macOS native process records and8 CI-core Rust tests. Fresh unchanged native/API/Cloudflare gates pass308/308,257/257,257/257 with the pinned toolchain and dedicated proof target; global-cache failures are retained separately. Primary has wired lint/manual/sync workflows and root maintenance commands to native Rust, preserving original references. Common old ctx_45154c2ac254 was confirmed stopped after a provider response failure and retried on the same Task as ctx_283f782b1d03; its file ownership is unchanged. Pipeline ctx_aa91eaa33a71 remains active on its assigned new workflow/driver paths. Whole-service completion remains15/20 accepted baseline units, with final common/scripts acceptance, lift, artifacts, browser/OS/CI and PR outstanding.
+

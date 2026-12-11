@@ -1,0 +1,216 @@
+{
+  "schema": "rust-anything/analyze@1",
+  "language": "python",
+  "summary": {
+    "packages": 1,
+    "source_files": 2,
+    "test_files": 0,
+    "ui_files": 0,
+    "loc": 291,
+    "units": 2,
+    "ready": 1,
+    "caution": 0,
+    "blocked": 1,
+    "keep": 0,
+    "parse_errors": 0
+  },
+  "packages": [
+    {
+      "name": "original",
+      "dir": "",
+      "order": 1,
+      "runtime": "portable",
+      "workspace_deps": [],
+      "test_files": 0,
+      "units": [
+        "krds-extension/scripts/",
+        "scripts/"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "krds-extension/scripts/",
+      "package": "original",
+      "files": [
+        "krds-extension/scripts/verify-real-chrome.py"
+      ],
+      "loc": 65,
+      "wave": 0,
+      "readiness": 94,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "krds-extension/scripts/verify-real-chrome.py:33"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "playwright"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 1.5,
+      "priority": 58,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "1 PyPI dependency not in the crate table: check it by hand.",
+        "Leaf: imports no other unit.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    },
+    {
+      "id": "scripts/",
+      "package": "original",
+      "files": [
+        "scripts/export-owl.py"
+      ],
+      "loc": 226,
+      "wave": 0,
+      "readiness": 61,
+      "status": "blocked",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "monkeypatching",
+          "severity": "high",
+          "count": 15,
+          "samples": [
+            "scripts/export-owl.py:134",
+            "scripts/export-owl.py:135",
+            "scripts/export-owl.py:136"
+          ]
+        },
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "scripts/export-owl.py:227",
+            "scripts/export-owl.py:258"
+          ]
+        },
+        {
+          "risk": "dynamic-code",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "scripts/export-owl.py:267"
+          ]
+        },
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "scripts/export-owl.py:189"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "scripts/export-owl.py:59"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 5.8,
+      "priority": 52,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Uses dynamic code (eval, new Function or computed imports).",
+        "Leaf: imports no other unit.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    }
+  ],
+  "start_here": [],
+  "dependencies": [
+    {
+      "name": "playwright",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    }
+  ],
+  "whole_app": {
+    "shape": "library",
+    "entry_points": [
+      {
+        "kind": "library",
+        "path": ".",
+        "name": "original",
+        "evidence": "no main and no server: the package's public API"
+      }
+    ],
+    "dependencies": [
+      {
+        "name": "playwright",
+        "names": [
+          "playwright"
+        ],
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      }
+    ],
+    "pieces": [
+      {
+        "wave": 0,
+        "units": [
+          "krds-extension/scripts/"
+        ],
+        "loc": 65,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "scripts/"
+        ],
+        "loc": 226,
+        "tangled": false
+      }
+    ],
+    "decisions": [
+      {
+        "id": "D1",
+        "topic": "shape",
+        "question": "The app is a library, entered through original (.). Port every entry point, in that shape?",
+        "recommendation": "Yes: the Rust crate's public API becomes the library's front door"
+      },
+      {
+        "id": "D2",
+        "topic": "blocked scripts/",
+        "question": "scripts/ is blocked: Uses dynamic code (eval, new Function or computed imports). Rework that part in Rust, or keep the unit outside?",
+        "recommendation": "Research the blocker first; then port it with the piece that uses it"
+      },
+      {
+        "id": "D3",
+        "topic": "dependency playwright",
+        "question": "Which crate replaces playwright (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/playwright.md before porting what uses it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "name": "offline-http-korean",
+  "kind": "offline",
+  "options": {
+    "file": false
+  },
+  "original": {
+    "steps": [
+      {
+        "label": "empty",
+        "value": {
+          "result-panel": {
+            "innerHTML": "<p class=\"empty-state\">검사할 문구를 입력하세요.</p>"
+          },
+          "rulepack-status": {
+            "innerHTML": ""
+          },
+          "input-text": {
+            "value": ""
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "http://127.0.0.1:53453/offline/",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/jargon-dictionary.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/krds-lint.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/rulepack-schema.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/rulepack-validator.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/app.js",
+          "type": "script",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:53453/offline/",
+          "status": 200,
+          "mime": "text/html; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/jargon-dictionary.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/krds-lint.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/rulepack-schema.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/rulepack-validator.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/app.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        }
+      ],
+      "blocked": [],
+      "console": [],
+      "pageErrors": [],
+      "valuesReadBack": [],
+      "initializer": {
+        "href": "http://127.0.0.1:53453/offline/",
+        "scripts": [
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/jargon-dictionary.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/krds-lint.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/rulepack-schema.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/rulepack-validator.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/offline/app.js",
+            "type": ""
+          }
+        ],
+        "legacy": {
+          "linter": "object",
+          "markdown": "undefined",
+          "sanitizer": "undefined"
+        },
+        "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';",
+        "resources": [
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/jargon-dictionary.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/krds-lint.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/rulepack-schema.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/rulepack-validator.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/offline/app.js",
+            "type": "script"
+          }
+        ],
+        "theme": null
+      },
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '<p class=\"empty-state\">검사할 문구를 입력하세요.</p>'\n- '검사할 문구를 입력하세요.'\n\n    at run.file.file (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:390:97)\n    at async run (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:151:13)\n    at async file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:389:71"
+    }
+  },
+  "rust": {
+    "steps": [
+      {
+        "label": "empty",
+        "value": {
+          "result-panel": {
+            "innerHTML": "<p class=\"empty-state\">검사할 문구를 입력하세요.</p>"
+          },
+          "rulepack-status": {
+            "innerHTML": ""
+          },
+          "input-text": {
+            "value": ""
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "http://127.0.0.1:53453/offline/",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/krds_web_product.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/offline-wasm-bytes.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/offline-loader.js",
+          "type": "script",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:53453/offline/",
+          "status": 200,
+          "mime": "text/html; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/krds_web_product.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/offline-wasm-bytes.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/offline-loader.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        }
+      ],
+      "blocked": [],
+      "console": [],
+      "pageErrors": [],
+      "valuesReadBack": [],
+      "initializer": {
+        "href": "http://127.0.0.1:53453/offline/",
+        "scripts": [
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/krds_web_product.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/offline-wasm-bytes.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/offline-loader.js",
+            "type": ""
+          }
+        ],
+        "legacy": {
+          "linter": "undefined",
+          "markdown": "undefined",
+          "sanitizer": "undefined"
+        },
+        "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';",
+        "resources": [
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/krds_web_product.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/offline-wasm-bytes.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/offline-loader.js",
+            "type": "script"
+          }
+        ],
+        "theme": null
+      },
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '<p class=\"empty-state\">검사할 문구를 입력하세요.</p>'\n- '검사할 문구를 입력하세요.'\n\n    at run.file.file (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:390:97)\n    at async run (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:151:13)\n    at async file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:389:71"
+    }
+  },
+  "differences": [],
+  "failures": [
+    {
+      "variant": "original",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '<p class=\"empty-state\">검사할 문구를 입력하세요.</p>'\n- '검사할 문구를 입력하세요.'\n\n    at run.file.file (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:390:97)\n    at async run (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:151:13)\n    at async file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:389:71"
+    },
+    {
+      "variant": "rust",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '<p class=\"empty-state\">검사할 문구를 입력하세요.</p>'\n- '검사할 문구를 입력하세요.'\n\n    at run.file.file (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:390:97)\n    at async run (file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:151:13)\n    at async file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/verification/product-final/scripts/browser-pairs.mjs:389:71"
+    }
+  ],
+  "unexpectedRustScripts": [],
+  "passed": false
+}

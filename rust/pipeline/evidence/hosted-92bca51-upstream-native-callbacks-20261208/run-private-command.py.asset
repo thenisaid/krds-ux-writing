@@ -1,0 +1,64 @@
+import datetime
+import hashlib
+import json
+import os
+import pathlib
+import stat
+import subprocess
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+
+
+def seal(path):
+    path = pathlib.Path(path)
+    before = path.lstat()
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+        raise ValueError("nonordinary command input: " + str(path))
+    data = path.read_bytes()
+    after = path.lstat()
+    keys = ["st_dev", "st_ino", "st_size", "st_mtime_ns", "st_mode", "st_nlink"]
+    if any(getattr(before, key) != getattr(after, key) for key in keys):
+        raise ValueError("command input changed while reading: " + str(path))
+    return {"path": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+            "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+            "mode": stat.S_IMODE(after.st_mode)}
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("xb") as stream:
+        stream.write(data)
+    path.chmod(0o644)
+    return seal(path)
+
+
+spec_path = HERE / sys.argv[1]
+spec = json.loads(spec_path.read_bytes())
+prefix = HERE / spec["output_prefix"]
+paths = [ROOT / path for path in spec["bound_inputs"]]
+before = [seal(path) for path in paths]
+started = datetime.datetime.now(datetime.timezone.utc).isoformat()
+timed_out = False
+try:
+    process = subprocess.run(spec["command"], cwd=ROOT / spec["cwd"], env=spec["environment"],
+                             input=None, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             timeout=spec["timeout_seconds"])
+    code, out, err = process.returncode, process.stdout, process.stderr
+except subprocess.TimeoutExpired as error:
+    timed_out = True
+    code, out, err = None, error.stdout or b"", error.stderr or b""
+streams = {name: save(pathlib.Path(str(prefix) + "." + name + ".asset"), data)
+           for name, data in [("stdout", out), ("stderr", err)]}
+after = [seal(path) for path in paths]
+receipt = {"schema": "krds/native-callback-private-command@1", "spec": seal(spec_path),
+           "runner": seal(pathlib.Path(__file__)), "command": spec["command"],
+           "cwd": spec["cwd"], "complete_environment": spec["environment"],
+           "started_utc": started, "finished_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+           "exit_code": code, "timed_out": timed_out, "timeout_seconds": spec["timeout_seconds"],
+           "input_before": before, "input_after": after, **streams}
+stored = save(pathlib.Path(str(prefix) + ".json"), (json.dumps(receipt, indent=2) + "\n").encode())
+print(json.dumps({"receipt": stored, "exit_code": code, "timed_out": timed_out,
+                  "stdout_bytes": len(out), "stderr": err.decode(errors="replace")[:10000]}))
+sys.exit(124 if timed_out else code)

@@ -1,0 +1,25 @@
+{
+  "schema": "krds/research-only-source-compiler-selector-correction@1",
+  "first_authored_source": "rust/pipeline/evidence/hosted-92bca51-upstream-callback-counterparts-review-20261208/06-derive-source-stack-sites.py.asset",
+  "first_source_sha256": "0ff2252ac1e30e0e2beb4d207d04c0d673eae32deb2f5fea9cb2123056428c0e",
+  "new_authored_source": "rust/pipeline/evidence/hosted-92bca51-upstream-callback-counterparts-review-20261208/06-derive-source-stack-sites-v2.py.asset",
+  "new_source_sha256": "86719f63e76dc6d98db61e6fd37cf131d042b1bd36dcc5443018152ca6d4ee72",
+  "reason": "actual V8 infers globalThis.fetch from its source assignment; await-parent positions occur on generator suspension/resumption, not the assumed CallRuntime opcode",
+  "exact_authored_changes": [
+    [
+      "if instruction['operation'] == 'CallRuntime'\n                    and 'AsyncFunctionAwait' in instruction['operands']\n                    and instruction['source_position_UTF16'] == node['start']",
+      "if instruction['operation'] in ['SuspendGenerator', 'ResumeGenerator']\n                    and instruction['source_position_UTF16'] == node['start']"
+    ],
+    [
+      "AST await-start independently present in actual V8 AsyncFunctionAwait source position",
+      "AST await-start independently present in actual V8 generator suspension/resumption source positions"
+    ],
+    [
+      "if expected_function != actual_function:\n                continue",
+      "inferred_function = display.get('function_name') or ''\n            if actual_function not in [expected_function, inferred_function]:\n                continue"
+    ]
+  ],
+  "first_source_receipt_stdout_and_stderr_preserved": true,
+  "oracle_stack_values_used": false,
+  "canonical_source_or_assertion_edits": false
+}

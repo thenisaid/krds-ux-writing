@@ -1,0 +1,99 @@
+from pathlib import Path
+import hashlib
+import json
+import stat
+
+ROOT = Path(__file__).resolve().parents[3]
+BUILD = Path(__file__).resolve().parent
+OUT = ROOT / "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208"
+
+
+def seal(path):
+    info = path.lstat()
+    assert stat.S_ISREG(info.st_mode) and info.st_nlink == 1, path
+    raw = path.read_bytes()
+    return {"path": str(path.relative_to(ROOT)), "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "mode": stat.S_IMODE(info.st_mode)}
+
+
+def copy_new(path, name):
+    before = seal(path)
+    destination = OUT / name
+    with destination.open("xb") as stream:
+        stream.write(path.read_bytes())
+    destination.chmod(before["mode"])
+    after = seal(destination)
+    assert all(before[k] == after[k] for k in ("bytes", "sha256", "mode")) and seal(path) == before
+    return {"origin": before, "retained": after}
+
+
+baseline = json.loads((OUT / "01-before-source-and-retained-failures.json").read_bytes())
+ready = json.loads((OUT / "02-final-source-identity-handoff.json").read_bytes())
+labels = ["03-actual-staged-checks-source-view", "04-actual-staged-strict-pipeline-clippy",
+          "05-staged-native-lock-qualification-controls", "06-original-product-staging-assertion",
+          "07-final-strict-locked-release-clippy", "08-final-locked-native-cli-build"]
+checks = []
+for label in labels:
+    path = OUT / (label + ".json")
+    record = json.loads(path.read_bytes())
+    assert record["exit_code"] == 0 and record["error"] is None and not record["timed_out"]
+    assert record["sources_unchanged"] and record["both_indices_unchanged"] and record["all_original_and_bootstrap_inputs_unchanged"]
+    assert record["source_after"] == ready["expected_and_verified"]
+    for kind in ["stdout", "stderr"]:
+        assert seal(ROOT / record[kind]["path"]) == record[kind]
+    checks.append({"receipt": seal(path), "command": record["command_identity"], "stdout": record["stdout"], "stderr": record["stderr"]})
+for label in labels[1:4]:
+    guard = json.loads((OUT / (label + "-staged-source-custody.json")).read_bytes())
+    assert guard["exit_code"] == 0 and guard["complete_staged_inventory_unchanged"]
+    assert guard["private_app_inputs_equal_original_canonical_bytes_and_modes"] and guard["product_view_excludes_app_scaffold"]
+assert b"10 passed; 0 failed; 0 ignored" in (OUT / (labels[2] + ".stdout")).read_bytes()
+assert b"1 passed; 0 failed; 0 ignored" in (OUT / (labels[3] + ".stdout")).read_bytes()
+last = json.loads((OUT / (labels[-1] + ".json")).read_bytes())
+for relative, expected in last["source_after"].items():
+    current = seal(ROOT / relative)
+    assert all(current[k] == expected[k] for k in ("bytes", "sha256", "mode")), relative
+for relative, expected in last["original_proofs_locks_historical_receipts_bootstrap_after"].items():
+    current = seal(ROOT / relative)
+    assert all(current[k] == expected[k] for k in ("bytes", "sha256", "mode")), relative
+source_review = json.loads((OUT / "09-source-patch-review.json").read_bytes())
+assert source_review["reverse_check_exit"] == source_review["authored_whitespace_exit"] == 0
+copied = []
+for name in ["prepare-linux-checks-source-custody.py", "prepare-linux-checks-final-recorder.py",
+             "guard-staged-pipeline-checks.py", "seal-linux-checks-source-patch.py", "seal-linux-checks-source-delivery.py"]:
+    copied.append(copy_new(BUILD / name, name + ".asset"))
+for label in ["138-prepare-linux-checks-source-custody", "139-private-compile-input-source-fmt",
+              "140-prepare-final-checks-source-recorder", "141-actual-staged-checks-source-view",
+              "142-actual-staged-strict-pipeline-clippy", "143-staged-native-lock-qualification-controls",
+              "144-seal-reviewed-private-test-source-patch", "145-original-product-staging-assertion",
+              "146-final-source-strict-release-clippy", "147-final-source-locked-release-cli-build"]:
+    for suffix in ["json", "stdout", "stderr"]:
+        copied.append(copy_new(BUILD / (label + "." + suffix), label + "." + suffix + ".asset"))
+prior = ROOT / "rust/pipeline/evidence/hosted-7cc7c95-platform-shared-20261208/17-final-source-delivery.json"
+assert seal(prior)["sha256"] == baseline["prior_sealed_platform_delivery"]["sha256"]
+cli = last["cli_after"]
+assert cli["original"] == seal(ROOT / cli["original"]["path"])
+assert cli["snapshot"] == seal(ROOT / cli["snapshot"]["path"])
+record = {"schema": "krds/staged-pipeline-test-source-delivery@1", "published_parent": baseline["published_head"],
+          "implementation": seal(ROOT / "rust/pipeline/src/native_lock_sync/qualification.rs"),
+          "private_compile_time_original_inputs": baseline["original_app_compile_time_fixture_inputs"],
+          "production_prefix_and_all_test_bodies_unchanged": True,
+          "ordinary_product_staging_and_original_assertions_unchanged": True,
+          "source_patch_review": seal(OUT / "09-source-patch-review.json"), "source_patch": seal(OUT / "source.patch"),
+          "first_actual_failed_clippy": baseline["actual_failed_clippy_event"],
+          "owner_retained_failures_and_existing_archive_custody": seal(OUT / "01-before-source-and-retained-failures.json"),
+          "prior_sealed_platform_delivery_unchanged": seal(prior), "checks": checks,
+          "pinned_fmt": ready["pinned_fmt_command_reused_on_exact_current_source"],
+          "distinct_existing_focused_controls_passed": 11,
+          "staged_inventory_rows": 4536, "complete_staged_inputs_unchanged": True,
+          "source_and_custody_rows": len(last["source_after"]), "source_table_sha256": last["source_table_sha256"],
+          "native_cli": cli, "native_cli_locked_build_command_sha256": last["command_sha256"],
+          "all_originals_locks_history_bootstrap_rows_unchanged": True,
+          "originals_locks_history_bootstrap_rows": len(last["original_proofs_locks_historical_receipts_bootstrap_after"]),
+          "both_observed_indices_unchanged": True, "report": seal(OUT / "report.md"), "retained_recorders_and_commands": copied,
+          "prior_linux_job_failure_preserved": True, "fresh_exact_host_platform_runtime_required": True,
+          "capture_replay_producer_or_path_dependent_proof_invoked": False,
+          "publication_commit_push_or_shared_index_mutation_performed": False}
+path = OUT / "10-final-source-delivery.json"
+with path.open("x") as stream:
+    json.dump(record, stream, indent=2)
+    stream.write("\n")
+print(json.dumps(seal(path), indent=2))

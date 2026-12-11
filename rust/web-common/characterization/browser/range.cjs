@@ -1,0 +1,6 @@
+// Verification only: record native label bounding boxes at the actual fit call.
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const dir=__dirname,env={...process.env,BROWSE_PORT:'54321',BROWSE_STATE_FILE:path.join(dir,'browse.json')};
+const cli='/Users/7457948/.claude/skills/gstack/browse/dist/browse';
+const browser=(...args)=>{const p=cp.spawnSync(cli,args,{env,encoding:'utf8',timeout:45000});if(p.status)throw Error(p.stderr||p.stdout);return p.stdout;};
+(async()=>{const target=path.join(dir,'original-graph-range.json');if(fs.existsSync(target)){console.log('REUSED='+target);return;}await fetch('http://127.0.0.1:8437/_fixture/config',{method:'POST',body:JSON.stringify({mode:'original',graphSource:true,graphSeed:true})});browser('goto','http://127.0.0.1:8437/fixture/term-graph.html');browser('js',`(async()=>{await new Promise(r=>setTimeout(r,1700));return network.body.nodeIndices.map(id=>{let n=network.body.nodes[id];return {id,label:n.options.label,x:n.x,y:n.y,bounds:n.shape.boundingBox,font:n.labelModule.fontOptions,size:n.labelModule.size};});})()`,'--out',target,'--raw');console.log('SAVED='+target);})().catch(e=>{console.error(e);process.exitCode=1});

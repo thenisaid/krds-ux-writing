@@ -1,0 +1,1631 @@
+{
+  "schema": "krds/first-hosted-ci-followup@1",
+  "published_head": "e0b4615f896ac7128cff45e51e63ab3ef1acfcac",
+  "original_base": "ba286e065f7cb1f27019db3e1518466ac60fe2b0",
+  "initial_run": "47579453112",
+  "initial_reference_tests_run": "47579453171",
+  "first_run_all_four_jobs_failed": true,
+  "initial_official_runtime_cases": {
+    "vercel": 253,
+    "workerd": 253
+  },
+  "initial_official_routing_checks": {
+    "vercel": 27,
+    "cloudflare": 25
+  },
+  "initial_official_audit_failed": true,
+  "initial_macos_binary_sha256": "b6d112bb00418b3b54045ee9c319256085f1deb734436db84f0a1dceb4047faa",
+  "macos_hosted_version": "15.8.2",
+  "macos_local_version": "26.6.2",
+  "local_diagnostic_conditions_passed": 8,
+  "macos_hosted_failure_cause_established": false,
+  "fresh_hosted_qualification_complete": false,
+  "validation": {
+    "schema": "krds/hosted-followup-validation@1",
+    "before": {
+      ".github/workflows/rust-validation.yml": "5325ae37612695e6e2942f4162ee4b833ec3e3cf7aa1f0d6c4f5e3d2c5dd20a3",
+      ".github/workflows/test.yml": "d912ee3841800e98adebc85a81396b20869945f3d63653b6d3efb68f439ebaf0",
+      "rust/pipeline/Cargo.toml": "4ca19dd3baf602aae1f80a0efaaec71dad5dddb0253c97d4b79f32d52297b4ac",
+      "rust/pipeline/Cargo.lock": "2637aa83bf8186c6c428fd6079b0f6a407b2661aead9f5e32a01952bdd88e790",
+      "rust/pipeline/src/checks.rs": "fb204798603d31eb7b8e44a4bf4d965fc71aa67b21f43ad4e643b304466cf8e5",
+      "rust/pipeline/src/stage.rs": "ba9bcc63ee8d8f0196b9416e73ab499c63353c40d023833eb66b55b370829dea",
+      "rust/pipeline/src/app.rs": "1d46a166e7d87afe630cf76ddb916d710338523f55e5306e6d86f8d9abb2b6ab",
+      "rust/pipeline/tests/hosted_regressions.rs": "56c28680cbcae243ca1b09beb6dddea4d6ddfb120358ca628f1bab4ae44a5c9e",
+      "rust/package/src/lib.rs": "bdbaf7f05f3d5646062e55e489d99e86b4cc289f6bb7649e5e2a1bac998145ec",
+      "rust/package/src/site.rs": "dffc92d19f3ad9faa0b3d9592a11a1c0aebe3bcaafc638d100f2383e459be328",
+      "rust/research/platform-runner/src/lib.rs": "acfe82415f0a28f50575d5b6b510045449b4dc0b808a563a690e1c0e2944ecde",
+      "rust/web/host/boot.asset": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2",
+      "rust/web/host/boot.js": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2"
+    },
+    "after": {
+      ".github/workflows/rust-validation.yml": "5325ae37612695e6e2942f4162ee4b833ec3e3cf7aa1f0d6c4f5e3d2c5dd20a3",
+      ".github/workflows/test.yml": "d912ee3841800e98adebc85a81396b20869945f3d63653b6d3efb68f439ebaf0",
+      "rust/pipeline/Cargo.toml": "4ca19dd3baf602aae1f80a0efaaec71dad5dddb0253c97d4b79f32d52297b4ac",
+      "rust/pipeline/Cargo.lock": "2637aa83bf8186c6c428fd6079b0f6a407b2661aead9f5e32a01952bdd88e790",
+      "rust/pipeline/src/checks.rs": "fb204798603d31eb7b8e44a4bf4d965fc71aa67b21f43ad4e643b304466cf8e5",
+      "rust/pipeline/src/stage.rs": "ba9bcc63ee8d8f0196b9416e73ab499c63353c40d023833eb66b55b370829dea",
+      "rust/pipeline/src/app.rs": "1d46a166e7d87afe630cf76ddb916d710338523f55e5306e6d86f8d9abb2b6ab",
+      "rust/pipeline/tests/hosted_regressions.rs": "56c28680cbcae243ca1b09beb6dddea4d6ddfb120358ca628f1bab4ae44a5c9e",
+      "rust/package/src/lib.rs": "bdbaf7f05f3d5646062e55e489d99e86b4cc289f6bb7649e5e2a1bac998145ec",
+      "rust/package/src/site.rs": "dffc92d19f3ad9faa0b3d9592a11a1c0aebe3bcaafc638d100f2383e459be328",
+      "rust/research/platform-runner/src/lib.rs": "acfe82415f0a28f50575d5b6b510045449b4dc0b808a563a690e1c0e2944ecde",
+      "rust/web/host/boot.asset": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2",
+      "rust/web/host/boot.js": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2"
+    },
+    "inputs_unchanged": true,
+    "cargo_target_dir": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+    "commands": [
+      {
+        "label": "fmt",
+        "argv": [
+          "cargo",
+          "+1.99.1",
+          "fmt",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml",
+          "--",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 0.274,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "clippy",
+        "argv": [
+          "cargo",
+          "+1.99.1",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--all-targets",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit": 0,
+        "seconds": 0.53,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "a178c7902ac24dda0e2c0cd4cf0e47a2a6976ef30481cb4015f2f71620380d8b"
+      },
+      {
+        "label": "test",
+        "argv": [
+          "cargo",
+          "+1.99.1",
+          "test",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml"
+        ],
+        "exit": 0,
+        "seconds": 1.426,
+        "stdout_sha256": "7955329243adf873dabe5278cf3b474734a6759ff1e37e1719dd2bd8ee53d33e",
+        "stderr_sha256": "5b2956014b94beeb95e0b18fcacfdcc7df745593cdd6fd14fddedccd2493b4f2"
+      },
+      {
+        "label": "actionlint",
+        "argv": [
+          "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target/actionlint",
+          ".github/workflows/rust-validation.yml",
+          ".github/workflows/test.yml"
+        ],
+        "exit": 0,
+        "seconds": 0.036,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "passed": true
+  },
+  "pipeline_native_tests_passed": 34,
+  "diagnostic_native_tests_passed": 11,
+  "first_local_validation_launch_error": "actionlint was not available on PATH after three successful Cargo commands; final validation uses the retained explicit native executable",
+  "archive": {
+    "path": "rust/pipeline/evidence/hosted-ci-followup-20261206.tar.gz",
+    "bytes": 717990,
+    "sha256": "2079fa1145ee0525bbca5de7bdc8d921fc43c897ee589db07606b45ddefb31b5",
+    "exact_file_byte_mode_verification": true,
+    "files": [
+      {
+        "path": "rust/pipeline/target/ci-primary-linux-job-145860414265.log",
+        "bytes": 79507,
+        "sha256": "39a3e2cb287014473935b037501b3c5dffe803e222ec21efeb723f9b5b9758ce",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/ci-primary-macos-job-145860414492.log",
+        "bytes": 88794,
+        "sha256": "59accc3460034f489f368e1a9b77e68e3439ea4d3b58b73a7fc7c9546898664a",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/ci-primary-official-job-145860414518.log",
+        "bytes": 93871,
+        "sha256": "0df3d4f257dd74f3fc90d6b9a5d67d5314fff2134af886bce16efa348d3539f8",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/ci-primary-windows-job-145860414507.log",
+        "bytes": 88207,
+        "sha256": "d42e488c18bb66a0a09e5af8d1b4bc1c3fed92490fe3fc3b067141ad64d1827b",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/001.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/001.stdout",
+        "bytes": 41,
+        "sha256": "eb99d34d5c7367e4fe803023bdc041fefa4944ee7457abc4eceb8eb7ebe63093",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/002.stderr",
+        "bytes": 83,
+        "sha256": "67ad8dba4a21801a5beed4ade6ef758caec74826b6032dfdaf873f5f88b6f6c6",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/002.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/003.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/003.stdout",
+        "bytes": 41,
+        "sha256": "eb99d34d5c7367e4fe803023bdc041fefa4944ee7457abc4eceb8eb7ebe63093",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/004.stderr",
+        "bytes": 1872,
+        "sha256": "aec282881acd3bd46f93aeb9d6e123e7d7964ee2f5f5231e0d1a5a41b2c2f2f6",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/004.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/005.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/005.stdout",
+        "bytes": 2361,
+        "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/006.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/006.stdout",
+        "bytes": 2361,
+        "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/007.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/007.stdout",
+        "bytes": 174,
+        "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/008.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/008.stdout",
+        "bytes": 178,
+        "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/commands.json",
+        "bytes": 18680,
+        "sha256": "9ca53a14c8c5796e1256bbbc5cc75921554e1afc8e52f6bca15a66a3fc9af449",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/fixture-namespace.json",
+        "bytes": 455,
+        "sha256": "0f49df8fd61af879d6aadc3bc2f98bf92abcee6656e93dd2a9779ca4923b324d",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/source-view.json",
+        "bytes": 304,
+        "sha256": "be5c533ba2328f2a038fe6e352b2dfeee3d4da468c84a47a4aa83c0979aeb8a1",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-linux/checks/staging.json",
+        "bytes": 479182,
+        "sha256": "7847134a7d4f38cffd2d658bd6abd786506cdd28a9e5b54ca0c7879223be3a67",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/001.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/001.stdout",
+        "bytes": 41,
+        "sha256": "eb99d34d5c7367e4fe803023bdc041fefa4944ee7457abc4eceb8eb7ebe63093",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/002.stderr",
+        "bytes": 115,
+        "sha256": "7f38e2bca4c278f472e89da5f5ff028229e1b510eaf51c3cc4367bf87b336853",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/002.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/003.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/003.stdout",
+        "bytes": 41,
+        "sha256": "eb99d34d5c7367e4fe803023bdc041fefa4944ee7457abc4eceb8eb7ebe63093",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/004.stderr",
+        "bytes": 1812,
+        "sha256": "a67b38082d847d31a9ea64ce9077e5837f9930924617185a89f1dc0831937c9e",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/004.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/005.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/005.stdout",
+        "bytes": 1580,
+        "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/006.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/006.stdout",
+        "bytes": 1580,
+        "sha256": "d9146e2d289369faaec01c70251e43b5e241ea426e5da358796f5a359134a285",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/007.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/007.stdout",
+        "bytes": 174,
+        "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/008.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/008.stdout",
+        "bytes": 178,
+        "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/009.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/009.stdout",
+        "bytes": 192,
+        "sha256": "e003fd3d385fcd0de16bc6b049124efb20207831dd810fd4ab39ff079bbb12a5",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/010.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/010.stdout",
+        "bytes": 36,
+        "sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/011.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/011.stdout",
+        "bytes": 21,
+        "sha256": "fd69e3062d74b1da5a4f88cbc40bdd8cc9bfc885aa74d58cc481641f1169c73c",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/012.stderr",
+        "bytes": 4117,
+        "sha256": "6be7882d429aa5c1caf09ba5517b74d169ac6babd62fead3818c78733acfb942",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/012.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/013.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/013.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/014.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/014.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/015.stderr",
+        "bytes": 3848,
+        "sha256": "6b758b8cd6088d5a5279f3e34a91c2132948623d75347d073867b7d402e417c9",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/015.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/016.stderr",
+        "bytes": 2803,
+        "sha256": "5a6d20844d09306c7240e5437964075d4990ed14c490135d6bc068a55e1513ef",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/016.stdout",
+        "bytes": 1104,
+        "sha256": "9e28c2b14a4ce18b08371a7ccc53d4d278052e998025bd7c2336b38d85cf8adc",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/017.stderr",
+        "bytes": 2685,
+        "sha256": "b2e1a776ee213e5d92c070294654603045c16389d937f85e0ee7e6f545da3ad8",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/017.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/018.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/018.stdout",
+        "bytes": 158,
+        "sha256": "52dbdbe1f5718042f702ad05fec97a4bf07d20dfc0a86587de4444fbc4431ba1",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/019.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/019.stdout",
+        "bytes": 66,
+        "sha256": "e0a9e270c507499fb163b6bb80e62f10c6fca344ce2c93fa2987fe42caf94b29",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/020.stderr",
+        "bytes": 67,
+        "sha256": "c2d7325a1f89f95b4e9d6c3f617ecde717ea0d7b9d9306377c0d2b2f45ca4e3b",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/020.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/archives/krds-offline-macos-arm64.tar.gz.json",
+        "bytes": 778,
+        "sha256": "dcdd8db7dec2bfeaea5ac394635ed0d21a7673e07ed2a792b4b24c8c9cff367b",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/commands.json",
+        "bytes": 46310,
+        "sha256": "d344f627371c82965827408d87f589edb75657e411038496d9a04be8e4fcd102",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/desktop-package.json",
+        "bytes": 1095,
+        "sha256": "f6788cb794f28a026ada9b02f1197637babcee46d20c7300df8ddf886dcc3edf",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/offline-build.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/offline-build.stdout",
+        "bytes": 408,
+        "sha256": "f50eb1993071ad639e43bdf75f939c3d29a38eec4935056b6ee6e5b641c79f3d",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/offline-verify.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/offline-verify.stdout",
+        "bytes": 684,
+        "sha256": "d25146001111c9183039cd620e3bb9b4389ee67f3970655dcbf17280afe84043",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/offline.json",
+        "bytes": 1400,
+        "sha256": "43ce0fff8a5bb98d720da7dd9198148dd450e4c21395f3a21d84c9317928e95c",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/staging.json",
+        "bytes": 474653,
+        "sha256": "a8658844902b2ee4fad026df743a9bac7233cb2468fe540b410791494546ab55",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-macos/versions.json",
+        "bytes": 307,
+        "sha256": "93bdc52a1f49a6da13e4f486b03e6df30387636b92f43edb316dc4964b3e166f",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/001.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/001.stdout",
+        "bytes": 41,
+        "sha256": "eb99d34d5c7367e4fe803023bdc041fefa4944ee7457abc4eceb8eb7ebe63093",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/002.stderr",
+        "bytes": 117,
+        "sha256": "9fc18c5eff113cb4c29daed1852cf7d00fdae26e2d4cb2e2bcb1653524aaf3d6",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/002.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/003.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/003.stdout",
+        "bytes": 41,
+        "sha256": "eb99d34d5c7367e4fe803023bdc041fefa4944ee7457abc4eceb8eb7ebe63093",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/004.stderr",
+        "bytes": 1490,
+        "sha256": "86e762f0164dbc74aea4f0a784bb4e1026f1e79318d41cf650f43b60554b8e99",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/004.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/005.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/005.stdout",
+        "bytes": 2361,
+        "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/006.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/006.stdout",
+        "bytes": 2361,
+        "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/007.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/007.stdout",
+        "bytes": 174,
+        "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/008.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/008.stdout",
+        "bytes": 178,
+        "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/009.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/009.stdout",
+        "bytes": 6,
+        "sha256": "9d8c94f1ad3ea96b1e2ac4914fda4cb93c76b4a3e0d8cc6dd8976d6c0b227d15",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/010.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/010.stdout",
+        "bytes": 22,
+        "sha256": "b66b74dc890ade27e9c232b28fd467011e4589cebc67713f7308d78aff853b76",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/011.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/011.stdout",
+        "bytes": 7,
+        "sha256": "355a2e14f6a7f2cb387d9d3b75a3550980d020ee1d005b139b62290c1645068a",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/012.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/012.stdout",
+        "bytes": 196,
+        "sha256": "f22d5e4e9ced367e774ce5bc140d9e6b1235c1882fec80d011044851f3ae6369",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/013.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/013.stdout",
+        "bytes": 36,
+        "sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/014.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/014.stdout",
+        "bytes": 21,
+        "sha256": "fd69e3062d74b1da5a4f88cbc40bdd8cc9bfc885aa74d58cc481641f1169c73c",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/015.stderr",
+        "bytes": 3861,
+        "sha256": "55536d4a02f6284524c6d15a18242b57a7e9024eb360d13c38545632fd4eaa41",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/015.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/016.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/016.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/017.stderr",
+        "bytes": 93,
+        "sha256": "9c06cf1a9709d4e19ec0a9b7488f4d9a8ea575baf77ab26cfe28e8c863cc376c",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/017.stdout",
+        "bytes": 26,
+        "sha256": "aa12ffcbee226dfb84509e74b380a1fd329c11acbc6e9bac97aba152dee66635",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/018.stderr",
+        "bytes": 871,
+        "sha256": "42febd5ec2133e308b1cf3a8a53bc190e060964a97856b74acf47e120560df2d",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/018.stdout",
+        "bytes": 1516,
+        "sha256": "379a47053918fe8fb69bf45c786a923f571919d4612bdbbb969e5315d5533566",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/019.stderr",
+        "bytes": 573,
+        "sha256": "b25c0fad27083b1aa4e21fb162569779d6527e6c380ae3e1ddc5cb25ba3abb50",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/019.stdout",
+        "bytes": 489,
+        "sha256": "1e1f0976ffa6c0ea925917873ba94a14a143956de5b9861d28ea57cde0ad7962",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/020.stderr",
+        "bytes": 2684,
+        "sha256": "aa6bbb270473febac218a2565f4a5906b1e3fa164399a59bf6a13f0ef94e464a",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/020.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/021.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/021.stdout",
+        "bytes": 1273,
+        "sha256": "e1801e2cf582a5fd08ca53aa97704e4f3b28b26d98b7aab48265ddb0743504e4",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/022.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/022.stdout",
+        "bytes": 533,
+        "sha256": "ca2a3b3f7673d50b5c663ccb4699a8e97701d102bdf8bcca535474b6a4505e76",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/023.stderr",
+        "bytes": 716,
+        "sha256": "56b8f7b106f2acee843f19cd2471204218900660d8bf66568587062ae645ddd2",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/023.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/archives/cloudflare-source.tar.gz.json",
+        "bytes": 18256,
+        "sha256": "26b0150c9e8440b6d02658868f5b6945e8c58c8f88da7142a8e29ee9cf7f0042",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/archives/site.tar.gz.json",
+        "bytes": 12103,
+        "sha256": "2fbe56bd84c38613a55f5bda262b61aa2922b204f205da921495eb38cd3546ac",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/archives/vercel-source.tar.gz.json",
+        "bytes": 19741,
+        "sha256": "3776ffc5d219c8581c89c75b5adc4bf33c4f6e894df56cef5342fe4fc232d6bd",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/cloudflare-project-final.json",
+        "bytes": 22665,
+        "sha256": "a5845d9eaf9e6dae38b684a581aa3c517505eb7a3af1bc238ab7ac3927066656",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/cloudflare-project-repro.json",
+        "bytes": 22665,
+        "sha256": "a5845d9eaf9e6dae38b684a581aa3c517505eb7a3af1bc238ab7ac3927066656",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/cloudflare-runtime.json",
+        "bytes": 254188,
+        "sha256": "76d35b59c794e59fb03f6fb1b6a920fe22e6905e930972789ad96421795ace31",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/commands.json",
+        "bytes": 54582,
+        "sha256": "7f3f9fdbd2a5b63393ece2365200b27cce8407dfd2d15595bea76fbd50357a7e",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/site.json",
+        "bytes": 25049,
+        "sha256": "6c2693904883e6f0d18903a47a00d84ef24d07abc7e0728949a5f5be6b7381b4",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/staging.json",
+        "bytes": 480338,
+        "sha256": "3cb79786828280c5a36b72b79ca25d0f3289f0989f2f449cea0dd2c481cf9737",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/vercel-project-final.json",
+        "bytes": 24412,
+        "sha256": "f5af7d86d04c6fd3ac743beab15255469d0917ecf0c6f71e7422d675394e9866",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/vercel-project-repro.json",
+        "bytes": 24412,
+        "sha256": "f5af7d86d04c6fd3ac743beab15255469d0917ecf0c6f71e7422d675394e9866",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/vercel-runtime.json",
+        "bytes": 195565,
+        "sha256": "f44beb2922eea39f8b38d6f763adb06fa07bc7daf71e0022728c12f17eb63d78",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform/versions.json",
+        "bytes": 311,
+        "sha256": "4b33e8b282f92618d395b18b917c1f84200de529e4e168e8124c605e75c0bae7",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/001.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/001.stdout",
+        "bytes": 41,
+        "sha256": "eb99d34d5c7367e4fe803023bdc041fefa4944ee7457abc4eceb8eb7ebe63093",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/002.stderr",
+        "bytes": 124,
+        "sha256": "bb87211cf92bfd84a7551f0ec456d55e01665e853f9034b3623cbed6bb9fe118",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/002.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/003.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/003.stdout",
+        "bytes": 41,
+        "sha256": "eb99d34d5c7367e4fe803023bdc041fefa4944ee7457abc4eceb8eb7ebe63093",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/004.stderr",
+        "bytes": 1912,
+        "sha256": "80db38a56bff6cf9a5b456e6686a01fb064708e6d35c0d9ebfd28cfff73153be",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/004.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/005.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/005.stdout",
+        "bytes": 2361,
+        "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/006.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/006.stdout",
+        "bytes": 2361,
+        "sha256": "5c856388eeeb9eb86626dd111a2922cefe3e0a085b671d18f8fcb6496429b49f",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/007.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/007.stdout",
+        "bytes": 174,
+        "sha256": "3db40cf7b5f8de0fb1dab4b64b6a20258c0db14700e2f23c316160b1a9537d5a",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/008.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/008.stdout",
+        "bytes": 178,
+        "sha256": "e156ad803577085e178764728fb6dfafa396d5cf372ca5710ed50eb44798fb8a",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/009.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/009.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/010.stderr",
+        "bytes": 2211,
+        "sha256": "1c64b3b2b30f3c6312a0f8b181fafbdc99cc18289cc590f2757e3b504ba11732",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/010.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/011.stderr",
+        "bytes": 2202,
+        "sha256": "edd054522b93b6bd09d676f14be38137014e0d3240fedd04638599c56a583a43",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/011.stdout",
+        "bytes": 741,
+        "sha256": "2bc22b75e517abe35df6305bad3f02a84dbe50995c9d6851a35daf5601c4874d",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/012.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/012.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/013.stderr",
+        "bytes": 6656,
+        "sha256": "bbe9bb8ec666c4541304114ac8704598082e5456488f4b0c3c0181f4e427bbf9",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/013.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/014.stderr",
+        "bytes": 5221,
+        "sha256": "b7b1cc8585b5b1b24a0c3f265713f9bf1d95251905b8b642ef337f904a6423c3",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/014.stdout",
+        "bytes": 579,
+        "sha256": "293597117386bae958a9b871232811a422fcb18b581eeb0f0d1d79417c216d76",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/015.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/015.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/016.stderr",
+        "bytes": 2781,
+        "sha256": "bf2a0ce54fcfc24c8bbd2dbc602b1fde7ae68ca8972d22d75f2897822f10e20a",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/016.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/017.stderr",
+        "bytes": 2331,
+        "sha256": "2da25b03d0e4e26aa376a69ce24c57ddfb9764ca4ef5cf79c33009e74329b391",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/017.stdout",
+        "bytes": 402,
+        "sha256": "586c1c405f7b6944ce206a9f21519f0468ee5ee5d322483ea1964de168a2030e",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/018.stderr",
+        "bytes": 3513,
+        "sha256": "548e067df515014cfff52d9001a3b356fefc8cb5b8824673186f8fe38655737c",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/018.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/019.stderr",
+        "bytes": 3417,
+        "sha256": "6bf65dc0168fea8041295596ebb0882c8c156d2e1cefd672b41ac7d84a3f5da5",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/019.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/checks.json",
+        "bytes": 908,
+        "sha256": "2790fabf6a2ed063553241e04f8ea9765bb22246aedc827941c9c0fb6ae7428e",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/commands.json",
+        "bytes": 47863,
+        "sha256": "245e243736c753bf34f6a4569343c8b90c88566d8fdc0fbab0f4e4adaabba9df",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-ci-initial-official/platform-checks/staging.json",
+        "bytes": 480576,
+        "sha256": "2765ac0487eb515bd37c0e550626a8baef2d447a9b24465d8d887df2ce308a03",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-01/clippy.stderr",
+        "bytes": 181,
+        "sha256": "9a0364622c0d69313ddf751687945423268f8a489cab562b73953bfe5ba639bc",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-01/clippy.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-01/commands.json",
+        "bytes": 1280,
+        "sha256": "cf7c5f6073fcba416c203295731729c205ff9c146384467364bc92647632c43f",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-01/fmt.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-01/fmt.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-01/test.stderr",
+        "bytes": 705,
+        "sha256": "91b441f25f4ad2cee5cd218e47b99da48ffb54e5b896a54e0c01d843221933d6",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-01/test.stdout",
+        "bytes": 3580,
+        "sha256": "a02cb9aa0987cf38909c8b2256c4543757b126651f61f8a9d0ff50b036cfda3e",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-02/actionlint.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-02/actionlint.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-02/clippy.stderr",
+        "bytes": 72,
+        "sha256": "a178c7902ac24dda0e2c0cd4cf0e47a2a6976ef30481cb4015f2f71620380d8b",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-02/clippy.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-02/commands.json",
+        "bytes": 1732,
+        "sha256": "1065314d4e2cde908a3016f1a80976a19c8104df0377b46e43645e1491eeac80",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-02/fmt.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-02/fmt.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-02/report.json",
+        "bytes": 4813,
+        "sha256": "639cd164beb51bef403e0f0c1949bb22fd51e858bdc989bcb7eae8297330589c",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-02/test.stderr",
+        "bytes": 596,
+        "sha256": "5b2956014b94beeb95e0b18fcacfdcc7df745593cdd6fd14fddedccd2493b4f2",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/target/primary-followup-validation-20261206-02/test.stdout",
+        "bytes": 3580,
+        "sha256": "7955329243adf873dabe5278cf3b474734a6759ff1e37e1719dd2bd8ee53d33e",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/REPORT.md",
+        "bytes": 2429,
+        "sha256": "98576ca76de9777bf3f26dc5f334c1d321a3685407d64b2ba779bbd3bf380be4",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/after-source-inputs.json",
+        "bytes": 1442,
+        "sha256": "5c5efa8fcf71d84eabe664f6e7efb5e9a03254484a3907b4ee1498d434e252a9",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/assembler-build.json",
+        "bytes": 523,
+        "sha256": "ffa334994cdff28520858912806538865a16bf7373ebfa91a37e79d6df8637d0",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/assembler-build.log",
+        "bytes": 206,
+        "sha256": "62b19d95b1481aa698eb5a05ed8f3e0de869d7cf578362b99388328db765f079",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/assembler-clippy.json",
+        "bytes": 610,
+        "sha256": "8b733705a291cb09921c1644ad41a6588ce0ccd7bae9f648b74e10ad92b36afa",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/assembler-clippy.log",
+        "bytes": 1697,
+        "sha256": "bdc3104923d64d9b65fdd1511729b5b3a7edce80e50412256c8b7896f06048ff",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/assembler-test.log",
+        "bytes": 3547,
+        "sha256": "8eeb9eec00e1a8ce97fbbb1e91d75e16d7c22e1c32048f01abf4a428e3eff142",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/before-inputs.json",
+        "bytes": 3315,
+        "sha256": "742dccd97a8a421ca5f332cc0a45de3d67cce3d45ee1967dbd404d5b1c66009a",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/check-summary.json",
+        "bytes": 9516,
+        "sha256": "7feb66d5d5700663591215302df7439ee576a515a0b079576988c4d30e993b20",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/cloudflare-exact-initial-source-difference.json",
+        "bytes": 140,
+        "sha256": "b0a1a68a5c2cfeff7f5a35380a716304374cc941bfd33b1d725fefb86dd68643",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/current-review-hashes.json",
+        "bytes": 761,
+        "sha256": "8cb7c138fcc0c8469419c9e7734e898faa0bfc424fecc9429bd27c60263a8e07",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/dist-site-before.json",
+        "bytes": 9693,
+        "sha256": "37530f84afc595d4fcf4c31002a3310b78150eef63c2591613196f021cac23fb",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/downloaded-site-cloudflare-project-final-files.json",
+        "bytes": 14922,
+        "sha256": "5f7005397b10c63d2ffe09465f3c1caf826f46f56669d0b368417601b354d320",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/downloaded-site-cloudflare-project-final.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/downloaded-site-cloudflare-project-final.stdout",
+        "bytes": 22665,
+        "sha256": "a5845d9eaf9e6dae38b684a581aa3c517505eb7a3af1bc238ab7ac3927066656",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/downloaded-site-cloudflare-project-repro-files.json",
+        "bytes": 14922,
+        "sha256": "5f7005397b10c63d2ffe09465f3c1caf826f46f56669d0b368417601b354d320",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/downloaded-site-cloudflare-project-repro.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/downloaded-site-cloudflare-project-repro.stdout",
+        "bytes": 22665,
+        "sha256": "a5845d9eaf9e6dae38b684a581aa3c517505eb7a3af1bc238ab7ac3927066656",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/downloaded-site-vercel-project-final-files.json",
+        "bytes": 16175,
+        "sha256": "127c9ab2c0374cdec1775a9c8025e24f9378dc317f6f4065a46f81fe3696d89a",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/downloaded-site-vercel-project-final.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/downloaded-site-vercel-project-final.stdout",
+        "bytes": 24418,
+        "sha256": "733171633c15458845ec339d2134fba47233f71f25dd81b2922f102272a21c3d",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/downloaded-site-vercel-project-repro-files.json",
+        "bytes": 16175,
+        "sha256": "127c9ab2c0374cdec1775a9c8025e24f9378dc317f6f4065a46f81fe3696d89a",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/downloaded-site-vercel-project-repro.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/downloaded-site-vercel-project-repro.stdout",
+        "bytes": 24418,
+        "sha256": "733171633c15458845ec339d2134fba47233f71f25dd81b2922f102272a21c3d",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/existing-assembler-test-functions.json",
+        "bytes": 890,
+        "sha256": "2776045a84c6807b9a48477114b9d2d640787c8f5c249145869e342d69e76f05",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/final-sealed-internal-site-before.json",
+        "bytes": 9954,
+        "sha256": "09c0297cd94c8d2e73ece8cfe9f003e3e7a5f5f20f2b593c1d05c80487125dc2",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/fmt-results.json",
+        "bytes": 664,
+        "sha256": "97374164289888e0981bda28889057e608f77d6e43c3ec9991b425eeb8c43882",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/initial-copy-unchanged-audit.stderr",
+        "bytes": 757,
+        "sha256": "043dccedccf31e721d356f891f3225f9ce84ee84525dbd57b5bfaa93250232b1",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/initial-copy-unchanged-audit.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/package-clippy.json",
+        "bytes": 589,
+        "sha256": "aec7c90513b6f6340a217ee4c38abf5e144b4a9bf7a98a4a0e790c51127a5cd4",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/package-clippy.log",
+        "bytes": 1533,
+        "sha256": "fe57d8edf3d597c79794e7e80be100b42932531653f947b7598db73154d88fd3",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/package-test.log",
+        "bytes": 3687,
+        "sha256": "a067063f0d6b51a203a00326b1a9e684a3c8f1fa80816c9c39e776b20e99db3f",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/retained-local-runtime-files.json",
+        "bytes": 12922,
+        "sha256": "374c1693d5514e09f31f4b7871bab71214f860f94c6f168dd3efbc1e2aabffdc",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-cloudflare-metadata.json",
+        "bytes": 1332,
+        "sha256": "ac08fb76aa614e9a70439e513c68ea086760674248661d8984fc6fbee802b26a",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-cloudflare-metadata.stderr",
+        "bytes": 104,
+        "sha256": "e237bf68452f394ffe54e018832419d40907390b5a98d44e8939943ca20bf452",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-cloudflare-metadata.stdout",
+        "bytes": 862914,
+        "sha256": "b66ec39b1a1f8efc6b0747b7954ef2ae2eee096b93bef580f04df9fce8af7dd0",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-site-cloudflare-project-final-files.json",
+        "bytes": 15197,
+        "sha256": "3a1c32d47006d38b501c1ca4753a77545695c7d6e2d49daa5043f598aee09d1f",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-site-cloudflare-project-final.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-site-cloudflare-project-final.stdout",
+        "bytes": 23072,
+        "sha256": "ee38aead0d5a6b9a32092c4467bcb904ab811a1628f9d55792e3b3832170850e",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-site-cloudflare-project-repro-files.json",
+        "bytes": 15197,
+        "sha256": "3a1c32d47006d38b501c1ca4753a77545695c7d6e2d49daa5043f598aee09d1f",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-site-cloudflare-project-repro.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-site-cloudflare-project-repro.stdout",
+        "bytes": 23072,
+        "sha256": "ee38aead0d5a6b9a32092c4467bcb904ab811a1628f9d55792e3b3832170850e",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-site-vercel-project-final-files.json",
+        "bytes": 16450,
+        "sha256": "8c55114178bd035f605573e00e86fb54552d87ca91dd7ec2fa5c2404c60417eb",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-site-vercel-project-final.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-site-vercel-project-final.stdout",
+        "bytes": 24825,
+        "sha256": "fc9b19794de1ff47fb557db103a6d1462b31f4798d04b46663d4d0f40a98f267",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-site-vercel-project-repro-files.json",
+        "bytes": 16450,
+        "sha256": "8c55114178bd035f605573e00e86fb54552d87ca91dd7ec2fa5c2404c60417eb",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-site-vercel-project-repro.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-site-vercel-project-repro.stdout",
+        "bytes": 24825,
+        "sha256": "fc9b19794de1ff47fb557db103a6d1462b31f4798d04b46663d4d0f40a98f267",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-vercel-self-contained-package-check.json",
+        "bytes": 860,
+        "sha256": "7171584e0153d62ac3a75d18cbb363a99ceb3a4dc2a2e39e23084f70fe9f6a04",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/sealed-vercel-self-contained-package-check.log",
+        "bytes": 901,
+        "sha256": "20865768283aa7ec1dd57b783e1ef8dc3a04752e9a163532fcdb691f702a839f",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/source-artifact-hashes.json",
+        "bytes": 1359,
+        "sha256": "5dcbd361ddd3e6880757fb1fe883dab13b0f3a9835d359b56c29db6d47793d23",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/source-assembly-commands.json",
+        "bytes": 11635,
+        "sha256": "42c8d6a7272a6255871eec00473e2cd33e32bbd845d0e21ba24530992b0394ac",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/source-assembly-verification.json",
+        "bytes": 1921,
+        "sha256": "a92fbe051476932b79a7be47afff0ff699e951d97efef9e373664e666ff3c8c8",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/source-inventory-artifact-audit.json",
+        "bytes": 16686,
+        "sha256": "fe0777ecd2b2a1f682031913cb7496395142bd49d9d342799de38ad2d18fe3cb",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/source-inventory-audit-qualification.json",
+        "bytes": 792,
+        "sha256": "852e14cf9896c84146b2ed98871532236a6d436ad0f87ec3c029e703e54ed232",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/source-inventory-unchanged-audit.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/source-inventory-unchanged-audit.stdout",
+        "bytes": 355,
+        "sha256": "f46b16071af92c86130e5d52db596a22384ff9d6c2379cbdadd5ae754dc5fa68",
+        "mode": 420
+      },
+      {
+        "path": "rust/research/platform-runner/target/platform-asset-fix/evidence/vercel-exact-initial-source-difference.json",
+        "bytes": 294,
+        "sha256": "d29d92c4692895edc3d63165aa261a41bd73de392d3a91e3393009b566610048",
+        "mode": 420
+      }
+    ]
+  },
+  "scope": "Exact retained initial hosted job logs and JSON/stdout/stderr records, plus local follow-up check records; build products and private runtime-home contents are excluded. All prior recordings and audit assertions remain unchanged."
+}

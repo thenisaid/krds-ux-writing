@@ -1,0 +1,81 @@
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+exec(compile((HERE / "audit_helpers.py.asset").read_bytes(), str(HERE / "audit_helpers.py.asset"), "exec"), globals())
+old_path = ROOT / "rust/pipeline/evidence/hosted-92bca51-upstream-native-callbacks-20261208/09-final-private-callback-delivery.json"
+old_raw, old_seal = read(old_path)
+check("original failed delivery remains exact", old_seal["sha256"] == "411c9ca3bcdfad79170e20d361be0b18a4f020de49c5f5659e00793ae379fe52")
+old = parse(old_raw)
+manifest_raw, manifest_seal = read(VERSION / "source-manifest.json")
+manifest = parse(manifest_raw)
+check("immutable upstream source manifest remains exact", manifest_seal["sha256"] == "90c6c328b42ce2723922dd90d920aa21786a25f4c38c570ed7134e7b54f6a696")
+immutable_inputs = {}
+for name in ["source-manifest.json", "oracle-contract.json", "oracle-corpus.jsonl", "oracle-repeat-comparison.json", "recorder/record-callback.mjs", "reference.json"]:
+    immutable_inputs[name] = file_seal(VERSION / name)
+original_guard = {}
+for category, rows in old["all_original_protected_inputs_at_delivery"].items():
+    original_guard[category] = {}
+    for name, expected in rows.items():
+        actual = file_seal(ROOT / name)
+        check("original protected input unchanged before research: " + name, same(actual, expected))
+        original_guard[category][name] = actual
+index_raw, index_seal = read(pathlib.Path(old["current_shared_index"]["path"]))
+check("shared index remains exact fe25 bytes/mode", same(index_seal, old["current_shared_index"]))
+index_snapshot = save(EVIDENCE / "00-current-shared-index-before-2.asset", index_raw, index_seal["mode"])
+comparison_path = ROOT / "rust/pipeline/evidence/hosted-92bca51-upstream-integration-20261208/integrated-206-callbacks-1/native-callback-comparison.json"
+comparison_raw, comparison_seal = read(comparison_path)
+check("actual integrated comparison receipt is exact", comparison_seal["sha256"] == "c46289679a0f45876fe865ebccc1c78f048c2188c590222e05d48021d0baa507")
+comparison = parse(comparison_raw)
+check("integrated whole callback qualification remains failed", not comparison["exact_complete_callback_qualification_passed"] and
+      comparison["native_observations_equal_to_original"] == 1304 and comparison["missing_counterparts"] == 1324 and
+      comparison["first_production_mismatch"] is None)
+binding_raw, binding_seal = read(ROOT / comparison["build_binding"]["path"])
+check("exact integrated source binding", binding_seal["sha256"] == "684fe930347071e58f7dd3be0813f2068aafb386d9b6dac1633ca1cb9739b8c6")
+binding = parse(binding_raw)
+binary_seal = file_seal(ROOT / binding["native_binary"]["path"])
+check("immutable integrated executable remains exact", same(binary_seal, binding["native_binary"]) and
+      binary_seal["sha256"] == "f9cd1c039a8f393dc253d2a24fb5175c8501037e5031866c5ad055e8483295c8")
+snapshots = {}
+names = ["rust/upstream-reference/fd64901/recorder/record-callback.mjs",
+         "rust/upstream-reference/fd64901/source/api/generate.js", "rust/upstream-reference/fd64901/source/functions/api/generate.js",
+         "rust/upstream-reference/fd64901/source/api/shared/anthropic-edge.js", "rust/upstream-reference/fd64901/source/api/shared/generate-shared.js",
+         "rust/server-rs/src/port.rs", "rust/upstream-qualification/src/callback_probe.rs", "rust/upstream-qualification/verify-native-callbacks.mjs"]
+for name in names:
+    data, actual = read(ROOT / name)
+    snapshot = save(EVIDENCE / "source-snapshots-2" / (name + ".asset"), data, actual["mode"])
+    snapshots[name] = {"original": actual, "snapshot": snapshot}
+    check("exact ordinary source byte/mode snapshot: " + name, same(actual, snapshot))
+for name, expected in manifest["all_upstream_tracked_files"].items():
+    check("complete immutable upstream source file remains exact: " + name,
+          same(file_seal(VERSION / "source" / name), expected))
+source_current = {}
+for row in binding["file_seals"]:
+    actual = file_seal(ROOT / row["path"])
+    source_current[row["path"]] = {"bound": row, "current": actual, "same": same(actual, row)}
+check("consumed native port/probe/verifier source binds integrated executable", all(source_current[name]["same"] for name in
+      ["rust/server-rs/src/port.rs", "rust/upstream-qualification/src/callback_probe.rs", "rust/upstream-qualification/verify-native-callbacks.mjs"]))
+retained = {}
+for filename in ["208-integrated-full-callback-comparison.json", "208-integrated-full-callback-comparison.stdout", "208-integrated-full-callback-comparison.stderr",
+                 "208-integrated-full-callback-comparison.source-before.json", "208-integrated-full-callback-comparison.source-after.json"]:
+    raw, seal = read(ROOT / "rust/build/hosted-a7623c0-1" / filename)
+    snapshot = save(EVIDENCE / ("00-" + filename + "-2.asset"), raw, seal["mode"])
+    retained[filename] = {"original": seal, "snapshot": snapshot}
+save(EVIDENCE / "00-integrated-comparison-2.json.asset", comparison_raw, comparison_seal["mode"])
+save(EVIDENCE / "00-integrated-build-binding-2.json.asset", binding_raw, binding_seal["mode"])
+private_guard = {}
+for seal in parse(read(ROOT / old["private_build_binding"]["path"])[0])["file_seals"]:
+    actual = file_seal(ROOT / seal["path"])
+    check("earlier private implementation remains exact before research: " + seal["path"], same(actual, seal))
+    private_guard[seal["path"]] = actual
+check("earlier private verifier remains exact before research", same(file_seal(ROOT / old["verifier_source"]["path"]), old["verifier_source"]))
+private_guard[old["verifier_source"]["path"]] = file_seal(ROOT / old["verifier_source"]["path"])
+result = {"schema": "krds/native-callback-counterpart-research-baseline@1", "upstream": UPSTREAM,
+          "original_failed_delivery": old_seal, "immutable_inputs": immutable_inputs,
+          "integrated_comparison": comparison_seal, "integrated_binding": binding_seal, "integrated_binary_not_executed": binary_seal,
+          "source_snapshots": snapshots, "integrated_source_binding_current_observation": source_current,
+          "retained_integrated_command": retained, "original_protected_inputs": original_guard,
+          "current_shared_index": index_seal, "before_index_raw_snapshot": index_snapshot, "earlier_private_implementation_guards": private_guard,
+          "canonical_or_private_implementation_cache_or_corpus_or_index_writes": False,
+          "original_callback_or_native_capture_replay_producer_execution": False}
+sys.exit(0 if write_report("00-research-inputs-ready.json", result) else 1)

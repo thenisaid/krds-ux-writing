@@ -1,0 +1,233 @@
+//! Bounded job-log views of already retained validation reports.
+//! These observations never participate in a qualification decision.
+
+use crate::{files, proofs};
+use serde_json::{Value, json};
+use std::{io, io::Write, path::Path};
+
+pub const MAX_LINE_BYTES: usize = 32 * 1024;
+
+#[derive(Clone, Copy)]
+pub enum Kind {
+    ProofSlot,
+    CoverageCapture,
+    CoverageSummary,
+    LiftTool,
+    Validation,
+}
+
+fn fields(report: &Value, names: &[&str]) -> Value {
+    let mut selected = serde_json::Map::new();
+    for name in names {
+        if let Some(value) = report.get(*name) {
+            selected.insert((*name).into(), value.clone());
+        }
+    }
+    Value::Object(selected)
+}
+
+fn behavior(gate: &Value) -> Vec<Value> {
+    gate["checks"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|check| check["name"] == "behavior")
+        .cloned()
+        .collect()
+}
+
+fn capture_summary(report: &Value) -> Value {
+    let mut summary = fields(
+        report,
+        &[
+            "number",
+            "passed",
+            "inputs_unchanged",
+            "error",
+            "process_error",
+            "archive_error",
+            "proof_inputs_error",
+            "source_guard_error",
+            "source_error",
+        ],
+    );
+    if let Some(process) = report.get("process") {
+        summary["process"] = fields(
+            process,
+            &[
+                "name",
+                "exit_code",
+                "signal",
+                "timed_out",
+                "stdout",
+                "stderr",
+            ],
+        );
+    }
+    if let Some(validation) = report.get("validation").filter(|value| !value.is_null()) {
+        summary["validation"] = fields(
+            validation,
+            &["comparison", "coverage", "cases_sha256", "metadata_sha256"],
+        );
+    }
+    summary
+}
+
+fn summary(kind: Kind, report: &Value) -> Value {
+    match kind {
+        Kind::ProofSlot => {
+            let mut summary = fields(
+                report,
+                &[
+                    "proof",
+                    "original_slot",
+                    "selected_slot",
+                    "cases",
+                    "cases_sha256",
+                    "required_host",
+                    "passed",
+                    "inputs_unchanged",
+                    "gate_error",
+                    "process_error",
+                    "input_error",
+                    "guard_error",
+                    "changed_proof_inputs",
+                    "changed_guarded_inputs",
+                    "gate_diagnostics",
+                ],
+            );
+            if let Some(gate) = report.get("gate").filter(|value| !value.is_null()) {
+                summary["raw_gate_passed"] = gate["passed"].clone();
+                summary["raw_behavior_checks"] = json!(behavior(gate));
+                if summary.get("gate_diagnostics").is_none() {
+                    summary["gate_diagnostics"] = proofs::gate_diagnostics(gate);
+                }
+            }
+            if let Some(gate) = report
+                .get("composite_validation_gate")
+                .filter(|value| !value.is_null())
+            {
+                summary["composite_gate_passed"] = gate["passed"].clone();
+                summary["composite_gate_diagnostics"] = proofs::gate_diagnostics(gate);
+            }
+            summary
+        }
+        Kind::CoverageCapture => capture_summary(report),
+        Kind::CoverageSummary => {
+            let mut summary = fields(
+                report,
+                &[
+                    "schema",
+                    "passed",
+                    "programs_unchanged",
+                    "case_count",
+                    "error_cases",
+                    "cases_sha256",
+                    "initial_metadata_sha256",
+                    "coverage",
+                    "gate_qualification",
+                ],
+            );
+            if let Some(captures) = report["captures"].as_array() {
+                summary["captures"] =
+                    json!(captures.iter().map(capture_summary).collect::<Vec<_>>());
+            }
+            summary
+        }
+        Kind::LiftTool => {
+            let raw = report.get("report").unwrap_or(report);
+            let mut summary = fields(
+                raw,
+                &[
+                    "lifted", "passed", "complete", "error", "errors", "blockers", "blocked",
+                    "units", "http", "binary",
+                ],
+            );
+            for name in ["exit_code", "signal", "timed_out"] {
+                if let Some(value) = report.get(name) {
+                    summary[name] = value.clone();
+                }
+            }
+            for name in ["stdout", "stderr"] {
+                if let Some(value) = report.get(name) {
+                    summary[name] = fields(value, &["path", "bytes", "sha256"]);
+                }
+            }
+            summary
+        }
+        Kind::Validation => fields(
+            report,
+            &[
+                "schema",
+                "passed",
+                "complete",
+                "error",
+                "errors",
+                "unchanged",
+                "source_unchanged",
+                "records_assertions_locks_unchanged",
+                "scheduled_units",
+                "scheduled_cases",
+                "executed_units",
+                "matched_cases",
+                "qualification",
+                "retention_error",
+            ],
+        ),
+    }
+}
+
+fn prefix(text: &str, maximum: usize) -> &str {
+    let mut end = maximum.min(text.len());
+    while !text.is_char_boundary(end) {
+        end -= 1;
+    }
+    &text[..end]
+}
+
+/// Write one escaped JSON line, bound to the bytes of the full saved report.
+/// A truncated view explicitly names its full byte count and hash; it never
+/// changes the saved report or manufactures a check, count or error.
+pub fn write(writer: &mut impl Write, kind: Kind, report_path: &Path) -> io::Result<()> {
+    let raw = files::read(report_path);
+    let consumed = raw.as_ref().map_err(Clone::clone).and_then(|bytes| {
+        serde_json::from_slice::<Value>(bytes).map_err(|error| error.to_string())
+    });
+    let label = match kind {
+        Kind::ProofSlot => "proof-slot",
+        Kind::CoverageCapture => "original-coverage-capture",
+        Kind::CoverageSummary => "original-coverage-summary",
+        Kind::LiftTool => "pinned-app-lift",
+        Kind::Validation => "validation-report",
+    };
+    let selected = consumed.as_ref().ok().map(|report| summary(kind, report));
+    let mut line = json!({
+        "schema":"krds/pipeline-job-diagnostic@1","kind":label,
+        "report_path":report_path.display().to_string(),
+        "report_sha256":raw.as_ref().ok().map(|bytes| files::hash(bytes)),
+        "report_read_error":raw.as_ref().err(),"report_parse_error":consumed.as_ref().err(),
+        "summary":selected,
+        "qualification_unchanged":true
+    });
+    let full = line.to_string();
+    let text = if full.len() < MAX_LINE_BYTES {
+        full
+    } else {
+        // JSON escaping can expand one byte to six. Reserve space for the
+        // envelope, and bound the entire line even for unusual report paths.
+        line = json!({
+            "schema":"krds/pipeline-job-diagnostic@1","kind":label,
+            "truncated":true,"full_diagnostic_bytes":full.len(),
+            "full_diagnostic_sha256":files::hash(full.as_bytes()),
+            "prefix":prefix(&full, (MAX_LINE_BYTES - 1024) / 6),
+            "qualification_unchanged":true
+        });
+        line.to_string()
+    };
+    writeln!(writer, "{text}")
+}
+
+pub fn emit(kind: Kind, report_path: &Path) {
+    // A closed job-output stream does not change the original gate result.
+    let _ = write(&mut io::stderr().lock(), kind, report_path);
+}

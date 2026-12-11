@@ -1,0 +1,82 @@
+{
+  "schema": "krds/source-patch-index-observation@1",
+  "parent": "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+  "recorded_utc": "2026-12-07T18:01:19.463503+00:00",
+  "failed_evidence_sealer": {
+    "script": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/source-ready-first-attempt.py.asset",
+      "bytes": 7510,
+      "sha256": "b8450c3b107703c2716e443c1ad3394dffbc1e17a48cc4c5579728cdd8406349",
+      "mode": 420
+    },
+    "argv": [
+      "python3",
+      "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/seal-source-ready.py"
+    ],
+    "exit_code": 1,
+    "returned_merged_stream": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/source-ready-first-attempt.returned-stream.asset",
+      "bytes": 379,
+      "sha256": "26d52849904509e258dfac541a0adf205eac078ca91f6f05e0937cc5a6ecca9a",
+      "mode": 420
+    }
+  },
+  "read_only_git_diff": {
+    "argv": [
+      "git",
+      "diff",
+      "--no-ext-diff",
+      "--no-textconv",
+      "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+      "--",
+      "rust/pipeline/src/lift_fixture_custody.rs"
+    ],
+    "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+    "environment_overrides": {
+      "GIT_OPTIONAL_LOCKS": "0"
+    },
+    "exit_code": 0,
+    "stdout": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/source-ready-index-diff.stdout.asset",
+      "bytes": 85813,
+      "sha256": "766edc2b301ba1de0e2524a056e32cc420a16c7da1193a4d5ad1b360bafdfa3e",
+      "mode": 420
+    },
+    "stderr": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/source-ready-index-diff.stderr.asset",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    }
+  },
+  "read_only_git_index_listing": {
+    "argv": [
+      "git",
+      "ls-files",
+      "--stage",
+      "--",
+      "rust/pipeline/src/lift_fixture_custody.rs"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/source-ready-index-listing.stdout.asset",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    "stderr": {
+      "path": "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208/source-ready-index-listing.stderr.asset",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    }
+  },
+  "current_regular_source": {
+    "path": "rust/pipeline/src/lift_fixture_custody.rs",
+    "bytes": 85543,
+    "sha256": "ef5c371df78f24b9614898d641cff8d65be2a47dea7053bee4a82d13d0cf4f48",
+    "mode": 420
+  },
+  "index_modified": false,
+  "conclusion": "The preserved shared index has no entry for this published file. Git diff HEAD treats the absent indexed file as deleted, despite the ordinary live source. The scoped patch will compare exact published and live source bytes directly without touching the index."
+}

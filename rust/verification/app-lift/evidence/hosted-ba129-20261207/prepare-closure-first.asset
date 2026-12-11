@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Select only the exact wired crates and pinned lift's three path dependencies."""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import stat
+
+root = Path(__file__).resolve().parents[3]
+view = Path(__file__).resolve().parent / "lift-closure-source-1"
+view.mkdir(exist_ok=False)
+crates = ["app", "server-rs", "http-host", "domain-core", "generation-core", "package"]
+observations = []
+for crate in crates:
+    base = root / "rust" / crate
+    for directory in ("src", "assets", "tests"):
+        source = base / directory
+        if source.is_dir():
+            shutil.copytree(source, view / "rust" / crate / directory, symlinks=True)
+    for name in ("Cargo.toml", "Cargo.lock", "build.rs"):
+        source = base / name
+        if source.exists():
+            target = view / "rust" / crate / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+for path in sorted(view.rglob("*")):
+    if path.is_dir():
+        continue
+    metadata = path.lstat()
+    if not stat.S_ISREG(metadata.st_mode):
+        raise SystemExit("Refuse a nonordinary closure input: " + str(path))
+    name = path.relative_to(view).as_posix()
+    original = root / name
+    data = path.read_bytes()
+    if data != original.read_bytes():
+        raise SystemExit("Source copy changed: " + name)
+    observations.append({"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                         "mode": stat.S_IMODE(metadata.st_mode)})
+assert not (view / "rust/api-shared-rs").exists()
+assert not (view / "rust/web").exists()
+assert not (view / "rust/characterization").exists()
+out = root / "rust/verification/app-lift/evidence/hosted-ba129-20261207/closure-inputs.json"
+with out.open("x") as stream:
+    json.dump({"view": str(view), "crates": crates, "input_files": observations,
+               "outside_api_web_characterization_absent": True,
+               "qualification": "local compile prerequisite; actual Linux full lift still required"}, stream, indent=2)
+    stream.write("\n")
+print(json.dumps({"view": str(view), "crates": crates, "files": len(observations)}))

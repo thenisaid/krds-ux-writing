@@ -1,0 +1,303 @@
+{
+  "name": "offline-rulepack-exact-file-boundary",
+  "kind": "offline",
+  "options": {},
+  "original": {
+    "steps": [
+      {
+        "label": "exactly-102400-bytes",
+        "value": {
+          "rulepack-input": {
+            "value": "{\"agencyName\":\"서울😀시\",\"version\":\"1.0\",\"entries\":[{\"term\":\"귀하\",\"rationale\":\"공식 서식에서 사용\",\"agencyName\":\"서울😀시\",\"approver\":\"김검토\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2027-12-31\"}]}"
+          },
+          "rulepack-status": {
+            "innerHTML": ""
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 1,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "exactly-102401-bytes",
+        "value": {
+          "rulepack-status": {
+            "innerHTML": "<p class=\"error\">Rule Pack 적용 실패:</p><ul><li>파일 크기가 최대 허용치(100KB)를 초과했습니다.</li></ul>"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 1,
+            "temporaryTextareas": 0
+          }
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "http://127.0.0.1:53453/offline/",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/jargon-dictionary.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/krds-lint.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/rulepack-schema.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/rulepack-validator.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/app.js",
+          "type": "script",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:53453/offline/",
+          "status": 200,
+          "mime": "text/html; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/jargon-dictionary.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/krds-lint.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/rulepack-schema.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/rulepack-validator.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/app.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        }
+      ],
+      "blocked": [],
+      "console": [],
+      "pageErrors": [],
+      "valuesReadBack": [],
+      "initializer": {
+        "href": "http://127.0.0.1:53453/offline/",
+        "scripts": [
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/jargon-dictionary.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/krds-lint.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/rulepack-schema.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/rulepack-validator.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/offline/app.js",
+            "type": ""
+          }
+        ],
+        "legacy": {
+          "linter": "object",
+          "markdown": "undefined",
+          "sanitizer": "undefined"
+        },
+        "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';",
+        "resources": [
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/jargon-dictionary.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/krds-lint.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/rulepack-schema.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/rulepack-validator.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/offline/app.js",
+            "type": "script"
+          }
+        ],
+        "theme": null
+      }
+    }
+  },
+  "rust": {
+    "steps": [
+      {
+        "label": "exactly-102400-bytes",
+        "value": {
+          "rulepack-input": {
+            "value": "{\"agencyName\":\"서울😀시\",\"version\":\"1.0\",\"entries\":[{\"term\":\"귀하\",\"rationale\":\"공식 서식에서 사용\",\"agencyName\":\"서울😀시\",\"approver\":\"김검토\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2027-12-31\"}]}"
+          },
+          "rulepack-status": {
+            "innerHTML": ""
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 1,
+            "temporaryTextareas": 0
+          }
+        }
+      },
+      {
+        "label": "exactly-102401-bytes",
+        "value": {
+          "rulepack-status": {
+            "innerHTML": "<p class=\"error\">Rule Pack 적용 실패:</p><ul><li>파일 크기가 최대 허용치(100KB)를 초과했습니다.</li></ul>"
+          },
+          "sinks": {
+            "requests": [],
+            "copies": [],
+            "confirmations": [],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 1,
+            "temporaryTextareas": 0
+          }
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "http://127.0.0.1:53453/offline/",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/krds_web_product.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/offline-wasm-bytes.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/offline-loader.js",
+          "type": "script",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:53453/offline/",
+          "status": 200,
+          "mime": "text/html; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/krds_web_product.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/offline-wasm-bytes.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/offline/dist/offline-loader.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        }
+      ],
+      "blocked": [],
+      "console": [],
+      "pageErrors": [],
+      "valuesReadBack": [],
+      "initializer": {
+        "href": "http://127.0.0.1:53453/offline/",
+        "scripts": [
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/krds_web_product.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/offline-wasm-bytes.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/offline/dist/offline-loader.js",
+            "type": ""
+          }
+        ],
+        "legacy": {
+          "linter": "undefined",
+          "markdown": "undefined",
+          "sanitizer": "undefined"
+        },
+        "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';",
+        "resources": [
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/krds_web_product.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/offline-wasm-bytes.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/offline/dist/offline-loader.js",
+            "type": "script"
+          }
+        ],
+        "theme": null
+      }
+    }
+  },
+  "differences": [],
+  "failures": [],
+  "unexpectedRustScripts": [],
+  "passed": true
+}

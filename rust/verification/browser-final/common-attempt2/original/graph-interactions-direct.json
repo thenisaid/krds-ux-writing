@@ -1,0 +1,3343 @@
+[
+  {
+    "label": "initial",
+    "theme": null,
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [],
+    "elements": {
+      ".vtab": [
+        {
+          "attrs": {
+            "aria-selected": "true",
+            "class": "vtab active",
+            "data-tab": "node",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "노드 정보",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "agency",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "기관 통계",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "behavior",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "언어 행태",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#tab-node": [
+        {
+          "attrs": {
+            "id": "tab-node"
+          },
+          "text": "\n    노드를 클릭하면 상세 정보를 볼 수 있습니다.\n    \n      \n        카테고리\n        \n      \n      \n        금지 표현\n        \n      \n      \n        권장 대체어\n        \n      \n      \n        기관별 사용 빈도\n        \n      \n      \n        연결 노드\n        \n      \n    \n  "
+        }
+      ],
+      "#tab-agency": [
+        {
+          "attrs": {
+            "id": "tab-agency",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    \n      기관별 이슈 수\n      \n        정부24: 294건\n        홈택스: 267건\n        전가등록: 259건\n      \n    \n    \n      원칙별 위반 (전체)\n      \n        무번역: 279건\n        정보핵심화: 541건\n        심리적안전망: 266건\n      \n    \n    \n      교차 기관 용어 (11개)\n      \n        이의신청 (3기관) · 귀하 (2기관) · 연말정산 (2기관) · 분납 (3기관) · 상세증명서 (2기관)\n        · 원천징수 (2기관) · 연말정산 간소화 (2기관) · 증명서 (2기관)\n      \n    \n    \n      가장 많이 등장하는 용어\n      \n        가산세 (홈택스 24건) · 급여 (정부24 10건) · 이의신청 (3기관 10건)\n        · 원천징수 (홈택스 9건) · 분납 (3기관 7건)\n      \n    \n  "
+        }
+      ],
+      "#tab-behavior": [
+        {
+          "attrs": {
+            "id": "tab-behavior",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    5개 축: 무번역·정보핵심화·심리적안전망 위반 비율, 고심각도 비율, 전문용어 밀도\n    \n    \n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    \n  "
+        }
+      ],
+      "#detail": [
+        {
+          "attrs": {
+            "id": "detail",
+            "style": "display:none;flex-direction:column;gap:8px"
+          },
+          "text": "\n      \n        카테고리\n        \n      \n      \n        금지 표현\n        \n      \n      \n        권장 대체어\n        \n      \n      \n        기관별 사용 빈도\n        \n      \n      \n        연결 노드\n        \n      \n    "
+        }
+      ],
+      ".empty-msg": [
+        {
+          "attrs": {
+            "class": "empty-msg"
+          },
+          "text": "노드를 클릭하면 상세 정보를 볼 수 있습니다."
+        }
+      ],
+      "#dCat": [
+        {
+          "attrs": {
+            "class": "tag",
+            "id": "dCat"
+          },
+          "text": ""
+        }
+      ],
+      "#dBanned": [
+        {
+          "attrs": {
+            "class": "info-value",
+            "id": "dBanned"
+          },
+          "text": ""
+        }
+      ],
+      "#dAlt": [
+        {
+          "attrs": {
+            "class": "alt-box",
+            "id": "dAlt"
+          },
+          "text": ""
+        }
+      ],
+      "#dAgencyBar": [
+        {
+          "attrs": {
+            "class": "agency-bar",
+            "id": "dAgencyBar"
+          },
+          "text": "",
+          "html": ""
+        }
+      ],
+      "#dNeighbors": [
+        {
+          "attrs": {
+            "class": "neighbors",
+            "id": "dNeighbors"
+          },
+          "text": "",
+          "html": ""
+        }
+      ],
+      "#behaviorCards": [
+        {
+          "attrs": {
+            "id": "behaviorCards",
+            "style": "display:flex;flex-direction:column;gap:8px;margin-top:4px"
+          },
+          "text": "\n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    ",
+          "html": "<div style=\"background:#161b22;border:1px solid #3b82f640;border-left:3px solid #3b82f6;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#3b82f6;margin-bottom:6px\">정부24 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 민원·복지·주민서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복<br>• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)<br>• 접근성 문제 동반한 JS 의존 링크 다수</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#3b82f680;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 35%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 59%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 6%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #f59e0b40;border-left:3px solid #f59e0b;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#f59e0b;margin-bottom:6px\">홈택스 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 세금·세무·신고납부</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)<br>• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")<br>• 정보핵심화 위반 69%로 가장 높음</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#f59e0b80;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 36%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 62%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 2%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #10b98140;border-left:3px solid #10b981;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#10b981;margin-bottom:6px\">전자가족관계등록 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 가족관계등록·법원서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 무번역 위반 비율 가장 높음 (법원 내부 행정어)<br>• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)<br>• ★★★ 최고심각도 87건으로 최다</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#10b98180;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 55%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 41%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 3%</span>\n      </div>\n    </div>"
+        }
+      ],
+      "#sTerms": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sTerms"
+          },
+          "text": "283"
+        }
+      ],
+      "#sIssues": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sIssues"
+          },
+          "text": "820"
+        }
+      ],
+      "#sCross": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sCross"
+          },
+          "text": "11"
+        }
+      ],
+      "[data-view]": [
+        {
+          "attrs": {
+            "class": "btn btn-all",
+            "data-view": "all",
+            "id": "btn-all"
+          },
+          "text": "전체",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-j",
+            "data-view": "jeongbu24"
+          },
+          "text": "정부24",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-h",
+            "data-view": "hometax"
+          },
+          "text": "홈택스",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-e",
+            "data-view": "efamily"
+          },
+          "text": "전가등록",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#btn-cross": [
+        {
+          "attrs": {
+            "class": "btn",
+            "id": "btn-cross"
+          },
+          "text": "교차용어만",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#search": [
+        {
+          "attrs": {
+            "class": "search",
+            "id": "search",
+            "placeholder": "용어 검색...",
+            "type": "search"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ]
+    },
+    "network": {
+      "selected": [],
+      "connected": []
+    }
+  },
+  {
+    "label": "0",
+    "theme": null,
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [],
+    "elements": {
+      ".vtab": [
+        {
+          "attrs": {
+            "aria-selected": "true",
+            "class": "vtab active",
+            "data-tab": "node",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "노드 정보",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "agency",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "기관 통계",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "behavior",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "언어 행태",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#tab-node": [
+        {
+          "attrs": {
+            "id": "tab-node"
+          },
+          "text": "\n    노드를 클릭하면 상세 정보를 볼 수 있습니다.\n    \n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    \n  "
+        }
+      ],
+      "#tab-agency": [
+        {
+          "attrs": {
+            "id": "tab-agency",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    \n      기관별 이슈 수\n      \n        정부24: 294건\n        홈택스: 267건\n        전가등록: 259건\n      \n    \n    \n      원칙별 위반 (전체)\n      \n        무번역: 279건\n        정보핵심화: 541건\n        심리적안전망: 266건\n      \n    \n    \n      교차 기관 용어 (11개)\n      \n        이의신청 (3기관) · 귀하 (2기관) · 연말정산 (2기관) · 분납 (3기관) · 상세증명서 (2기관)\n        · 원천징수 (2기관) · 연말정산 간소화 (2기관) · 증명서 (2기관)\n      \n    \n    \n      가장 많이 등장하는 용어\n      \n        가산세 (홈택스 24건) · 급여 (정부24 10건) · 이의신청 (3기관 10건)\n        · 원천징수 (홈택스 9건) · 분납 (3기관 7건)\n      \n    \n  "
+        }
+      ],
+      "#tab-behavior": [
+        {
+          "attrs": {
+            "id": "tab-behavior",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    5개 축: 무번역·정보핵심화·심리적안전망 위반 비율, 고심각도 비율, 전문용어 밀도\n    \n    \n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    \n  "
+        }
+      ],
+      "#detail": [
+        {
+          "attrs": {
+            "id": "detail",
+            "style": "display: flex; flex-direction: column; gap: 8px;"
+          },
+          "text": "\n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    "
+        }
+      ],
+      ".empty-msg": [
+        {
+          "attrs": {
+            "class": "empty-msg",
+            "style": "display: none;"
+          },
+          "text": "노드를 클릭하면 상세 정보를 볼 수 있습니다."
+        }
+      ],
+      "#dCat": [
+        {
+          "attrs": {
+            "class": "tag",
+            "id": "dCat",
+            "style": "background: rgb(30, 58, 95);"
+          },
+          "text": "행정 관습어"
+        }
+      ],
+      "#dBanned": [
+        {
+          "attrs": {
+            "class": "info-value",
+            "id": "dBanned"
+          },
+          "text": "가산세"
+        }
+      ],
+      "#dAlt": [
+        {
+          "attrs": {
+            "class": "alt-box",
+            "id": "dAlt"
+          },
+          "text": "추가 세금"
+        }
+      ],
+      "#dAgencyBar": [
+        {
+          "attrs": {
+            "class": "agency-bar",
+            "id": "dAgencyBar"
+          },
+          "text": "정부24: 0건홈택스: 24건전가등록: 0건",
+          "html": "<div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">정부24: 0건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#f59e0b;width:100px\"></div><span style=\"color:#f59e0b\">홈택스: 24건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">전가등록: 0건</span></div>"
+        }
+      ],
+      "#dNeighbors": [
+        {
+          "attrs": {
+            "class": "neighbors",
+            "id": "dNeighbors"
+          },
+          "text": "행정 관습어홈택스",
+          "html": "<div class=\"nb-item\" data-neighbor-id=\"cat:행정 관습어\">행정 관습어</div><div class=\"nb-item\" data-neighbor-id=\"agency:hometax\">홈택스</div>"
+        }
+      ],
+      "#behaviorCards": [
+        {
+          "attrs": {
+            "id": "behaviorCards",
+            "style": "display:flex;flex-direction:column;gap:8px;margin-top:4px"
+          },
+          "text": "\n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    ",
+          "html": "<div style=\"background:#161b22;border:1px solid #3b82f640;border-left:3px solid #3b82f6;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#3b82f6;margin-bottom:6px\">정부24 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 민원·복지·주민서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복<br>• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)<br>• 접근성 문제 동반한 JS 의존 링크 다수</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#3b82f680;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 35%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 59%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 6%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #f59e0b40;border-left:3px solid #f59e0b;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#f59e0b;margin-bottom:6px\">홈택스 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 세금·세무·신고납부</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)<br>• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")<br>• 정보핵심화 위반 69%로 가장 높음</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#f59e0b80;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 36%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 62%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 2%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #10b98140;border-left:3px solid #10b981;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#10b981;margin-bottom:6px\">전자가족관계등록 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 가족관계등록·법원서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 무번역 위반 비율 가장 높음 (법원 내부 행정어)<br>• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)<br>• ★★★ 최고심각도 87건으로 최다</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#10b98180;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 55%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 41%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 3%</span>\n      </div>\n    </div>"
+        }
+      ],
+      "#sTerms": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sTerms"
+          },
+          "text": "283"
+        }
+      ],
+      "#sIssues": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sIssues"
+          },
+          "text": "820"
+        }
+      ],
+      "#sCross": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sCross"
+          },
+          "text": "11"
+        }
+      ],
+      "[data-view]": [
+        {
+          "attrs": {
+            "class": "btn btn-all",
+            "data-view": "all",
+            "id": "btn-all"
+          },
+          "text": "전체",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-j",
+            "data-view": "jeongbu24"
+          },
+          "text": "정부24",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-h",
+            "data-view": "hometax"
+          },
+          "text": "홈택스",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-e",
+            "data-view": "efamily"
+          },
+          "text": "전가등록",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#btn-cross": [
+        {
+          "attrs": {
+            "class": "btn",
+            "id": "btn-cross"
+          },
+          "text": "교차용어만",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#search": [
+        {
+          "attrs": {
+            "class": "search",
+            "id": "search",
+            "placeholder": "용어 검색...",
+            "type": "search"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ]
+    },
+    "network": {
+      "selected": [
+        "term:113:가산세"
+      ],
+      "connected": [
+        "cat:행정 관습어",
+        "agency:hometax"
+      ]
+    }
+  },
+  {
+    "label": "1",
+    "theme": null,
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [],
+    "elements": {
+      ".vtab": [
+        {
+          "attrs": {
+            "aria-selected": "true",
+            "class": "vtab active",
+            "data-tab": "node",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "노드 정보",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "agency",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "기관 통계",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "behavior",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "언어 행태",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#tab-node": [
+        {
+          "attrs": {
+            "id": "tab-node"
+          },
+          "text": "\n    노드를 클릭하면 상세 정보를 볼 수 있습니다.\n    \n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    \n  "
+        }
+      ],
+      "#tab-agency": [
+        {
+          "attrs": {
+            "id": "tab-agency",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    \n      기관별 이슈 수\n      \n        정부24: 294건\n        홈택스: 267건\n        전가등록: 259건\n      \n    \n    \n      원칙별 위반 (전체)\n      \n        무번역: 279건\n        정보핵심화: 541건\n        심리적안전망: 266건\n      \n    \n    \n      교차 기관 용어 (11개)\n      \n        이의신청 (3기관) · 귀하 (2기관) · 연말정산 (2기관) · 분납 (3기관) · 상세증명서 (2기관)\n        · 원천징수 (2기관) · 연말정산 간소화 (2기관) · 증명서 (2기관)\n      \n    \n    \n      가장 많이 등장하는 용어\n      \n        가산세 (홈택스 24건) · 급여 (정부24 10건) · 이의신청 (3기관 10건)\n        · 원천징수 (홈택스 9건) · 분납 (3기관 7건)\n      \n    \n  "
+        }
+      ],
+      "#tab-behavior": [
+        {
+          "attrs": {
+            "id": "tab-behavior",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    5개 축: 무번역·정보핵심화·심리적안전망 위반 비율, 고심각도 비율, 전문용어 밀도\n    \n    \n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    \n  "
+        }
+      ],
+      "#detail": [
+        {
+          "attrs": {
+            "id": "detail",
+            "style": "display: flex; flex-direction: column; gap: 8px;"
+          },
+          "text": "\n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    "
+        }
+      ],
+      ".empty-msg": [
+        {
+          "attrs": {
+            "class": "empty-msg",
+            "style": "display: none;"
+          },
+          "text": "노드를 클릭하면 상세 정보를 볼 수 있습니다."
+        }
+      ],
+      "#dCat": [
+        {
+          "attrs": {
+            "class": "tag",
+            "id": "dCat",
+            "style": "background: rgb(30, 58, 95);"
+          },
+          "text": "행정 관습어"
+        }
+      ],
+      "#dBanned": [
+        {
+          "attrs": {
+            "class": "info-value",
+            "id": "dBanned"
+          },
+          "text": "가산세"
+        }
+      ],
+      "#dAlt": [
+        {
+          "attrs": {
+            "class": "alt-box",
+            "id": "dAlt"
+          },
+          "text": "추가 세금"
+        }
+      ],
+      "#dAgencyBar": [
+        {
+          "attrs": {
+            "class": "agency-bar",
+            "id": "dAgencyBar"
+          },
+          "text": "정부24: 0건홈택스: 24건전가등록: 0건",
+          "html": "<div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">정부24: 0건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#f59e0b;width:100px\"></div><span style=\"color:#f59e0b\">홈택스: 24건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">전가등록: 0건</span></div>"
+        }
+      ],
+      "#dNeighbors": [
+        {
+          "attrs": {
+            "class": "neighbors",
+            "id": "dNeighbors"
+          },
+          "text": "행정 관습어홈택스",
+          "html": "<div class=\"nb-item\" data-neighbor-id=\"cat:행정 관습어\">행정 관습어</div><div class=\"nb-item\" data-neighbor-id=\"agency:hometax\">홈택스</div>"
+        }
+      ],
+      "#behaviorCards": [
+        {
+          "attrs": {
+            "id": "behaviorCards",
+            "style": "display:flex;flex-direction:column;gap:8px;margin-top:4px"
+          },
+          "text": "\n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    ",
+          "html": "<div style=\"background:#161b22;border:1px solid #3b82f640;border-left:3px solid #3b82f6;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#3b82f6;margin-bottom:6px\">정부24 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 민원·복지·주민서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복<br>• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)<br>• 접근성 문제 동반한 JS 의존 링크 다수</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#3b82f680;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 35%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 59%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 6%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #f59e0b40;border-left:3px solid #f59e0b;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#f59e0b;margin-bottom:6px\">홈택스 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 세금·세무·신고납부</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)<br>• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")<br>• 정보핵심화 위반 69%로 가장 높음</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#f59e0b80;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 36%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 62%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 2%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #10b98140;border-left:3px solid #10b981;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#10b981;margin-bottom:6px\">전자가족관계등록 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 가족관계등록·법원서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 무번역 위반 비율 가장 높음 (법원 내부 행정어)<br>• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)<br>• ★★★ 최고심각도 87건으로 최다</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#10b98180;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 55%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 41%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 3%</span>\n      </div>\n    </div>"
+        }
+      ],
+      "#sTerms": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sTerms"
+          },
+          "text": "283"
+        }
+      ],
+      "#sIssues": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sIssues"
+          },
+          "text": "820"
+        }
+      ],
+      "#sCross": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sCross"
+          },
+          "text": "11"
+        }
+      ],
+      "[data-view]": [
+        {
+          "attrs": {
+            "class": "btn btn-all",
+            "data-view": "all",
+            "id": "btn-all"
+          },
+          "text": "전체",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-j",
+            "data-view": "jeongbu24"
+          },
+          "text": "정부24",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-h",
+            "data-view": "hometax"
+          },
+          "text": "홈택스",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-e",
+            "data-view": "efamily"
+          },
+          "text": "전가등록",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#btn-cross": [
+        {
+          "attrs": {
+            "class": "btn",
+            "id": "btn-cross"
+          },
+          "text": "교차용어만",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#search": [
+        {
+          "attrs": {
+            "class": "search",
+            "id": "search",
+            "placeholder": "용어 검색...",
+            "type": "search"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ]
+    },
+    "network": {
+      "selected": [
+        "cat:행정 관습어"
+      ],
+      "connected": [
+        "term:0:명일까지 제출",
+        "term:1:직접 내방하여",
+        "term:2:기표 완료",
+        "term:3:상기 사항",
+        "term:4:동 기간 내",
+        "term:5:익일까지",
+        "term:6:전일 기준",
+        "term:7:교부 신청",
+        "term:8:교부 청구",
+        "term:9:교부서류",
+        "term:10:귀책사유",
+        "term:11:귀하",
+        "term:12:파기",
+        "term:13:정보주체",
+        "term:14:본인확인",
+        "term:15:실명확인",
+        "term:16:서비스 이용동의",
+        "term:17:자료제공동의",
+        "term:18:부과",
+        "term:19:득실 신고",
+        "term:20:피부양자",
+        "term:21:본인일부부담금",
+        "term:22:산정특례",
+        "term:23:법정대리인",
+        "term:24:인우인 보증서",
+        "term:25:소명자료",
+        "term:26:변상금",
+        "term:27:과태료 부과",
+        "term:28:행정처분",
+        "term:29:전입 신고",
+        "term:30:전출 신고",
+        "term:31:이의신청",
+        "term:32:신청자격",
+        "term:33:구비서류",
+        "term:34:발급서류",
+        "term:35:처리기간",
+        "term:36:이해관계인",
+        "term:37:민원해결",
+        "term:38:처리현황",
+        "term:39:처리기관",
+        "term:40:답변예정일",
+        "term:41:등록일",
+        "term:42:경정청구",
+        "term:43:장기미환급금",
+        "term:44:전자증명서안내",
+        "term:45:부가가치세예정신고",
+        "term:46:증명서발급",
+        "term:47:인터넷신고",
+        "term:48:가족관계등록부정정",
+        "term:49:가족관계등록부정정 허가",
+        "term:50:정부민원안내콜센터",
+        "term:51:국세상담센터",
+        "term:52:사용자지원센터",
+        "term:53:서비스 상세 이동",
+        "term:54:1번째 배너",
+        "term:55:AI 켜기",
+        "term:56:새창",
+        "term:57:주민등록등본",
+        "term:58:상세증명서",
+        "term:59:납세증명서 (금융거래용)",
+        "term:60:개인정보 제공 범위 선택",
+        "term:61:말소 사항 포함",
+        "term:62:세무정보 열람권한 부여",
+        "term:63:건강보험 피부양자 등록 신청",
+        "term:64:연말정산 간소화",
+        "term:65:소송 기록 열람·복사 신청",
+        "term:66:협의이혼 의사확인 신청",
+        "term:67:외국인등록번호 *",
+        "term:68:영세율 신고",
+        "term:69:병적증명서 발급",
+        "term:70:세무대리인 수임 동의",
+        "term:71:소송 대리인 등록",
+        "term:72:파일을 첨부하세요",
+        "term:73:증빙서류 파일 첨부",
+        "term:74:PDF 형식만 가능",
+        "term:75:문서확인번호",
+        "term:76:전자 발급본도 출력 시 원본과 동일 ",
+        "term:77:전자 발급본이 공문서와 동일한 효력",
+        "term:78:온라인은 대리인 신청 불가",
+        "term:79:발급일 현재 징수유예액 또는 체납처분",
+        "term:80:집행문 부여 신청",
+        "term:81:판독 불가",
+        "term:82:신고 불수리 통지 조회",
+        "term:83:전자고지(송달) 신청 및 해지",
+        "term:84:지급명세서 제출·수정·삭제",
+        "term:85:현금영수증 발급·취소·수정",
+        "term:86:국선대리인 신청(불복청구서 제출전)/",
+        "term:87:전자(세금)계산서",
+        "term:88:세대주 변경 신고",
+        "term:89:사업장 현황 신고",
+        "term:90:개명 허가 신청",
+        "term:91:민원이 접수되었습니다",
+        "term:92:귀하의 종합소득세 신고서가 접수되었습",
+        "term:93:신고서가 정상적으로 접수되었습니다",
+        "term:94:환급금: [금액]",
+        "term:95:개인정보 보호를 위해 로그인 후 약 ",
+        "term:96:세션이 만료되었습니다. 처음부터 다시",
+        "term:97:로그아웃 되었습니다.",
+        "term:98:서비스 이용이 일시적으로 중단되었습니",
+        "term:99:지방세 연계 납부",
+        "term:100:친권 상실 청구",
+        "term:101:소상공인 정책자금 신청",
+        "term:102:부재자 재산 관리인 선임 청구",
+        "term:103:정부24 앱으로 더 편리하게 이용하세",
+        "term:104:해당 서비스는 PC 홈택스에서만 이용",
+        "term:105:증명서발급과 인터넷신고는 PC를 이용",
+        "term:106:정보이용료",
+        "term:107:계좌신고",
+        "term:108:사전답변",
+        "term:109:해임",
+        "term:110:세액공제",
+        "term:111:원천징수",
+        "term:112:연말정산",
+        "term:113:가산세",
+        "term:114:환급세액",
+        "term:115:과납",
+        "term:116:체납",
+        "term:117:결손처분",
+        "term:118:예정신고",
+        "term:119:예정 고지",
+        "term:120:납세지 관할 세무서장",
+        "term:121:부득이한 사유",
+        "term:122:생계형 체납자",
+        "term:123:체납액 납부의무 소멸특례",
+        "term:124:탈세제보",
+        "term:125:출연재산",
+        "term:126:신분증명서",
+        "term:127:인감증명서의 첨부",
+        "term:128:공시가격",
+        "term:129:기준시가",
+        "term:130:재산세 과세표준",
+        "term:131:합산배제",
+        "term:132:연부연납",
+        "term:133:납부유예",
+        "term:134:지급명세서",
+        "term:135:과세이연",
+        "term:136:세무대리",
+        "term:137:국선대리인",
+        "term:138:기초생활수급자",
+        "term:139:차상위계층",
+        "term:140:수급권자",
+        "term:141:급여",
+        "term:142:의료급여",
+        "term:143:현물지급",
+        "term:144:자활",
+        "term:145:선정기준",
+        "term:146:복지사각지대",
+        "term:147:취약계층",
+        "term:148:지급개시일",
+        "term:149:양육비 채무자",
+        "term:150:고유식별정보",
+        "term:151:신청간주",
+        "term:152:복지위기알림"
+      ]
+    }
+  },
+  {
+    "label": "2",
+    "theme": null,
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [],
+    "elements": {
+      ".vtab": [
+        {
+          "attrs": {
+            "aria-selected": "true",
+            "class": "vtab active",
+            "data-tab": "node",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "노드 정보",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "agency",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "기관 통계",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "behavior",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "언어 행태",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#tab-node": [
+        {
+          "attrs": {
+            "id": "tab-node"
+          },
+          "text": "\n    노드를 클릭하면 상세 정보를 볼 수 있습니다.\n    \n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    \n  "
+        }
+      ],
+      "#tab-agency": [
+        {
+          "attrs": {
+            "id": "tab-agency",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    \n      기관별 이슈 수\n      \n        정부24: 294건\n        홈택스: 267건\n        전가등록: 259건\n      \n    \n    \n      원칙별 위반 (전체)\n      \n        무번역: 279건\n        정보핵심화: 541건\n        심리적안전망: 266건\n      \n    \n    \n      교차 기관 용어 (11개)\n      \n        이의신청 (3기관) · 귀하 (2기관) · 연말정산 (2기관) · 분납 (3기관) · 상세증명서 (2기관)\n        · 원천징수 (2기관) · 연말정산 간소화 (2기관) · 증명서 (2기관)\n      \n    \n    \n      가장 많이 등장하는 용어\n      \n        가산세 (홈택스 24건) · 급여 (정부24 10건) · 이의신청 (3기관 10건)\n        · 원천징수 (홈택스 9건) · 분납 (3기관 7건)\n      \n    \n  "
+        }
+      ],
+      "#tab-behavior": [
+        {
+          "attrs": {
+            "id": "tab-behavior",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    5개 축: 무번역·정보핵심화·심리적안전망 위반 비율, 고심각도 비율, 전문용어 밀도\n    \n    \n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    \n  "
+        }
+      ],
+      "#detail": [
+        {
+          "attrs": {
+            "id": "detail",
+            "style": "display: none; flex-direction: column; gap: 8px;"
+          },
+          "text": "\n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    "
+        }
+      ],
+      ".empty-msg": [
+        {
+          "attrs": {
+            "class": "empty-msg",
+            "style": ""
+          },
+          "text": "노드를 클릭하면 상세 정보를 볼 수 있습니다."
+        }
+      ],
+      "#dCat": [
+        {
+          "attrs": {
+            "class": "tag",
+            "id": "dCat",
+            "style": "background: rgb(30, 58, 95);"
+          },
+          "text": "행정 관습어"
+        }
+      ],
+      "#dBanned": [
+        {
+          "attrs": {
+            "class": "info-value",
+            "id": "dBanned"
+          },
+          "text": "가산세"
+        }
+      ],
+      "#dAlt": [
+        {
+          "attrs": {
+            "class": "alt-box",
+            "id": "dAlt"
+          },
+          "text": "추가 세금"
+        }
+      ],
+      "#dAgencyBar": [
+        {
+          "attrs": {
+            "class": "agency-bar",
+            "id": "dAgencyBar"
+          },
+          "text": "정부24: 0건홈택스: 24건전가등록: 0건",
+          "html": "<div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">정부24: 0건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#f59e0b;width:100px\"></div><span style=\"color:#f59e0b\">홈택스: 24건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">전가등록: 0건</span></div>"
+        }
+      ],
+      "#dNeighbors": [
+        {
+          "attrs": {
+            "class": "neighbors",
+            "id": "dNeighbors"
+          },
+          "text": "행정 관습어홈택스",
+          "html": "<div class=\"nb-item\" data-neighbor-id=\"cat:행정 관습어\">행정 관습어</div><div class=\"nb-item\" data-neighbor-id=\"agency:hometax\">홈택스</div>"
+        }
+      ],
+      "#behaviorCards": [
+        {
+          "attrs": {
+            "id": "behaviorCards",
+            "style": "display:flex;flex-direction:column;gap:8px;margin-top:4px"
+          },
+          "text": "\n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    ",
+          "html": "<div style=\"background:#161b22;border:1px solid #3b82f640;border-left:3px solid #3b82f6;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#3b82f6;margin-bottom:6px\">정부24 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 민원·복지·주민서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복<br>• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)<br>• 접근성 문제 동반한 JS 의존 링크 다수</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#3b82f680;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 35%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 59%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 6%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #f59e0b40;border-left:3px solid #f59e0b;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#f59e0b;margin-bottom:6px\">홈택스 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 세금·세무·신고납부</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)<br>• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")<br>• 정보핵심화 위반 69%로 가장 높음</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#f59e0b80;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 36%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 62%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 2%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #10b98140;border-left:3px solid #10b981;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#10b981;margin-bottom:6px\">전자가족관계등록 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 가족관계등록·법원서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 무번역 위반 비율 가장 높음 (법원 내부 행정어)<br>• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)<br>• ★★★ 최고심각도 87건으로 최다</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#10b98180;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 55%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 41%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 3%</span>\n      </div>\n    </div>"
+        }
+      ],
+      "#sTerms": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sTerms"
+          },
+          "text": "283"
+        }
+      ],
+      "#sIssues": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sIssues"
+          },
+          "text": "820"
+        }
+      ],
+      "#sCross": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sCross"
+          },
+          "text": "11"
+        }
+      ],
+      "[data-view]": [
+        {
+          "attrs": {
+            "class": "btn btn-all",
+            "data-view": "all",
+            "id": "btn-all"
+          },
+          "text": "전체",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-j",
+            "data-view": "jeongbu24"
+          },
+          "text": "정부24",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-h",
+            "data-view": "hometax"
+          },
+          "text": "홈택스",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-e",
+            "data-view": "efamily"
+          },
+          "text": "전가등록",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#btn-cross": [
+        {
+          "attrs": {
+            "class": "btn",
+            "id": "btn-cross"
+          },
+          "text": "교차용어만",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#search": [
+        {
+          "attrs": {
+            "class": "search",
+            "id": "search",
+            "placeholder": "용어 검색...",
+            "type": "search"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ]
+    },
+    "network": {
+      "selected": [
+        "cat:행정 관습어"
+      ],
+      "connected": [
+        "term:0:명일까지 제출",
+        "term:1:직접 내방하여",
+        "term:2:기표 완료",
+        "term:3:상기 사항",
+        "term:4:동 기간 내",
+        "term:5:익일까지",
+        "term:6:전일 기준",
+        "term:7:교부 신청",
+        "term:8:교부 청구",
+        "term:9:교부서류",
+        "term:10:귀책사유",
+        "term:11:귀하",
+        "term:12:파기",
+        "term:13:정보주체",
+        "term:14:본인확인",
+        "term:15:실명확인",
+        "term:16:서비스 이용동의",
+        "term:17:자료제공동의",
+        "term:18:부과",
+        "term:19:득실 신고",
+        "term:20:피부양자",
+        "term:21:본인일부부담금",
+        "term:22:산정특례",
+        "term:23:법정대리인",
+        "term:24:인우인 보증서",
+        "term:25:소명자료",
+        "term:26:변상금",
+        "term:27:과태료 부과",
+        "term:28:행정처분",
+        "term:29:전입 신고",
+        "term:30:전출 신고",
+        "term:31:이의신청",
+        "term:32:신청자격",
+        "term:33:구비서류",
+        "term:34:발급서류",
+        "term:35:처리기간",
+        "term:36:이해관계인",
+        "term:37:민원해결",
+        "term:38:처리현황",
+        "term:39:처리기관",
+        "term:40:답변예정일",
+        "term:41:등록일",
+        "term:42:경정청구",
+        "term:43:장기미환급금",
+        "term:44:전자증명서안내",
+        "term:45:부가가치세예정신고",
+        "term:46:증명서발급",
+        "term:47:인터넷신고",
+        "term:48:가족관계등록부정정",
+        "term:49:가족관계등록부정정 허가",
+        "term:50:정부민원안내콜센터",
+        "term:51:국세상담센터",
+        "term:52:사용자지원센터",
+        "term:53:서비스 상세 이동",
+        "term:54:1번째 배너",
+        "term:55:AI 켜기",
+        "term:56:새창",
+        "term:57:주민등록등본",
+        "term:58:상세증명서",
+        "term:59:납세증명서 (금융거래용)",
+        "term:60:개인정보 제공 범위 선택",
+        "term:61:말소 사항 포함",
+        "term:62:세무정보 열람권한 부여",
+        "term:63:건강보험 피부양자 등록 신청",
+        "term:64:연말정산 간소화",
+        "term:65:소송 기록 열람·복사 신청",
+        "term:66:협의이혼 의사확인 신청",
+        "term:67:외국인등록번호 *",
+        "term:68:영세율 신고",
+        "term:69:병적증명서 발급",
+        "term:70:세무대리인 수임 동의",
+        "term:71:소송 대리인 등록",
+        "term:72:파일을 첨부하세요",
+        "term:73:증빙서류 파일 첨부",
+        "term:74:PDF 형식만 가능",
+        "term:75:문서확인번호",
+        "term:76:전자 발급본도 출력 시 원본과 동일 ",
+        "term:77:전자 발급본이 공문서와 동일한 효력",
+        "term:78:온라인은 대리인 신청 불가",
+        "term:79:발급일 현재 징수유예액 또는 체납처분",
+        "term:80:집행문 부여 신청",
+        "term:81:판독 불가",
+        "term:82:신고 불수리 통지 조회",
+        "term:83:전자고지(송달) 신청 및 해지",
+        "term:84:지급명세서 제출·수정·삭제",
+        "term:85:현금영수증 발급·취소·수정",
+        "term:86:국선대리인 신청(불복청구서 제출전)/",
+        "term:87:전자(세금)계산서",
+        "term:88:세대주 변경 신고",
+        "term:89:사업장 현황 신고",
+        "term:90:개명 허가 신청",
+        "term:91:민원이 접수되었습니다",
+        "term:92:귀하의 종합소득세 신고서가 접수되었습",
+        "term:93:신고서가 정상적으로 접수되었습니다",
+        "term:94:환급금: [금액]",
+        "term:95:개인정보 보호를 위해 로그인 후 약 ",
+        "term:96:세션이 만료되었습니다. 처음부터 다시",
+        "term:97:로그아웃 되었습니다.",
+        "term:98:서비스 이용이 일시적으로 중단되었습니",
+        "term:99:지방세 연계 납부",
+        "term:100:친권 상실 청구",
+        "term:101:소상공인 정책자금 신청",
+        "term:102:부재자 재산 관리인 선임 청구",
+        "term:103:정부24 앱으로 더 편리하게 이용하세",
+        "term:104:해당 서비스는 PC 홈택스에서만 이용",
+        "term:105:증명서발급과 인터넷신고는 PC를 이용",
+        "term:106:정보이용료",
+        "term:107:계좌신고",
+        "term:108:사전답변",
+        "term:109:해임",
+        "term:110:세액공제",
+        "term:111:원천징수",
+        "term:112:연말정산",
+        "term:113:가산세",
+        "term:114:환급세액",
+        "term:115:과납",
+        "term:116:체납",
+        "term:117:결손처분",
+        "term:118:예정신고",
+        "term:119:예정 고지",
+        "term:120:납세지 관할 세무서장",
+        "term:121:부득이한 사유",
+        "term:122:생계형 체납자",
+        "term:123:체납액 납부의무 소멸특례",
+        "term:124:탈세제보",
+        "term:125:출연재산",
+        "term:126:신분증명서",
+        "term:127:인감증명서의 첨부",
+        "term:128:공시가격",
+        "term:129:기준시가",
+        "term:130:재산세 과세표준",
+        "term:131:합산배제",
+        "term:132:연부연납",
+        "term:133:납부유예",
+        "term:134:지급명세서",
+        "term:135:과세이연",
+        "term:136:세무대리",
+        "term:137:국선대리인",
+        "term:138:기초생활수급자",
+        "term:139:차상위계층",
+        "term:140:수급권자",
+        "term:141:급여",
+        "term:142:의료급여",
+        "term:143:현물지급",
+        "term:144:자활",
+        "term:145:선정기준",
+        "term:146:복지사각지대",
+        "term:147:취약계층",
+        "term:148:지급개시일",
+        "term:149:양육비 채무자",
+        "term:150:고유식별정보",
+        "term:151:신청간주",
+        "term:152:복지위기알림"
+      ]
+    }
+  },
+  {
+    "label": "3",
+    "theme": null,
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [],
+    "elements": {
+      ".vtab": [
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "node",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "노드 정보",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "true",
+            "class": "vtab active",
+            "data-tab": "agency",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "기관 통계",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "behavior",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "언어 행태",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#tab-node": [
+        {
+          "attrs": {
+            "id": "tab-node",
+            "style": "display: none;"
+          },
+          "text": "\n    노드를 클릭하면 상세 정보를 볼 수 있습니다.\n    \n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    \n  "
+        }
+      ],
+      "#tab-agency": [
+        {
+          "attrs": {
+            "id": "tab-agency",
+            "style": "display: flex; flex-direction: column; gap: 10px;"
+          },
+          "text": "\n    \n      기관별 이슈 수\n      \n        정부24: 294건\n        홈택스: 267건\n        전가등록: 259건\n      \n    \n    \n      원칙별 위반 (전체)\n      \n        무번역: 279건\n        정보핵심화: 541건\n        심리적안전망: 266건\n      \n    \n    \n      교차 기관 용어 (11개)\n      \n        이의신청 (3기관) · 귀하 (2기관) · 연말정산 (2기관) · 분납 (3기관) · 상세증명서 (2기관)\n        · 원천징수 (2기관) · 연말정산 간소화 (2기관) · 증명서 (2기관)\n      \n    \n    \n      가장 많이 등장하는 용어\n      \n        가산세 (홈택스 24건) · 급여 (정부24 10건) · 이의신청 (3기관 10건)\n        · 원천징수 (홈택스 9건) · 분납 (3기관 7건)\n      \n    \n  "
+        }
+      ],
+      "#tab-behavior": [
+        {
+          "attrs": {
+            "id": "tab-behavior",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    5개 축: 무번역·정보핵심화·심리적안전망 위반 비율, 고심각도 비율, 전문용어 밀도\n    \n    \n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    \n  "
+        }
+      ],
+      "#detail": [
+        {
+          "attrs": {
+            "id": "detail",
+            "style": "display: none; flex-direction: column; gap: 8px;"
+          },
+          "text": "\n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    "
+        }
+      ],
+      ".empty-msg": [
+        {
+          "attrs": {
+            "class": "empty-msg",
+            "style": ""
+          },
+          "text": "노드를 클릭하면 상세 정보를 볼 수 있습니다."
+        }
+      ],
+      "#dCat": [
+        {
+          "attrs": {
+            "class": "tag",
+            "id": "dCat",
+            "style": "background: rgb(30, 58, 95);"
+          },
+          "text": "행정 관습어"
+        }
+      ],
+      "#dBanned": [
+        {
+          "attrs": {
+            "class": "info-value",
+            "id": "dBanned"
+          },
+          "text": "가산세"
+        }
+      ],
+      "#dAlt": [
+        {
+          "attrs": {
+            "class": "alt-box",
+            "id": "dAlt"
+          },
+          "text": "추가 세금"
+        }
+      ],
+      "#dAgencyBar": [
+        {
+          "attrs": {
+            "class": "agency-bar",
+            "id": "dAgencyBar"
+          },
+          "text": "정부24: 0건홈택스: 24건전가등록: 0건",
+          "html": "<div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">정부24: 0건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#f59e0b;width:100px\"></div><span style=\"color:#f59e0b\">홈택스: 24건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">전가등록: 0건</span></div>"
+        }
+      ],
+      "#dNeighbors": [
+        {
+          "attrs": {
+            "class": "neighbors",
+            "id": "dNeighbors"
+          },
+          "text": "행정 관습어홈택스",
+          "html": "<div class=\"nb-item\" data-neighbor-id=\"cat:행정 관습어\">행정 관습어</div><div class=\"nb-item\" data-neighbor-id=\"agency:hometax\">홈택스</div>"
+        }
+      ],
+      "#behaviorCards": [
+        {
+          "attrs": {
+            "id": "behaviorCards",
+            "style": "display:flex;flex-direction:column;gap:8px;margin-top:4px"
+          },
+          "text": "\n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    ",
+          "html": "<div style=\"background:#161b22;border:1px solid #3b82f640;border-left:3px solid #3b82f6;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#3b82f6;margin-bottom:6px\">정부24 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 민원·복지·주민서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복<br>• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)<br>• 접근성 문제 동반한 JS 의존 링크 다수</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#3b82f680;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 35%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 59%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 6%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #f59e0b40;border-left:3px solid #f59e0b;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#f59e0b;margin-bottom:6px\">홈택스 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 세금·세무·신고납부</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)<br>• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")<br>• 정보핵심화 위반 69%로 가장 높음</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#f59e0b80;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 36%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 62%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 2%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #10b98140;border-left:3px solid #10b981;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#10b981;margin-bottom:6px\">전자가족관계등록 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 가족관계등록·법원서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 무번역 위반 비율 가장 높음 (법원 내부 행정어)<br>• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)<br>• ★★★ 최고심각도 87건으로 최다</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#10b98180;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 55%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 41%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 3%</span>\n      </div>\n    </div>"
+        }
+      ],
+      "#sTerms": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sTerms"
+          },
+          "text": "283"
+        }
+      ],
+      "#sIssues": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sIssues"
+          },
+          "text": "820"
+        }
+      ],
+      "#sCross": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sCross"
+          },
+          "text": "11"
+        }
+      ],
+      "[data-view]": [
+        {
+          "attrs": {
+            "class": "btn btn-all",
+            "data-view": "all",
+            "id": "btn-all"
+          },
+          "text": "전체",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-j",
+            "data-view": "jeongbu24"
+          },
+          "text": "정부24",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-h",
+            "data-view": "hometax"
+          },
+          "text": "홈택스",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-e",
+            "data-view": "efamily"
+          },
+          "text": "전가등록",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#btn-cross": [
+        {
+          "attrs": {
+            "class": "btn",
+            "id": "btn-cross"
+          },
+          "text": "교차용어만",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#search": [
+        {
+          "attrs": {
+            "class": "search",
+            "id": "search",
+            "placeholder": "용어 검색...",
+            "type": "search"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ]
+    },
+    "network": {
+      "selected": [
+        "cat:행정 관습어"
+      ],
+      "connected": [
+        "term:0:명일까지 제출",
+        "term:1:직접 내방하여",
+        "term:2:기표 완료",
+        "term:3:상기 사항",
+        "term:4:동 기간 내",
+        "term:5:익일까지",
+        "term:6:전일 기준",
+        "term:7:교부 신청",
+        "term:8:교부 청구",
+        "term:9:교부서류",
+        "term:10:귀책사유",
+        "term:11:귀하",
+        "term:12:파기",
+        "term:13:정보주체",
+        "term:14:본인확인",
+        "term:15:실명확인",
+        "term:16:서비스 이용동의",
+        "term:17:자료제공동의",
+        "term:18:부과",
+        "term:19:득실 신고",
+        "term:20:피부양자",
+        "term:21:본인일부부담금",
+        "term:22:산정특례",
+        "term:23:법정대리인",
+        "term:24:인우인 보증서",
+        "term:25:소명자료",
+        "term:26:변상금",
+        "term:27:과태료 부과",
+        "term:28:행정처분",
+        "term:29:전입 신고",
+        "term:30:전출 신고",
+        "term:31:이의신청",
+        "term:32:신청자격",
+        "term:33:구비서류",
+        "term:34:발급서류",
+        "term:35:처리기간",
+        "term:36:이해관계인",
+        "term:37:민원해결",
+        "term:38:처리현황",
+        "term:39:처리기관",
+        "term:40:답변예정일",
+        "term:41:등록일",
+        "term:42:경정청구",
+        "term:43:장기미환급금",
+        "term:44:전자증명서안내",
+        "term:45:부가가치세예정신고",
+        "term:46:증명서발급",
+        "term:47:인터넷신고",
+        "term:48:가족관계등록부정정",
+        "term:49:가족관계등록부정정 허가",
+        "term:50:정부민원안내콜센터",
+        "term:51:국세상담센터",
+        "term:52:사용자지원센터",
+        "term:53:서비스 상세 이동",
+        "term:54:1번째 배너",
+        "term:55:AI 켜기",
+        "term:56:새창",
+        "term:57:주민등록등본",
+        "term:58:상세증명서",
+        "term:59:납세증명서 (금융거래용)",
+        "term:60:개인정보 제공 범위 선택",
+        "term:61:말소 사항 포함",
+        "term:62:세무정보 열람권한 부여",
+        "term:63:건강보험 피부양자 등록 신청",
+        "term:64:연말정산 간소화",
+        "term:65:소송 기록 열람·복사 신청",
+        "term:66:협의이혼 의사확인 신청",
+        "term:67:외국인등록번호 *",
+        "term:68:영세율 신고",
+        "term:69:병적증명서 발급",
+        "term:70:세무대리인 수임 동의",
+        "term:71:소송 대리인 등록",
+        "term:72:파일을 첨부하세요",
+        "term:73:증빙서류 파일 첨부",
+        "term:74:PDF 형식만 가능",
+        "term:75:문서확인번호",
+        "term:76:전자 발급본도 출력 시 원본과 동일 ",
+        "term:77:전자 발급본이 공문서와 동일한 효력",
+        "term:78:온라인은 대리인 신청 불가",
+        "term:79:발급일 현재 징수유예액 또는 체납처분",
+        "term:80:집행문 부여 신청",
+        "term:81:판독 불가",
+        "term:82:신고 불수리 통지 조회",
+        "term:83:전자고지(송달) 신청 및 해지",
+        "term:84:지급명세서 제출·수정·삭제",
+        "term:85:현금영수증 발급·취소·수정",
+        "term:86:국선대리인 신청(불복청구서 제출전)/",
+        "term:87:전자(세금)계산서",
+        "term:88:세대주 변경 신고",
+        "term:89:사업장 현황 신고",
+        "term:90:개명 허가 신청",
+        "term:91:민원이 접수되었습니다",
+        "term:92:귀하의 종합소득세 신고서가 접수되었습",
+        "term:93:신고서가 정상적으로 접수되었습니다",
+        "term:94:환급금: [금액]",
+        "term:95:개인정보 보호를 위해 로그인 후 약 ",
+        "term:96:세션이 만료되었습니다. 처음부터 다시",
+        "term:97:로그아웃 되었습니다.",
+        "term:98:서비스 이용이 일시적으로 중단되었습니",
+        "term:99:지방세 연계 납부",
+        "term:100:친권 상실 청구",
+        "term:101:소상공인 정책자금 신청",
+        "term:102:부재자 재산 관리인 선임 청구",
+        "term:103:정부24 앱으로 더 편리하게 이용하세",
+        "term:104:해당 서비스는 PC 홈택스에서만 이용",
+        "term:105:증명서발급과 인터넷신고는 PC를 이용",
+        "term:106:정보이용료",
+        "term:107:계좌신고",
+        "term:108:사전답변",
+        "term:109:해임",
+        "term:110:세액공제",
+        "term:111:원천징수",
+        "term:112:연말정산",
+        "term:113:가산세",
+        "term:114:환급세액",
+        "term:115:과납",
+        "term:116:체납",
+        "term:117:결손처분",
+        "term:118:예정신고",
+        "term:119:예정 고지",
+        "term:120:납세지 관할 세무서장",
+        "term:121:부득이한 사유",
+        "term:122:생계형 체납자",
+        "term:123:체납액 납부의무 소멸특례",
+        "term:124:탈세제보",
+        "term:125:출연재산",
+        "term:126:신분증명서",
+        "term:127:인감증명서의 첨부",
+        "term:128:공시가격",
+        "term:129:기준시가",
+        "term:130:재산세 과세표준",
+        "term:131:합산배제",
+        "term:132:연부연납",
+        "term:133:납부유예",
+        "term:134:지급명세서",
+        "term:135:과세이연",
+        "term:136:세무대리",
+        "term:137:국선대리인",
+        "term:138:기초생활수급자",
+        "term:139:차상위계층",
+        "term:140:수급권자",
+        "term:141:급여",
+        "term:142:의료급여",
+        "term:143:현물지급",
+        "term:144:자활",
+        "term:145:선정기준",
+        "term:146:복지사각지대",
+        "term:147:취약계층",
+        "term:148:지급개시일",
+        "term:149:양육비 채무자",
+        "term:150:고유식별정보",
+        "term:151:신청간주",
+        "term:152:복지위기알림"
+      ]
+    }
+  },
+  {
+    "label": "4",
+    "theme": null,
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [],
+    "elements": {
+      ".vtab": [
+        {
+          "attrs": {
+            "aria-selected": "true",
+            "class": "vtab active",
+            "data-tab": "node",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "노드 정보",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "agency",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "기관 통계",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "behavior",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "언어 행태",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#tab-node": [
+        {
+          "attrs": {
+            "id": "tab-node",
+            "style": "display: flex; flex-direction: column; gap: 8px;"
+          },
+          "text": "\n    노드를 클릭하면 상세 정보를 볼 수 있습니다.\n    \n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    \n  "
+        }
+      ],
+      "#tab-agency": [
+        {
+          "attrs": {
+            "id": "tab-agency",
+            "style": "display: none; flex-direction: column; gap: 10px;"
+          },
+          "text": "\n    \n      기관별 이슈 수\n      \n        정부24: 294건\n        홈택스: 267건\n        전가등록: 259건\n      \n    \n    \n      원칙별 위반 (전체)\n      \n        무번역: 279건\n        정보핵심화: 541건\n        심리적안전망: 266건\n      \n    \n    \n      교차 기관 용어 (11개)\n      \n        이의신청 (3기관) · 귀하 (2기관) · 연말정산 (2기관) · 분납 (3기관) · 상세증명서 (2기관)\n        · 원천징수 (2기관) · 연말정산 간소화 (2기관) · 증명서 (2기관)\n      \n    \n    \n      가장 많이 등장하는 용어\n      \n        가산세 (홈택스 24건) · 급여 (정부24 10건) · 이의신청 (3기관 10건)\n        · 원천징수 (홈택스 9건) · 분납 (3기관 7건)\n      \n    \n  "
+        }
+      ],
+      "#tab-behavior": [
+        {
+          "attrs": {
+            "id": "tab-behavior",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    5개 축: 무번역·정보핵심화·심리적안전망 위반 비율, 고심각도 비율, 전문용어 밀도\n    \n    \n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    \n  "
+        }
+      ],
+      "#detail": [
+        {
+          "attrs": {
+            "id": "detail",
+            "style": "display: none; flex-direction: column; gap: 8px;"
+          },
+          "text": "\n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    "
+        }
+      ],
+      ".empty-msg": [
+        {
+          "attrs": {
+            "class": "empty-msg",
+            "style": ""
+          },
+          "text": "노드를 클릭하면 상세 정보를 볼 수 있습니다."
+        }
+      ],
+      "#dCat": [
+        {
+          "attrs": {
+            "class": "tag",
+            "id": "dCat",
+            "style": "background: rgb(30, 58, 95);"
+          },
+          "text": "행정 관습어"
+        }
+      ],
+      "#dBanned": [
+        {
+          "attrs": {
+            "class": "info-value",
+            "id": "dBanned"
+          },
+          "text": "가산세"
+        }
+      ],
+      "#dAlt": [
+        {
+          "attrs": {
+            "class": "alt-box",
+            "id": "dAlt"
+          },
+          "text": "추가 세금"
+        }
+      ],
+      "#dAgencyBar": [
+        {
+          "attrs": {
+            "class": "agency-bar",
+            "id": "dAgencyBar"
+          },
+          "text": "정부24: 0건홈택스: 24건전가등록: 0건",
+          "html": "<div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">정부24: 0건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#f59e0b;width:100px\"></div><span style=\"color:#f59e0b\">홈택스: 24건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">전가등록: 0건</span></div>"
+        }
+      ],
+      "#dNeighbors": [
+        {
+          "attrs": {
+            "class": "neighbors",
+            "id": "dNeighbors"
+          },
+          "text": "행정 관습어홈택스",
+          "html": "<div class=\"nb-item\" data-neighbor-id=\"cat:행정 관습어\">행정 관습어</div><div class=\"nb-item\" data-neighbor-id=\"agency:hometax\">홈택스</div>"
+        }
+      ],
+      "#behaviorCards": [
+        {
+          "attrs": {
+            "id": "behaviorCards",
+            "style": "display:flex;flex-direction:column;gap:8px;margin-top:4px"
+          },
+          "text": "\n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    ",
+          "html": "<div style=\"background:#161b22;border:1px solid #3b82f640;border-left:3px solid #3b82f6;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#3b82f6;margin-bottom:6px\">정부24 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 민원·복지·주민서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복<br>• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)<br>• 접근성 문제 동반한 JS 의존 링크 다수</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#3b82f680;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 35%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 59%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 6%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #f59e0b40;border-left:3px solid #f59e0b;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#f59e0b;margin-bottom:6px\">홈택스 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 세금·세무·신고납부</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)<br>• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")<br>• 정보핵심화 위반 69%로 가장 높음</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#f59e0b80;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 36%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 62%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 2%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #10b98140;border-left:3px solid #10b981;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#10b981;margin-bottom:6px\">전자가족관계등록 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 가족관계등록·법원서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 무번역 위반 비율 가장 높음 (법원 내부 행정어)<br>• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)<br>• ★★★ 최고심각도 87건으로 최다</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#10b98180;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 55%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 41%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 3%</span>\n      </div>\n    </div>"
+        }
+      ],
+      "#sTerms": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sTerms"
+          },
+          "text": "283"
+        }
+      ],
+      "#sIssues": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sIssues"
+          },
+          "text": "820"
+        }
+      ],
+      "#sCross": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sCross"
+          },
+          "text": "11"
+        }
+      ],
+      "[data-view]": [
+        {
+          "attrs": {
+            "class": "btn btn-all",
+            "data-view": "all",
+            "id": "btn-all"
+          },
+          "text": "전체",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-j",
+            "data-view": "jeongbu24"
+          },
+          "text": "정부24",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-h",
+            "data-view": "hometax"
+          },
+          "text": "홈택스",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-e",
+            "data-view": "efamily"
+          },
+          "text": "전가등록",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#btn-cross": [
+        {
+          "attrs": {
+            "class": "btn",
+            "id": "btn-cross"
+          },
+          "text": "교차용어만",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#search": [
+        {
+          "attrs": {
+            "class": "search",
+            "id": "search",
+            "placeholder": "용어 검색...",
+            "type": "search"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ]
+    },
+    "network": {
+      "selected": [
+        "cat:행정 관습어"
+      ],
+      "connected": [
+        "term:0:명일까지 제출",
+        "term:1:직접 내방하여",
+        "term:2:기표 완료",
+        "term:3:상기 사항",
+        "term:4:동 기간 내",
+        "term:5:익일까지",
+        "term:6:전일 기준",
+        "term:7:교부 신청",
+        "term:8:교부 청구",
+        "term:9:교부서류",
+        "term:10:귀책사유",
+        "term:11:귀하",
+        "term:12:파기",
+        "term:13:정보주체",
+        "term:14:본인확인",
+        "term:15:실명확인",
+        "term:16:서비스 이용동의",
+        "term:17:자료제공동의",
+        "term:18:부과",
+        "term:19:득실 신고",
+        "term:20:피부양자",
+        "term:21:본인일부부담금",
+        "term:22:산정특례",
+        "term:23:법정대리인",
+        "term:24:인우인 보증서",
+        "term:25:소명자료",
+        "term:26:변상금",
+        "term:27:과태료 부과",
+        "term:28:행정처분",
+        "term:29:전입 신고",
+        "term:30:전출 신고",
+        "term:31:이의신청",
+        "term:32:신청자격",
+        "term:33:구비서류",
+        "term:34:발급서류",
+        "term:35:처리기간",
+        "term:36:이해관계인",
+        "term:37:민원해결",
+        "term:38:처리현황",
+        "term:39:처리기관",
+        "term:40:답변예정일",
+        "term:41:등록일",
+        "term:42:경정청구",
+        "term:43:장기미환급금",
+        "term:44:전자증명서안내",
+        "term:45:부가가치세예정신고",
+        "term:46:증명서발급",
+        "term:47:인터넷신고",
+        "term:48:가족관계등록부정정",
+        "term:49:가족관계등록부정정 허가",
+        "term:50:정부민원안내콜센터",
+        "term:51:국세상담센터",
+        "term:52:사용자지원센터",
+        "term:53:서비스 상세 이동",
+        "term:54:1번째 배너",
+        "term:55:AI 켜기",
+        "term:56:새창",
+        "term:57:주민등록등본",
+        "term:58:상세증명서",
+        "term:59:납세증명서 (금융거래용)",
+        "term:60:개인정보 제공 범위 선택",
+        "term:61:말소 사항 포함",
+        "term:62:세무정보 열람권한 부여",
+        "term:63:건강보험 피부양자 등록 신청",
+        "term:64:연말정산 간소화",
+        "term:65:소송 기록 열람·복사 신청",
+        "term:66:협의이혼 의사확인 신청",
+        "term:67:외국인등록번호 *",
+        "term:68:영세율 신고",
+        "term:69:병적증명서 발급",
+        "term:70:세무대리인 수임 동의",
+        "term:71:소송 대리인 등록",
+        "term:72:파일을 첨부하세요",
+        "term:73:증빙서류 파일 첨부",
+        "term:74:PDF 형식만 가능",
+        "term:75:문서확인번호",
+        "term:76:전자 발급본도 출력 시 원본과 동일 ",
+        "term:77:전자 발급본이 공문서와 동일한 효력",
+        "term:78:온라인은 대리인 신청 불가",
+        "term:79:발급일 현재 징수유예액 또는 체납처분",
+        "term:80:집행문 부여 신청",
+        "term:81:판독 불가",
+        "term:82:신고 불수리 통지 조회",
+        "term:83:전자고지(송달) 신청 및 해지",
+        "term:84:지급명세서 제출·수정·삭제",
+        "term:85:현금영수증 발급·취소·수정",
+        "term:86:국선대리인 신청(불복청구서 제출전)/",
+        "term:87:전자(세금)계산서",
+        "term:88:세대주 변경 신고",
+        "term:89:사업장 현황 신고",
+        "term:90:개명 허가 신청",
+        "term:91:민원이 접수되었습니다",
+        "term:92:귀하의 종합소득세 신고서가 접수되었습",
+        "term:93:신고서가 정상적으로 접수되었습니다",
+        "term:94:환급금: [금액]",
+        "term:95:개인정보 보호를 위해 로그인 후 약 ",
+        "term:96:세션이 만료되었습니다. 처음부터 다시",
+        "term:97:로그아웃 되었습니다.",
+        "term:98:서비스 이용이 일시적으로 중단되었습니",
+        "term:99:지방세 연계 납부",
+        "term:100:친권 상실 청구",
+        "term:101:소상공인 정책자금 신청",
+        "term:102:부재자 재산 관리인 선임 청구",
+        "term:103:정부24 앱으로 더 편리하게 이용하세",
+        "term:104:해당 서비스는 PC 홈택스에서만 이용",
+        "term:105:증명서발급과 인터넷신고는 PC를 이용",
+        "term:106:정보이용료",
+        "term:107:계좌신고",
+        "term:108:사전답변",
+        "term:109:해임",
+        "term:110:세액공제",
+        "term:111:원천징수",
+        "term:112:연말정산",
+        "term:113:가산세",
+        "term:114:환급세액",
+        "term:115:과납",
+        "term:116:체납",
+        "term:117:결손처분",
+        "term:118:예정신고",
+        "term:119:예정 고지",
+        "term:120:납세지 관할 세무서장",
+        "term:121:부득이한 사유",
+        "term:122:생계형 체납자",
+        "term:123:체납액 납부의무 소멸특례",
+        "term:124:탈세제보",
+        "term:125:출연재산",
+        "term:126:신분증명서",
+        "term:127:인감증명서의 첨부",
+        "term:128:공시가격",
+        "term:129:기준시가",
+        "term:130:재산세 과세표준",
+        "term:131:합산배제",
+        "term:132:연부연납",
+        "term:133:납부유예",
+        "term:134:지급명세서",
+        "term:135:과세이연",
+        "term:136:세무대리",
+        "term:137:국선대리인",
+        "term:138:기초생활수급자",
+        "term:139:차상위계층",
+        "term:140:수급권자",
+        "term:141:급여",
+        "term:142:의료급여",
+        "term:143:현물지급",
+        "term:144:자활",
+        "term:145:선정기준",
+        "term:146:복지사각지대",
+        "term:147:취약계층",
+        "term:148:지급개시일",
+        "term:149:양육비 채무자",
+        "term:150:고유식별정보",
+        "term:151:신청간주",
+        "term:152:복지위기알림"
+      ]
+    }
+  },
+  {
+    "label": "5",
+    "theme": null,
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [],
+    "elements": {
+      ".vtab": [
+        {
+          "attrs": {
+            "aria-selected": "true",
+            "class": "vtab active",
+            "data-tab": "node",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "노드 정보",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "agency",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "기관 통계",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "behavior",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "언어 행태",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#tab-node": [
+        {
+          "attrs": {
+            "id": "tab-node",
+            "style": "display: flex; flex-direction: column; gap: 8px;"
+          },
+          "text": "\n    노드를 클릭하면 상세 정보를 볼 수 있습니다.\n    \n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    \n  "
+        }
+      ],
+      "#tab-agency": [
+        {
+          "attrs": {
+            "id": "tab-agency",
+            "style": "display: none; flex-direction: column; gap: 10px;"
+          },
+          "text": "\n    \n      기관별 이슈 수\n      \n        정부24: 294건\n        홈택스: 267건\n        전가등록: 259건\n      \n    \n    \n      원칙별 위반 (전체)\n      \n        무번역: 279건\n        정보핵심화: 541건\n        심리적안전망: 266건\n      \n    \n    \n      교차 기관 용어 (11개)\n      \n        이의신청 (3기관) · 귀하 (2기관) · 연말정산 (2기관) · 분납 (3기관) · 상세증명서 (2기관)\n        · 원천징수 (2기관) · 연말정산 간소화 (2기관) · 증명서 (2기관)\n      \n    \n    \n      가장 많이 등장하는 용어\n      \n        가산세 (홈택스 24건) · 급여 (정부24 10건) · 이의신청 (3기관 10건)\n        · 원천징수 (홈택스 9건) · 분납 (3기관 7건)\n      \n    \n  "
+        }
+      ],
+      "#tab-behavior": [
+        {
+          "attrs": {
+            "id": "tab-behavior",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    5개 축: 무번역·정보핵심화·심리적안전망 위반 비율, 고심각도 비율, 전문용어 밀도\n    \n    \n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    \n  "
+        }
+      ],
+      "#detail": [
+        {
+          "attrs": {
+            "id": "detail",
+            "style": "display: none; flex-direction: column; gap: 8px;"
+          },
+          "text": "\n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    "
+        }
+      ],
+      ".empty-msg": [
+        {
+          "attrs": {
+            "class": "empty-msg",
+            "style": ""
+          },
+          "text": "노드를 클릭하면 상세 정보를 볼 수 있습니다."
+        }
+      ],
+      "#dCat": [
+        {
+          "attrs": {
+            "class": "tag",
+            "id": "dCat",
+            "style": "background: rgb(30, 58, 95);"
+          },
+          "text": "행정 관습어"
+        }
+      ],
+      "#dBanned": [
+        {
+          "attrs": {
+            "class": "info-value",
+            "id": "dBanned"
+          },
+          "text": "가산세"
+        }
+      ],
+      "#dAlt": [
+        {
+          "attrs": {
+            "class": "alt-box",
+            "id": "dAlt"
+          },
+          "text": "추가 세금"
+        }
+      ],
+      "#dAgencyBar": [
+        {
+          "attrs": {
+            "class": "agency-bar",
+            "id": "dAgencyBar"
+          },
+          "text": "정부24: 0건홈택스: 24건전가등록: 0건",
+          "html": "<div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">정부24: 0건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#f59e0b;width:100px\"></div><span style=\"color:#f59e0b\">홈택스: 24건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">전가등록: 0건</span></div>"
+        }
+      ],
+      "#dNeighbors": [
+        {
+          "attrs": {
+            "class": "neighbors",
+            "id": "dNeighbors"
+          },
+          "text": "행정 관습어홈택스",
+          "html": "<div class=\"nb-item\" data-neighbor-id=\"cat:행정 관습어\">행정 관습어</div><div class=\"nb-item\" data-neighbor-id=\"agency:hometax\">홈택스</div>"
+        }
+      ],
+      "#behaviorCards": [
+        {
+          "attrs": {
+            "id": "behaviorCards",
+            "style": "display:flex;flex-direction:column;gap:8px;margin-top:4px"
+          },
+          "text": "\n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    ",
+          "html": "<div style=\"background:#161b22;border:1px solid #3b82f640;border-left:3px solid #3b82f6;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#3b82f6;margin-bottom:6px\">정부24 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 민원·복지·주민서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복<br>• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)<br>• 접근성 문제 동반한 JS 의존 링크 다수</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#3b82f680;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 35%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 59%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 6%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #f59e0b40;border-left:3px solid #f59e0b;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#f59e0b;margin-bottom:6px\">홈택스 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 세금·세무·신고납부</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)<br>• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")<br>• 정보핵심화 위반 69%로 가장 높음</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#f59e0b80;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 36%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 62%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 2%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #10b98140;border-left:3px solid #10b981;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#10b981;margin-bottom:6px\">전자가족관계등록 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 가족관계등록·법원서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 무번역 위반 비율 가장 높음 (법원 내부 행정어)<br>• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)<br>• ★★★ 최고심각도 87건으로 최다</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#10b98180;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 55%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 41%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 3%</span>\n      </div>\n    </div>"
+        }
+      ],
+      "#sTerms": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sTerms"
+          },
+          "text": "283"
+        }
+      ],
+      "#sIssues": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sIssues"
+          },
+          "text": "820"
+        }
+      ],
+      "#sCross": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sCross"
+          },
+          "text": "11"
+        }
+      ],
+      "[data-view]": [
+        {
+          "attrs": {
+            "class": "btn btn-all",
+            "data-view": "all",
+            "id": "btn-all"
+          },
+          "text": "전체",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-j",
+            "data-view": "jeongbu24"
+          },
+          "text": "정부24",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-h",
+            "data-view": "hometax"
+          },
+          "text": "홈택스",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-e",
+            "data-view": "efamily"
+          },
+          "text": "전가등록",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#btn-cross": [
+        {
+          "attrs": {
+            "class": "btn",
+            "id": "btn-cross"
+          },
+          "text": "교차용어만",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#search": [
+        {
+          "attrs": {
+            "class": "search",
+            "id": "search",
+            "placeholder": "용어 검색...",
+            "type": "search"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ]
+    },
+    "network": {
+      "selected": [
+        "cat:행정 관습어"
+      ],
+      "connected": [
+        "term:0:명일까지 제출",
+        "term:1:직접 내방하여",
+        "term:2:기표 완료",
+        "term:3:상기 사항",
+        "term:4:동 기간 내",
+        "term:5:익일까지",
+        "term:6:전일 기준",
+        "term:7:교부 신청",
+        "term:8:교부 청구",
+        "term:9:교부서류",
+        "term:10:귀책사유",
+        "term:11:귀하",
+        "term:12:파기",
+        "term:13:정보주체",
+        "term:14:본인확인",
+        "term:15:실명확인",
+        "term:16:서비스 이용동의",
+        "term:17:자료제공동의",
+        "term:18:부과",
+        "term:19:득실 신고",
+        "term:20:피부양자",
+        "term:21:본인일부부담금",
+        "term:22:산정특례",
+        "term:23:법정대리인",
+        "term:24:인우인 보증서",
+        "term:25:소명자료",
+        "term:26:변상금",
+        "term:27:과태료 부과",
+        "term:28:행정처분",
+        "term:29:전입 신고",
+        "term:30:전출 신고",
+        "term:31:이의신청",
+        "term:32:신청자격",
+        "term:33:구비서류",
+        "term:34:발급서류",
+        "term:35:처리기간",
+        "term:36:이해관계인",
+        "term:37:민원해결",
+        "term:38:처리현황",
+        "term:39:처리기관",
+        "term:40:답변예정일",
+        "term:41:등록일",
+        "term:42:경정청구",
+        "term:43:장기미환급금",
+        "term:44:전자증명서안내",
+        "term:45:부가가치세예정신고",
+        "term:46:증명서발급",
+        "term:47:인터넷신고",
+        "term:48:가족관계등록부정정",
+        "term:49:가족관계등록부정정 허가",
+        "term:50:정부민원안내콜센터",
+        "term:51:국세상담센터",
+        "term:52:사용자지원센터",
+        "term:53:서비스 상세 이동",
+        "term:54:1번째 배너",
+        "term:55:AI 켜기",
+        "term:56:새창",
+        "term:57:주민등록등본",
+        "term:58:상세증명서",
+        "term:59:납세증명서 (금융거래용)",
+        "term:60:개인정보 제공 범위 선택",
+        "term:61:말소 사항 포함",
+        "term:62:세무정보 열람권한 부여",
+        "term:63:건강보험 피부양자 등록 신청",
+        "term:64:연말정산 간소화",
+        "term:65:소송 기록 열람·복사 신청",
+        "term:66:협의이혼 의사확인 신청",
+        "term:67:외국인등록번호 *",
+        "term:68:영세율 신고",
+        "term:69:병적증명서 발급",
+        "term:70:세무대리인 수임 동의",
+        "term:71:소송 대리인 등록",
+        "term:72:파일을 첨부하세요",
+        "term:73:증빙서류 파일 첨부",
+        "term:74:PDF 형식만 가능",
+        "term:75:문서확인번호",
+        "term:76:전자 발급본도 출력 시 원본과 동일 ",
+        "term:77:전자 발급본이 공문서와 동일한 효력",
+        "term:78:온라인은 대리인 신청 불가",
+        "term:79:발급일 현재 징수유예액 또는 체납처분",
+        "term:80:집행문 부여 신청",
+        "term:81:판독 불가",
+        "term:82:신고 불수리 통지 조회",
+        "term:83:전자고지(송달) 신청 및 해지",
+        "term:84:지급명세서 제출·수정·삭제",
+        "term:85:현금영수증 발급·취소·수정",
+        "term:86:국선대리인 신청(불복청구서 제출전)/",
+        "term:87:전자(세금)계산서",
+        "term:88:세대주 변경 신고",
+        "term:89:사업장 현황 신고",
+        "term:90:개명 허가 신청",
+        "term:91:민원이 접수되었습니다",
+        "term:92:귀하의 종합소득세 신고서가 접수되었습",
+        "term:93:신고서가 정상적으로 접수되었습니다",
+        "term:94:환급금: [금액]",
+        "term:95:개인정보 보호를 위해 로그인 후 약 ",
+        "term:96:세션이 만료되었습니다. 처음부터 다시",
+        "term:97:로그아웃 되었습니다.",
+        "term:98:서비스 이용이 일시적으로 중단되었습니",
+        "term:99:지방세 연계 납부",
+        "term:100:친권 상실 청구",
+        "term:101:소상공인 정책자금 신청",
+        "term:102:부재자 재산 관리인 선임 청구",
+        "term:103:정부24 앱으로 더 편리하게 이용하세",
+        "term:104:해당 서비스는 PC 홈택스에서만 이용",
+        "term:105:증명서발급과 인터넷신고는 PC를 이용",
+        "term:106:정보이용료",
+        "term:107:계좌신고",
+        "term:108:사전답변",
+        "term:109:해임",
+        "term:110:세액공제",
+        "term:111:원천징수",
+        "term:112:연말정산",
+        "term:113:가산세",
+        "term:114:환급세액",
+        "term:115:과납",
+        "term:116:체납",
+        "term:117:결손처분",
+        "term:118:예정신고",
+        "term:119:예정 고지",
+        "term:120:납세지 관할 세무서장",
+        "term:121:부득이한 사유",
+        "term:122:생계형 체납자",
+        "term:123:체납액 납부의무 소멸특례",
+        "term:124:탈세제보",
+        "term:125:출연재산",
+        "term:126:신분증명서",
+        "term:127:인감증명서의 첨부",
+        "term:128:공시가격",
+        "term:129:기준시가",
+        "term:130:재산세 과세표준",
+        "term:131:합산배제",
+        "term:132:연부연납",
+        "term:133:납부유예",
+        "term:134:지급명세서",
+        "term:135:과세이연",
+        "term:136:세무대리",
+        "term:137:국선대리인",
+        "term:138:기초생활수급자",
+        "term:139:차상위계층",
+        "term:140:수급권자",
+        "term:141:급여",
+        "term:142:의료급여",
+        "term:143:현물지급",
+        "term:144:자활",
+        "term:145:선정기준",
+        "term:146:복지사각지대",
+        "term:147:취약계층",
+        "term:148:지급개시일",
+        "term:149:양육비 채무자",
+        "term:150:고유식별정보",
+        "term:151:신청간주",
+        "term:152:복지위기알림"
+      ]
+    }
+  },
+  {
+    "label": "6",
+    "theme": null,
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [],
+    "elements": {
+      ".vtab": [
+        {
+          "attrs": {
+            "aria-selected": "true",
+            "class": "vtab active",
+            "data-tab": "node",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "노드 정보",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "agency",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "기관 통계",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "behavior",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "언어 행태",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#tab-node": [
+        {
+          "attrs": {
+            "id": "tab-node",
+            "style": "display: flex; flex-direction: column; gap: 8px;"
+          },
+          "text": "\n    노드를 클릭하면 상세 정보를 볼 수 있습니다.\n    \n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    \n  "
+        }
+      ],
+      "#tab-agency": [
+        {
+          "attrs": {
+            "id": "tab-agency",
+            "style": "display: none; flex-direction: column; gap: 10px;"
+          },
+          "text": "\n    \n      기관별 이슈 수\n      \n        정부24: 294건\n        홈택스: 267건\n        전가등록: 259건\n      \n    \n    \n      원칙별 위반 (전체)\n      \n        무번역: 279건\n        정보핵심화: 541건\n        심리적안전망: 266건\n      \n    \n    \n      교차 기관 용어 (11개)\n      \n        이의신청 (3기관) · 귀하 (2기관) · 연말정산 (2기관) · 분납 (3기관) · 상세증명서 (2기관)\n        · 원천징수 (2기관) · 연말정산 간소화 (2기관) · 증명서 (2기관)\n      \n    \n    \n      가장 많이 등장하는 용어\n      \n        가산세 (홈택스 24건) · 급여 (정부24 10건) · 이의신청 (3기관 10건)\n        · 원천징수 (홈택스 9건) · 분납 (3기관 7건)\n      \n    \n  "
+        }
+      ],
+      "#tab-behavior": [
+        {
+          "attrs": {
+            "id": "tab-behavior",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    5개 축: 무번역·정보핵심화·심리적안전망 위반 비율, 고심각도 비율, 전문용어 밀도\n    \n    \n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    \n  "
+        }
+      ],
+      "#detail": [
+        {
+          "attrs": {
+            "id": "detail",
+            "style": "display: none; flex-direction: column; gap: 8px;"
+          },
+          "text": "\n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    "
+        }
+      ],
+      ".empty-msg": [
+        {
+          "attrs": {
+            "class": "empty-msg",
+            "style": ""
+          },
+          "text": "노드를 클릭하면 상세 정보를 볼 수 있습니다."
+        }
+      ],
+      "#dCat": [
+        {
+          "attrs": {
+            "class": "tag",
+            "id": "dCat",
+            "style": "background: rgb(30, 58, 95);"
+          },
+          "text": "행정 관습어"
+        }
+      ],
+      "#dBanned": [
+        {
+          "attrs": {
+            "class": "info-value",
+            "id": "dBanned"
+          },
+          "text": "가산세"
+        }
+      ],
+      "#dAlt": [
+        {
+          "attrs": {
+            "class": "alt-box",
+            "id": "dAlt"
+          },
+          "text": "추가 세금"
+        }
+      ],
+      "#dAgencyBar": [
+        {
+          "attrs": {
+            "class": "agency-bar",
+            "id": "dAgencyBar"
+          },
+          "text": "정부24: 0건홈택스: 24건전가등록: 0건",
+          "html": "<div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">정부24: 0건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#f59e0b;width:100px\"></div><span style=\"color:#f59e0b\">홈택스: 24건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">전가등록: 0건</span></div>"
+        }
+      ],
+      "#dNeighbors": [
+        {
+          "attrs": {
+            "class": "neighbors",
+            "id": "dNeighbors"
+          },
+          "text": "행정 관습어홈택스",
+          "html": "<div class=\"nb-item\" data-neighbor-id=\"cat:행정 관습어\">행정 관습어</div><div class=\"nb-item\" data-neighbor-id=\"agency:hometax\">홈택스</div>"
+        }
+      ],
+      "#behaviorCards": [
+        {
+          "attrs": {
+            "id": "behaviorCards",
+            "style": "display:flex;flex-direction:column;gap:8px;margin-top:4px"
+          },
+          "text": "\n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    ",
+          "html": "<div style=\"background:#161b22;border:1px solid #3b82f640;border-left:3px solid #3b82f6;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#3b82f6;margin-bottom:6px\">정부24 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 민원·복지·주민서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복<br>• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)<br>• 접근성 문제 동반한 JS 의존 링크 다수</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#3b82f680;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 35%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 59%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 6%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #f59e0b40;border-left:3px solid #f59e0b;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#f59e0b;margin-bottom:6px\">홈택스 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 세금·세무·신고납부</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)<br>• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")<br>• 정보핵심화 위반 69%로 가장 높음</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#f59e0b80;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 36%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 62%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 2%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #10b98140;border-left:3px solid #10b981;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#10b981;margin-bottom:6px\">전자가족관계등록 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 가족관계등록·법원서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 무번역 위반 비율 가장 높음 (법원 내부 행정어)<br>• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)<br>• ★★★ 최고심각도 87건으로 최다</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#10b98180;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 55%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 41%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 3%</span>\n      </div>\n    </div>"
+        }
+      ],
+      "#sTerms": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sTerms"
+          },
+          "text": "283"
+        }
+      ],
+      "#sIssues": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sIssues"
+          },
+          "text": "820"
+        }
+      ],
+      "#sCross": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sCross"
+          },
+          "text": "11"
+        }
+      ],
+      "[data-view]": [
+        {
+          "attrs": {
+            "class": "btn btn-all",
+            "data-view": "all",
+            "id": "btn-all"
+          },
+          "text": "전체",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-j",
+            "data-view": "jeongbu24"
+          },
+          "text": "정부24",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-h",
+            "data-view": "hometax"
+          },
+          "text": "홈택스",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-e",
+            "data-view": "efamily"
+          },
+          "text": "전가등록",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#btn-cross": [
+        {
+          "attrs": {
+            "class": "btn",
+            "id": "btn-cross"
+          },
+          "text": "교차용어만",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#search": [
+        {
+          "attrs": {
+            "class": "search",
+            "id": "search",
+            "placeholder": "용어 검색...",
+            "type": "search"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ]
+    },
+    "network": {
+      "selected": [
+        "cat:행정 관습어"
+      ],
+      "connected": [
+        "term:0:명일까지 제출",
+        "term:1:직접 내방하여",
+        "term:2:기표 완료",
+        "term:3:상기 사항",
+        "term:4:동 기간 내",
+        "term:5:익일까지",
+        "term:6:전일 기준",
+        "term:7:교부 신청",
+        "term:8:교부 청구",
+        "term:9:교부서류",
+        "term:10:귀책사유",
+        "term:11:귀하",
+        "term:12:파기",
+        "term:13:정보주체",
+        "term:14:본인확인",
+        "term:15:실명확인",
+        "term:16:서비스 이용동의",
+        "term:17:자료제공동의",
+        "term:18:부과",
+        "term:19:득실 신고",
+        "term:20:피부양자",
+        "term:21:본인일부부담금",
+        "term:22:산정특례",
+        "term:23:법정대리인",
+        "term:24:인우인 보증서",
+        "term:25:소명자료",
+        "term:26:변상금",
+        "term:27:과태료 부과",
+        "term:28:행정처분",
+        "term:29:전입 신고",
+        "term:30:전출 신고",
+        "term:31:이의신청",
+        "term:32:신청자격",
+        "term:33:구비서류",
+        "term:34:발급서류",
+        "term:35:처리기간",
+        "term:36:이해관계인",
+        "term:37:민원해결",
+        "term:38:처리현황",
+        "term:39:처리기관",
+        "term:40:답변예정일",
+        "term:41:등록일",
+        "term:42:경정청구",
+        "term:43:장기미환급금",
+        "term:44:전자증명서안내",
+        "term:45:부가가치세예정신고",
+        "term:46:증명서발급",
+        "term:47:인터넷신고",
+        "term:48:가족관계등록부정정",
+        "term:49:가족관계등록부정정 허가",
+        "term:50:정부민원안내콜센터",
+        "term:51:국세상담센터",
+        "term:52:사용자지원센터",
+        "term:53:서비스 상세 이동",
+        "term:54:1번째 배너",
+        "term:55:AI 켜기",
+        "term:56:새창",
+        "term:57:주민등록등본",
+        "term:58:상세증명서",
+        "term:59:납세증명서 (금융거래용)",
+        "term:60:개인정보 제공 범위 선택",
+        "term:61:말소 사항 포함",
+        "term:62:세무정보 열람권한 부여",
+        "term:63:건강보험 피부양자 등록 신청",
+        "term:64:연말정산 간소화",
+        "term:65:소송 기록 열람·복사 신청",
+        "term:66:협의이혼 의사확인 신청",
+        "term:67:외국인등록번호 *",
+        "term:68:영세율 신고",
+        "term:69:병적증명서 발급",
+        "term:70:세무대리인 수임 동의",
+        "term:71:소송 대리인 등록",
+        "term:72:파일을 첨부하세요",
+        "term:73:증빙서류 파일 첨부",
+        "term:74:PDF 형식만 가능",
+        "term:75:문서확인번호",
+        "term:76:전자 발급본도 출력 시 원본과 동일 ",
+        "term:77:전자 발급본이 공문서와 동일한 효력",
+        "term:78:온라인은 대리인 신청 불가",
+        "term:79:발급일 현재 징수유예액 또는 체납처분",
+        "term:80:집행문 부여 신청",
+        "term:81:판독 불가",
+        "term:82:신고 불수리 통지 조회",
+        "term:83:전자고지(송달) 신청 및 해지",
+        "term:84:지급명세서 제출·수정·삭제",
+        "term:85:현금영수증 발급·취소·수정",
+        "term:86:국선대리인 신청(불복청구서 제출전)/",
+        "term:87:전자(세금)계산서",
+        "term:88:세대주 변경 신고",
+        "term:89:사업장 현황 신고",
+        "term:90:개명 허가 신청",
+        "term:91:민원이 접수되었습니다",
+        "term:92:귀하의 종합소득세 신고서가 접수되었습",
+        "term:93:신고서가 정상적으로 접수되었습니다",
+        "term:94:환급금: [금액]",
+        "term:95:개인정보 보호를 위해 로그인 후 약 ",
+        "term:96:세션이 만료되었습니다. 처음부터 다시",
+        "term:97:로그아웃 되었습니다.",
+        "term:98:서비스 이용이 일시적으로 중단되었습니",
+        "term:99:지방세 연계 납부",
+        "term:100:친권 상실 청구",
+        "term:101:소상공인 정책자금 신청",
+        "term:102:부재자 재산 관리인 선임 청구",
+        "term:103:정부24 앱으로 더 편리하게 이용하세",
+        "term:104:해당 서비스는 PC 홈택스에서만 이용",
+        "term:105:증명서발급과 인터넷신고는 PC를 이용",
+        "term:106:정보이용료",
+        "term:107:계좌신고",
+        "term:108:사전답변",
+        "term:109:해임",
+        "term:110:세액공제",
+        "term:111:원천징수",
+        "term:112:연말정산",
+        "term:113:가산세",
+        "term:114:환급세액",
+        "term:115:과납",
+        "term:116:체납",
+        "term:117:결손처분",
+        "term:118:예정신고",
+        "term:119:예정 고지",
+        "term:120:납세지 관할 세무서장",
+        "term:121:부득이한 사유",
+        "term:122:생계형 체납자",
+        "term:123:체납액 납부의무 소멸특례",
+        "term:124:탈세제보",
+        "term:125:출연재산",
+        "term:126:신분증명서",
+        "term:127:인감증명서의 첨부",
+        "term:128:공시가격",
+        "term:129:기준시가",
+        "term:130:재산세 과세표준",
+        "term:131:합산배제",
+        "term:132:연부연납",
+        "term:133:납부유예",
+        "term:134:지급명세서",
+        "term:135:과세이연",
+        "term:136:세무대리",
+        "term:137:국선대리인",
+        "term:138:기초생활수급자",
+        "term:139:차상위계층",
+        "term:140:수급권자",
+        "term:141:급여",
+        "term:142:의료급여",
+        "term:143:현물지급",
+        "term:144:자활",
+        "term:145:선정기준",
+        "term:146:복지사각지대",
+        "term:147:취약계층",
+        "term:148:지급개시일",
+        "term:149:양육비 채무자",
+        "term:150:고유식별정보",
+        "term:151:신청간주",
+        "term:152:복지위기알림"
+      ]
+    }
+  },
+  {
+    "label": "7",
+    "theme": null,
+    "themeStorage": null,
+    "lnbStorage": null,
+    "hash": "",
+    "focus": "BODY",
+    "bodyStyle": null,
+    "errors": [],
+    "copy": [],
+    "fallback": [],
+    "events": [],
+    "elements": {
+      ".vtab": [
+        {
+          "attrs": {
+            "aria-selected": "true",
+            "class": "vtab active",
+            "data-tab": "node",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "노드 정보",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "agency",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "기관 통계",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "aria-selected": "false",
+            "class": "vtab",
+            "data-tab": "behavior",
+            "role": "tab",
+            "type": "button"
+          },
+          "text": "언어 행태",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#tab-node": [
+        {
+          "attrs": {
+            "id": "tab-node",
+            "style": "display: flex; flex-direction: column; gap: 8px;"
+          },
+          "text": "\n    노드를 클릭하면 상세 정보를 볼 수 있습니다.\n    \n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    \n  "
+        }
+      ],
+      "#tab-agency": [
+        {
+          "attrs": {
+            "id": "tab-agency",
+            "style": "display: none; flex-direction: column; gap: 10px;"
+          },
+          "text": "\n    \n      기관별 이슈 수\n      \n        정부24: 294건\n        홈택스: 267건\n        전가등록: 259건\n      \n    \n    \n      원칙별 위반 (전체)\n      \n        무번역: 279건\n        정보핵심화: 541건\n        심리적안전망: 266건\n      \n    \n    \n      교차 기관 용어 (11개)\n      \n        이의신청 (3기관) · 귀하 (2기관) · 연말정산 (2기관) · 분납 (3기관) · 상세증명서 (2기관)\n        · 원천징수 (2기관) · 연말정산 간소화 (2기관) · 증명서 (2기관)\n      \n    \n    \n      가장 많이 등장하는 용어\n      \n        가산세 (홈택스 24건) · 급여 (정부24 10건) · 이의신청 (3기관 10건)\n        · 원천징수 (홈택스 9건) · 분납 (3기관 7건)\n      \n    \n  "
+        }
+      ],
+      "#tab-behavior": [
+        {
+          "attrs": {
+            "id": "tab-behavior",
+            "style": "display:none;flex-direction:column;gap:10px"
+          },
+          "text": "\n    5개 축: 무번역·정보핵심화·심리적안전망 위반 비율, 고심각도 비율, 전문용어 밀도\n    \n    \n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    \n  "
+        }
+      ],
+      "#detail": [
+        {
+          "attrs": {
+            "id": "detail",
+            "style": "display: none; flex-direction: column; gap: 8px;"
+          },
+          "text": "\n      \n        카테고리\n        행정 관습어\n      \n      \n        금지 표현\n        가산세\n      \n      \n        권장 대체어\n        추가 세금\n      \n      \n        기관별 사용 빈도\n        정부24: 0건홈택스: 24건전가등록: 0건\n      \n      \n        연결 노드\n        행정 관습어홈택스\n      \n    "
+        }
+      ],
+      ".empty-msg": [
+        {
+          "attrs": {
+            "class": "empty-msg",
+            "style": ""
+          },
+          "text": "노드를 클릭하면 상세 정보를 볼 수 있습니다."
+        }
+      ],
+      "#dCat": [
+        {
+          "attrs": {
+            "class": "tag",
+            "id": "dCat",
+            "style": "background: rgb(30, 58, 95);"
+          },
+          "text": "행정 관습어"
+        }
+      ],
+      "#dBanned": [
+        {
+          "attrs": {
+            "class": "info-value",
+            "id": "dBanned"
+          },
+          "text": "가산세"
+        }
+      ],
+      "#dAlt": [
+        {
+          "attrs": {
+            "class": "alt-box",
+            "id": "dAlt"
+          },
+          "text": "추가 세금"
+        }
+      ],
+      "#dAgencyBar": [
+        {
+          "attrs": {
+            "class": "agency-bar",
+            "id": "dAgencyBar"
+          },
+          "text": "정부24: 0건홈택스: 24건전가등록: 0건",
+          "html": "<div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">정부24: 0건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#f59e0b;width:100px\"></div><span style=\"color:#f59e0b\">홈택스: 24건</span></div><div class=\"abar\"><div class=\"abar-fill\" style=\"background:#30363d;width:8px\"></div><span style=\"color:#30363d\">전가등록: 0건</span></div>"
+        }
+      ],
+      "#dNeighbors": [
+        {
+          "attrs": {
+            "class": "neighbors",
+            "id": "dNeighbors"
+          },
+          "text": "행정 관습어홈택스",
+          "html": "<div class=\"nb-item\" data-neighbor-id=\"cat:행정 관습어\">행정 관습어</div><div class=\"nb-item\" data-neighbor-id=\"agency:hometax\">홈택스</div>"
+        }
+      ],
+      "#behaviorCards": [
+        {
+          "attrs": {
+            "id": "behaviorCards",
+            "style": "display:flex;flex-direction:column;gap:8px;margin-top:4px"
+          },
+          "text": "\n      정부24 언어 행태\n      📍 민원·복지·주민서비스\n      • 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)• 접근성 문제 동반한 JS 의존 링크 다수\n      \"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"\n      \n        A:무번역 35%\n        B:정보핵심화 59%\n        C:심리적안전망 6%\n      \n    \n      홈택스 언어 행태\n      📍 세금·세무·신고납부\n      • 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")• 정보핵심화 위반 69%로 가장 높음\n      \"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"\n      \n        A:무번역 36%\n        B:정보핵심화 62%\n        C:심리적안전망 2%\n      \n    \n      전자가족관계등록 언어 행태\n      📍 가족관계등록·법원서비스\n      • 무번역 위반 비율 가장 높음 (법원 내부 행정어)• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)• ★★★ 최고심각도 87건으로 최다\n      \"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"\n      \n        A:무번역 55%\n        B:정보핵심화 41%\n        C:심리적안전망 3%\n      \n    ",
+          "html": "<div style=\"background:#161b22;border:1px solid #3b82f640;border-left:3px solid #3b82f6;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#3b82f6;margin-bottom:6px\">정부24 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 민원·복지·주민서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 에러 메시지에 원인 없이 \"다시 시도하세요\" 반복<br>• 정보핵심화 위반 61%로 최다 (과도한 설명·수식)<br>• 접근성 문제 동반한 JS 의존 링크 다수</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#3b82f680;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"인증서 오류가 발생했습니다. 다시 시도해 주세요.\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 35%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 59%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 6%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #f59e0b40;border-left:3px solid #f59e0b;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#f59e0b;margin-bottom:6px\">홈택스 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 세금·세무·신고납부</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 세금 전문어 번역 없이 직수입 (가산세·원천징수 등)<br>• 영문 UI 요소 방치 (\"COMING SOON\", \"Hidden\")<br>• 정보핵심화 위반 69%로 가장 높음</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#f59e0b80;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"종합소득세신고·지방소득세신고 부가가치세신고 원천세신고...\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 36%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 62%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 2%</span>\n      </div>\n    </div><div style=\"background:#161b22;border:1px solid #10b98140;border-left:3px solid #10b981;border-radius:6px;padding:10px 12px\">\n      <div style=\"font-size:12px;font-weight:700;color:#10b981;margin-bottom:6px\">전자가족관계등록 언어 행태</div>\n      <div style=\"font-size:10px;color:#6e7681;margin-bottom:4px\">📍 가족관계등록·법원서비스</div>\n      <div style=\"font-size:11px;color:#8b949e;margin-bottom:6px;line-height:1.6\">• 무번역 위반 비율 가장 높음 (법원 내부 행정어)<br>• 같은 메뉴 표기 2~3종 혼재 (공백·구분자 불일치)<br>• ★★★ 최고심각도 87건으로 최다</div>\n      <div style=\"background:#0d1117;border-radius:4px;padding:6px 8px;font-size:10px;color:#10b98180;font-style:italic;margin-bottom:6px;line-height:1.4\">\"\"국적취득자의 성본창설 신고\" ≠ \"국적취득자의 성·본창설 신고\"\"</div>\n      <div style=\"display:flex;gap:4px;font-size:10px\">\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#60a5fa\">A:무번역 55%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#a78bfa\">B:정보핵심화 41%</span>\n        <span style=\"background:#21262d;padding:2px 6px;border-radius:4px;color:#34d399\">C:심리적안전망 3%</span>\n      </div>\n    </div>"
+        }
+      ],
+      "#sTerms": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sTerms"
+          },
+          "text": "283"
+        }
+      ],
+      "#sIssues": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sIssues"
+          },
+          "text": "820"
+        }
+      ],
+      "#sCross": [
+        {
+          "attrs": {
+            "class": "stat-num",
+            "id": "sCross"
+          },
+          "text": "11"
+        }
+      ],
+      "[data-view]": [
+        {
+          "attrs": {
+            "class": "btn btn-all active",
+            "data-view": "all",
+            "id": "btn-all"
+          },
+          "text": "전체",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-j",
+            "data-view": "jeongbu24"
+          },
+          "text": "정부24",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-h",
+            "data-view": "hometax"
+          },
+          "text": "홈택스",
+          "value": "",
+          "disabled": false
+        },
+        {
+          "attrs": {
+            "class": "btn btn-e",
+            "data-view": "efamily"
+          },
+          "text": "전가등록",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#btn-cross": [
+        {
+          "attrs": {
+            "class": "btn",
+            "id": "btn-cross"
+          },
+          "text": "교차용어만",
+          "value": "",
+          "disabled": false
+        }
+      ],
+      "#search": [
+        {
+          "attrs": {
+            "class": "search",
+            "id": "search",
+            "placeholder": "용어 검색...",
+            "type": "search"
+          },
+          "text": "",
+          "value": "",
+          "disabled": false
+        }
+      ]
+    },
+    "network": {
+      "selected": [
+        "cat:행정 관습어"
+      ],
+      "connected": [
+        "term:0:명일까지 제출",
+        "term:1:직접 내방하여",
+        "term:2:기표 완료",
+        "term:3:상기 사항",
+        "term:4:동 기간 내",
+        "term:5:익일까지",
+        "term:6:전일 기준",
+        "term:7:교부 신청",
+        "term:8:교부 청구",
+        "term:9:교부서류",
+        "term:10:귀책사유",
+        "term:11:귀하",
+        "term:12:파기",
+        "term:13:정보주체",
+        "term:14:본인확인",
+        "term:15:실명확인",
+        "term:16:서비스 이용동의",
+        "term:17:자료제공동의",
+        "term:18:부과",
+        "term:19:득실 신고",
+        "term:20:피부양자",
+        "term:21:본인일부부담금",
+        "term:22:산정특례",
+        "term:23:법정대리인",
+        "term:24:인우인 보증서",
+        "term:25:소명자료",
+        "term:26:변상금",
+        "term:27:과태료 부과",
+        "term:28:행정처분",
+        "term:29:전입 신고",
+        "term:30:전출 신고",
+        "term:31:이의신청",
+        "term:32:신청자격",
+        "term:33:구비서류",
+        "term:34:발급서류",
+        "term:35:처리기간",
+        "term:36:이해관계인",
+        "term:37:민원해결",
+        "term:38:처리현황",
+        "term:39:처리기관",
+        "term:40:답변예정일",
+        "term:41:등록일",
+        "term:42:경정청구",
+        "term:43:장기미환급금",
+        "term:44:전자증명서안내",
+        "term:45:부가가치세예정신고",
+        "term:46:증명서발급",
+        "term:47:인터넷신고",
+        "term:48:가족관계등록부정정",
+        "term:49:가족관계등록부정정 허가",
+        "term:50:정부민원안내콜센터",
+        "term:51:국세상담센터",
+        "term:52:사용자지원센터",
+        "term:53:서비스 상세 이동",
+        "term:54:1번째 배너",
+        "term:55:AI 켜기",
+        "term:56:새창",
+        "term:57:주민등록등본",
+        "term:58:상세증명서",
+        "term:59:납세증명서 (금융거래용)",
+        "term:60:개인정보 제공 범위 선택",
+        "term:61:말소 사항 포함",
+        "term:62:세무정보 열람권한 부여",
+        "term:63:건강보험 피부양자 등록 신청",
+        "term:64:연말정산 간소화",
+        "term:65:소송 기록 열람·복사 신청",
+        "term:66:협의이혼 의사확인 신청",
+        "term:67:외국인등록번호 *",
+        "term:68:영세율 신고",
+        "term:69:병적증명서 발급",
+        "term:70:세무대리인 수임 동의",
+        "term:71:소송 대리인 등록",
+        "term:72:파일을 첨부하세요",
+        "term:73:증빙서류 파일 첨부",
+        "term:74:PDF 형식만 가능",
+        "term:75:문서확인번호",
+        "term:76:전자 발급본도 출력 시 원본과 동일 ",
+        "term:77:전자 발급본이 공문서와 동일한 효력",
+        "term:78:온라인은 대리인 신청 불가",
+        "term:79:발급일 현재 징수유예액 또는 체납처분",
+        "term:80:집행문 부여 신청",
+        "term:81:판독 불가",
+        "term:82:신고 불수리 통지 조회",
+        "term:83:전자고지(송달) 신청 및 해지",
+        "term:84:지급명세서 제출·수정·삭제",
+        "term:85:현금영수증 발급·취소·수정",
+        "term:86:국선대리인 신청(불복청구서 제출전)/",
+        "term:87:전자(세금)계산서",
+        "term:88:세대주 변경 신고",
+        "term:89:사업장 현황 신고",
+        "term:90:개명 허가 신청",
+        "term:91:민원이 접수되었습니다",
+        "term:92:귀하의 종합소득세 신고서가 접수되었습",
+        "term:93:신고서가 정상적으로 접수되었습니다",
+        "term:94:환급금: [금액]",
+        "term:95:개인정보 보호를 위해 로그인 후 약 ",
+        "term:96:세션이 만료되었습니다. 처음부터 다시",
+        "term:97:로그아웃 되었습니다.",
+        "term:98:서비스 이용이 일시적으로 중단되었습니",
+        "term:99:지방세 연계 납부",
+        "term:100:친권 상실 청구",
+        "term:101:소상공인 정책자금 신청",
+        "term:102:부재자 재산 관리인 선임 청구",
+        "term:103:정부24 앱으로 더 편리하게 이용하세",
+        "term:104:해당 서비스는 PC 홈택스에서만 이용",
+        "term:105:증명서발급과 인터넷신고는 PC를 이용",
+        "term:106:정보이용료",
+        "term:107:계좌신고",
+        "term:108:사전답변",
+        "term:109:해임",
+        "term:110:세액공제",
+        "term:111:원천징수",
+        "term:112:연말정산",
+        "term:113:가산세",
+        "term:114:환급세액",
+        "term:115:과납",
+        "term:116:체납",
+        "term:117:결손처분",
+        "term:118:예정신고",
+        "term:119:예정 고지",
+        "term:120:납세지 관할 세무서장",
+        "term:121:부득이한 사유",
+        "term:122:생계형 체납자",
+        "term:123:체납액 납부의무 소멸특례",
+        "term:124:탈세제보",
+        "term:125:출연재산",
+        "term:126:신분증명서",
+        "term:127:인감증명서의 첨부",
+        "term:128:공시가격",
+        "term:129:기준시가",
+        "term:130:재산세 과세표준",
+        "term:131:합산배제",
+        "term:132:연부연납",
+        "term:133:납부유예",
+        "term:134:지급명세서",
+        "term:135:과세이연",
+        "term:136:세무대리",
+        "term:137:국선대리인",
+        "term:138:기초생활수급자",
+        "term:139:차상위계층",
+        "term:140:수급권자",
+        "term:141:급여",
+        "term:142:의료급여",
+        "term:143:현물지급",
+        "term:144:자활",
+        "term:145:선정기준",
+        "term:146:복지사각지대",
+        "term:147:취약계층",
+        "term:148:지급개시일",
+        "term:149:양육비 채무자",
+        "term:150:고유식별정보",
+        "term:151:신청간주",
+        "term:152:복지위기알림"
+      ]
+    }
+  }
+]

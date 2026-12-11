@@ -1,0 +1,328 @@
+{
+  "schema": "krds/product-final-visuals@1",
+  "records": [
+    {
+      "kind": "generator",
+      "variant": "original",
+      "requests": [
+        "http://127.0.0.1:53453/generator/",
+        "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css",
+        "https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js",
+        "https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js",
+        "http://127.0.0.1:53453/shared/drawer.css",
+        "http://127.0.0.1:53453/shared/gnb-desktop.css",
+        "http://127.0.0.1:53453/shared/base-path.js",
+        "http://127.0.0.1:53453/jargon-dictionary.js",
+        "http://127.0.0.1:53453/krds-lint.js",
+        "http://127.0.0.1:53453/generator/app.js",
+        "http://127.0.0.1:53453/generator/theme-toggle.js",
+        "http://127.0.0.1:53453/shared/drawer.js"
+      ],
+      "errors": [],
+      "configured": [
+        {
+          "id": "agency-name",
+          "configured": "서울😀시",
+          "actual": "서울😀시"
+        },
+        {
+          "id": "agency-type",
+          "configured": "지방자치단체",
+          "actual": "지방자치단체"
+        },
+        {
+          "id": "sample-1",
+          "configured": "귀하의 신청이 반려되었습니다.",
+          "actual": "귀하의 신청이 반려되었습니다."
+        }
+      ],
+      "scripts": [
+        {
+          "src": "",
+          "type": ""
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js",
+          "type": ""
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js",
+          "type": ""
+        },
+        {
+          "src": "http://127.0.0.1:53453/shared/base-path.js",
+          "type": ""
+        },
+        {
+          "src": "http://127.0.0.1:53453/jargon-dictionary.js",
+          "type": ""
+        },
+        {
+          "src": "http://127.0.0.1:53453/krds-lint.js",
+          "type": ""
+        },
+        {
+          "src": "http://127.0.0.1:53453/generator/app.js",
+          "type": ""
+        },
+        {
+          "src": "http://127.0.0.1:53453/generator/theme-toggle.js",
+          "type": ""
+        },
+        {
+          "src": "http://127.0.0.1:53453/shared/drawer.js",
+          "type": ""
+        }
+      ],
+      "screenshot": "original-generator.png",
+      "legacy": {
+        "linter": "object",
+        "markdown": "function",
+        "sanitizer": "function",
+        "node": "undefined",
+        "require": "undefined",
+        "ipc": "undefined"
+      }
+    },
+    {
+      "kind": "generator",
+      "variant": "rust",
+      "requests": [
+        "http://127.0.0.1:53453/generator/",
+        "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css",
+        "http://127.0.0.1:53453/shared/drawer.css",
+        "http://127.0.0.1:53453/shared/gnb-desktop.css",
+        "http://127.0.0.1:53453/wasm/boot.js",
+        "http://127.0.0.1:53453/wasm/krds_web.js",
+        "http://127.0.0.1:53453/wasm/krds_web_bg.wasm"
+      ],
+      "errors": [],
+      "configured": [
+        {
+          "id": "agency-name",
+          "configured": "서울😀시",
+          "actual": "서울😀시"
+        },
+        {
+          "id": "agency-type",
+          "configured": "지방자치단체",
+          "actual": "지방자치단체"
+        },
+        {
+          "id": "sample-1",
+          "configured": "귀하의 신청이 반려되었습니다.",
+          "actual": "귀하의 신청이 반려되었습니다."
+        }
+      ],
+      "scripts": [
+        {
+          "src": "http://127.0.0.1:53453/wasm/boot.js",
+          "type": "module"
+        }
+      ],
+      "screenshot": "rust-generator.png",
+      "legacy": {
+        "linter": "undefined",
+        "markdown": "undefined",
+        "sanitizer": "undefined",
+        "node": "undefined",
+        "require": "undefined",
+        "ipc": "undefined"
+      }
+    },
+    {
+      "kind": "lint",
+      "variant": "original",
+      "requests": [
+        "http://127.0.0.1:53453/lint.html",
+        "http://127.0.0.1:53453/shared/drawer.css",
+        "http://127.0.0.1:53453/shared/gnb-desktop.css",
+        "http://127.0.0.1:53453/shared/base-path.js",
+        "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+        "http://127.0.0.1:53453/krds-lint.js?v=2",
+        "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+        "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+        "http://127.0.0.1:53453/lint-ui.js?v=3",
+        "http://127.0.0.1:53453/shared/drawer.js"
+      ],
+      "errors": [],
+      "configured": [
+        {
+          "id": "inputText",
+          "configured": "😀귀하의 신청이 반려되었습니다.\n구비서류를 제출해 주세요.",
+          "actual": "😀귀하의 신청이 반려되었습니다.\n구비서류를 제출해 주세요."
+        }
+      ],
+      "scripts": [
+        {
+          "src": "",
+          "type": ""
+        },
+        {
+          "src": "http://127.0.0.1:53453/shared/base-path.js",
+          "type": ""
+        },
+        {
+          "src": "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+          "type": ""
+        },
+        {
+          "src": "http://127.0.0.1:53453/krds-lint.js?v=2",
+          "type": ""
+        },
+        {
+          "src": "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+          "type": ""
+        },
+        {
+          "src": "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+          "type": ""
+        },
+        {
+          "src": "http://127.0.0.1:53453/lint-ui.js?v=3",
+          "type": ""
+        },
+        {
+          "src": "http://127.0.0.1:53453/shared/drawer.js",
+          "type": ""
+        }
+      ],
+      "screenshot": "original-lint.png",
+      "legacy": {
+        "linter": "object",
+        "markdown": "undefined",
+        "sanitizer": "undefined",
+        "node": "undefined",
+        "require": "undefined",
+        "ipc": "undefined"
+      }
+    },
+    {
+      "kind": "lint",
+      "variant": "rust",
+      "requests": [
+        "http://127.0.0.1:53453/lint.html",
+        "http://127.0.0.1:53453/shared/drawer.css",
+        "http://127.0.0.1:53453/shared/gnb-desktop.css",
+        "http://127.0.0.1:53453/wasm/boot.js",
+        "http://127.0.0.1:53453/wasm/krds_web.js",
+        "http://127.0.0.1:53453/wasm/krds_web_bg.wasm"
+      ],
+      "errors": [],
+      "configured": [
+        {
+          "id": "inputText",
+          "configured": "😀귀하의 신청이 반려되었습니다.\n구비서류를 제출해 주세요.",
+          "actual": "😀귀하의 신청이 반려되었습니다.\n구비서류를 제출해 주세요."
+        }
+      ],
+      "scripts": [
+        {
+          "src": "http://127.0.0.1:53453/wasm/boot.js",
+          "type": "module"
+        }
+      ],
+      "screenshot": "rust-lint.png",
+      "legacy": {
+        "linter": "undefined",
+        "markdown": "undefined",
+        "sanitizer": "undefined",
+        "node": "undefined",
+        "require": "undefined",
+        "ipc": "undefined"
+      }
+    },
+    {
+      "kind": "offline",
+      "variant": "original",
+      "requests": [
+        "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/index.html",
+        "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/jargon-dictionary.js",
+        "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/krds-lint.js",
+        "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/rulepack-schema.js",
+        "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/rulepack-validator.js",
+        "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/app.js"
+      ],
+      "errors": [],
+      "configured": [
+        {
+          "id": "input-text",
+          "configured": "😀귀하의 신청이 반려되었습니다.\n구비서류를 제출해 주세요.",
+          "actual": "😀귀하의 신청이 반려되었습니다.\n구비서류를 제출해 주세요."
+        }
+      ],
+      "scripts": [
+        {
+          "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/jargon-dictionary.js",
+          "type": ""
+        },
+        {
+          "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/krds-lint.js",
+          "type": ""
+        },
+        {
+          "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/rulepack-schema.js",
+          "type": ""
+        },
+        {
+          "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/dist/rulepack-validator.js",
+          "type": ""
+        },
+        {
+          "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/offline-app/app.js",
+          "type": ""
+        }
+      ],
+      "screenshot": "original-offline.png",
+      "legacy": {
+        "linter": "object",
+        "markdown": "undefined",
+        "sanitizer": "undefined",
+        "node": "undefined",
+        "require": "undefined",
+        "ipc": "undefined"
+      }
+    },
+    {
+      "kind": "offline",
+      "variant": "rust",
+      "requests": [
+        "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-product/offline-dist/index.html",
+        "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-product/offline-dist/dist/krds_web_product.js",
+        "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-product/offline-dist/dist/offline-wasm-bytes.js",
+        "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-product/offline-dist/dist/offline-loader.js"
+      ],
+      "errors": [],
+      "configured": [
+        {
+          "id": "input-text",
+          "configured": "😀귀하의 신청이 반려되었습니다.\n구비서류를 제출해 주세요.",
+          "actual": "😀귀하의 신청이 반려되었습니다.\n구비서류를 제출해 주세요."
+        }
+      ],
+      "scripts": [
+        {
+          "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-product/offline-dist/dist/krds_web_product.js",
+          "type": ""
+        },
+        {
+          "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-product/offline-dist/dist/offline-wasm-bytes.js",
+          "type": ""
+        },
+        {
+          "src": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/web-product/offline-dist/dist/offline-loader.js",
+          "type": ""
+        }
+      ],
+      "screenshot": "rust-offline.png",
+      "legacy": {
+        "linter": "undefined",
+        "markdown": "undefined",
+        "sanitizer": "undefined",
+        "node": "undefined",
+        "require": "undefined",
+        "ipc": "undefined"
+      }
+    }
+  ]
+}

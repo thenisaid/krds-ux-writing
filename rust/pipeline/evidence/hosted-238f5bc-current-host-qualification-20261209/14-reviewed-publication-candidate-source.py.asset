@@ -1,0 +1,164 @@
+"""Stage the reviewed fixed version in a fresh index without touching old indices."""
+from datetime import datetime, timezone
+from pathlib import Path
+import hashlib
+import json
+import os
+import stat
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[3]
+BUILD = Path(__file__).resolve().parent
+OUT = ROOT / "rust/pipeline/evidence/hosted-238f5bc-current-host-qualification-20261209"
+DIAGNOSTIC = ROOT / "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209"
+HOST = ROOT / "rust/pipeline/evidence/hosted-238f5bc-provider-host-construction-controls-20261209"
+PARENT = "238f5bcae0541d854570bab78f5cdd2c198842a3"
+INDEX = BUILD / "publication-index-provider-version-11"
+ENV = {**os.environ, "GIT_OPTIONAL_LOCKS": "0"}
+PRIVATE = {**ENV, "GIT_INDEX_FILE": str(INDEX)}
+SOURCES = [".github/workflows/rust-validation.yml", "rust/HANDOFF.md", "rust/MAP.md",
+           "rust/research/platform-runner/upstream-runtime-fixtures.mjs",
+           "rust/research/platform-runner/tests/bootstrap-input-version.test.mjs"]
+TRANSITIONS = {".github/workflows/rust-validation.yml",
+               "rust/research/platform-runner/upstream-runtime-fixtures.mjs"}
+
+
+def seal(path):
+    metadata = path.lstat()
+    assert stat.S_ISREG(metadata.st_mode), str(path)
+    body = path.read_bytes()
+    return {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+            "mode": stat.S_IMODE(metadata.st_mode)}
+
+
+def identity(row):
+    return {key: row[key] for key in ("bytes", "sha256", "mode")}
+
+
+def git(*args, private=False):
+    return subprocess.check_output(["git", *args], cwd=ROOT,
+                                   env=PRIVATE if private else ENV)
+
+
+def tree_rows(reference):
+    rows = {}
+    for record in git("ls-tree", "-rz", "--full-tree", reference).split(b"\0"):
+        if record:
+            attributes, name = record.split(b"\t", 1)
+            mode, kind, blob = attributes.decode().split(" ")
+            rows[name.decode()] = {"mode": mode, "kind": kind, "blob": blob}
+    return rows
+
+
+assert git("rev-parse", "HEAD").decode().strip() == PARENT
+assert git("symbolic-ref", "--short", "HEAD").decode().strip() == "thenisaid/rust-service-migration"
+baseline_path = HOST / "01-current-original-literal-tool-and-index-baseline.json"
+baseline = json.loads(baseline_path.read_bytes())
+assert baseline["passed"] and baseline["published_head"] == PARENT
+protected_before = {name: seal(ROOT / name) for name in baseline["all_protected_inputs_before"]}
+changed_protected = {name for name, row in baseline["all_protected_inputs_before"].items()
+                     if protected_before[name] != identity(row)}
+assert len(protected_before) == 404 and changed_protected == TRANSITIONS, sorted(changed_protected)
+original_before = {name: seal(ROOT / name)
+                   for name in baseline["all_175_original_canonical_and_three_frozen_reference_inputs"]}
+assert len(original_before) == 178
+for name, row in baseline["all_175_original_canonical_and_three_frozen_reference_inputs"].items():
+    assert original_before[name] == identity(row), name
+old_indices = {}
+for label, row in baseline["indices_before"].items():
+    path = Path(row["path"])
+    if not path.is_absolute():
+        path = ROOT / path
+    old_indices[label] = {"path": str(path), **seal(path)}
+    assert identity(old_indices[label]) == identity(row), label
+assert len(old_indices) == 4
+assert seal(ROOT / SOURCES[3])["sha256"] == "f1a3b823507bed2ba4e954b200d164206eea46f9cb16a75a4211d29d800a89dd"
+assert seal(ROOT / SOURCES[4])["sha256"] == "f531d91036b553bd2e2a1ca61b695d84d51f2e47184b08e727b1ce1b9d734025"
+assert seal(ROOT / SOURCES[0])["sha256"] == "e74106008f632fae4bfe1cf1896e8caf16b2cb9c5557e3df970d4f0fb9f4989c"
+controls_path = OUT / "10-source-bound-selected-version-and-manifest-tamper-controls.json"
+assert seal(controls_path)["sha256"] == "ed75adef7b7c507ae100e4927440f797aa169f50f3c7c21ec7817f17e51474f7"
+controls = json.loads(controls_path.read_bytes())
+assert controls["passed"] and controls["three_controls_passed_without_skip"]
+assert controls["exact_source_edit_is_only_the_preapproved_fixed_manifest_selection"]
+archive = OUT / "archives/238f5bc-sealed-host-control-review.tar.gz"
+assert seal(archive)["sha256"] == "8f3e2655caf71362b75fb3f017130ddf1d864162e235fbe7208254fa25ae9bd4"
+for name, digest in (
+    ("10-final-source-bound-host-control-delivery-and-original-current-index-preservation.json",
+     "4bef7a3e78f9701975d28714848678432b8a5eef0ba931972ecb3b3f017515b0"),
+    ("11-final-host-control-delivery-command-and-preservation-custody.json",
+     "9221eb3be0b2b093c370118bac7c4fe0ee4a020fe300d3c930c61a1d89884f53"),
+):
+    assert seal(HOST / name)["sha256"] == digest, name
+
+source_snapshot = OUT / "14-reviewed-publication-candidate-source.py.asset"
+with source_snapshot.open("xb") as snapshot:
+    snapshot.write(Path(__file__).read_bytes())
+source_snapshot.chmod(0o644)
+assert source_snapshot.read_bytes() == Path(__file__).read_bytes()
+evidence = [path for directory in (OUT, DIAGNOSTIC) for path in directory.rglob("*")
+            if path.is_file() and "__pycache__" not in path.parts]
+evidence += [HOST / "10-final-source-bound-host-control-delivery-and-original-current-index-preservation.json",
+             HOST / "11-final-host-control-delivery-command-and-preservation-custody.json"]
+files = sorted(set(SOURCES + [str(path.relative_to(ROOT)) for path in evidence]))
+file_seals = {name: seal(ROOT / name) for name in files}
+assert all(row["bytes"] < 100_000_000 for row in file_seals.values())
+assert not INDEX.exists()
+git("read-tree", PARENT, private=True)
+INDEX.chmod(0o644)
+assert git("write-tree", private=True).decode().strip() == git("rev-parse", PARENT + "^{tree}").decode().strip()
+git("--literal-pathspecs", "add", "-f", "--", *files, private=True)
+changed = sorted(name.decode() for name in git("diff", "--cached", "--name-only", "-z", PARENT,
+                                               private=True).split(b"\0") if name)
+assert not git("diff", "--cached", "--name-only", "--diff-filter=D", PARENT, private=True)
+git("diff", "--cached", "--check", PARENT, "--", *SOURCES, private=True)
+tree = git("write-tree", private=True).decode().strip()
+parent_rows, candidate_rows = tree_rows(PARENT), tree_rows(tree)
+for name, row in parent_rows.items():
+    if name not in SOURCES:
+        assert candidate_rows[name] == row, name
+assert set(candidate_rows) - set(parent_rows) == set(files) - set(parent_rows)
+assert set(changed) == {name for name in files if parent_rows.get(name) != candidate_rows[name]}
+for name in files:
+    body = (ROOT / name).read_bytes()
+    assert candidate_rows[name]["blob"] == hashlib.sha1(
+        b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest(), name
+    assert candidate_rows[name]["mode"] == ("100755" if file_seals[name]["mode"] & 0o111 else "100644"), name
+assert {name: seal(ROOT / name) for name in files} == file_seals
+assert {name: seal(ROOT / name) for name in protected_before} == protected_before
+assert {name: seal(ROOT / name) for name in original_before} == original_before
+for row in old_indices.values():
+    assert seal(Path(row["path"])) == identity(row), row["path"]
+with (BUILD / "publication-index-provider-version-11-precommit.asset").open("xb") as snapshot:
+    snapshot.write(INDEX.read_bytes())
+message = BUILD / "publication-provider-version-11-commit-message.txt"
+message.open("x").write(
+    "Pin provider qualification to the reviewed bootstrap input version\n\n"
+    "Select the reviewed 7e727f17 manifest in the shared Vercel and Cloudflare verifier while retaining "
+    "the exact-version assertion. Keep the loader, ten other input seals and Linux ELF unchanged.\n\n"
+    "Require normal-version, previous-version and one-byte mutation controls in the platform workflow. "
+    "Preserve all three earlier provider refusals, complete artifact bytes, standalone host controls, "
+    "original inputs, index observations and the separate pending preview-input boundary.\n"
+)
+record = {"schema": "krds/reviewed-fixed-provider-version-private-publication-candidate@1",
+          "recorded_utc": datetime.now(timezone.utc).isoformat(), "passed": True,
+          "parent": PARENT, "tree": tree, "private_index": str(INDEX),
+          "private_index_seal": seal(INDEX), "source_paths": SOURCES, "files": files,
+          "file_seals": file_seals, "changed_paths": changed,
+          "all_parent_tree_entries_preserved_except_the_four_reviewed_source_paths": True,
+          "parent_tree_entry_count": len(parent_rows), "candidate_tree_entry_count": len(candidate_rows),
+          "404_protected_inputs_with_two_explicit_source_transitions": protected_before,
+          "explicit_source_transitions": sorted(changed_protected),
+          "178_original_canonical_reference_inputs_unchanged": original_before,
+          "four_existing_indices_unchanged": old_indices,
+          "sealed_host_controls_archive": {"path": str(archive.relative_to(ROOT)), **seal(archive)},
+          "strict_source_bound_controls": {"path": str(controls_path.relative_to(ROOT)), **seal(controls_path)},
+          "commit_message": {"path": str(message.relative_to(ROOT)), **seal(message)},
+          "whole_migration_complete": False, "fresh_head_provider_and_preview_qualification": "pending",
+          "PR_32_remains_draft": True}
+path = BUILD / "publication-provider-version-11-candidate.json"
+path.open("x").write(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
+print(json.dumps({"candidate": {"path": str(path.relative_to(ROOT)), **seal(path)},
+                  "parent": PARENT, "tree": tree, "source_paths": SOURCES,
+                  "selected_files": len(files), "changed_files": len(changed),
+                  "selected_bytes": sum(row["bytes"] for row in file_seals.values()),
+                  "four_existing_indices_and_all_original_inputs_unchanged": True}))

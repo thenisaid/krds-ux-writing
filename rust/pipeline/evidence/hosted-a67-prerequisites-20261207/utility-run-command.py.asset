@@ -1,0 +1,50 @@
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+
+root = Path.cwd()
+out = root / 'rust/pipeline/target/a67-diagnostics-local-1'
+label, *argv = sys.argv[1:]
+if not argv or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in label):
+    raise ValueError('Require an explicit command and a safe new label')
+for suffix in ['json', 'stdout', 'stderr']:
+    if (out / (label + '.' + suffix)).exists():
+        raise ValueError('Refusing to replace a retained command: ' + label)
+overrides = {'GIT_OPTIONAL_LOCKS': '0', 'RUSTUP_TOOLCHAIN': '1.99.1',
+             'CARGO_TARGET_DIR': str(root / 'rust/pipeline/target')}
+env = dict(os.environ, **overrides)
+old = json.loads((root / 'rust/pipeline/evidence/hosted-a67-fix-20261207/consumed-source.json').read_bytes())['sources']
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def sources():
+    names = {row['path'] for row in old}
+    names.update(str(p.relative_to(root)) for directory in ['rust/pipeline/src', 'rust/pipeline/tests']
+                 for p in (root / directory).rglob('*') if p.is_file())
+    return {name: sha((root / name).read_bytes()) for name in sorted(names)}
+
+before = sources()
+command = {'argv': argv, 'cwd': str(root), 'environment_overrides': overrides}
+started = time.monotonic()
+with (out / (label + '.stdout')).open('xb') as stdout, (out / (label + '.stderr')).open('xb') as stderr:
+    result = subprocess.run(argv, cwd=root, env=env, stdout=stdout, stderr=stderr)
+after = sources()
+record = {'schema': 'krds/a67-diagnostics-command@1', 'command': command,
+          'command_sha256': sha(json.dumps(command, sort_keys=True, separators=(',', ':')).encode()),
+          'exit_code': result.returncode, 'elapsed_seconds': time.monotonic() - started,
+          'sources_before': before, 'sources_after': after, 'sources_unchanged': before == after,
+          'streams': {suffix: {'path': str((out / (label + '.' + suffix)).relative_to(root)),
+                               'bytes': (out / (label + '.' + suffix)).stat().st_size,
+                               'sha256': sha((out / (label + '.' + suffix)).read_bytes())}
+                      for suffix in ['stdout', 'stderr']}}
+with (out / (label + '.json')).open('xb') as stream:
+    stream.write((json.dumps(record, indent=2) + '\n').encode())
+print(json.dumps({k: v for k, v in record.items() if k not in ['sources_before', 'sources_after']}, indent=2))
+print((out / (label + '.stdout')).read_text()[-4000:])
+print((out / (label + '.stderr')).read_text()[-2000:])
+sys.exit(result.returncode)

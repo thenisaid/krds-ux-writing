@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Read-only review of the delivered integrated sources and retained evidence."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import stat
+import subprocess
+from datetime import datetime, timezone
+
+ROOT = Path(__file__).resolve().parents[3]
+BASE = "ba129077b9572ee94983487795f2b9e54a6b5ff1"
+OUT = ROOT / "rust/verification/app-lift/evidence/hosted-ba129-20261207"
+DELIVERY = ROOT / "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/native-lock-transition-1/integrated-final-delivery.json"
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def identity(path):
+    path = Path(path)
+    if not path.is_absolute():
+        path = ROOT / path
+    metadata = path.lstat()
+    assert stat.S_ISREG(metadata.st_mode), str(path)
+    return {"path": str(path.relative_to(ROOT)), "bytes": metadata.st_size,
+            "sha256": sha(path.read_bytes()), "mode": stat.S_IMODE(metadata.st_mode)}
+
+
+def check(row):
+    observed = identity(row["path"])
+    assert all(observed[k] == row[k] for k in ("bytes", "sha256", "mode")), (row, observed)
+    return observed
+
+
+def write_new(name, document):
+    with (OUT / name).open("x", encoding="utf-8") as handle:
+        handle.write(json.dumps(document, ensure_ascii=False, indent=2) + "\n")
+
+
+head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+assert head == BASE, head
+shared = Path(subprocess.check_output(["git", "rev-parse", "--git-path", "index"], cwd=ROOT, text=True).strip())
+if not shared.is_absolute():
+    shared = ROOT / shared
+shared_before = {"bytes": shared.stat().st_size, "sha256": sha(shared.read_bytes())}
+assert shared_before == {"bytes": 1866723, "sha256": "f9de3e251ef18262c65470f8b66560a17a1e9dcad80b6d9eace4de66e0f8e45e"}
+assert sha(DELIVERY.read_bytes()) == "ca05ecfd17bcc3c78a8ceb0475507b11cc4e0dad3a516ebb209a1fd3ccf631c6"
+delivery = json.loads(DELIVERY.read_text())
+assert delivery["parent"] == BASE
+assert delivery["additional_native_transitions_accepted"] is False
+assert delivery["additional_native_transitions_qualified"] is False
+seal = DELIVERY.with_name("integrated-final-delivery-seal.json")
+assert sha(seal.read_bytes()) == "a316645239006149a8cd42b69ab780851ac67cce1551a9c21f4ef790b4b1971e"
+detached = json.loads(seal.read_text())
+check(detached["delivery"])
+for key in ("report", "native_cli", "immutable_native_cli_snapshot"):
+    check(delivery[key])
+    check(detached[key])
+for row in delivery["patches"].values():
+    check(row)
+sources = [check(row) for row in delivery["consumed_sources"]]
+assert len(sources) == 201
+table_encoding = json.dumps(sources, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+table_encodings = [table_encoding, table_encoding + b"\n",
+                   json.dumps(sources, sort_keys=True).encode(),
+                   json.dumps(sources, ensure_ascii=False, sort_keys=True, indent=2).encode(),
+                   (json.dumps(sources, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()]
+table_verified = any(sha(encoded) == delivery["consumed_sources_sha256"] for encoded in table_encodings)
+assert table_verified, "unknown consumed-table serialization; review producer before accepting"
+artifacts = [check(row) for row in delivery["all_owned_artifacts_before_delivery"]]
+for name, command in delivery["final_required_commands"].items():
+    assert command["exit_code"] == 0 and command["timed_out"] is False
+    assert command["sources_unchanged"] is True
+    check(command["receipt"])
+    for key in ("stdout", "stderr"):
+        check(command[key])
+preservation_row = check(delivery["preservation_receipt"])
+preservation = json.loads((ROOT / preservation_row["path"]).read_text())
+assert preservation["original_bridge_slots"] == 33
+assert preservation["original_bridge_cases"] == 6239
+assert preservation["linux_profile_cases"] == 27
+assert len(preservation["original_proof_files"]) == 99
+assert len(preservation["all_67_canonical_published_locks"]) == 67
+assert preservation["all_published_test_bodies_and_original_proof_files_unchanged"] is True
+assert preservation["all_20_second_gui_deadlines_unchanged"] is True
+ready_old_path = OUT / "native-lock-diagnostic-source-ready-1.json"
+ready_old = json.loads(ready_old_path.read_text())
+ready_sources = []
+borrow = json.loads(DELIVERY.with_name("clippy-borrow-only-source-review-1.json").read_text())
+historical = check(borrow["historical_before"])
+historical_bytes = (ROOT / historical["path"]).read_bytes()
+old_expression = borrow["before_expression"].encode()
+new_expression = borrow["after_expression"].encode()
+assert historical_bytes.count(old_expression) == 1
+assert historical_bytes.replace(old_expression, new_expression, 1) == (ROOT / borrow["current_after"]["path"]).read_bytes()
+for row in ready_old["sources"]:
+    if row["path"] == borrow["current_after"]["path"]:
+        ready_sources.append(check(borrow["current_after"]))
+    else:
+        ready_sources.append(check(row))
+locks = [check(row) for row in ready_old["canonical_native_locks"]]
+private_index = ROOT / "rust/build/hosted-ba12907-1/publication-index-1"
+env = {**os.environ, "GIT_INDEX_FILE": str(private_index)}
+staged = subprocess.check_output(["git", "diff", "--cached", "--name-only", "-z"], cwd=ROOT, env=env).split(b"\0")
+staged_rows = []
+for raw in staged:
+    if not raw:
+        continue
+    path = raw.decode()
+    current = identity(path)
+    blob = subprocess.check_output(["git", "show", ":" + path], cwd=ROOT, env=env)
+    assert sha(blob) == current["sha256"], path
+    staged_rows.append(current)
+assert len(staged_rows) == 28
+patch = ROOT / delivery["patches"]["combined_pipeline"]["path"]
+reverse = subprocess.run(["git", "apply", "--check", "--reverse", str(patch)], cwd=ROOT, capture_output=True)
+assert reverse.returncode == 0, reverse.stderr.decode(errors="replace")
+shared_after = {"bytes": shared.stat().st_size, "sha256": sha(shared.read_bytes())}
+assert shared_after == shared_before
+review = {"schema": "krds/primary-integrated-helper-review@1", "recorded_utc": datetime.now(timezone.utc).isoformat(),
+          "parent": head, "passed": True, "delivery": identity(DELIVERY), "detached_seal": identity(seal),
+          "consumed_source_count": len(sources), "consumed_sources_sha256": delivery["consumed_sources_sha256"],
+          "consumed_table_hash_verified": table_verified, "owned_artifact_count": len(artifacts),
+          "artifact_table_sha256": sha(json.dumps(artifacts, sort_keys=True, separators=(",", ":")).encode()),
+          "final_required_commands": delivery["final_required_commands"], "preservation": preservation_row,
+          "original_proof_files": 99, "original_slots": 33, "original_cases": 6239, "canonical_locks": 67,
+          "borrow_only_correction_verified": identity(DELIVERY.with_name("clippy-borrow-only-source-review-1.json")),
+          "reviewed_implementation_staged": staged_rows, "reverse_patch_exit": reverse.returncode,
+          "shared_index_before": shared_before, "shared_index_after": shared_after,
+          "source_checks_reused_without_rebuild": True, "extra_native_transitions_accepted": False,
+          "actual_linux_lift_qualified": False, "actual_windows_qualified": False,
+          "actual_host_qualifications_remain_required": True}
+write_new("integrated-helper-primary-review-1.json", review)
+ready_new = {**ready_old, "schema": "krds/primary-native-lock-diagnostic-source-ready@2", "sources": ready_sources,
+             "canonical_native_locks": locks, "historical_ready_receipt": identity(ready_old_path),
+             "current_delivery": identity(DELIVERY), "primary_review": identity(OUT / "integrated-helper-primary-review-1.json"),
+             "borrow_only_change_from_historical_packet": True, "native_cli": delivery["native_cli"],
+             "consumed_sources_sha256": delivery["consumed_sources_sha256"]}
+write_new("native-lock-diagnostic-source-ready-2.json", ready_new)
+print(json.dumps({"passed": True, "consumed_sources": len(sources), "retained_artifacts": len(artifacts),
+                  "source_ready": identity(OUT / "native-lock-diagnostic-source-ready-2.json"),
+                  "primary_review": identity(OUT / "integrated-helper-primary-review-1.json")}, indent=2))

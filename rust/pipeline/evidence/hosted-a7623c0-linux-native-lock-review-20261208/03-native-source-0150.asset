@@ -1,0 +1,50 @@
+[
+  {
+    "input": "{\"agencyName\":\"기관😀\",\"version\":1,\"entries\":[],\"\\ud800\":\"extra\"}",
+    "outputJson": "{\"valid\":true,\"data\":{\"agencyName\":\"기관😀\",\"version\":1,\"entries\":[],\"\\ud800\":\"extra\"}}"
+  },
+  {
+    "input": "{\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"extra\":{\"\\ud83d\":\"\\ude00\"}}",
+    "outputJson": "{\"valid\":true,\"data\":{\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"extra\":{\"\\ud83d\":\"\\ude00\"}}}"
+  },
+  {
+    "input": "{\"agencyName\":\"기관\",\"version\":1e400,\"entries\":[]}",
+    "outputJson": "{\"valid\":true,\"data\":{\"agencyName\":\"기관\",\"version\":null,\"entries\":[]}}"
+  },
+  {
+    "input": "{\"agencyName\":\"기관\",\"version\":-0,\"entries\":[]}",
+    "outputJson": "{\"valid\":true,\"data\":{\"agencyName\":\"기관\",\"version\":0,\"entries\":[]}}"
+  },
+  {
+    "input": "{\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"b\":0,\"2\":1,\"a\":2,\"1\":3,\"b\":4}",
+    "outputJson": "{\"valid\":true,\"data\":{\"1\":3,\"2\":1,\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"b\":4,\"a\":2}}"
+  },
+  {
+    "input": "{\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"extra\":{\"$utf16\":[55357]}}",
+    "outputJson": "{\"valid\":true,\"data\":{\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"extra\":{\"$utf16\":[55357]}}}"
+  },
+  {
+    "input": "{\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"extra\":{\"$num\":\"Infinity\"}}",
+    "outputJson": "{\"valid\":true,\"data\":{\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"extra\":{\"$num\":\"Infinity\"}}}"
+  },
+  {
+    "input": "{\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"extra\":{\"$undefined\":true}}",
+    "outputJson": "{\"valid\":true,\"data\":{\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"extra\":{\"$undefined\":true}}}"
+  },
+  {
+    "input": "{\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"extra\":{\"$object16\":[[\"x\",1]]}}",
+    "outputJson": "{\"valid\":true,\"data\":{\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"extra\":{\"$object16\":[[\"x\",1]]}}}"
+  },
+  {
+    "input": "{\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"__proto__\":{\"polluted\":true}}",
+    "outputJson": "{\"valid\":true,\"data\":{\"agencyName\":\"기관\",\"version\":1,\"entries\":[],\"__proto__\":{\"polluted\":true}}}"
+  },
+  {
+    "input": "{\"agencyName\":\"기관\",\"version\":1,\"entries\":[{\"term\":\"\\ud800\",\"agencyName\":\"기관\",\"rationale\":\"승인\",\"approver\":\"홍길동\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2026-06-01\"}]}",
+    "outputJson": "{\"valid\":true,\"data\":{\"agencyName\":\"기관\",\"version\":1,\"entries\":[{\"term\":\"\\ud800\",\"agencyName\":\"기관\",\"rationale\":\"승인\",\"approver\":\"홍길동\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2026-06-01\"}]}}"
+  },
+  {
+    "input": "{\"agencyName\":\"기관\",\"version\":1,\"entries\":[{\"term\":\"\\ud800\",\"agencyName\":\"기관\",\"rationale\":\"승인\",\"approver\":\"홍길동\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2026-06-01\"},{\"term\":\"\\ud800\",\"agencyName\":\"기관\",\"rationale\":\"승인\",\"approver\":\"홍길동\",\"approvedDate\":\"2026-01-01\",\"reviewDate\":\"2026-06-01\"}]}",
+    "outputJson": "{\"valid\":false,\"errors\":[\"'term' 값이 중복되었습니다: \\\"\\ud800\\\" (entries[0], entries[1])\"]}"
+  }
+]

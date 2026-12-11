@@ -1,0 +1,16 @@
+[package]
+name = "domain"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[dependencies]
+domain-core = { path = "../domain-core", default-features = false }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+
+[dev-dependencies]
+base64 = "0.22"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

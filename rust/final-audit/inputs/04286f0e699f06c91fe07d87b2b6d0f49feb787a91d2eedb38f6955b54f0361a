@@ -1,0 +1,467 @@
+{
+  "total": 657,
+  "passed": 645,
+  "failed": 12,
+  "missing": [],
+  "mismatches": [
+    {
+      "fn": "navApi",
+      "args": [
+        "{\"fn\":\"readMarkerRegion\",\"args\":[\" \\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"gnb\"],\"files\":{}}"
+      ],
+      "expected": {
+        "ok": "{\"value\":{\"state\":\"ok\",\"indent\":\"\\t\",\"current\":\"\\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"index\":1},\"files\":{}}"
+      },
+      "actual": {
+        "ok": "{\"value\":{\"state\":\"malformed\"},\"files\":{}}"
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value",
+        "line": 1,
+        "column": 20,
+        "offset": {
+          "char": 19,
+          "byte": 19
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 110,
+        "actual_len": 42,
+        "context": {
+          "expected": "…alue\":{\"state\":\"⟨o⟩k\",\"indent\":\"\\t\"…",
+          "actual": "…alue\":{\"state\":\"⟨m⟩alformed\"},\"file…"
+        }
+      }
+    },
+    {
+      "fn": "navApi",
+      "args": [
+        "{\"fn\":\"readMarkerRegion\",\"args\":[\" \\t<!-- gnb:start -->\\n<!-- gnb:end -->\",null],\"files\":{}}"
+      ],
+      "expected": {
+        "ok": "{\"value\":{\"state\":\"ok\",\"indent\":\"\\t\",\"current\":\"\\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"index\":1},\"files\":{}}"
+      },
+      "actual": {
+        "ok": "{\"value\":{\"state\":\"malformed\"},\"files\":{}}"
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value",
+        "line": 1,
+        "column": 20,
+        "offset": {
+          "char": 19,
+          "byte": 19
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 110,
+        "actual_len": 42,
+        "context": {
+          "expected": "…alue\":{\"state\":\"⟨o⟩k\",\"indent\":\"\\t\"…",
+          "actual": "…alue\":{\"state\":\"⟨m⟩alformed\"},\"file…"
+        }
+      }
+    },
+    {
+      "fn": "navApi",
+      "args": [
+        "{\"fn\":\"readAllMarkers\",\"args\":[\" \\t<!-- gnb:start -->\\n<!-- gnb:end -->\"],\"files\":{}}"
+      ],
+      "expected": {
+        "ok": "{\"value\":{\"state\":\"ok\",\"gnb\":{\"state\":\"ok\",\"indent\":\"\\t\",\"current\":\"\\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"index\":1},\"drawer\":{\"state\":\"none\"}},\"files\":{}}"
+      },
+      "actual": {
+        "ok": "{\"value\":{\"state\":\"malformed\",\"gnb\":{\"state\":\"malformed\"},\"drawer\":{\"state\":\"none\"}},\"files\":{}}"
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value",
+        "line": 1,
+        "column": 20,
+        "offset": {
+          "char": 19,
+          "byte": 19
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 157,
+        "actual_len": 96,
+        "context": {
+          "expected": "…alue\":{\"state\":\"⟨o⟩k\",\"gnb\":{\"state…",
+          "actual": "…alue\":{\"state\":\"⟨m⟩alformed\",\"gnb\":…"
+        }
+      }
+    },
+    {
+      "fn": "navApi",
+      "args": [
+        "{\"fn\":\"applyFragment\",\"args\":[\" \\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"lint.html\"],\"files\":{}}"
+      ],
+      "expected": {
+        "ok": "{\"value\":\" \\t<!-- gnb:start -->\\n\\t<nav class=\\\"gnb-nav\\\" aria-label=\\\"섹션 내비게이션\\\">\\n\\t  <a href=\\\"/krds-ux-writing/principles/\\\" class=\\\"gnb-nav-link\\\">원칙</a>\\n\\t  <a href=\\\"/krds-ux-writing/dictionary/\\\" class=\\\"gnb-nav-link\\\">사전</a>\\n\\t  <a href=\\\"/krds-ux-writing/case-studies/\\\" class=\\\"gnb-nav-link\\\">사례</a>\\n\\t  <a href=\\\"/krds-ux-writing/lint.html\\\" class=\\\"gnb-nav-link active\\\" aria-current=\\\"true\\\">도구</a>\\n\\t</nav>\\n\\t<nav class=\\\"gnb-subnav\\\" aria-label=\\\"세부 메뉴\\\">\\n\\t  <a href=\\\"/krds-ux-writing/prompt-library.html\\\" class=\\\"gnb-subnav-link\\\">프롬프트</a>\\n\\t  <a href=\\\"/krds-ux-writing/before-after.html\\\" class=\\\"gnb-subnav-link\\\">전후 비교</a>\\n\\t  <a href=\\\"/krds-ux-writing/lint.html\\\" class=\\\"gnb-subnav-link active\\\" aria-current=\\\"page\\\">린터</a>\\n\\t  <a href=\\\"/krds-ux-writing/generator/\\\" class=\\\"gnb-subnav-link\\\">생성기</a>\\n\\t</nav>\\n\\t<!-- gnb:end -->\",\"files\":{}}"
+      },
+      "actual": {
+        "ok": "{\"value\":null,\"files\":{}}"
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value",
+        "line": 1,
+        "column": 10,
+        "offset": {
+          "char": 9,
+          "byte": 9
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 881,
+        "actual_len": 25,
+        "context": {
+          "expected": "{\"value\":⟨\"⟩ \\t<!-- gnb:star…",
+          "actual": "{\"value\":⟨n⟩ull,\"files\":{}}"
+        }
+      }
+    },
+    {
+      "fn": "navApi",
+      "args": [
+        "{\"fn\":\"applyAll\",\"args\":[\" \\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"lint.html\"],\"files\":{}}"
+      ],
+      "expected": {
+        "ok": "{\"value\":\" \\t<!-- gnb:start -->\\n\\t<nav class=\\\"gnb-nav\\\" aria-label=\\\"섹션 내비게이션\\\">\\n\\t  <a href=\\\"/krds-ux-writing/principles/\\\" class=\\\"gnb-nav-link\\\">원칙</a>\\n\\t  <a href=\\\"/krds-ux-writing/dictionary/\\\" class=\\\"gnb-nav-link\\\">사전</a>\\n\\t  <a href=\\\"/krds-ux-writing/case-studies/\\\" class=\\\"gnb-nav-link\\\">사례</a>\\n\\t  <a href=\\\"/krds-ux-writing/lint.html\\\" class=\\\"gnb-nav-link active\\\" aria-current=\\\"true\\\">도구</a>\\n\\t</nav>\\n\\t<nav class=\\\"gnb-subnav\\\" aria-label=\\\"세부 메뉴\\\">\\n\\t  <a href=\\\"/krds-ux-writing/prompt-library.html\\\" class=\\\"gnb-subnav-link\\\">프롬프트</a>\\n\\t  <a href=\\\"/krds-ux-writing/before-after.html\\\" class=\\\"gnb-subnav-link\\\">전후 비교</a>\\n\\t  <a href=\\\"/krds-ux-writing/lint.html\\\" class=\\\"gnb-subnav-link active\\\" aria-current=\\\"page\\\">린터</a>\\n\\t  <a href=\\\"/krds-ux-writing/generator/\\\" class=\\\"gnb-subnav-link\\\">생성기</a>\\n\\t</nav>\\n\\t<!-- gnb:end -->\",\"files\":{}}"
+      },
+      "actual": {
+        "ok": "{\"value\":null,\"files\":{}}"
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value",
+        "line": 1,
+        "column": 10,
+        "offset": {
+          "char": 9,
+          "byte": 9
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 881,
+        "actual_len": 25,
+        "context": {
+          "expected": "{\"value\":⟨\"⟩ \\t<!-- gnb:star…",
+          "actual": "{\"value\":⟨n⟩ull,\"files\":{}}"
+        }
+      }
+    },
+    {
+      "fn": "navApi",
+      "args": [
+        "{\"fn\":\"readMarkerRegion\",\"args\":[\"\\r\\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"gnb\"],\"files\":{}}"
+      ],
+      "expected": {
+        "ok": "{\"value\":{\"state\":\"ok\",\"indent\":\"\\t\",\"current\":\"\\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"index\":1},\"files\":{}}"
+      },
+      "actual": {
+        "ok": "{\"value\":{\"state\":\"malformed\"},\"files\":{}}"
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value",
+        "line": 1,
+        "column": 20,
+        "offset": {
+          "char": 19,
+          "byte": 19
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 110,
+        "actual_len": 42,
+        "context": {
+          "expected": "…alue\":{\"state\":\"⟨o⟩k\",\"indent\":\"\\t\"…",
+          "actual": "…alue\":{\"state\":\"⟨m⟩alformed\"},\"file…"
+        }
+      }
+    },
+    {
+      "fn": "navApi",
+      "args": [
+        "{\"fn\":\"readMarkerRegion\",\"args\":[\"\\r\\t<!-- gnb:start -->\\n<!-- gnb:end -->\",null],\"files\":{}}"
+      ],
+      "expected": {
+        "ok": "{\"value\":{\"state\":\"ok\",\"indent\":\"\\t\",\"current\":\"\\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"index\":1},\"files\":{}}"
+      },
+      "actual": {
+        "ok": "{\"value\":{\"state\":\"malformed\"},\"files\":{}}"
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value",
+        "line": 1,
+        "column": 20,
+        "offset": {
+          "char": 19,
+          "byte": 19
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 110,
+        "actual_len": 42,
+        "context": {
+          "expected": "…alue\":{\"state\":\"⟨o⟩k\",\"indent\":\"\\t\"…",
+          "actual": "…alue\":{\"state\":\"⟨m⟩alformed\"},\"file…"
+        }
+      }
+    },
+    {
+      "fn": "navApi",
+      "args": [
+        "{\"fn\":\"readAllMarkers\",\"args\":[\"\\r\\t<!-- gnb:start -->\\n<!-- gnb:end -->\"],\"files\":{}}"
+      ],
+      "expected": {
+        "ok": "{\"value\":{\"state\":\"ok\",\"gnb\":{\"state\":\"ok\",\"indent\":\"\\t\",\"current\":\"\\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"index\":1},\"drawer\":{\"state\":\"none\"}},\"files\":{}}"
+      },
+      "actual": {
+        "ok": "{\"value\":{\"state\":\"malformed\",\"gnb\":{\"state\":\"malformed\"},\"drawer\":{\"state\":\"none\"}},\"files\":{}}"
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value",
+        "line": 1,
+        "column": 20,
+        "offset": {
+          "char": 19,
+          "byte": 19
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 157,
+        "actual_len": 96,
+        "context": {
+          "expected": "…alue\":{\"state\":\"⟨o⟩k\",\"gnb\":{\"state…",
+          "actual": "…alue\":{\"state\":\"⟨m⟩alformed\",\"gnb\":…"
+        }
+      }
+    },
+    {
+      "fn": "navApi",
+      "args": [
+        "{\"fn\":\"applyFragment\",\"args\":[\"\\r\\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"lint.html\"],\"files\":{}}"
+      ],
+      "expected": {
+        "ok": "{\"value\":\"\\r\\t<!-- gnb:start -->\\n\\t<nav class=\\\"gnb-nav\\\" aria-label=\\\"섹션 내비게이션\\\">\\n\\t  <a href=\\\"/krds-ux-writing/principles/\\\" class=\\\"gnb-nav-link\\\">원칙</a>\\n\\t  <a href=\\\"/krds-ux-writing/dictionary/\\\" class=\\\"gnb-nav-link\\\">사전</a>\\n\\t  <a href=\\\"/krds-ux-writing/case-studies/\\\" class=\\\"gnb-nav-link\\\">사례</a>\\n\\t  <a href=\\\"/krds-ux-writing/lint.html\\\" class=\\\"gnb-nav-link active\\\" aria-current=\\\"true\\\">도구</a>\\n\\t</nav>\\n\\t<nav class=\\\"gnb-subnav\\\" aria-label=\\\"세부 메뉴\\\">\\n\\t  <a href=\\\"/krds-ux-writing/prompt-library.html\\\" class=\\\"gnb-subnav-link\\\">프롬프트</a>\\n\\t  <a href=\\\"/krds-ux-writing/before-after.html\\\" class=\\\"gnb-subnav-link\\\">전후 비교</a>\\n\\t  <a href=\\\"/krds-ux-writing/lint.html\\\" class=\\\"gnb-subnav-link active\\\" aria-current=\\\"page\\\">린터</a>\\n\\t  <a href=\\\"/krds-ux-writing/generator/\\\" class=\\\"gnb-subnav-link\\\">생성기</a>\\n\\t</nav>\\n\\t<!-- gnb:end -->\",\"files\":{}}"
+      },
+      "actual": {
+        "ok": "{\"value\":null,\"files\":{}}"
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value",
+        "line": 1,
+        "column": 10,
+        "offset": {
+          "char": 9,
+          "byte": 9
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 882,
+        "actual_len": 25,
+        "context": {
+          "expected": "{\"value\":⟨\"⟩\\r\\t<!-- gnb:sta…",
+          "actual": "{\"value\":⟨n⟩ull,\"files\":{}}"
+        }
+      }
+    },
+    {
+      "fn": "navApi",
+      "args": [
+        "{\"fn\":\"applyAll\",\"args\":[\"\\r\\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"lint.html\"],\"files\":{}}"
+      ],
+      "expected": {
+        "ok": "{\"value\":\"\\r\\t<!-- gnb:start -->\\n\\t<nav class=\\\"gnb-nav\\\" aria-label=\\\"섹션 내비게이션\\\">\\n\\t  <a href=\\\"/krds-ux-writing/principles/\\\" class=\\\"gnb-nav-link\\\">원칙</a>\\n\\t  <a href=\\\"/krds-ux-writing/dictionary/\\\" class=\\\"gnb-nav-link\\\">사전</a>\\n\\t  <a href=\\\"/krds-ux-writing/case-studies/\\\" class=\\\"gnb-nav-link\\\">사례</a>\\n\\t  <a href=\\\"/krds-ux-writing/lint.html\\\" class=\\\"gnb-nav-link active\\\" aria-current=\\\"true\\\">도구</a>\\n\\t</nav>\\n\\t<nav class=\\\"gnb-subnav\\\" aria-label=\\\"세부 메뉴\\\">\\n\\t  <a href=\\\"/krds-ux-writing/prompt-library.html\\\" class=\\\"gnb-subnav-link\\\">프롬프트</a>\\n\\t  <a href=\\\"/krds-ux-writing/before-after.html\\\" class=\\\"gnb-subnav-link\\\">전후 비교</a>\\n\\t  <a href=\\\"/krds-ux-writing/lint.html\\\" class=\\\"gnb-subnav-link active\\\" aria-current=\\\"page\\\">린터</a>\\n\\t  <a href=\\\"/krds-ux-writing/generator/\\\" class=\\\"gnb-subnav-link\\\">생성기</a>\\n\\t</nav>\\n\\t<!-- gnb:end -->\",\"files\":{}}"
+      },
+      "actual": {
+        "ok": "{\"value\":null,\"files\":{}}"
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value",
+        "line": 1,
+        "column": 10,
+        "offset": {
+          "char": 9,
+          "byte": 9
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 882,
+        "actual_len": 25,
+        "context": {
+          "expected": "{\"value\":⟨\"⟩\\r\\t<!-- gnb:sta…",
+          "actual": "{\"value\":⟨n⟩ull,\"files\":{}}"
+        }
+      }
+    },
+    {
+      "fn": "navCli",
+      "args": [
+        "{\"args\":[\"--check\"],\"files\":{}}"
+      ],
+      "expected": {
+        "ok": "{\"stdout\":\"GNB 정의 대조 (--check) — 정의: shared/nav-definition.js v0.1.0\\n대상 20개 페이지 (PAGE_MAP). 면제 10개는 대상 아님.\\n\\n  [어긋남] index.html  ← 파일 없음\\n  [어긋남] principles/index.html  ← 파일 없음\\n  [어긋남] principles/components/index.html  ← 파일 없음\\n  [어긋남] principles/core-info/index.html  ← 파일 없음\\n  [어긋남] principles/derivative/index.html  ← 파일 없음\\n  [어긋남] principles/foundation/index.html  ← 파일 없음\\n  [어긋남] principles/governance/index.html  ← 파일 없음\\n  [어긋남] principles/no-translation/index.html  ← 파일 없음\\n  [어긋남] principles/notation/index.html  ← 파일 없음\\n  [어긋남] principles/safety-net/index.html  ← 파일 없음\\n  [어긋남] principles/structure/index.html  ← 파일 없음\\n  [어긋남] dictionary/index.html  ← 파일 없음\\n  [어긋남] dictionary/full.html  ← 파일 없음\\n  [어긋남] corpus/index.html  ← 파일 없음\\n  [어긋남] case-studies/index.html  ← 파일 없음\\n  [어긋남] archive.html  ← 파일 없음\\n  [어긋남] prompt-library.html  ← 파일 없음\\n  [어긋남] before-after.html  ← 파일 없음\\n  [어긋남] lint.html  ← 파일 없음\\n  [어긋남] generator/index.html  ← 파일 없음\\n\\n요약\\n  정의와 의미가 어긋난 페이지: 20/20 (라벨·href·aria·로고·2차 탭·모바일 메뉴 기준)\\n  동기화 미완료(마커+바이트 동일이 아닌) 페이지: 20/20\\n  동기화 완료: 0/20\\n  GNB 보유 전체(면제지만 GNB 마크업이 남은 0개 포함): 20개 중 20개가 정의와 어긋남\\n\\n불일치 사유별 페이지 수\\n   20  파일 없음\\n\\n어긋난 페이지 목록 (20)\\n  - index.html\\n  - principles/index.html\\n  - principles/components/index.html\\n  - principles/core-info/index.html\\n  - principles/derivative/index.html\\n  - principles/foundation/index.html\\n  - principles/governance/index.html\\n  - principles/no-translation/index.html\\n  - principles/notation/index.html\\n  - principles/safety-net/index.html\\n  - principles/structure/index.html\\n  - dictionary/index.html\\n  - dictionary/full.html\\n  - corpus/index.html\\n  - case-studies/index.html\\n  - archive.html\\n  - prompt-library.html\\n  - before-after.html\\n  - lint.html\\n  - generator/index.html\\n\",\"stderr\":\"\",\"code\":1,\"files\":{}}"
+      },
+      "actual": {
+        "ok": "{\"stdout\":\"GNB 정의 대조 (--check) — 정의: shared/nav-definition.js v0.1.0\\n대상 20개 페이지 (PAGE_MAP). 면제 10개는 대상 아님.\\n\\n  [어긋남] index.html  ← 파일 없음\\n  [어긋남] principles/index.html  ← 파일 없음\\n  [어긋남] principles/components/index.html  ← 파일 없음\\n  [어긋남] principles/core-info/index.html  ← 파일 없음\\n  [어긋남] principles/derivative/index.html  ← 파일 없음\\n  [어긋남] principles/foundation/index.html  ← 파일 없음\\n  [어긋남] principles/governance/index.html  ← 파일 없음\\n  [어긋남] principles/no-translation/index.html  ← 파일 없음\\n  [어긋남] principles/notation/index.html  ← 파일 없음\\n  [어긋남] principles/safety-net/index.html  ← 파일 없음\\n  [어긋남] principles/structure/index.html  ← 파일 없음\\n  [어긋남] dictionary/index.html  ← 파일 없음\\n  [어긋남] dictionary/full.html  ← 파일 없음\\n  [어긋남] corpus/index.html  ← 파일 없음\\n  [어긋남] case-studies/index.html  ← 파일 없음\\n  [어긋남] archive.html  ← 파일 없음\\n  [어긋남] prompt-library.html  ← 파일 없음\\n  [어긋남] before-after.html  ← 파일 없음\\n  [어긋남] lint.html  ← 파일 없음\\n  [어긋남] generator/index.html  ← 파일 없음\\n\\n요약\\n  정의와 의미가 어긋난 페이지: 20/20 (라벨·href·aria·로고·2차 탭·모바일 메뉴 기준)\\n  동기화 미완료(마커+바이트 동일이 아닌) 페이지: 20/20\\n  동기화 완료: 0/20\\n  GNB 보유 전체(면제지만 GNB 마크업이 남은 0개 포함): 20개 중 20개가 정의와 어긋남\\n\\n불일치 사유별 페이지 수\\n  20  파일 없음\\n\\n어긋난 페이지 목록 (20)\\n  - index.html\\n  - principles/index.html\\n  - principles/components/index.html\\n  - principles/core-info/index.html\\n  - principles/derivative/index.html\\n  - principles/foundation/index.html\\n  - principles/governance/index.html\\n  - principles/no-translation/index.html\\n  - principles/notation/index.html\\n  - principles/safety-net/index.html\\n  - principles/structure/index.html\\n  - dictionary/index.html\\n  - dictionary/full.html\\n  - corpus/index.html\\n  - case-studies/index.html\\n  - archive.html\\n  - prompt-library.html\\n  - before-after.html\\n  - lint.html\\n  - generator/index.html\\n\",\"stderr\":\"\",\"code\":1,\"files\":{}}"
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value",
+        "line": 1,
+        "column": 1163,
+        "offset": {
+          "char": 1162,
+          "byte": 1705
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 1824,
+        "actual_len": 1823,
+        "context": {
+          "expected": "…일치 사유별 페이지 수\\n  ⟨ ⟩20  파일 없음\\n\\n어긋난…",
+          "actual": "…일치 사유별 페이지 수\\n  ⟨2⟩0  파일 없음\\n\\n어긋난 …"
+        }
+      }
+    },
+    {
+      "fn": "navCli",
+      "args": [
+        "{\"args\":[\"--check\"],\"files\":{\"index.html\":\"한국😀\\n\\t<!-- gnb:start -->\\r\\nold\\r\\n\\t<!-- gnb:end -->\\n꼬리\",\"lint.html\":\"<!-- drawer-nav:start -->x<!-- drawer-nav:end -->\",\"archive.html\":\"<!-- gnb:start -->x\",\"dictionary/index.html\":\"<html lang=\\\"ko\\\">한국😀</html>\",\"sema_p1.html\":\"<div class=\\\"gnb-old\\\">😀</div>\",\"shared/style.css\":\"@media(max-width:600px){.gnb-nav{visibility:hidden}}\"}}"
+      ],
+      "expected": {
+        "ok": "{\"stdout\":\"GNB 정의 대조 (--check) — 정의: shared/nav-definition.js v0.1.0\\n대상 20개 페이지 (PAGE_MAP). 면제 10개는 대상 아님.\\n\\n  [어긋남] index.html  ← 1차 nav 랜드마크(개수·중첩), 로고 링크, 마커 구간이 생성 결과와 다름\\n  [어긋남] principles/index.html  ← 파일 없음\\n  [어긋남] principles/components/index.html  ← 파일 없음\\n  [어긋남] principles/core-info/index.html  ← 파일 없음\\n  [어긋남] principles/derivative/index.html  ← 파일 없음\\n  [어긋남] principles/foundation/index.html  ← 파일 없음\\n  [어긋남] principles/governance/index.html  ← 파일 없음\\n  [어긋남] principles/no-translation/index.html  ← 파일 없음\\n  [어긋남] principles/notation/index.html  ← 파일 없음\\n  [어긋남] principles/safety-net/index.html  ← 파일 없음\\n  [어긋남] principles/structure/index.html  ← 파일 없음\\n  [어긋남] dictionary/index.html  ← 1차 nav 랜드마크(개수·중첩), 로고 링크, 2차 탭 없음, 마커 구간 없음\\n  [어긋남] dictionary/full.html  ← 파일 없음\\n  [어긋남] corpus/index.html  ← 파일 없음\\n  [어긋남] case-studies/index.html  ← 파일 없음\\n  [어긋남] archive.html  ← 1차 nav 랜드마크(개수·중첩), 로고 링크, 2차 탭 없음, 마커 구간 없음\\n  [어긋남] prompt-library.html  ← 파일 없음\\n  [어긋남] before-after.html  ← 파일 없음\\n  [어긋남] lint.html  ← 1차 nav 랜드마크(개수·중첩), 로고 링크, 2차 탭 없음, 마커 구간 없음, gnb 마커 없음\\n  [어긋남] generator/index.html  ← 파일 없음\\n\\n요약\\n  정의와 의미가 어긋난 페이지: 20/20 (라벨·href·aria·로고·2차 탭·모바일 메뉴 기준)\\n  동기화 미완료(마커+바이트 동일이 아닌) 페이지: 20/20\\n  동기화 완료: 0/20\\n  GNB 보유 전체(면제지만 GNB 마크업이 남은 1개 포함): 21개 중 21개가 정의와 어긋남\\n\\n불일치 사유별 페이지 수\\n   16  파일 없음\\n    4  1차 nav 랜드마크(개수·중첩)\\n    4  로고 링크\\n    3  2차 탭 없음\\n    3  마커 구간 없음\\n    1  마커 구간이 생성 결과와 다름\\n    1  gnb 마커 없음\\n\\n어긋난 페이지 목록 (20)\\n  - index.html\\n  - principles/index.html\\n  - principles/components/index.html\\n  - principles/core-info/index.html\\n  - principles/derivative/index.html\\n  - principles/foundation/index.html\\n  - principles/governance/index.html\\n  - principles/no-translation/index.html\\n  - principles/notation/index.html\\n  - principles/safety-net/index.html\\n  - principles/structure/index.html\\n  - dictionary/index.html\\n  - dictionary/full.html\\n  - corpus/index.html\\n  - case-studies/index.html\\n  - archive.html\\n  - prompt-library.html\\n  - before-after.html\\n  - lint.html\\n  - generator/index.html\\n\\n참고: 면제 목록에 있으나 GNB 마크업을 가진 파일 (1)\\n  - sema_p1.html  (강연 슬라이드(SeMA) — 자체 슬라이드 내비게이션)\\n\",\"stderr\":\"\",\"code\":1,\"files\":{\"index.html\":\"한국😀\\n\\t<!-- gnb:start -->\\r\\nold\\r\\n\\t<!-- gnb:end -->\\n꼬리\",\"lint.html\":\"<!-- drawer-nav:start -->x<!-- drawer-nav:end -->\",\"archive.html\":\"<!-- gnb:start -->x\",\"dictionary/index.html\":\"<html lang=\\\"ko\\\">한국😀</html>\",\"sema_p1.html\":\"<div class=\\\"gnb-old\\\">😀</div>\",\"shared/style.css\":\"@media(max-width:600px){.gnb-nav{visibility:hidden}}\"}}"
+      },
+      "actual": {
+        "ok": "{\"stdout\":\"GNB 정의 대조 (--check) — 정의: shared/nav-definition.js v0.1.0\\n대상 20개 페이지 (PAGE_MAP). 면제 10개는 대상 아님.\\n\\n  [어긋남] index.html  ← 1차 nav 랜드마크(개수·중첩), 로고 링크, 마커 구간이 생성 결과와 다름\\n  [어긋남] principles/index.html  ← 파일 없음\\n  [어긋남] principles/components/index.html  ← 파일 없음\\n  [어긋남] principles/core-info/index.html  ← 파일 없음\\n  [어긋남] principles/derivative/index.html  ← 파일 없음\\n  [어긋남] principles/foundation/index.html  ← 파일 없음\\n  [어긋남] principles/governance/index.html  ← 파일 없음\\n  [어긋남] principles/no-translation/index.html  ← 파일 없음\\n  [어긋남] principles/notation/index.html  ← 파일 없음\\n  [어긋남] principles/safety-net/index.html  ← 파일 없음\\n  [어긋남] principles/structure/index.html  ← 파일 없음\\n  [어긋남] dictionary/index.html  ← 1차 nav 랜드마크(개수·중첩), 로고 링크, 2차 탭 없음, 마커 구간 없음\\n  [어긋남] dictionary/full.html  ← 파일 없음\\n  [어긋남] corpus/index.html  ← 파일 없음\\n  [어긋남] case-studies/index.html  ← 파일 없음\\n  [어긋남] archive.html  ← 1차 nav 랜드마크(개수·중첩), 로고 링크, 2차 탭 없음, 마커 구간 없음\\n  [어긋남] prompt-library.html  ← 파일 없음\\n  [어긋남] before-after.html  ← 파일 없음\\n  [어긋남] lint.html  ← 1차 nav 랜드마크(개수·중첩), 로고 링크, 2차 탭 없음, 마커 구간 없음, gnb 마커 없음\\n  [어긋남] generator/index.html  ← 파일 없음\\n\\n요약\\n  정의와 의미가 어긋난 페이지: 20/20 (라벨·href·aria·로고·2차 탭·모바일 메뉴 기준)\\n  동기화 미완료(마커+바이트 동일이 아닌) 페이지: 20/20\\n  동기화 완료: 0/20\\n  GNB 보유 전체(면제지만 GNB 마크업이 남은 1개 포함): 21개 중 21개가 정의와 어긋남\\n\\n불일치 사유별 페이지 수\\n  16  파일 없음\\n  4  1차 nav 랜드마크(개수·중첩)\\n  4  로고 링크\\n  3  2차 탭 없음\\n  3  마커 구간 없음\\n  1  마커 구간이 생성 결과와 다름\\n  1  gnb 마커 없음\\n\\n어긋난 페이지 목록 (20)\\n  - index.html\\n  - principles/index.html\\n  - principles/components/index.html\\n  - principles/core-info/index.html\\n  - principles/derivative/index.html\\n  - principles/foundation/index.html\\n  - principles/governance/index.html\\n  - principles/no-translation/index.html\\n  - principles/notation/index.html\\n  - principles/safety-net/index.html\\n  - principles/structure/index.html\\n  - dictionary/index.html\\n  - dictionary/full.html\\n  - corpus/index.html\\n  - case-studies/index.html\\n  - archive.html\\n  - prompt-library.html\\n  - before-after.html\\n  - lint.html\\n  - generator/index.html\\n\\n참고: 면제 목록에 있으나 GNB 마크업을 가진 파일 (1)\\n  - sema_p1.html  (강연 슬라이드(SeMA) — 자체 슬라이드 내비게이션)\\n\",\"stderr\":\"\",\"code\":1,\"files\":{\"index.html\":\"한국😀\\n\\t<!-- gnb:start -->\\r\\nold\\r\\n\\t<!-- gnb:end -->\\n꼬리\",\"lint.html\":\"<!-- drawer-nav:start -->x<!-- drawer-nav:end -->\",\"archive.html\":\"<!-- gnb:start -->x\",\"dictionary/index.html\":\"<html lang=\\\"ko\\\">한국😀</html>\",\"sema_p1.html\":\"<div class=\\\"gnb-old\\\">😀</div>\",\"shared/style.css\":\"@media(max-width:600px){.gnb-nav{visibility:hidden}}\"}}"
+      },
+      "at": {
+        "channel": "return",
+        "path": "$",
+        "kind": "value",
+        "line": 1,
+        "column": 1329,
+        "offset": {
+          "char": 1328,
+          "byte": 2039
+        },
+        "expected_type": "string",
+        "actual_type": "string",
+        "expected_len": 2546,
+        "actual_len": 2533,
+        "context": {
+          "expected": "…일치 사유별 페이지 수\\n  ⟨ ⟩16  파일 없음\\n    4…",
+          "actual": "…일치 사유별 페이지 수\\n  ⟨1⟩6  파일 없음\\n  4  1…"
+        }
+      }
+    }
+  ],
+  "trend": {
+    "passed": [
+      645
+    ],
+    "total": 657,
+    "stalled": false
+  },
+  "groups": [
+    {
+      "id": "499d1203",
+      "fn": "navApi",
+      "channel": "return",
+      "path": "$",
+      "kind": "value",
+      "cases": 10,
+      "example": {
+        "fn": "navApi",
+        "args": [
+          "{\"fn\":\"readMarkerRegion\",\"args\":[\" \\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"gnb\"],\"files\":{}}"
+        ],
+        "expected": {
+          "ok": "{\"value\":{\"state\":\"ok\",\"indent\":\"\\t\",\"current\":\"\\t<!-- gnb:start -->\\n<!-- gnb:end -->\",\"index\":1},\"files\":{}}"
+        },
+        "actual": {
+          "ok": "{\"value\":{\"state\":\"malformed\"},\"files\":{}}"
+        },
+        "at": {
+          "channel": "return",
+          "path": "$",
+          "kind": "value",
+          "line": 1,
+          "column": 20,
+          "offset": {
+            "char": 19,
+            "byte": 19
+          },
+          "expected_type": "string",
+          "actual_type": "string",
+          "expected_len": 110,
+          "actual_len": 42,
+          "context": {
+            "expected": "…alue\":{\"state\":\"⟨o⟩k\",\"indent\":\"\\t\"…",
+            "actual": "…alue\":{\"state\":\"⟨m⟩alformed\"},\"file…"
+          }
+        }
+      }
+    },
+    {
+      "id": "42689e12",
+      "fn": "navCli",
+      "channel": "return",
+      "path": "$",
+      "kind": "value",
+      "cases": 2,
+      "example": {
+        "fn": "navCli",
+        "args": [
+          "{\"args\":[\"--check\"],\"files\":{}}"
+        ],
+        "expected": {
+          "ok": "{\"stdout\":\"GNB 정의 대조 (--check) — 정의: shared/nav-definition.js v0.1.0\\n대상 20개 페이지 (PAGE_MAP). 면제 10개는 대상 아님.\\n\\n  [어긋남] index.html  ← 파일 없음\\n  [어긋남] principles/index.html  ← 파일 없음\\n  [어긋남] principles/components/index.html  ← 파일 없음\\n  [어긋남] principles/core-info/index.html  ← 파일 없음\\n  [어긋남] principles/derivative/index.html  ← 파일 없음\\n  [어긋남] principles/foundation/index.html  ← 파일 없음\\n  [어긋남] principles/governance/index.html  ← 파일 없음\\n  [어긋남] principles/no-translation/index.html  ← 파일 없음\\n  [어긋남] principles/notation/index.html  ← 파일 없음\\n  [어긋남] principles/safety-net/index.html  ← 파일 없음\\n  [어긋남] principles/structure/index.html  ← 파일 없음\\n  [어긋남] dictionary/index.html  ← 파일 없음\\n  [어긋남] dictionary/full.html  ← 파일 없음\\n  [어긋남] corpus/index.html  ← 파일 없음\\n  [어긋남] case-studies/index.html  ← 파일 없음\\n  [어긋남] archive.html  ← 파일 없음\\n  [어긋남] prompt-library.html  ← 파일 없음\\n  [어긋남] before-after.html  ← 파일 없음\\n  [어긋남] lint.html  ← 파일 없음\\n  [어긋남] generator/index.html  ← 파일 없음\\n\\n요약\\n  정의와 의미가 어긋난 페이지: 20/20 (라벨·href·aria·로고·2차 탭·모바일 메뉴 기준)\\n  동기화 미완료(마커+바이트 동일이 아닌) 페이지: 20/20\\n  동기화 완료: 0/20\\n  GNB 보유 전체(면제지만 GNB 마크업이 남은 0개 포함): 20개 중 20개가 정의와 어긋남\\n\\n불일치 사유별 페이지 수\\n   20  파일 없음\\n\\n어긋난 페이지 목록 (20)\\n  - index.html\\n  - principles/index.html\\n  - principles/components/index.html\\n  - principles/core-info/index.html\\n  - principles/derivative/index.html\\n  - principles/foundation/index.html\\n  - principles/governance/index.html\\n  - principles/no-translation/index.html\\n  - principles/notation/index.html\\n  - principles/safety-net/index.html\\n  - principles/structure/index.html\\n  - dictionary/index.html\\n  - dictionary/full.html\\n  - corpus/index.html\\n  - case-studies/index.html\\n  - archive.html\\n  - prompt-library.html\\n  - before-after.html\\n  - lint.html\\n  - generator/index.html\\n\",\"stderr\":\"\",\"code\":1,\"files\":{}}"
+        },
+        "actual": {
+          "ok": "{\"stdout\":\"GNB 정의 대조 (--check) — 정의: shared/nav-definition.js v0.1.0\\n대상 20개 페이지 (PAGE_MAP). 면제 10개는 대상 아님.\\n\\n  [어긋남] index.html  ← 파일 없음\\n  [어긋남] principles/index.html  ← 파일 없음\\n  [어긋남] principles/components/index.html  ← 파일 없음\\n  [어긋남] principles/core-info/index.html  ← 파일 없음\\n  [어긋남] principles/derivative/index.html  ← 파일 없음\\n  [어긋남] principles/foundation/index.html  ← 파일 없음\\n  [어긋남] principles/governance/index.html  ← 파일 없음\\n  [어긋남] principles/no-translation/index.html  ← 파일 없음\\n  [어긋남] principles/notation/index.html  ← 파일 없음\\n  [어긋남] principles/safety-net/index.html  ← 파일 없음\\n  [어긋남] principles/structure/index.html  ← 파일 없음\\n  [어긋남] dictionary/index.html  ← 파일 없음\\n  [어긋남] dictionary/full.html  ← 파일 없음\\n  [어긋남] corpus/index.html  ← 파일 없음\\n  [어긋남] case-studies/index.html  ← 파일 없음\\n  [어긋남] archive.html  ← 파일 없음\\n  [어긋남] prompt-library.html  ← 파일 없음\\n  [어긋남] before-after.html  ← 파일 없음\\n  [어긋남] lint.html  ← 파일 없음\\n  [어긋남] generator/index.html  ← 파일 없음\\n\\n요약\\n  정의와 의미가 어긋난 페이지: 20/20 (라벨·href·aria·로고·2차 탭·모바일 메뉴 기준)\\n  동기화 미완료(마커+바이트 동일이 아닌) 페이지: 20/20\\n  동기화 완료: 0/20\\n  GNB 보유 전체(면제지만 GNB 마크업이 남은 0개 포함): 20개 중 20개가 정의와 어긋남\\n\\n불일치 사유별 페이지 수\\n  20  파일 없음\\n\\n어긋난 페이지 목록 (20)\\n  - index.html\\n  - principles/index.html\\n  - principles/components/index.html\\n  - principles/core-info/index.html\\n  - principles/derivative/index.html\\n  - principles/foundation/index.html\\n  - principles/governance/index.html\\n  - principles/no-translation/index.html\\n  - principles/notation/index.html\\n  - principles/safety-net/index.html\\n  - principles/structure/index.html\\n  - dictionary/index.html\\n  - dictionary/full.html\\n  - corpus/index.html\\n  - case-studies/index.html\\n  - archive.html\\n  - prompt-library.html\\n  - before-after.html\\n  - lint.html\\n  - generator/index.html\\n\",\"stderr\":\"\",\"code\":1,\"files\":{}}"
+        },
+        "at": {
+          "channel": "return",
+          "path": "$",
+          "kind": "value",
+          "line": 1,
+          "column": 1163,
+          "offset": {
+            "char": 1162,
+            "byte": 1705
+          },
+          "expected_type": "string",
+          "actual_type": "string",
+          "expected_len": 1824,
+          "actual_len": 1823,
+          "context": {
+            "expected": "…일치 사유별 페이지 수\\n  ⟨ ⟩20  파일 없음\\n\\n어긋난…",
+            "actual": "…일치 사유별 페이지 수\\n  ⟨2⟩0  파일 없음\\n\\n어긋난 …"
+          }
+        }
+      }
+    }
+  ]
+}

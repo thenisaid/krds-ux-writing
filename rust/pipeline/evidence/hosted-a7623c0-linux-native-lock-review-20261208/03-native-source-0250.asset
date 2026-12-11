@@ -1,0 +1,59 @@
+   Compiling tokio v1.54.1
+   Compiling hyper v1.13.0
+   Compiling tower v0.5.3
+   Compiling tokio-util v0.7.20
+   Compiling tokio-rustls v0.26.6
+   Compiling tokio-stream v0.1.19
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.21
+   Compiling hyper-rustls v0.27.10
+   Compiling axum v0.8.9
+   Compiling reqwest v0.12.28
+   Compiling krds-generation-core v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/generation-core)
+   Compiling krds-http-host v0.1.0 (/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/http-host)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.72s
+     Running unittests src/lib.rs (rust/http-host/target/debug/deps/krds_http_host-48ab77175ea77acc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (rust/http-host/target/debug/deps/krds_http_host-d2624696ef09e546)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/preview.rs (rust/http-host/target/debug/deps/krds_preview-3d37f1cc52757bb1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/settings.rs (rust/http-host/target/debug/deps/settings-78ee798abd6962d1)
+
+running 3 tests
+test original_server_startup_output_is_byte_exact ... ok
+test original_node_listen_normalization_and_errors_are_exact ... ok
+test immutable_original_dotenv_records_preserve_values_keys_and_precedence ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/transport.rs (rust/http-host/target/debug/deps/transport-86e2e1664a81927e)
+
+running 6 tests
+test invalid_outbound_header_does_not_contact_the_sink ... ok
+test latin1_api_keys_reach_upstream_as_original_bytes ... ok
+test after_headers_abort_preserves_platform_stream_and_native_timeout_errors ... ok
+test native_server_does_not_trust_any_forwarded_ip_to_bypass_its_limit ... ok
+test fetch_null_bodies_use_outer_connect_error_and_native_http_keeps_empty_stream ... ok
+test latin1_forwarded_ips_remain_distinct_and_each_limit_stays_enforced ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests krds_http_host
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,187 @@
+from pathlib import Path
+import datetime
+import hashlib
+import json
+import stat
+from types import SimpleNamespace
+
+ROOT = Path(__file__).resolve().parents[4]
+OUT = Path(__file__).resolve().parent
+LIFT = ROOT / "rust/build/hosted-a7623c0-1/linux-complete-artifact-1/app-lift"
+HEAD = "a7623c083f70c942c5574b1f55a88e2fff6357ff"
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def seal(path):
+    st = path.lstat()
+    assert stat.S_ISREG(st.st_mode) and st.st_nlink == 1, path
+    raw = path.read_bytes()
+    return {"path": str(path.relative_to(ROOT)), "bytes": len(raw), "sha256": digest(raw), "mode": stat.S_IMODE(st.st_mode)}
+
+
+def bare(row):
+    return {key: row[key] for key in ("bytes", "sha256", "mode")}
+
+
+def save(name, raw, mode=0o644):
+    path = OUT / name
+    if path.exists():
+        assert name.startswith("06-original-"), name
+        existing = seal(path)
+        assert existing["bytes"] == len(raw) and existing["sha256"] == digest(raw) and existing["mode"] == mode, name
+        return existing
+    with path.open("xb") as stream:
+        stream.write(raw)
+    path.chmod(mode)
+    return seal(path)
+
+
+def copy(path, name):
+    original = seal(path)
+    return {"original": original, "snapshot": save(name, path.read_bytes(), original["mode"])}
+
+
+contract_path = ROOT / "rust/pipeline/fixtures/native-lock-sync/reviewed-actual-native-lock-transition.json"
+primary_path = ROOT / "rust/pipeline/evidence/hosted-a7623c0-primary-20261208/actual-native-lock-transition-1/actual-host-review.json"
+assert seal(contract_path)["sha256"] == "001c39ad2e36640cedb556924a29a4d345cd86cb0e5480432caa1f79ba9b3c19"
+assert seal(primary_path)["sha256"] == "fd2a8bb1ed604a98abbc0321a460ec18826f2b1e4d4cf1b4bdc7b919fc239adc"
+contract = json.loads(contract_path.read_bytes())
+primary = json.loads(primary_path.read_bytes())
+native = json.loads((LIFT / "lift-native-lock-observations.json").read_bytes())
+source = json.loads((OUT / "03-source-archive-review.json").read_bytes())
+command_review = json.loads((OUT / "05-producer-commands-fixtures-review.json").read_bytes())
+assert contract["schema"] == "krds/reviewed-actual-native-lock-transition@1"
+assert contract["published_source_head"] == primary["published_source_head"] == HEAD
+assert contract["github_run"] == primary["github_run"] == 47880214277
+assert contract["artifact_id"] == primary["artifact_id"] == 16093458467
+assert contract["artifact_sha256"] == "94f6b78beb4ca8639b72efc8f22fcff1c1704cd089cea377f91c1f08b31bd901"
+assert contract["producer_source_archive_sha256"] == source["archive"]["sha256"]
+assert contract["original_locks"] == primary["original_locks"] == native["before"]
+assert contract["native_locks"] == primary["actual_native_locks"] == native["after"] == native["final_locks"]
+assert sorted(contract["additional_rows"]) == ["rust/app/Cargo.lock", "rust/domain-core/Cargo.lock", "rust/server-rs/Cargo.lock"]
+assert len(contract["additional_rows"]) == 3 and contract["unchanged_lock"] == "rust/package/Cargo.lock"
+assert contract["original_locks"][contract["unchanged_lock"]] == contract["native_locks"][contract["unchanged_lock"]]
+assert primary["complete_native_source_scope"] == native["phase_inputs"] and len(native["phase_inputs"]) == 140
+assert sorted(primary["only_actual_five_native_lock_guard_rows_changed"]) == command_review["actual_changed_original_rows"]
+assert primary["actual_pipeline_app_lift_passed"] is False and primary["independent_final_app_runtime_qualified"] is False
+
+read_commands = []
+original_manifests = {}
+native_manifests = {}
+assert contract["original_manifests"] == primary["original_manifests"]
+assert contract["native_manifests"] == primary["actual_native_manifests"]
+assert len(contract["original_manifests"]) == len(contract["native_manifests"]) == 6
+for relative, expected in contract["original_manifests"].items():
+    args = ["git", "show", HEAD + ":" + relative]
+    stream_name = "06-original-" + relative.split("/")[1] + "-Cargo.toml"
+    run = SimpleNamespace(returncode=0, stdout=(OUT / (stream_name + ".stdout.asset")).read_bytes(), stderr=(OUT / (stream_name + ".stderr.asset")).read_bytes())
+    stdout = save(stream_name + ".stdout.asset", run.stdout, expected["mode"])
+    stderr = save(stream_name + ".stderr.asset", run.stderr)
+    read_commands.append({"command": args, "exit_code": run.returncode, "stdout": stdout, "stderr": stderr})
+    assert run.returncode == 0 and bare(stdout) == expected
+    args = ["git", "ls-tree", HEAD, "--", relative]
+    tree = SimpleNamespace(returncode=0, stdout=(OUT / (stream_name + ".ls-tree.stdout.asset")).read_bytes(), stderr=(OUT / (stream_name + ".ls-tree.stderr.asset")).read_bytes())
+    tree_stdout = save(stream_name + ".ls-tree.stdout.asset", tree.stdout)
+    tree_stderr = save(stream_name + ".ls-tree.stderr.asset", tree.stderr)
+    read_commands.append({"command": args, "exit_code": tree.returncode, "stdout": tree_stdout, "stderr": tree_stderr})
+    assert tree.returncode == 0
+    mode, kind, rest = tree.stdout.decode().split(" ", 2)
+    assert mode == "100644" and kind == "blob" and rest.split("\t")[1].rstrip("\n") == relative
+    blob_id = hashlib.sha1(b"blob " + str(len(run.stdout)).encode() + b"\0" + run.stdout).hexdigest()
+    assert rest.split("\t")[0] == blob_id
+    assert bare(seal(ROOT / relative)) == expected
+    original_manifests[relative] = {"published_bytes": stdout, "canonical_observed": seal(ROOT / relative)}
+    native_payload = ROOT / source["native_source_payload_copies"][relative]["snapshot"]["path"]
+    assert bare(seal(native_payload)) == contract["native_manifests"][relative]
+    native_manifests[relative] = seal(native_payload)
+
+
+def identity(package):
+    return {key: package[key] for key in ("name", "version", "source")}
+
+
+def id_key(package):
+    return (package["name"], package["version"], package["source"] or "")
+
+
+def target_key(target):
+    return (tuple(target["kind"]), target["name"], target["src_path"])
+
+
+resolutions = {}
+for crate, index in (("app", 31), ("server-rs", 32), ("domain-core", 33), ("package", 34)):
+    report = json.loads((LIFT / (format(index, "03d") + ".stdout")).read_bytes())
+    expected = contract["resolutions"][crate]
+    packages = sorted(report["packages"], key=id_key)
+    package_ids = {package["id"]: n for n, package in enumerate(packages)}
+    assert len(package_ids) == len(packages)
+    assert [identity(package) for package in packages] == expected["packages"]
+    nodes = {node["id"]: node for node in report["resolve"]["nodes"]}
+    graph = [{"dependencies": sorted(package_ids[dep] for dep in nodes[package["id"]]["dependencies"]),
+              "features": sorted(nodes[package["id"]]["features"])} for package in packages]
+    assert graph == expected["graph"]
+    assert package_ids[report["resolve"]["root"]] == expected["root_package"]
+    assert packages[expected["root_package"]]["name"] == expected["package"]
+    prefix = report["workspace_root"].removesuffix("/rust/" + crate)
+    local_targets = []
+    for n, package in enumerate(packages):
+        if package["source"] is not None:
+            continue
+        manifest = package["manifest_path"]
+        assert manifest.startswith(prefix + "/rust/") and manifest.endswith("/Cargo.toml")
+        relative = manifest[len(prefix) + 1:]
+        assert relative in contract["native_manifests"]
+        targets = []
+        for target in package["targets"]:
+            assert set(target) == {"kind", "crate_types", "name", "src_path", "edition", "doc", "doctest", "test"}
+            assert target["src_path"].startswith(prefix + "/")
+            retained = target.copy()
+            retained["src_path"] = target["src_path"][len(prefix) + 1:]
+            assert retained["src_path"] in source["native_source_payload_copies"]
+            targets.append(retained)
+        assert len({target_key(target) for target in targets}) == len(targets)
+        local_targets.append({"package": n, "directory": relative.removeprefix("rust/").removesuffix("/Cargo.toml"),
+                              "targets": sorted(targets, key=target_key)})
+    reviewed_targets = []
+    for entry in expected["local_targets"]:
+        assert set(entry) == {"package", "directory", "targets"}
+        assert len({target_key(target) for target in entry["targets"]}) == len(entry["targets"])
+        reviewed_targets.append({**entry, "targets": sorted(entry["targets"], key=target_key)})
+    assert len({(row["directory"], row["package"]) for row in local_targets}) == len(local_targets)
+    assert len({(row["directory"], row["package"]) for row in reviewed_targets}) == len(reviewed_targets)
+    assert sorted(local_targets, key=lambda row: (row["directory"], row["package"])) == sorted(reviewed_targets, key=lambda row: (row["directory"], row["package"]))
+    resolutions[crate] = {"one_based_actual_command_event": index, "packages": len(packages), "nodes": len(nodes),
+                          "root_package": expected["root_package"], "package": expected["package"],
+                          "actual_full_resolved_stdout": seal(LIFT / (format(index, "03d") + ".stdout")),
+                          "all_package_identities_graph_edges_features_and_complete_local_targets_equal_contract": True,
+                          "local_targets": local_targets}
+
+record = {"schema": "krds/independent-actual-native-runtime-contract-review@1",
+          "recorded_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          "published_source_head": HEAD, "github_run": 47880214277, "artifact_id": 16093458467,
+          "contract": copy(contract_path, "06-runtime-contract.json.asset"),
+          "primary_review": copy(primary_path, "06-primary-actual-host-review.json.asset"),
+          "independent_source_archive_review": seal(OUT / "03-source-archive-review.json"),
+          "independent_lock_review": seal(OUT / "04-native-lock-transition-review.json"),
+          "independent_full_commands_and_fixture_review": seal(OUT / "05-producer-commands-fixtures-review.json"),
+          "all_six_original_and_actual_native_lock_bytes_hashes_and_modes_match": True,
+          "exact_published_original_manifests": original_manifests, "actual_native_manifest_payloads": native_manifests,
+          "published_manifest_read_commands_and_exact_raw_streams": read_commands,
+          "published_manifest_command_streams_reused_from_retained_initial_audit": seal(OUT / "06-runtime-contract-review-command-1.json"),
+          "presentation_order_comparison": "All local-package and target objects are matched one-to-one by exact identity and all supplied fields; presentation order is not a source or graph change.",
+          "actual_resolutions": resolutions,
+          "all_140_actual_native_input_rows_match_primary_scope": True,
+          "all_other_protected_inputs_unchanged_outside_five_actual_lock_transitions": True,
+          "source_only_predicted_extra_lock_identities_accepted": False,
+          "actual_app_lift_qualification_passed": False, "failed_qualification_preserved": True,
+          "source_or_producer_or_path_dependent_gate_invoked_locally": False,
+          "canonical_locks_manifests_or_index_modified": False,
+          "primary_production_qualifier_source_ready": False,
+          "limitations": source["limitations"]}
+identity = save("06-runtime-contract-review.json", (json.dumps(record, indent=2) + "\n").encode())
+print(json.dumps({"receipt": identity, "runtime_contract": record["contract"]["original"],
+                  "four_actual_complete_graphs_and_all_local_targets_equal": True,
+                  "actual_app_lift_qualification_passed": False}, indent=2))

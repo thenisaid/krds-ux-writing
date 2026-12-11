@@ -1,0 +1,110 @@
+{
+  "initial_http_host_lock": {
+    "path": "rust/http-host/Cargo.lock",
+    "sha256": "2a87932781c25f0137dface7361d0f12e1cb4d0727feecc9b3233792dfba0403",
+    "bytes": 39524,
+    "role": "asset-probe-initial-lock",
+    "consumed_at": "2026-12-05T21:54:53.282382+00:00",
+    "snapshot": "rust/final-integration-audit/final-source-review/inputs/2a87932781c25f0137dface7361d0f12e1cb4d0727feecc9b3233792dfba0403"
+  },
+  "commands": [
+    {
+      "label": "asset-probe-lock",
+      "argv": [
+        "/Users/7457948/.cargo/bin/rustup",
+        "run",
+        "1.99.1",
+        "cargo",
+        "generate-lockfile",
+        "--offline",
+        "--manifest-path",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-integration-audit/final-source-review/asset-probe/Cargo.toml"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "environment_keys": [
+        "CARGO_BUILD_JOBS",
+        "CARGO_NET_OFFLINE",
+        "CARGO_TARGET_DIR",
+        "CARGO_TERM_COLOR",
+        "HOME",
+        "LANG",
+        "PATH",
+        "RUSTUP_TOOLCHAIN",
+        "TMPDIR"
+      ],
+      "toolchain": "1.99.1",
+      "offline": true,
+      "timeout_seconds": 60,
+      "output_limit_bytes_per_stream": 16777216,
+      "stdout_bytes": 0,
+      "stderr_bytes": 113,
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "bfea82a89e75de509b4cf1233ca6b732af5c33914fa7e7fb76f03161ea612bbe",
+      "truncated": false,
+      "elapsed_seconds": 0.36227833293378353
+    },
+    {
+      "label": "asset-probe-build",
+      "argv": [
+        "/Users/7457948/.cargo/bin/rustup",
+        "run",
+        "1.99.1",
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-integration-audit/final-source-review/asset-probe/Cargo.toml"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "environment_keys": [
+        "CARGO_BUILD_JOBS",
+        "CARGO_NET_OFFLINE",
+        "CARGO_TARGET_DIR",
+        "CARGO_TERM_COLOR",
+        "HOME",
+        "LANG",
+        "PATH",
+        "RUSTUP_TOOLCHAIN",
+        "TMPDIR"
+      ],
+      "toolchain": "1.99.1",
+      "offline": true,
+      "timeout_seconds": 240,
+      "output_limit_bytes_per_stream": 16777216,
+      "stdout_bytes": 0,
+      "stderr_bytes": 4457,
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c8827eac973771f433357400b262ea23ce151e7e4311e2de5bb2ae7d637f0231",
+      "truncated": false,
+      "elapsed_seconds": 17.54511662502773
+    },
+    {
+      "label": "asset-probe-result",
+      "argv": [
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/final-integration-audit/final-source-review/asset-probe-target/debug/krds-final-source-asset-probe",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/dist/final-coercion-internal/site"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "environment_keys": [
+        "LANG",
+        "PATH",
+        "TMPDIR"
+      ],
+      "toolchain": "1.99.1",
+      "offline": true,
+      "timeout_seconds": 30,
+      "output_limit_bytes_per_stream": 16777216,
+      "stdout_bytes": 2242,
+      "stderr_bytes": 0,
+      "exit_code": 0,
+      "stdout_sha256": "f5b2b0278e14061fcdfefbebcd5b1416ca278b16b2d90949a5e70192171f1ffe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false,
+      "elapsed_seconds": 0.7577082091011107
+    }
+  ]
+}

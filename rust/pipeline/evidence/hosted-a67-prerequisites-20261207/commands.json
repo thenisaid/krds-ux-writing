@@ -1,0 +1,786 @@
+{
+  "schema": "krds/a67-prerequisite-commands@1",
+  "commands": [
+    {
+      "label": "17-pinned-diff-help",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/17-pinned-diff-help.json",
+        "bytes": 25165,
+        "sha256": "bad8404571ca2f4c1b3c65b8611f01a4884c377d3c3387647625b06f36d7bad9",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "/opt/homebrew/bin/rust-anything",
+          "diff",
+          "--help"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "a4e76b56b3541ce6e0851ff1606bb614a6644289417f99da8d3413aa4b825d15",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/17-pinned-diff-help.stdout",
+          "bytes": 1465,
+          "sha256": "91463d5d0a60b16a2e5f1f3f210e3813761d8af83b68d7707b29dcae049b5203"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/17-pinned-diff-help.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "label": "18-full-resolved-locked-metadata",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/18-full-resolved-locked-metadata.json",
+        "bytes": 25286,
+        "sha256": "4ad5701b71f6a9fe654ccdbd278128d7a00e534b868835fb2ae44ee1ce5ceaad",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "cargo",
+          "+1.99.1",
+          "metadata",
+          "--locked",
+          "--format-version",
+          "1",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "034b38d3954cd2d74f7b74ef5e1c699198628c5353b046b9e29a22cf9b7c3e95",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/18-full-resolved-locked-metadata.stdout",
+          "bytes": 956478,
+          "sha256": "312be7cc84452a749967bda20a347fb404c42658a506e4314000e00784e737e2"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/18-full-resolved-locked-metadata.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "label": "19-fixture-custody-first",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/19-fixture-custody-first.json",
+        "bytes": 25205,
+        "sha256": "818da8f54b7e3f201883e7426b22c558ce73af2f4f00f30268c6497a9fcafcb2",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "rust/pipeline/target/a67-diagnostics-local-1/prepare-regression-fixtures.py"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "6e150ca13b6f9983eb7e16383079426d883272262169b8637392b3f1fcdf6149",
+      "exit_code": 1,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/19-fixture-custody-first.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/19-fixture-custody-first.stderr",
+          "bytes": 350,
+          "sha256": "b49553a97e2c8bd31392796626d47ab71558ac76b206815df34981038091831b"
+        }
+      }
+    },
+    {
+      "label": "20-verified-hosted-fixtures",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/20-verified-hosted-fixtures.json",
+        "bytes": 25475,
+        "sha256": "73fc02358baa5c0e904ef8288f6bf4272d337054d2075c2b6f70ae71fce84bb8",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "rust/pipeline/target/a67-diagnostics-local-1/prepare-regression-fixtures.py"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "6e150ca13b6f9983eb7e16383079426d883272262169b8637392b3f1fcdf6149",
+      "exit_code": 0,
+      "sources_unchanged": false,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/20-verified-hosted-fixtures.stdout",
+          "bytes": 705,
+          "sha256": "bff3afa83e80d50f4c3b5c56b6d568f9ddd532125e5a2ee4566db4040cfbc16b"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/20-verified-hosted-fixtures.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "label": "21-pinned-lift-traversal",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/21-pinned-lift-traversal.json",
+        "bytes": 25721,
+        "sha256": "472753f56de125b5eb879c2a856f42212fc862d201bc72d2066f759021f69846",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "rust/pipeline/target/a67-diagnostics-local-1/audit-pinned-lift.py"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "d7ce06d739207a507bd890b58954133899ae540cd06c7d6f2c0fadc3dfe08f1e",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/21-pinned-lift-traversal.stdout",
+          "bytes": 636,
+          "sha256": "02cf3167ea18915b9b2702991e59a7886a1f305cc310b807a124ece7186679ab"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/21-pinned-lift-traversal.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "label": "22-prerequisites-pinned-format",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/22-prerequisites-pinned-format.json",
+        "bytes": 26710,
+        "sha256": "fbe2cbf8275c147c904a235cf63230e8153bf97f2e9576a459e1f5ea72c941e4",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "cargo",
+          "+1.99.1",
+          "fmt",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "d62d71a015987a0b83fc7d4f34e4f48cb3aca2e87bad289599fe3808e86aaab7",
+      "exit_code": 0,
+      "sources_unchanged": false,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/22-prerequisites-pinned-format.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/22-prerequisites-pinned-format.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "label": "23-prerequisite-regressions",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/23-prerequisite-regressions.json",
+        "bytes": 27178,
+        "sha256": "4c11ea6b850bb1fd126de776905a008a7a40b30820c95c69c24f3011400592ee",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "cargo",
+          "+1.99.1",
+          "test",
+          "--locked",
+          "--release",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml",
+          "--test",
+          "recorder_contract",
+          "--test",
+          "native_prerequisite",
+          "--test",
+          "hosted_diagnostic_boundaries",
+          "--test",
+          "recording_clock_custody",
+          "--test",
+          "job_diagnostics",
+          "--test",
+          "coverage_policy",
+          "--test",
+          "proof_test_inputs",
+          "--test",
+          "native_app_custody",
+          "--test",
+          "lift_profile",
+          "--test",
+          "app_lift"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "45e0bc93eaae73901e9639878ae13342c038e69bb435544348412ae052c98796",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/23-prerequisite-regressions.stdout",
+          "bytes": 5143,
+          "sha256": "8e72293f9d35cf491b705027127d78da386c83bb495c615bf79d9e199191378a"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/23-prerequisite-regressions.stderr",
+          "bytes": 2603,
+          "sha256": "464815cb3daf78ecb7ca4657b61995265b72cd55844d369fe433068d43fb3598"
+        }
+      }
+    },
+    {
+      "label": "24-prerequisite-strict-clippy",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/24-prerequisite-strict-clippy.json",
+        "bytes": 26813,
+        "sha256": "c96230f5391b0dc33cfb8bfb10061ba5a28eb025a9f760cafa760eca7eda0806",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "cargo",
+          "+1.99.1",
+          "clippy",
+          "--locked",
+          "--release",
+          "--all-targets",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "b87fc199b3ffbf5d4e7c1ec58e431e23e79e97bd30a538ef2e0a9eee79c1a629",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/24-prerequisite-strict-clippy.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/24-prerequisite-strict-clippy.stderr",
+          "bytes": 447,
+          "sha256": "9681f137ad19ec974bddfaa32a15a10523d122fb39e03b7795940f44bd46c300"
+        }
+      }
+    },
+    {
+      "label": "25-final-source-custody",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/25-final-source-custody.json",
+        "bytes": 26718,
+        "sha256": "b3b3226f7e7593ccc99867ad6815af347641efd37d54ef541af14d8fb8597e8c",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "rust/pipeline/target/a67-diagnostics-local-1/seal-prerequisite-source.py",
+          "consumed-source-1"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "14d31f66e4b491eb3c934ec84819dcf1abc8dde4fcc40a9626ddc8cb9ac7053f",
+      "exit_code": 1,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/25-final-source-custody.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/25-final-source-custody.stderr",
+          "bytes": 416,
+          "sha256": "10a434a292f2abeb01ad4620b75730e47f089cd3393cb825d141612f2bdd9427"
+        }
+      }
+    },
+    {
+      "label": "26-sealed-source-custody",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/26-sealed-source-custody.json",
+        "bytes": 26720,
+        "sha256": "5c24e9929c914cd9f5688c1494efbc89ce1e007294f8194fdbf8bfce50835937",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "rust/pipeline/target/a67-diagnostics-local-1/seal-prerequisite-source.py",
+          "consumed-source-1"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "14d31f66e4b491eb3c934ec84819dcf1abc8dde4fcc40a9626ddc8cb9ac7053f",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/26-sealed-source-custody.stdout",
+          "bytes": 493,
+          "sha256": "e8e870c79b9ad38eb2a7171e8863feb65b13cbe00855f40487cd503505372ea3"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/26-sealed-source-custody.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "label": "27-final-coverage-regressions",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/27-final-coverage-regressions.json",
+        "bytes": 26832,
+        "sha256": "cac36bf435a493fc76cafa3751229d51772a47f1a3775814535a116833a50b37",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "cargo",
+          "+1.99.1",
+          "test",
+          "--locked",
+          "--release",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml",
+          "--test",
+          "recorder_contract",
+          "--test",
+          "coverage_policy"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "5a4edf53d514e8962d0abe417b15bb7e6f7addfd411de7365fdf127d4bb815f3",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/27-final-coverage-regressions.stdout",
+          "bytes": 1041,
+          "sha256": "d0932af31901a75842997cb9941d5adb596ec550c1c6f3227f59611e97aac531"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/27-final-coverage-regressions.stderr",
+          "bytes": 389,
+          "sha256": "b2baa96b5e8b8af3ca3f1553ccda158044b7939fa207b609d25f6ef9ad554b2e"
+        }
+      }
+    },
+    {
+      "label": "28-final-coverage-receipt-controls",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/28-final-coverage-receipt-controls.json",
+        "bytes": 26809,
+        "sha256": "81076a88ee7716d18ba538462bec5f19200493dda3ab31216a9bbb54e3fd02c6",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "cargo",
+          "+1.99.1",
+          "test",
+          "--locked",
+          "--release",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml",
+          "--lib",
+          "coverage::receipt_controls"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "413f8695dc5b392f7e849994eddbfaa88be5ef08e416e105b76495f42b69f01e",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/28-final-coverage-receipt-controls.stdout",
+          "bytes": 230,
+          "sha256": "b6cfee920e4a5e20b907e7fefd1db73dd91f6118876bf5e2de57759886f30c6d"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/28-final-coverage-receipt-controls.stderr",
+          "bytes": 272,
+          "sha256": "1fff7404ab722bbf64666c328486aec32e54afc514f4feb7c6e5833ab09b5ab9"
+        }
+      }
+    },
+    {
+      "label": "29-final-locked-release-cli",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/29-final-locked-release-cli.json",
+        "bytes": 26781,
+        "sha256": "a5ffab2c8f482243ea22f854eceea8e957eca84134171be221023b94472462ec",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "cargo",
+          "+1.99.1",
+          "build",
+          "--locked",
+          "--release",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml",
+          "--bin",
+          "krds-pipeline"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "b44acfe292af316b4332f07d72175e93ea63ff68023f4c6758fd8f0b01e3c66d",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/29-final-locked-release-cli.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/29-final-locked-release-cli.stderr",
+          "bytes": 62,
+          "sha256": "c2901d717a8126fbe5e38426d66c75fe57c2dffb464c4eb12a025c8c7f4ab824"
+        }
+      }
+    },
+    {
+      "label": "30-final-format-check",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/30-final-format-check.json",
+        "bytes": 26719,
+        "sha256": "d494786eb101c20b2c27a4431729899aec16ba7e057fe483eae3388e333b419c",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "cargo",
+          "+1.99.1",
+          "fmt",
+          "--manifest-path",
+          "rust/pipeline/Cargo.toml",
+          "--",
+          "--check"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "e5b854e60184aae349a067f4c26aecfda42cb3dfb1d855986637b2404adde704",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/30-final-format-check.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/30-final-format-check.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "label": "31-compile-source-observer",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/31-compile-source-observer.json",
+        "bytes": 26964,
+        "sha256": "a361a3fc2625b67db1a980e3e1cbd362c60f09aa33bae7b3a3beac99f6f2f17e",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "rustc",
+          "+1.99.1",
+          "--edition=2024",
+          "rust/pipeline/target/a67-diagnostics-local-1/observe-final.rs",
+          "--extern",
+          "krds_pipeline=rust/pipeline/target/release/libkrds_pipeline.rlib",
+          "-L",
+          "dependency=rust/pipeline/target/release/deps",
+          "-o",
+          "rust/pipeline/target/a67-diagnostics-local-1/observe-final"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "74813d007de6335bac1d907e8aaf7b6aa4d3d801aff3a46e1a41f153750ef33c",
+      "exit_code": 1,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/31-compile-source-observer.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/31-compile-source-observer.stderr",
+          "bytes": 355,
+          "sha256": "180858bd9399e4c7086118171531eba8cd8961f76642d0369a9a15553eb32bb4"
+        }
+      }
+    },
+    {
+      "label": "32-compile-bound-source-observer",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/32-compile-bound-source-observer.json",
+        "bytes": 27025,
+        "sha256": "2e4cdeeb64224700fa61dd87c7fda41901477c70867c2d9ddab54daf0d1c4669",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "rustc",
+          "+1.99.1",
+          "--edition=2024",
+          "-D",
+          "warnings",
+          "rust/pipeline/target/a67-diagnostics-local-1/observe-final.rs",
+          "--extern",
+          "krds_pipeline=rust/pipeline/target/release/deps/libkrds_pipeline-eb91eacb76a24189.rlib",
+          "-L",
+          "dependency=rust/pipeline/target/release/deps",
+          "-o",
+          "rust/pipeline/target/a67-diagnostics-local-1/observe-final"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "d119c34f338cf4e7bab284f59d7e7a6b8cb1ff96664ccdc743a7190411c77969",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/32-compile-bound-source-observer.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/32-compile-bound-source-observer.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "label": "33-native-contract-source-observation",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/33-native-contract-source-observation.json",
+        "bytes": 26941,
+        "sha256": "7ea4e7701496dbd6dd1989b002be296be27bd638929cb39baa03268bb1f8b40c",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "rust/pipeline/target/a67-diagnostics-local-1/observe-final",
+          "native-inputs",
+          "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-a67-prerequisites-20261207/native-prerequisite-source-inputs.json"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "b8b02b98278a0baff837f25a37c724fb3f445201fddfc8edd158b38e228f02e2",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/33-native-contract-source-observation.stdout",
+          "bytes": 80,
+          "sha256": "1e2546e90457b0ad8e71f0bc30c707355811902f107112966828b4a3ca63ae65"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/33-native-contract-source-observation.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "label": "34-actual-linux-matrix-diagnostics",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/34-actual-linux-matrix-diagnostics.json",
+        "bytes": 26778,
+        "sha256": "2dc8a136f192534c28acb7071aef39ab1235e5b91fe5bcac009526fe446251d1",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "rust/pipeline/target/a67-diagnostics-local-1/observe-final",
+          "matrix",
+          "rust/build/hosted-a67e187-1/resume-20261207-2/linux-extracted/gates"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "2aa1194e901ff97d30930b4f3e25b586565ccb3f8665dc9b3bd3fac58516c3ae",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/34-actual-linux-matrix-diagnostics.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/34-actual-linux-matrix-diagnostics.stderr",
+          "bytes": 66209,
+          "sha256": "89154d585eba968001e458267c107741a0fccb9d546369ff2abbf7bef5016db4"
+        }
+      }
+    },
+    {
+      "label": "35-post-build-source-custody",
+      "receipt": {
+        "path": "rust/pipeline/target/a67-diagnostics-local-1/35-post-build-source-custody.json",
+        "bytes": 26728,
+        "sha256": "52b1dd804ee28204ddad3f5cef8ee25e9bc5954f04735746e162f1be14e4bdf7",
+        "mode": 420
+      },
+      "command": {
+        "argv": [
+          "python3",
+          "rust/pipeline/target/a67-diagnostics-local-1/seal-prerequisite-source.py",
+          "consumed-source-2"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0",
+          "RUSTUP_TOOLCHAIN": "1.99.1",
+          "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target"
+        }
+      },
+      "command_sha256": "1db67254f9eb4e74e42c037f69c31fb6b1467b20d98b08652b3170b9a468a0dd",
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "streams": {
+        "stdout": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/35-post-build-source-custody.stdout",
+          "bytes": 493,
+          "sha256": "8ead37a4ffa9bafdcc7e0ca28cc7e4d10b68fdbb23108795d07981b3fca7f0ae"
+        },
+        "stderr": {
+          "path": "rust/pipeline/target/a67-diagnostics-local-1/35-post-build-source-custody.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "prior_diagnostics_commands_preserved_by_historical_delivery": true
+}

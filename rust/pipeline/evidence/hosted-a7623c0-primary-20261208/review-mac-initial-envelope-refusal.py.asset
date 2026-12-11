@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Bind the completed a762 Mac proof to unchanged canonical input bytes."""
+from pathlib import Path
+import hashlib
+import json
+import stat
+import subprocess
+
+root = Path(__file__).resolve().parents[3]
+area = Path(__file__).resolve().parent
+artifact = area / "macos-proof-artifact-1"
+published = "a7623c083f70c942c5574b1f55a88e2fff6357ff"
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def identity(path):
+    data = path.read_bytes()
+    return {"path": str(path.relative_to(root)), "bytes": len(data),
+            "sha256": digest(data), "mode": stat.S_IMODE(path.stat().st_mode)}
+
+
+def document(path):
+    return json.loads(path.read_bytes())
+
+
+inventory_path = root / "rust/pipeline/proofs/original-inventory.json"
+inventory = document(inventory_path)
+assert digest(inventory_path.read_bytes()) == "b58a7df9a257fe4042cd2a0ef3c9b988a0316bff18c6c9f0f631c3dc89e9b02f"
+staging = document(artifact / "staging.json")
+before = document(artifact / "proof-plan-before.json")
+after = document(artifact / "proof-plan-after.json")
+gates = document(artifact / "gates.json")
+reference = document(artifact / "reference-tests.json")
+vitest = document(artifact / "reference-vitest.json")
+custody = document(area / "macos-proof-artifact-1-custody.json")
+assert custody["archive_sha256"] == "11a9b34979d02f7d447ddae0a3772021182a89fe92f3cb0f9f0bfced17d31a0f"
+assert before["error"] is None and after == before
+assert before["plan"]["original"] == inventory
+assert staging["git_head"] == published and staging["source_unchanged"] is True
+assert gates["platform"] == "macos" and gates["passed"] is True and gates["complete"] is True
+assert gates["scheduled_units"] == gates["executed_units"] == len(gates["proofs"]) == 33
+assert gates["scheduled_cases"] == gates["matched_cases"] == inventory["cases"] == 6239
+assert gates["records_assertions_locks_unchanged"] is True
+assert gates["origin_sha256"] == "e5992ebb8836a77f610eb464c15cba53de7d8469e5ab420d3508f3c205fd4c26"
+assert gates["original_inventory_sha256"] == digest(inventory_path.read_bytes())
+required_checks = ["fmt", "clippy", "cargo test", "unsafe", "lockfile", "ported", "size",
+                   "literals", "tests", "error cases", "panics", "build", "coverage", "api", "behavior"]
+relocations = {row["path"]: row for row in staging["proof_root_relocations"]}
+original_inputs = {row["proof"]: row["files"] for row in before["plan"]["original_inputs"]}
+canonical = {}
+qualified = []
+for expected, observed in zip(inventory["proofs"], gates["proofs"], strict=True):
+    proof = expected["proof"]
+    assert observed["proof"] == proof and observed["selected_slot"]["original"] == expected
+    assert observed["selected_slot"]["selected_proof"] == proof
+    assert observed["cases"] == expected["cases"]
+    assert observed["cases_sha256"] == expected["cases_sha256"]
+    assert observed["passed"] is True and observed["inputs_unchanged"] is True
+    assert observed["inputs_before"] == observed["inputs_after"]
+    assert not observed["changed_proof_inputs"] and not observed["changed_guarded_inputs"]
+    for key in ["gate", "composite_validation_gate"]:
+        checks = observed[key]["checks"]
+        assert observed[key]["passed"] is True
+        assert [row["name"] for row in checks] == required_checks
+        assert all(row["passed"] is True for row in checks)
+    for leaf in ["cases.jsonl", "recorded-from.json", "rust-anything.json"]:
+        name = proof + "/" + leaf
+        path = root / name
+        row = identity(path)
+        seal = {key: row[key] for key in ["bytes", "sha256", "mode"]}
+        assert seal == staging["source_files"][name]
+        data = path.read_bytes()
+        for head in [published, inventory["published_source_head"]]:
+            assert subprocess.check_output(["git", "show", head + ":" + name], cwd=root) == data
+        staged = original_inputs[proof][name]
+        if leaf == "rust-anything.json":
+            moved = relocations[name]
+            assert moved["input_sha256"] == seal["sha256"]
+            assert moved["output_sha256"] == staged["sha256"]
+            assert moved["old_root"] == json.loads(data)["root"]
+            assert staged["mode"] == seal["mode"]
+            row["declared_staging_root_relocation"] = moved
+            row["private_staged_config_seal"] = staged
+        else:
+            assert staged == seal
+        canonical[name] = row
+    qualified.append({"proof": proof, "cases": observed["cases"],
+                      "all_required_checks_passed": True, "inputs_before_after_identical": True})
+assert len(canonical) == 99
+assert reference["passed"] is True and reference["tests"]["total"] == reference["tests"]["passed"] == 1966
+assert reference["tests"]["failed"] == 0 and not reference["changed_tracked_files"]
+assert vitest["success"] is True and vitest["numTotalTests"] == vitest["numPassedTests"] == 1966
+assert vitest["numFailedTests"] == vitest["numPendingTests"] == vitest["numTodoTests"] == 0
+raw = [identity(artifact / name) for name in ["staging.json", "proof-plan-before.json",
+       "proof-plan-after.json", "gates.json", "reference-tests.json", "reference-vitest.json"]]
+report = {"schema": "krds/primary-completed-mac-proof-custody@1", "published_head": published,
+          "github_run": 47880214277, "mac_full_proof_job": 146842602342,
+          "artifact_id": 16093690266, "archive_custody": identity(area / "macos-proof-artifact-1-custody.json"),
+          "canonical_origin": inventory["published_source_head"], "canonical_original_files": canonical,
+          "canonical_original_file_count": 99, "actual_host": "macos", "qualified_units": qualified,
+          "qualified_unit_count": 33, "qualified_cases": 6239, "required_gate_checks": required_checks,
+          "original_git_tests": reference["tests"], "raw_reports": raw,
+          "proof_plans_before_after_identical": True, "canonical_bytes_match_both_published_and_original_head": True,
+          "private_config_relocations_preserve_canonical_inputs": True,
+          "final_source_host_qualification": False,
+          "limitation": "This qualifies the completed published a762 Mac run only; new implementation publication still requires fresh actual-host qualification."}
+target = root / "rust/pipeline/evidence/hosted-a7623c0-primary-20261208/mac-full-proof-custody-1.json"
+with target.open("x") as output:
+    json.dump(report, output, ensure_ascii=False, indent=2)
+    output.write("\n")
+print(json.dumps({"report": identity(target), "units": 33, "cases": 6239,
+                  "canonical_files": 99, "original_git_tests": 1966}, ensure_ascii=False))

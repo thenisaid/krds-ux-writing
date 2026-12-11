@@ -1,0 +1,356 @@
+{
+  "schema": "rust-anything/analyze@1",
+  "language": "ts",
+  "summary": {
+    "packages": 1,
+    "source_files": 8,
+    "test_files": 1,
+    "ui_files": 0,
+    "loc": 3754,
+    "units": 7,
+    "ready": 5,
+    "caution": 1,
+    "blocked": 1,
+    "keep": 0,
+    "parse_errors": 0
+  },
+  "packages": [
+    {
+      "name": "extract",
+      "dir": "",
+      "order": 1,
+      "runtime": "node",
+      "workspace_deps": [],
+      "test_files": 1,
+      "units": [
+        "api.js",
+        "file-api.js",
+        "make-inputs.mjs",
+        "prepare.mjs",
+        "run-tests.mjs",
+        "source/",
+        "source/scripts/"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "api.js",
+      "package": "extract",
+      "files": [
+        "api.js"
+      ],
+      "loc": 74,
+      "wave": 1,
+      "readiness": 96,
+      "status": "blocked",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "dynamic-code",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "api.js:63"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "api.js:30",
+            "api.js:55"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 6,
+          "samples": [
+            "api.js:20",
+            "api.js:24",
+            "api.js:33"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "source/scripts/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 1,
+      "fan_in": 2,
+      "density": 2.7,
+      "priority": 78,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Uses dynamic code (eval, new Function or computed imports).",
+        "Imports `source/scripts/`: port it first, or port them together.",
+        "1 test file imports it directly."
+      ]
+    },
+    {
+      "id": "file-api.js",
+      "package": "extract",
+      "files": [
+        "file-api.js"
+      ],
+      "loc": 2,
+      "wave": 2,
+      "readiness": 100,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [],
+      "risks": [],
+      "internal_deps": [
+        "api.js"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0.0,
+      "priority": 58,
+      "exports": 1,
+      "bridgeable": 1,
+      "notes": [
+        "Imports `api.js`: port it first, or port them together."
+      ]
+    },
+    {
+      "id": "make-inputs.mjs",
+      "package": "extract",
+      "files": [
+        "make-inputs.mjs"
+      ],
+      "loc": 106,
+      "wave": 2,
+      "readiness": 92,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "make-inputs.mjs:103"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "make-inputs.mjs:105"
+          ]
+        },
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 8,
+          "samples": [
+            "make-inputs.mjs:10",
+            "make-inputs.mjs:87",
+            "make-inputs.mjs:90"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "api.js"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 10.4,
+      "priority": 84,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Imports `api.js`: port it first, or port them together."
+      ]
+    },
+    {
+      "id": "prepare.mjs",
+      "package": "extract",
+      "files": [
+        "prepare.mjs"
+      ],
+      "loc": 23,
+      "wave": 0,
+      "readiness": 100,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "prepare.mjs:18"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 4.3,
+      "priority": 69,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "run-tests.mjs",
+      "package": "extract",
+      "files": [
+        "run-tests.mjs"
+      ],
+      "loc": 6,
+      "wave": 0,
+      "readiness": 100,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0.0,
+      "priority": 58,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "source/",
+      "package": "extract",
+      "files": [
+        "source/jargon-dictionary.cjs",
+        "source/jargon-dictionary.js"
+      ],
+      "loc": 3312,
+      "wave": 0,
+      "readiness": 21,
+      "status": "caution",
+      "bridge": "napi-rs",
+      "platforms": [],
+      "risks": [],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0.0,
+      "priority": 23,
+      "exports": 0,
+      "bridgeable": 0,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    },
+    {
+      "id": "source/scripts/",
+      "package": "extract",
+      "files": [
+        "source/scripts/extract-jargon.cjs"
+      ],
+      "loc": 231,
+      "wave": 0,
+      "readiness": 80,
+      "status": "ready",
+      "bridge": "napi-rs",
+      "platforms": [
+        "node"
+      ],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 3,
+          "samples": [
+            "source/scripts/extract-jargon.cjs:202",
+            "source/scripts/extract-jargon.cjs:237",
+            "source/scripts/extract-jargon.cjs:276"
+          ]
+        },
+        {
+          "risk": "ordered-collections",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "source/scripts/extract-jargon.cjs:40",
+            "source/scripts/extract-jargon.cjs:175",
+            "source/scripts/extract-jargon.cjs:176"
+          ]
+        },
+        {
+          "risk": "json",
+          "severity": "low",
+          "count": 6,
+          "samples": [
+            "source/scripts/extract-jargon.cjs:118",
+            "source/scripts/extract-jargon.cjs:136",
+            "source/scripts/extract-jargon.cjs:228"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "source/scripts/extract-jargon.cjs:117",
+            "source/scripts/extract-jargon.cjs:127"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "source/scripts/extract-jargon.cjs:202",
+            "source/scripts/extract-jargon.cjs:237"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 1,
+      "density": 2.2,
+      "priority": 62,
+      "exports": 8,
+      "bridgeable": 8,
+      "notes": [
+        "Leaf: imports no other unit."
+      ]
+    }
+  ],
+  "start_here": [
+    "source/scripts/"
+  ],
+  "dependencies": []
+}

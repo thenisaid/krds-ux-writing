@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Retain the sealed pre-lint report and correct one technical code span."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import stat
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "rust/verification/app-lift/evidence/hosted-ba129-20261207"
+REPORT = ROOT / "rust/pipeline/evidence/hosted-ba12907-windows-reader-20261207/native-lock-transition-1/integrated-final-review.md"
+
+
+def row(path):
+    metadata = path.lstat()
+    return {"path": str(path.relative_to(ROOT)), "bytes": metadata.st_size,
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "mode": stat.S_IMODE(metadata.st_mode)}
+
+
+before = REPORT.read_bytes()
+assert hashlib.sha256(before).hexdigest() == "c7dc0c6a4f644603fa390e81717f5079d2a5648d319168156ad9127fcfe316dc"
+snapshot = REPORT.with_name("integrated-final-review-before-pr-lint.md.asset")
+snapshot.open("xb").write(before)
+old = b"exact original generation/HTTP locks"
+new = b"exact original `generation/HTTP` locks"
+assert before.count(old) == 1
+after = before.replace(old, new, 1)
+assert after.replace(new, old, 1) == before
+lint = ROOT / "rust/verification/pr-lint/20dbf95-committed-1/report.json"
+failure = json.loads(lint.read_text())
+assert failure["committed"] is True and failure["passed"] is False
+assert failure["live_head"] == "20dbf95df1b73f6f67f5c8acd272b9afdeb42175"
+assert failure["totals"]["new_errors"] == 1
+errors = [r for r in failure["paths"] if r.get("new_errors", 0)]
+assert len(errors) == 1 and errors[0]["path"] == str(REPORT.relative_to(ROOT))
+assert errors[0]["errors"][0]["match"] == "HTTP"
+lint_snapshot = OUT / "20dbf95-committed-pr-lint-first.json.asset"
+lint_snapshot.open("xb").write(lint.read_bytes())
+REPORT.write_bytes(after)
+assert REPORT.read_bytes() == after
+result = {"schema": "krds/sealed-review-code-span-correction@1",
+          "parent": failure["live_head"], "historical_report": {**row(snapshot), "original_path": str(REPORT.relative_to(ROOT))},
+          "published_after": row(REPORT), "first_committed_lint": row(lint_snapshot),
+          "exact_before_expression": old.decode(), "exact_after_expression": new.decode(),
+          "only_two_code_span_delimiters_added": True, "all_displayed_report_prose_unchanged": True,
+          "sealed_delivery_unchanged": row(REPORT.with_name("integrated-final-delivery.json")),
+          "sealed_delivery_report_is_historical_and_bound_to_snapshot": True,
+          "implementation_originals_and_assertions_changed": False,
+          "current_consumed_source_table_sha256": "5e78a754b0ab6dc434aa7912437e04b889ff39f586d27598d8c598d06cee9495"}
+target = OUT / "report-pr-lint-code-span-correction-1.json"
+target.open("x").write(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+print(json.dumps({"historical":row(snapshot),"current":row(REPORT),"correction":row(target)},indent=2))

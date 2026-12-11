@@ -1,0 +1,71 @@
+{
+  "schema": "krds/retained-source-position-audit-refusal@1",
+  "passed": false,
+  "reason": "AST call-parenthesis coordinates do not preserve the actual V8 caller frame bytes",
+  "earlier_source_position_receipt": {
+    "path": "rust/pipeline/evidence/hosted-92bca51-upstream-callback-counterparts-review-20261208/01-actual-node-source-positions.json",
+    "bytes": 985636,
+    "sha256": "71089e3831ab2c94b1c3af9612a419b6ed5cf44608e262ce72c8a8075e816111",
+    "mode": 420
+  },
+  "disagreements": [
+    {
+      "platform": "vercel",
+      "earlier_estimate": {
+        "source_url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/upstream-reference/fd64901/source/api/generate.js",
+        "line": 409,
+        "column": 52,
+        "column_units": "UTF-16",
+        "derivation": "call-open-paren",
+        "syntax": "reader.read()"
+      },
+      "actual_V8_call_site": {
+        "source_url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/upstream-reference/fd64901/source/api/generate.js",
+        "line": 409,
+        "column": 48,
+        "column_units": "UTF-16"
+      },
+      "compiler_instructions": [
+        {
+          "function": "",
+          "source_position_UTF16": 11506,
+          "bytecode_offset": 378,
+          "operation": "CallProperty0",
+          "operands": "r16, r17, [69]",
+          "stdout_line": 931,
+          "raw_instruction": "11506 E> 0x3b5cd04eb53a @  378 : 60 e9 e8 45       CallProperty0 r16, r17, [69]"
+        }
+      ]
+    },
+    {
+      "platform": "cloudflare",
+      "earlier_estimate": {
+        "source_url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/upstream-reference/fd64901/source/functions/api/generate.js",
+        "line": 366,
+        "column": 52,
+        "column_units": "UTF-16",
+        "derivation": "call-open-paren",
+        "syntax": "reader.read()"
+      },
+      "actual_V8_call_site": {
+        "source_url": "file:///Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/upstream-reference/fd64901/source/functions/api/generate.js",
+        "line": 366,
+        "column": 48,
+        "column_units": "UTF-16"
+      },
+      "compiler_instructions": [
+        {
+          "function": "",
+          "source_position_UTF16": 9904,
+          "bytecode_offset": 375,
+          "operation": "CallProperty0",
+          "operands": "r16, r17, [65]",
+          "stdout_line": 869,
+          "raw_instruction": " 9904 E> 0x111b52beb41f @  375 : 60 e9 e8 41       CallProperty0 r16, r17, [65]"
+        }
+      ]
+    }
+  ],
+  "earlier_estimate_or_first_compiler_stream_overwritten": false,
+  "normalized_into_success": false
+}

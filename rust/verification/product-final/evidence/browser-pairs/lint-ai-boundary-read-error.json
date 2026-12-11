@@ -1,0 +1,421 @@
+{
+  "name": "lint-ai-boundary-read-error",
+  "kind": "lint",
+  "options": {},
+  "original": {
+    "steps": [
+      {
+        "label": "ai-boundary-result",
+        "value": {
+          "aiSuggestBtn": {
+            "disabled": false
+          },
+          "aiSuggestText": {
+            "textContent": "연결이 끊겼습니다. 다시 시도해 주세요."
+          },
+          "aiSuggestCard": {
+            "display": "block"
+          },
+          "copyAiSuggestBtn": {
+            "disabled": true
+          },
+          "toast": {
+            "textContent": ""
+          },
+          "sinks": {
+            "requests": [
+              {
+                "url": "/api/generate",
+                "method": "POST",
+                "body": {
+                  "agencyName": "공공기관",
+                  "agencyType": "중앙행정기관",
+                  "mode": "rewrite",
+                  "samples": [
+                    "귀하",
+                    "다시 시도해 주세요."
+                  ]
+                },
+                "aborted": false
+              }
+            ],
+            "copies": [],
+            "confirmations": [
+              "감지된 문구 일부(최대 3개)가 외부 AI 서비스로 전송됩니다. 민감정보가 포함되지 않았는지 확인했나요?\n\n계속하려면 확인을 눌러주세요."
+            ],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "http://127.0.0.1:53453/lint.html",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/base-path.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/krds-lint.js?v=2",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/lint-ui.js?v=3",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.js",
+          "type": "script",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:53453/lint.html",
+          "status": 200,
+          "mime": "text/html; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "status": 200,
+          "mime": "text/css; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "status": 200,
+          "mime": "text/css; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/base-path.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/krds-lint.js?v=2",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/lint-ui.js?v=3",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.js",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        }
+      ],
+      "blocked": [],
+      "console": [],
+      "pageErrors": [],
+      "valuesReadBack": [
+        {
+          "id": "inputText",
+          "configured": "😀귀하의 신청이 반려되었습니다.\n다시 시도해 주세요.",
+          "actual": "😀귀하의 신청이 반려되었습니다.\n다시 시도해 주세요."
+        }
+      ],
+      "initializer": {
+        "href": "http://127.0.0.1:53453/lint.html",
+        "scripts": [
+          {
+            "src": "",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/shared/base-path.js",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/krds-lint.js?v=2",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/lint-ui.js?v=3",
+            "type": ""
+          },
+          {
+            "src": "http://127.0.0.1:53453/shared/drawer.js",
+            "type": ""
+          }
+        ],
+        "legacy": {
+          "linter": "object",
+          "markdown": "undefined",
+          "sanitizer": "undefined"
+        },
+        "csp": "default-src 'none'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net; script-src https://cdn.jsdelivr.net 'self' 'sha256-nVj/NnPbJL5e5wJ+7LC+cqhLvjQRyCIQRCka3ELZVak='; connect-src 'self'; img-src 'self' data:;",
+        "resources": [
+          {
+            "url": "http://127.0.0.1:53453/shared/drawer.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/base-path.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/jargon-dictionary.js?v=2",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/krds-lint.js?v=2",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/rulepack-schema.js?v=1",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/rulepack-validator.js?v=1",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/lint-ui.js?v=3",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/drawer.js",
+            "type": "script"
+          }
+        ],
+        "theme": "light"
+      }
+    }
+  },
+  "rust": {
+    "steps": [
+      {
+        "label": "ai-boundary-result",
+        "value": {
+          "aiSuggestBtn": {
+            "disabled": false
+          },
+          "aiSuggestText": {
+            "textContent": "연결이 끊겼습니다. 다시 시도해 주세요."
+          },
+          "aiSuggestCard": {
+            "display": "block"
+          },
+          "copyAiSuggestBtn": {
+            "disabled": true
+          },
+          "toast": {
+            "textContent": ""
+          },
+          "sinks": {
+            "requests": [
+              {
+                "url": "/api/generate",
+                "method": "POST",
+                "body": {
+                  "agencyName": "공공기관",
+                  "agencyType": "중앙행정기관",
+                  "mode": "rewrite",
+                  "samples": [
+                    "귀하",
+                    "다시 시도해 주세요."
+                  ]
+                },
+                "aborted": false
+              }
+            ],
+            "copies": [],
+            "confirmations": [
+              "감지된 문구 일부(최대 3개)가 외부 AI 서비스로 전송됩니다. 민감정보가 포함되지 않았는지 확인했나요?\n\n계속하려면 확인을 눌러주세요."
+            ],
+            "downloads": [],
+            "revoked": [],
+            "fileReads": 0,
+            "temporaryTextareas": 0
+          }
+        }
+      }
+    ],
+    "observations": {
+      "requests": [
+        {
+          "url": "http://127.0.0.1:53453/lint.html",
+          "type": "document",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "type": "stylesheet",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/boot.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web.js",
+          "type": "script",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web_bg.wasm",
+          "type": "fetch",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:53453/lint.html",
+          "status": 200,
+          "mime": "text/html"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+          "status": 200,
+          "mime": "text/css"
+        },
+        {
+          "url": "http://127.0.0.1:53453/shared/drawer.css",
+          "status": 200,
+          "mime": "text/css"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/boot.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web.js",
+          "status": 200,
+          "mime": "text/javascript"
+        },
+        {
+          "url": "http://127.0.0.1:53453/wasm/krds_web_bg.wasm",
+          "status": 200,
+          "mime": "application/wasm"
+        }
+      ],
+      "blocked": [],
+      "console": [],
+      "pageErrors": [],
+      "valuesReadBack": [
+        {
+          "id": "inputText",
+          "configured": "😀귀하의 신청이 반려되었습니다.\n다시 시도해 주세요.",
+          "actual": "😀귀하의 신청이 반려되었습니다.\n다시 시도해 주세요."
+        }
+      ],
+      "initializer": {
+        "href": "http://127.0.0.1:53453/lint.html",
+        "scripts": [
+          {
+            "src": "http://127.0.0.1:53453/wasm/boot.js",
+            "type": "module"
+          }
+        ],
+        "legacy": {
+          "linter": "undefined",
+          "markdown": "undefined",
+          "sanitizer": "undefined"
+        },
+        "csp": "default-src 'none'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; font-src https://cdn.jsdelivr.net; script-src https://cdn.jsdelivr.net 'self' 'sha256-nVj/NnPbJL5e5wJ+7LC+cqhLvjQRyCIQRCka3ELZVak=' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:;",
+        "resources": [
+          {
+            "url": "http://127.0.0.1:53453/shared/gnb-desktop.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/shared/drawer.css",
+            "type": "link"
+          },
+          {
+            "url": "http://127.0.0.1:53453/wasm/boot.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/wasm/krds_web.js",
+            "type": "script"
+          },
+          {
+            "url": "http://127.0.0.1:53453/wasm/krds_web_bg.wasm",
+            "type": "fetch"
+          }
+        ],
+        "theme": "light"
+      }
+    }
+  },
+  "differences": [],
+  "failures": [],
+  "unexpectedRustScripts": [],
+  "passed": true
+}

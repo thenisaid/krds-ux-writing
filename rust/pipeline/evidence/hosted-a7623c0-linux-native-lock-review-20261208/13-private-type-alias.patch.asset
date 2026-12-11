@@ -1,0 +1,13 @@
+--- a/rust/pipeline/src/native_lock_sync/qualification.rs
++++ b/rust/pipeline/src/native_lock_sync/qualification.rs
+@@ -957,7 +957,9 @@
+         ]
+     }
+ 
+-    fn after_inputs() -> Vec<(&'static str, &'static [u8], Option<&'static [u8]>)> {
++    type AfterInput = (&'static str, &'static [u8], Option<&'static [u8]>);
++
++    fn after_inputs() -> Vec<AfterInput> {
+         vec![
+             (
+                 "app",

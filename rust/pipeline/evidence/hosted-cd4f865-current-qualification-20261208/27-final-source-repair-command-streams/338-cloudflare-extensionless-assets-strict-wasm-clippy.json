@@ -1,0 +1,57 @@
+{
+  "schema": "krds/current-upstream-integration-command@1",
+  "command": [
+    "env",
+    "CARGO_TARGET_DIR=rust/build/hosted-a7623c0-1/current-cloudflare-source-target",
+    "cargo",
+    "+1.99.1",
+    "clippy",
+    "--locked",
+    "--release",
+    "--all-targets",
+    "--target",
+    "wasm32-unknown-unknown",
+    "--manifest-path",
+    "rust/cloudflare/Cargo.toml",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "command_sha256": "532f97558e8832be0e4bcc02ec847dd3dace76691c885ba7ff4a31ace294f784",
+  "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+  "started_utc": "2026-12-08T09:13:18.992997+00:00",
+  "elapsed_seconds": 27.840128750074655,
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 600,
+  "streams": {
+    "stdout": {
+      "path": "rust/build/hosted-a7623c0-1/338-cloudflare-extensionless-assets-strict-wasm-clippy.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    "stderr": {
+      "path": "rust/build/hosted-a7623c0-1/338-cloudflare-extensionless-assets-strict-wasm-clippy.stderr",
+      "bytes": 3398,
+      "sha256": "4ce42b2f5c8350d14edc10f6021b5968897e3fab38faa703257ccd913710d1d0",
+      "mode": 420
+    }
+  },
+  "observed_inputs_unchanged": true,
+  "source_observation_scope": "current integration inputs and immediate crate locks; final closure qualification is separate",
+  "source_observations": {
+    "source-before.json": {
+      "path": "rust/build/hosted-a7623c0-1/338-cloudflare-extensionless-assets-strict-wasm-clippy.source-before.json",
+      "bytes": 12189,
+      "sha256": "bd35426f12c650f1a3f5d09f59f34de92f1bbe710f989d8f94658ac74867a931",
+      "mode": 420
+    },
+    "source-after.json": {
+      "path": "rust/build/hosted-a7623c0-1/338-cloudflare-extensionless-assets-strict-wasm-clippy.source-after.json",
+      "bytes": 12189,
+      "sha256": "bd35426f12c650f1a3f5d09f59f34de92f1bbe710f989d8f94658ac74867a931",
+      "mode": 420
+    }
+  }
+}

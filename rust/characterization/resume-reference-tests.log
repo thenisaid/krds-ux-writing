@@ -1,0 +1,42 @@
+
+> krds-lint@0.1.2 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/7457948/orca/workspaces/KRDS/rust-service-migration
+
+ ❯ tests/verify-release-manifest.test.js (24 tests | 1 failed) 150ms
+     × exits 0 against the real repository state without mutating anything 128ms
+ ❯ tests/krds-lint.test.js (203 tests | 1 failed) 3767ms
+     × 레포 전체의 data-lint-ignore 사용처가 허용 스냅샷과 같다 3131ms
+ ❯ tests/gnb-desktop-css.test.js (90 tests | 1 failed) 10033ms
+     × gnb-desktop.css 를 링크하는 쪽은 정확히 이 9쪽뿐이다 9466ms
+ ❯ tests/css-token-contracts.test.js (1 test | 1 failed) 10210ms
+     × does not reference undefined CSS custom properties without a fallback 10209ms
+ ❯ tests/site-nav-consistency.test.js (16 tests | 1 failed) 10968ms
+     × [8] every html is classified: 정의(PAGE_MAP) 또는 NAV_EXEMPT(사유 포함) 10642ms
+ ❯ tests/nav-definition.test.js (68 tests | 1 failed) 9961ms
+     × 레포의 모든 HTML 이 PAGE_MAP 또는 NAV_EXEMPT 로 분류되어 있다 9944ms
+ ❯ tests/prompt-copy-pages.test.js (1 test | 1 failed) 10625ms
+     × loads the shared prompt copy script on every page that renders prompt copy buttons 10624ms
+ ❯ tests/skip-link-html.test.js (1 test | 1 failed) 10067ms
+     × provides a working skip link on every page with shared gnb chrome 10066ms
+ ❯ tests/mobile-chrome-html.test.js (1 test | 1 failed) 10319ms
+     × does not hide the primary gnb nav on small screens without an alternate menu path 10318ms
+ ❯ tests/site-links.test.js (2 tests | 2 failed) 17962ms
+     × avoids bare root home links in shared site chrome 11229ms
+     × keeps local hash links pointing at real section ids 6732ms
+ ❯ tests/html-expanded-controls.test.js (3 tests | 3 failed) 28459ms
+     × keeps button aria-expanded states wired to concrete same-page controls 10636ms
+     × keeps ids unique within each html document 6319ms
+     × keeps aria and label references wired to concrete same-page ids 11502ms
+ ❯ tests/base-path-html.test.js (3 tests | 3 failed) 28185ms
+     × loads the base-path helper exactly once on every page with deployed absolute links 10661ms
+     × avoids hardcoded same-site absolute domain anchors on pages that rely on base-path rewriting 5891ms
+     × loads the base-path helper before the shared nav script on pages that use shared navigation 11632ms
+
+ Test Files  12 failed | 52 passed (64)
+      Tests  17 failed | 1949 passed (1966)
+   Start at  02:43:27
+   Duration  29.38s (transform 1.69s, setup 0ms, import 14.43s, tests 159.65s, environment 4ms)
+

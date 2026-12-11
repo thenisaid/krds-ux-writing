@@ -1,0 +1,13 @@
+# Current upstream and deployment qualification
+
+The immutable upstream is now distributed as an exact Git archive containing all 232 original blobs and modes. Restoration verifies the fixed archive and unchanged manifest before creating source paths; existing partial or changed sources refuse without replacement. Four archive restoration and drift controls pass, alongside pinned pipeline formatting and strict locked release checks. The first publication lint failure from duplicated original documents remains preserved. The archive-only candidate is subject to the same native lint rules and all unchanged original and native requirements. The gate 253 result below belongs to its earlier frozen source version.
+
+The complete automatic upstream gate passes on the frozen current macOS ARM64 inputs. All six unchanged upstream configuration assertions, 1376 native callbacks, 688 equal repeat pairs, byte and mode drift refusals, actual thirty-second production deadlines and 72 installed native CLI comparisons pass. Missing counterparts, process refusals and original runtime fallbacks are zero. Exact source and command custody is in `09-final-complete-upstream-gate-delivery.json`.
+
+The first npm installation refusal in gate 248 is preserved. Its private source copy was below the pipeline Cargo workspace, and the CLI manifest had no standalone workspace boundary. Adding the empty workspace table changes only thirteen manifest bytes. The same nested installation, packed installations, interpreter-free execution and tampered-package refusals now pass; every canonical lock remains unchanged.
+
+The new workflow requires the upstream gate on both actual Mac and Linux hosts and retains the complete installed CLI and build streams. Fixed-version actionlint passes, and all 220 required npm stream, binary, archive and build evidence paths are included. This workflow and the current documentation are a subsequent source version requiring their own checkpoint.
+
+The separate Vercel preview diagnosis establishes the missing generated `shared.rs` and `generation-data.json` inputs and the first same-commit GitHub compiler error. The reviewed assembly correction is retained. The external preview's private internal Build Logs have not been obtained; GitHub evidence is not presented as those remote logs.
+
+All original proof inputs, 6239 recorded cases, 67 canonical locks and the current shared index remain exact. Historical callback, configuration, compilation and unknown-cause original index refusals retain their failed verdicts. Exact published-head host matrices, actual GUI, official/default provider and isolated-bootstrap runtimes and final product qualification remain mandatory before migration completion.

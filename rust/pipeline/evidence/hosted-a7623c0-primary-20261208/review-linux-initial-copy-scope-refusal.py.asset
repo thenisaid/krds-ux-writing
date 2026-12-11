@@ -1,0 +1,325 @@
+#!/usr/bin/env python3
+"""Review actual hosted lock bytes and resolved graphs without running the producer."""
+from pathlib import Path, PurePosixPath
+import base64
+import hashlib
+import json
+import os
+import stat
+import subprocess
+import tarfile
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[3]
+AREA = Path(__file__).resolve().parent
+ARTIFACT = AREA / "linux-complete-artifact-1/app-lift"
+OUT = ROOT / "rust/pipeline/evidence/hosted-a7623c0-primary-20261208/actual-native-lock-transition-1"
+FIXTURES = ROOT / "rust/pipeline/fixtures/native-lock-sync"
+HEAD = "a7623c083f70c942c5574b1f55a88e2fff6357ff"
+NATIVE = {"app": "krds-server", "server-rs": "server-rs", "domain-core": "domain-core",
+          "generation-core": "krds-generation-core", "http-host": "krds-http-host", "package": "krds-package"}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def seal(path):
+    assert not path.is_symlink() and path.is_file()
+    data = path.read_bytes()
+    return {"bytes": len(data), "sha256": sha(data), "mode": stat.S_IMODE(path.stat().st_mode)}
+
+
+def reference(path):
+    return {"path": str(path.relative_to(ROOT)), **seal(path)}
+
+
+def file_match(expected, actual):
+    kind = expected.get("kind", "file")
+    if kind == "file":
+        return actual.get("kind", "file") == "file" and all(expected[k] == actual[k] for k in ("bytes", "sha256", "mode"))
+    if kind == "directory":
+        return actual["kind"] == "directory" and expected["mode"] == actual["mode"]
+    if kind == "reference-fixture-symlink":
+        return actual["kind"] == kind and expected["target"] == actual["target"]
+    raise AssertionError((kind, expected))
+
+
+def package_key(package):
+    return json.dumps([package["name"], package["version"], package.get("source")], ensure_ascii=False, separators=(",", ":"))
+
+
+def stream(event, kind):
+    declared = event[kind]
+    path = ARTIFACT / Path(declared["path"]).name
+    actual = seal(path)
+    assert actual["bytes"] == declared["bytes"] and actual["sha256"] == declared["sha256"]
+    return path.read_bytes()
+
+
+assert not OUT.exists() and not FIXTURES.exists()
+custody = load(AREA / "linux-complete-artifact-1-custody.json")
+assert custody["archive_sha256"] == "94f6b78beb4ca8639b72efc8f22fcff1c1704cd089cea377f91c1f08b31bd901"
+assert sha((ROOT / custody["archive"]).read_bytes()) == custody["archive_sha256"]
+retained = {entry.get("path"): entry for entry in custody["entries"]}
+observed = load(ARTIFACT / "lift-native-lock-observations.json")
+copied = load(ARTIFACT / "app-lift-copy.json")
+commands = load(ARTIFACT / "commands.json")["events"]
+fixture_before = load(ARTIFACT / "lift-fixture-custody.json")
+fixture_after = load(ARTIFACT / "lift-fixture-custody-after-lift.json")
+protected = load(ARTIFACT / "lift-protected-inputs.json")["files"]
+failure = load(ARTIFACT / "app-lift.json")
+producer = load(ARTIFACT / "lift-report.json")
+tool = load(ARTIFACT / "lift-tool-observation.json")
+descriptor = load(ARTIFACT / "archives/lift-source-copy.tar.gz.json")
+archive = ARTIFACT / "archives/lift-source-copy.tar.gz"
+assert seal(archive)["bytes"] == descriptor["bytes"] and seal(archive)["sha256"] == descriptor["sha256"]
+assert descriptor["sha256"] == "deb0abb4775fc4a416744d22cac361e70b74a9abc4b1d88c0a8f7461cf79764f"
+assert copied["source_unchanged"] is True and copied["exact_bytes_paths_and_modes"] is True
+assert observed["full_resolution_observed"] is True and observed["qualification"] is False
+assert observed["additional_native_transitions_accepted"] is False and observed["error"] is None
+assert observed["after"] == observed["final_locks"]
+assert failure["passed"] is False and "app lift changed protected recording/test/port input: rust/app/Cargo.lock" in json.dumps(failure["errors"])
+assert fixture_before["passed"] is True and fixture_after["passed"] is True
+assert fixture_after["phase"] == "after-lift" and fixture_after["completed"] is True
+assert fixture_after["native_lock_cleanup_qualified"] is True
+assert fixture_after["source_inputs_unchanged"] is True and fixture_after["guarded_source_inputs_unchanged"] is True
+assert fixture_before["required_original_test_targets"] == fixture_after["required_original_test_targets"]
+assert len(fixture_after["resolved_dependency_reports"]) == 2
+assert producer["lifted"] is True and not producer["blockers"]
+assert producer["units"] == ["server-rs", "krds-http-host"]
+assert producer["replay"]["passed"] == producer["replay"]["total"] == 41
+assert producer["replay"]["skipped"] == 0 and not producer["replay"]["failures"]
+assert producer["replay"]["fallback"] == {"cases": 0, "total": 41, "rate": 0.0, "names": []}
+producer_events = [(index, event) for index, event in enumerate(commands)
+                   if event["name"] == "pinned automated app lift in exclusively owned original-path view"]
+assert len(producer_events) == 1
+producer_index, producer_event = producer_events[0]
+assert producer_event["exit_code"] == 0 and producer_event["timed_out"] is False and producer_event["signal"] is None
+assert producer_event["args"] == ["app", "lift", copied["output"], "--json"]
+assert producer_event == tool["process"] and stream(producer_event, "stdout") == (ARTIFACT / "lift-report.json").read_bytes()
+assert producer_index + 1 == fixture_after["first_event"]
+for attempt in fixture_after["attempts"]:
+    event = commands[attempt["event_index"]]
+    assert event == attempt["event"] and event["exit_code"] == 0 and not event["timed_out"] and event["signal"] is None
+    stream(event, "stdout")
+    stream(event, "stderr")
+
+source_scope = observed["phase_inputs"]
+wanted_payloads = {f"rust/{directory}/{leaf}" for directory in NATIVE for leaf in ("Cargo.lock", "Cargo.toml")}
+wanted = set(source_scope) | set(protected) | wanted_payloads
+actual = {}
+payloads = {}
+all_names = set()
+with tarfile.open(archive, "r:gz", encoding="utf-8", errors="surrogateescape") as source:
+    for member in source:
+        name = member.name.removeprefix("./")
+        if name == ".":
+            assert member.isdir()
+            continue
+        path = PurePosixPath(name)
+        assert not path.is_absolute() and ".." not in path.parts and name not in all_names
+        all_names.add(name)
+        if name not in wanted:
+            continue
+        if member.isdir():
+            row = {"kind": "directory", "mode": member.mode}
+        elif member.issym():
+            row = {"kind": "reference-fixture-symlink", "target": member.linkname}
+        else:
+            assert member.isfile() and not member.islnk()
+            data = source.extractfile(member).read()
+            row = {"kind": "file", "bytes": len(data), "sha256": sha(data), "mode": member.mode}
+            if name in wanted_payloads:
+                payloads[name] = data
+        actual[name] = row
+assert wanted <= actual.keys()
+for name, row in source_scope.items():
+    assert file_match(row, actual[name]), name
+allowed_lock_paths = {f"rust/{directory}/Cargo.lock" for directory in NATIVE if directory != "package"}
+guard_changes = []
+for name, before in protected.items():
+    if name in allowed_lock_paths:
+        assert file_match(observed["after"][name], actual[name]), name
+        guard_changes.append(name)
+    else:
+        assert file_match(before, actual[name]), name
+assert set(guard_changes) == allowed_lock_paths
+
+before_locks, after_locks, before_manifests, after_manifests, semantics = {}, {}, {}, {}, {}
+parsed_after = {}
+expected_removed = {
+    "app": set(), "generation-core": set(), "http-host": set(), "package": set(),
+    "domain-core": {"bumpalo", "cfg-if", "rustversion", "wasm-bindgen", "wasm-bindgen-macro", "wasm-bindgen-macro-support", "wasm-bindgen-shared"},
+    "server-rs": {"convert_case", "ctor", "libloading", "link-section", "napi", "napi-build", "napi-derive", "napi-derive-backend", "napi-sys", "nohash-hasher", "semver", "unicode-segmentation"},
+}
+for directory in NATIVE:
+    for leaf, old_rows, new_rows in (("Cargo.lock", before_locks, after_locks), ("Cargo.toml", before_manifests, after_manifests)):
+        name = f"rust/{directory}/{leaf}"
+        before_bytes = (ROOT / name).read_bytes()
+        assert subprocess.check_output(["git", "show", HEAD + ":" + name], cwd=ROOT) == before_bytes
+        old_rows[name] = seal(ROOT / name)
+        assert file_match(copied["files"][name], {"kind": "file", **old_rows[name]})
+        new_rows[name] = {key: actual[name][key] for key in ("bytes", "sha256", "mode")}
+        assert old_rows[name]["mode"] == new_rows[name]["mode"] == 0o644
+        if leaf != "Cargo.lock":
+            continue
+        assert old_rows[name] == observed["before"][name] and new_rows[name] == observed["after"][name]
+        original = tomllib.loads(before_bytes.decode())
+        native = tomllib.loads(payloads[name].decode())
+        parsed_after[directory] = native
+        old_packages = {package_key(p): p for p in original["package"]}
+        new_packages = {package_key(p): p for p in native["package"]}
+        assert not new_packages.keys() - old_packages.keys()
+        removed = [old_packages[key] for key in sorted(old_packages.keys() - new_packages.keys())]
+        assert {p["name"] for p in removed} == expected_removed[directory]
+        changes = []
+        for key, package in new_packages.items():
+            expected = old_packages[key].copy()
+            old_dependencies = expected.get("dependencies", [])
+            removed_edges = []
+            if directory != "package" and package["name"] == "domain-core":
+                assert old_dependencies.count("wasm-bindgen") == 1
+                removed_edges = ["wasm-bindgen"]
+            if directory == "server-rs" and package["name"] == "server-rs":
+                assert all(old_dependencies.count(edge) == 1 for edge in ["napi", "napi-build", "napi-derive"])
+                removed_edges = ["napi", "napi-build", "napi-derive"]
+            if removed_edges:
+                expected["dependencies"] = [edge for edge in old_dependencies if edge not in removed_edges]
+                changes.append({"package": package["name"], "removed_edges": removed_edges})
+            assert expected == package, (directory, package["name"])
+        assert {k: v for k, v in original.items() if k != "package"} == {k: v for k, v in native.items() if k != "package"}
+        semantics[directory] = {"original_packages": len(old_packages), "native_packages": len(new_packages),
+                                "removed_packages": removed, "only_removed_edges": changes,
+                                "all_surviving_versions_sources_checksums_and_other_fields_unchanged": True}
+assert before_locks["rust/package/Cargo.lock"] == after_locks["rust/package/Cargo.lock"]
+
+resolutions = {}
+metadata_receipts = []
+target_dirs = []
+for check in observed["checks"]:
+    directory = check["package"]
+    event = commands[check["event_index"]]
+    assert check["event"] == event and check["error"] is None
+    assert check["all_six_native_packages_unchanged"] is True
+    assert check["before"] == check["after"] == source_scope
+    assert event["exit_code"] == 0 and event["timed_out"] is False and event["signal"] is None
+    assert event["args"] == ["+1.99.1", "metadata", "--locked", "--format-version", "1", "--manifest-path", copied["output"] + f"/rust/{directory}/Cargo.toml"]
+    target = bytes(event["cargo_target_dir"]["Unix"]).decode()
+    assert target == check["cargo_target_dir"] and target not in target_dirs
+    target_dirs.append(target)
+    raw = stream(event, "stdout")
+    stream(event, "stderr")
+    metadata = json.loads(raw)
+    packages = sorted(parsed_after[directory]["package"], key=package_key)
+    identities = [{key: package.get(key) for key in ("name", "version", "source")} for package in packages]
+    by_key = {package_key(package): index for index, package in enumerate(packages)}
+    assert len(by_key) == len(packages)
+    assert set(by_key) == {package_key(package) for package in metadata["packages"]}
+    by_id = {package["id"]: by_key[package_key(package)] for package in metadata["packages"]}
+    nodes = {node["id"]: node for node in metadata["resolve"]["nodes"]}
+    assert len(nodes) == len(by_id) == len(identities) and set(nodes) == set(by_id)
+    pending, reachable = [metadata["resolve"]["root"]], set()
+    while pending:
+        node_id = pending.pop()
+        if node_id in reachable:
+            continue
+        reachable.add(node_id)
+        pending.extend(nodes[node_id]["dependencies"])
+    assert reachable == set(by_id)
+    graph = [None] * len(identities)
+    for node_id, node in nodes.items():
+        dependencies = [by_id[key] for key in node["dependencies"]]
+        assert len(dependencies) == len(set(dependencies))
+        graph[by_id[node_id]] = {"dependencies": sorted(dependencies), "features": sorted(node["features"])}
+    targets = []
+    for package in metadata["packages"]:
+        if package["source"] is not None:
+            continue
+        owner = next(d for d, name in NATIVE.items() if name == package["name"])
+        assert package["manifest_path"] == copied["output"] + f"/rust/{owner}/Cargo.toml"
+        local_targets = []
+        for target in package["targets"]:
+            prefix = copied["output"] + "/"
+            assert target["src_path"].startswith(prefix)
+            relative = target["src_path"][len(prefix):]
+            assert relative.startswith(f"rust/{owner}/") and source_scope[relative].get("kind", "file") == "file"
+            row = {key: value for key, value in target.items() if key != "src_path"}
+            row["src_path"] = relative
+            local_targets.append(row)
+        targets.append({"package": by_key[package_key(package)], "directory": owner,
+                        "targets": sorted(local_targets, key=lambda target: target["name"])})
+    root_package = next(package for package in metadata["packages"] if package["id"] == metadata["resolve"]["root"])
+    assert root_package["name"] == NATIVE[directory]
+    resolutions[directory] = {"package": NATIVE[directory], "packages": identities,
+                              "graph": graph, "root_package": by_id[metadata["resolve"]["root"]],
+                              "local_targets": sorted(targets, key=lambda target: target["directory"])}
+    metadata_receipts.append({"directory": directory, "event_index": check["event_index"],
+                             "stdout": reference(ARTIFACT / Path(event["stdout"]["path"]).name),
+                             "packages": len(identities), "reachable_nodes": len(reachable), "fresh_target": target})
+assert set(resolutions) == {"app", "server-rs", "domain-core", "package"}
+for transition in fixture_after["native_lock_transitions"]:
+    assert transition["original"] == before_locks[transition["path"]]
+    assert transition["qualified_native"] == after_locks[transition["path"]]
+
+OUT.mkdir()
+FIXTURES.mkdir(parents=True)
+fixture_files = []
+for directory in ["app", "server-rs", "domain-core"]:
+    for leaf in ["Cargo.lock", "Cargo.toml"]:
+        name = f"rust/{directory}/{leaf}"
+        path = FIXTURES / f"{directory}.{leaf}.asset"
+        path.open("xb").write(payloads[name])
+        os.chmod(path, actual[name]["mode"])
+        assert seal(path) == {key: actual[name][key] for key in ("bytes", "sha256", "mode")}
+        fixture_files.append(reference(path))
+for directory in NATIVE:
+    for leaf in ["Cargo.lock", "Cargo.toml"]:
+        path = OUT / f"{directory}.{leaf}.before.asset"
+        path.open("xb").write((ROOT / f"rust/{directory}/{leaf}").read_bytes())
+        os.chmod(path, 0o644)
+contract = {"schema": "krds/reviewed-actual-native-lock-transition@1", "published_source_head": HEAD,
+            "github_run": 47880214277, "artifact_id": 16093458467,
+            "artifact_sha256": custody["archive_sha256"], "producer_source_archive_sha256": descriptor["sha256"],
+            "original_locks": before_locks, "native_locks": after_locks,
+            "original_manifests": before_manifests, "native_manifests": after_manifests,
+            "additional_rows": ["rust/app/Cargo.lock", "rust/server-rs/Cargo.lock", "rust/domain-core/Cargo.lock"],
+            "unchanged_lock": "rust/package/Cargo.lock", "resolutions": resolutions,
+            "policy": "Only the three reviewed actual native transitions may be projected after the same-run successful pinned producer, opaque two-lock fixture proof, all four full resolved locked commands and unchanged complete native maps and receipt bytes/modes. Every other protected row remains frozen."}
+contract_path = FIXTURES / "reviewed-actual-native-lock-transition.json"
+contract_path.open("x").write(json.dumps(contract, ensure_ascii=False, indent=2) + "\n")
+report = {"schema": "krds/primary-actual-host-native-lock-review@1", "published_source_head": HEAD,
+          "github_run": 47880214277, "artifact_id": 16093458467,
+          "archive_custody": reference(AREA / "linux-complete-artifact-1-custody.json"),
+          "producer_archive": reference(archive), "raw_observation": reference(ARTIFACT / "lift-native-lock-observations.json"),
+          "original_locks": before_locks, "actual_native_locks": after_locks,
+          "original_manifests": before_manifests, "actual_native_manifests": after_manifests,
+          "semantic_changes": semantics, "full_resolution_commands": metadata_receipts,
+          "complete_native_source_scope": source_scope, "complete_native_scope_file_count": len(source_scope),
+          "all_complete_native_maps_match_actual_archive_bytes_modes_and_types": True,
+          "protected_file_count": len(protected), "only_actual_five_native_lock_guard_rows_changed": sorted(guard_changes),
+          "all_other_protected_bytes_modes_and_types_unchanged": True,
+          "original_fixture_targets_preserved": fixture_after["required_original_test_targets"],
+          "raw_fixture_before": reference(ARTIFACT / "lift-fixture-custody.json"),
+          "raw_fixture_after": reference(ARTIFACT / "lift-fixture-custody-after-lift.json"),
+          "raw_producer_observation": reference(ARTIFACT / "lift-tool-observation.json"),
+          "raw_failed_qualification": reference(ARTIFACT / "app-lift.json"),
+          "actual_pipeline_app_lift_passed": False, "raw_failure_preserved": failure["errors"],
+          "producer_replay": producer["replay"], "independent_final_app_runtime_qualified": False,
+          "additional_transitions_independently_reviewed_from_actual_host": True,
+          "source_only_candidates_are_not_qualifying_evidence": True,
+          "approved_runtime_contract": reference(contract_path), "exact_actual_after_fixture_bytes": fixture_files,
+          "source_correction_ready": False,
+          "limitation": "This is read-only actual-host evidence review, not a new successful pipeline or producer invocation. Final source qualification, complete app checks and final runtime remain required."}
+report_path = OUT / "actual-host-review.json"
+report_path.open("x").write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+for path in [archive, ARTIFACT / "lift-native-lock-observations.json", ARTIFACT / "commands.json",
+             ARTIFACT / "lift-fixture-custody-after-lift.json", ARTIFACT / "app-lift.json"]:
+    row = retained[str(path.relative_to(ROOT))]
+    assert row["sha256"] == seal(path)["sha256"] and row["observed_mode"] == seal(path)["mode"]
+print(json.dumps({"report": reference(report_path), "contract": reference(contract_path),
+                  "actual_additional_after_rows": {path: after_locks[path] for path in contract["additional_rows"]}}, ensure_ascii=False))

@@ -1,0 +1,108 @@
+from pathlib import Path
+import base64
+import hashlib
+import json
+import shutil
+
+ROOT = Path.cwd()
+OUT = ROOT / 'rust/pipeline/evidence/hosted-a67-prerequisites-20261207'
+ACTUAL = ROOT / 'rust/build/hosted-a67e187-1/resume-20261207-2/linux-extracted'
+FIXTURES = ROOT / 'rust/pipeline/tests/fixtures'
+
+
+def seal(path):
+    assert path.is_file() and not path.is_symlink(), path
+    raw = path.read_bytes()
+    return {'path': str(path.relative_to(ROOT)), 'bytes': len(raw),
+            'sha256': hashlib.sha256(raw).hexdigest(), 'mode': path.stat().st_mode & 0o777}
+
+
+def save(path, raw):
+    with path.open('xb') as stream:
+        stream.write(raw)
+    return seal(path)
+
+
+def serialized(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()
+
+
+prior = json.loads((OUT / 'before.json').read_bytes())
+for row in prior['snapshots'] + prior['actual_linux_inputs']:
+    assert seal(ROOT / row['snapshot']['path']) == row['snapshot']
+    if row['original']['path'] not in {
+        'rust/pipeline/src/coverage.rs', 'rust/pipeline/src/checks.rs',
+        'rust/pipeline/src/lib.rs', 'rust/pipeline/src/diagnostics.rs',
+    }:
+        assert seal(ROOT / row['original']['path']) == row['original'], row['original']['path']
+
+primary = ROOT / 'rust/build/hosted-a67e187-1/resume-20261207-3/25-primary-source-ready.json'
+assert seal(primary)['sha256'] == '0844dbc47fd8efb485156c002b8bdf9cbf6e47b53e9efc3f667e2ce175d65453'
+ready = json.loads(primary.read_bytes())
+assert ready['published_parent'] == 'a67e1874d29d5ae8fbf019418b5d7af5426e779e'
+assert len(ready['files']) == 13
+for row in ready['files']:
+    assert seal(ROOT / row['path']) == row, row['path']
+primary_copy = save(OUT / 'primary-source-ready.asset', primary.read_bytes())
+bundle = json.loads((ROOT / 'rust/default-build/bootstrap/bootstrap-manifest.json').read_bytes())
+assert len(bundle['inputs']) == 11
+for path, row in bundle['inputs'].items():
+    observed = seal(ROOT / path)
+    assert observed['bytes'] == row['bytes'] and observed['sha256'] == row['sha256'], path
+assert seal(ROOT / bundle['binary']['path']) == bundle['binary']
+save(OUT / 'verified-primary-source.json', serialized({
+    'schema': 'krds/consumed-final-primary-source@1', 'source_report': seal(primary),
+    'snapshot': primary_copy, 'all_13_current_file_identities_match': True,
+    'files': ready['files'], 'all_11_bootstrap_inputs_match': True,
+    'bootstrap_inputs': bundle['inputs'], 'shipped_binary': bundle['binary'],
+    'actual_host_qualification': False,
+}))
+
+matrix = ACTUAL / 'gates/gates.json'
+matrix_copy = save(FIXTURES / 'a67-linux-gates.asset', matrix.read_bytes())
+assert matrix_copy['sha256'] == seal(matrix)['sha256']
+captures = []
+for step, directory in [('gates', 'gate-linux-coverage'),
+                        ('app-lift', 'lift-linux-coverage'),
+                        ('original-coverage', 'original-linux-coverage')]:
+    for number in [1, 2]:
+        report_path = ACTUAL / step / directory / f'capture-{number}.json'
+        report = json.loads(report_path.read_bytes())
+        process = report['process']
+        assert process['exit_code'] == 2 and not process['timed_out']
+        assert report['passed'] is False and report['validation'] is None
+        assert '--json' in process['args'] and process['args'][process['args'].index('--count') + 1] == '0'
+        channels = {}
+        for channel in ['stdout', 'stderr']:
+            path = ACTUAL / step / Path(process[channel]['path']).name
+            observed = seal(path)
+            assert observed['sha256'] == process[channel]['sha256']
+            assert observed['bytes'] == process[channel]['bytes']
+            channels[channel] = {'source': observed, 'base64': base64.b64encode(path.read_bytes()).decode()}
+        assert b"unexpected argument '--json' found" in base64.b64decode(channels['stderr']['base64'])
+        fields = ['number', 'command', 'process', 'error', 'process_error', 'archive', 'archive_error',
+                  'proof_inputs_error', 'source_guard_error', 'source_error', 'inputs_unchanged',
+                  'passed', 'validation']
+        captures.append({'source_report': seal(report_path), 'step': step,
+                         'report': {key: report[key] for key in fields if key in report},
+                         'channels': channels})
+
+capture_value = {'schema': 'krds/actual-hosted-capture-diagnostic-fixture@1',
+                 'artifact_sha256': prior['linux_zip_sha256'],
+                 'fixture_kind': 'faithful field selection; full reports and archives remain retained',
+                 'captures': captures}
+capture_copy = save(FIXTURES / 'a67-linux-capture-failures.asset', serialized(capture_value))
+receipt = save(OUT / 'regression-fixture-custody.json', serialized({
+    'schema': 'krds/actual-hosted-regression-fixture-custody@1',
+    'verified_zip_sha256': prior['linux_zip_sha256'], 'entries': prior['linux_entry_count'],
+    'matrix_original': seal(matrix), 'matrix_exact_copy': matrix_copy,
+    'capture_projection': capture_copy,
+    'capture_sources': [{'report': item['source_report'],
+                         'streams': {name: value['source'] for name, value in item['channels'].items()}}
+                        for item in captures],
+    'all_six_capture_processes_failed_before_original_execution': True,
+    'macos_detailed_artifact_available': False,
+    'original_corpora_unchanged': True, 'qualification': False,
+}))
+print(json.dumps({'receipt': receipt, 'matrix': matrix_copy,
+                  'capture_failures': capture_copy, 'verified_primary_inputs': 13}, indent=2))

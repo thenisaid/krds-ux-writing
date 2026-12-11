@@ -1,0 +1,30 @@
+[package]
+name = "krds-desktop"
+version = "0.1.0"
+edition = "2024"
+publish = false
+exclude = ["build/**", ".windows-tools/**", "dist/**", "target/**", "characterization/**", "characterize.mjs", "main-check/**", "evidence/**"]
+
+[features]
+default = ["shell"]
+shell = ["dep:wry", "dep:tao", "dep:windows", "dep:objc2", "dep:objc2-foundation"]
+
+[[bin]]
+name = "krds-offline"
+path = "src/main.rs"
+required-features = ["shell"]
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+url = "2"
+wry = { version = "=0.58.2", optional = true }
+tao = { version = "=0.38.0", optional = true }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "=0.62.2", optional = true, features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_HiDpi"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = { version = "=0.6.5", optional = true }
+objc2-foundation = { version = "=0.3.2", optional = true, default-features = false, features = ["NSGeometry"] }
+
+[workspace]

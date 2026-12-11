@@ -1,0 +1,53 @@
+{
+  "schema": "krds/current-upstream-integration-command@1",
+  "command": [
+    "env",
+    "CARGO_TARGET_DIR=rust/build/hosted-a7623c0-1/current-pipeline-source-target",
+    "cargo",
+    "+1.99.1",
+    "build",
+    "--locked",
+    "--release",
+    "--manifest-path",
+    "rust/pipeline/Cargo.toml",
+    "--bin",
+    "krds-pipeline"
+  ],
+  "command_sha256": "a5d08cedfe9b03c9e990d132296a90b924f921d27c8037a0e69ed3125e186a1f",
+  "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+  "started_utc": "2026-12-08T09:30:42.989271+00:00",
+  "elapsed_seconds": 0.7142126248218119,
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 600,
+  "streams": {
+    "stdout": {
+      "path": "rust/build/hosted-a7623c0-1/356-final-versioned-pipeline-locked-release-build.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    "stderr": {
+      "path": "rust/build/hosted-a7623c0-1/356-final-versioned-pipeline-locked-release-build.stderr",
+      "bytes": 62,
+      "sha256": "8a816c956856af392dd5e6771f1fce2ccdfc04f2719a843fa82511eef2d20ec6",
+      "mode": 420
+    }
+  },
+  "observed_inputs_unchanged": true,
+  "source_observation_scope": "current integration inputs and immediate crate locks; final closure qualification is separate",
+  "source_observations": {
+    "source-before.json": {
+      "path": "rust/build/hosted-a7623c0-1/356-final-versioned-pipeline-locked-release-build.source-before.json",
+      "bytes": 12189,
+      "sha256": "8548e437ea45b10dd92659e4526dea45b4138e2b2a72935a048e22a4e42346dc",
+      "mode": 420
+    },
+    "source-after.json": {
+      "path": "rust/build/hosted-a7623c0-1/356-final-versioned-pipeline-locked-release-build.source-after.json",
+      "bytes": 12189,
+      "sha256": "8548e437ea45b10dd92659e4526dea45b4138e2b2a72935a048e22a4e42346dc",
+      "mode": 420
+    }
+  }
+}

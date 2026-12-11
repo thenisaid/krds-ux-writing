@@ -1,0 +1,1915 @@
+{
+  "at": "2026-12-05T19:32:26.543269+00:00",
+  "patterns": {
+    "process-construction": "\\bCommand::new|\\b(?:std|tokio)::process|\\.program\\(",
+    "literal-host-or-reference-path": "\\.(?:js|mjs|ts|py|sh)[\"\\']|scripts/",
+    "javascript-runtime-import": "\\bimport\\s*(?:\\(|[^;]*?\\bfrom\\s)|\\brequire\\s*\\(",
+    "dynamic-code-api": "\\b(?:eval\\s*\\(|new\\s+Function\\s*\\(|js_sys::eval|new_no_args\\s*\\()"
+  },
+  "source_roots": [
+    "rust/tools/src",
+    "rust/ci-core/src",
+    "rust/quality-core/src",
+    "rust/quality-rs/src",
+    "rust/pipeline/src",
+    "rust/package/src",
+    "rust/web/src",
+    "rust/web-common/src",
+    "rust/web-product/src",
+    "rust/extension/src",
+    "rust/native-support/src",
+    "rust/app/src",
+    "rust/release/src",
+    "rust/vercel/src",
+    "rust/cloudflare/src",
+    "rust/http-host/src"
+  ],
+  "input_count": 101,
+  "missing": [],
+  "files": [
+    {
+      "input": {
+        "path": "offline-app/electron/package.json",
+        "sha256": "7a3aadd61249e5a615e6f6df7622d7b968570213da51c91fe048ab097c795a4f",
+        "bytes": 345,
+        "consumed_at": "2026-12-05T19:32:26.408402+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/7a3aadd61249e5a615e6f6df7622d7b968570213da51c91fe048ab097c795a4f"
+      },
+      "matches": [
+        {
+          "line": 6,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"main\": \"main.js\","
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "package.json",
+        "sha256": "cc9d30e3282712c914b2bcd27e803b8c6521372257d09e235d201fdb78571a24",
+        "bytes": 1065,
+        "consumed_at": "2026-12-05T19:32:26.409723+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/cc9d30e3282712c914b2bcd27e803b8c6521372257d09e235d201fdb78571a24"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/app/src/main.rs",
+        "sha256": "41c1596f5464c9c661731f63cc39e2276650988abf9eb483300f996cfcc99bd9",
+        "bytes": 1079,
+        "consumed_at": "2026-12-05T19:32:26.410348+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/41c1596f5464c9c661731f63cc39e2276650988abf9eb483300f996cfcc99bd9"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/app/src/original.rs",
+        "sha256": "7e73d37c5886448b4ad5455615f6a1a2097ed1798e9c60d32c815e02c49627bf",
+        "bytes": 7492,
+        "consumed_at": "2026-12-05T19:32:26.412598+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/7e73d37c5886448b4ad5455615f6a1a2097ed1798e9c60d32c815e02c49627bf"
+      },
+      "matches": [
+        {
+          "line": 5,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "use std::process::{Child, Command, Stdio};"
+        },
+        {
+          "line": 64,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "let mut child = Command::new(resolve(program, port))"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/app/src/settings.rs",
+        "sha256": "742b9b00a274e23084c0246d1646f30d4889c2ee11e258478ad369779adaa2d4",
+        "bytes": 135,
+        "consumed_at": "2026-12-05T19:32:26.413811+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/742b9b00a274e23084c0246d1646f30d4889c2ee11e258478ad369779adaa2d4"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/app/src/units/mod.rs",
+        "sha256": "2063182398b30c6909d0f85247298a301d01ced4c54dcf5fb0cd4efde8808b25",
+        "bytes": 794,
+        "consumed_at": "2026-12-05T19:32:26.414184+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/2063182398b30c6909d0f85247298a301d01ced4c54dcf5fb0cd4efde8808b25"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/app/src/units/server.rs",
+        "sha256": "aa54a9c6996098f62ab7675d4074be85d1752dd2774d11ae8b5a3a7b4bb761c6",
+        "bytes": 744,
+        "consumed_at": "2026-12-05T19:32:26.414809+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/aa54a9c6996098f62ab7675d4074be85d1752dd2774d11ae8b5a3a7b4bb761c6"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/ci-core/src/comment.rs",
+        "sha256": "15bef90094ff229b92a595197b5626b6431f3803f0cc7ecbd54e8573fb0fe5a8",
+        "bytes": 6329,
+        "consumed_at": "2026-12-05T19:32:26.415694+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/15bef90094ff229b92a595197b5626b6431f3803f0cc7ecbd54e8573fb0fe5a8"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/ci-core/src/lib.rs",
+        "sha256": "d4c03acc8e868b327736e50f7404ce129a1ae16f102c4b9742d4991df6e3330a",
+        "bytes": 2646,
+        "consumed_at": "2026-12-05T19:32:26.418184+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/d4c03acc8e868b327736e50f7404ce129a1ae16f102c4b9742d4991df6e3330a"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/ci-core/src/manual.rs",
+        "sha256": "d6c6ca0dfc1be725d3b8e66d86d2768114cb8dd448760f90cd7cc66eb221fbf3",
+        "bytes": 6028,
+        "consumed_at": "2026-12-05T19:32:26.419072+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/d6c6ca0dfc1be725d3b8e66d86d2768114cb8dd448760f90cd7cc66eb221fbf3"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/ci-core/src/native.rs",
+        "sha256": "294c007c199d9f4b079b03354d79f86cf63565323c9a753180a20cf76854a19c",
+        "bytes": 12793,
+        "consumed_at": "2026-12-05T19:32:26.419943+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/294c007c199d9f4b079b03354d79f86cf63565323c9a753180a20cf76854a19c"
+      },
+      "matches": [
+        {
+          "line": 10,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "fn git(root: &Path, args: &[&str]) -> Option<std::process::Output> {"
+        },
+        {
+          "line": 11,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "Command::new(\"git\")"
+        },
+        {
+          "line": 32,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "let result = Command::new(custom)"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/ci-core/src/ops.rs",
+        "sha256": "98d264aafd0d5fa46503f23c7ef9db3c07e0267055e378540cea98dd3ec6ceb2",
+        "bytes": 7843,
+        "consumed_at": "2026-12-05T19:32:26.421277+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/98d264aafd0d5fa46503f23c7ef9db3c07e0267055e378540cea98dd3ec6ceb2"
+      },
+      "matches": [
+        {
+          "line": 181,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "let result = Command::new(command)"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/ci-core/src/ops_bytes.rs",
+        "sha256": "fd03ff0e0cd53663cd803abcc57fd29c7e19c336d32b33ec466bcb294aab9ee5",
+        "bytes": 3774,
+        "consumed_at": "2026-12-05T19:32:26.423054+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/fd03ff0e0cd53663cd803abcc57fd29c7e19c336d32b33ec466bcb294aab9ee5"
+      },
+      "matches": [
+        {
+          "line": 18,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "fn exit_status(status: std::process::ExitStatus) -> i32 {"
+        },
+        {
+          "line": 48,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "let result = match Command::new(\"vercel\")"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/ci-core/src/run.rs",
+        "sha256": "32fd949ad4bf0f9b12a8216b6d4f3cdef394775113c0e261b8317c93bd0e7399",
+        "bytes": 10616,
+        "consumed_at": "2026-12-05T19:32:26.424258+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/32fd949ad4bf0f9b12a8216b6d4f3cdef394775113c0e261b8317c93bd0e7399"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/ci-core/src/shell_bytes.rs",
+        "sha256": "bf702e125f766e83d45245c0c540fcad9da1d99a8732a8a8858ff5145c6a44f3",
+        "bytes": 14955,
+        "consumed_at": "2026-12-05T19:32:26.425451+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/bf702e125f766e83d45245c0c540fcad9da1d99a8732a8a8858ff5145c6a44f3"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/ci-core/src/workflow.rs",
+        "sha256": "07fbdcfd66d143ef6d443d64edc821d19278ec300570bc96760118e83a0941c3",
+        "bytes": 8491,
+        "consumed_at": "2026-12-05T19:32:26.426860+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/07fbdcfd66d143ef6d443d64edc821d19278ec300570bc96760118e83a0941c3"
+      },
+      "matches": [
+        {
+          "line": 203,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "match Command::new(\"git\")"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/cloudflare/src/assets.rs",
+        "sha256": "6c596759f2c224b43ff6604857e0e0029c799868e4988f1a48b3f6c230888816",
+        "bytes": 3646,
+        "consumed_at": "2026-12-05T19:32:26.427848+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/6c596759f2c224b43ff6604857e0e0029c799868e4988f1a48b3f6c230888816"
+      },
+      "matches": [
+        {
+          "line": 94,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "asset_path(\"/dictionary/%2Fserver.js\"),"
+        },
+        {
+          "line": 95,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"/dictionary/%2Fserver.js\""
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/cloudflare/src/lib.rs",
+        "sha256": "09d4590b1a7e69faf561acc2516bf310a36fccc7040e57d5ab8d91fcdc983d74",
+        "bytes": 8491,
+        "consumed_at": "2026-12-05T19:32:26.428506+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/09d4590b1a7e69faf561acc2516bf310a36fccc7040e57d5ab8d91fcdc983d74"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/dist/browser-final-initial/wasm/boot.js",
+        "sha256": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2",
+        "bytes": 125,
+        "consumed_at": "2026-12-05T19:32:26.429679+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2"
+      },
+      "matches": [
+        {
+          "line": 2,
+          "kinds": [
+            "literal-host-or-reference-path",
+            "javascript-runtime-import"
+          ],
+          "text": "import initialize from './krds_web.js';"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/dist/browser-final-initial/wasm/krds_web.js",
+        "sha256": "7e63814ace4eaccb68d71254bf51e48dfcc420a5c13fe0161805833e01de7725",
+        "bytes": 78403,
+        "consumed_at": "2026-12-05T19:32:26.430260+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/7e63814ace4eaccb68d71254bf51e48dfcc420a5c13fe0161805833e01de7725"
+      },
+      "matches": [
+        {
+          "line": 1337,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"./krds_web_bg.js\": import0,"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/extension/host/content-loader.js",
+        "sha256": "bbbf78fbc70b7788715112b6873b1e15e6dd39dd7ff8dcccd1372ca35341429d",
+        "bytes": 304,
+        "consumed_at": "2026-12-05T19:32:26.435546+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/bbbf78fbc70b7788715112b6873b1e15e6dd39dd7ff8dcccd1372ca35341429d"
+      },
+      "matches": [
+        {
+          "line": 3,
+          "kinds": [
+            "literal-host-or-reference-path",
+            "javascript-runtime-import"
+          ],
+          "text": "const module = await import(chrome.runtime.getURL('pkg/krds_extension.js'));"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/extension/host/page-hook.js",
+        "sha256": "9a201acfbe2daacd7e9d067c27c755c91a42d7411b4932ec7e30316514e1dd94",
+        "bytes": 792,
+        "consumed_at": "2026-12-05T19:32:26.436757+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/9a201acfbe2daacd7e9d067c27c755c91a42d7411b4932ec7e30316514e1dd94"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/extension/host/popup-loader.js",
+        "sha256": "49f91e6a0673d87f4933f8abc6385234f679d910066b62300099931338adee11",
+        "bytes": 183,
+        "consumed_at": "2026-12-05T19:32:26.437094+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/49f91e6a0673d87f4933f8abc6385234f679d910066b62300099931338adee11"
+      },
+      "matches": [
+        {
+          "line": 2,
+          "kinds": [
+            "literal-host-or-reference-path",
+            "javascript-runtime-import"
+          ],
+          "text": "import initializeWasm, { init_popup } from './pkg/krds_extension.js';"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/extension/src/bin/generate-icons.rs",
+        "sha256": "27b7ee658d7cbffe6afc272e71f5ec8a9e4aac3c6d359a7905aec98ad14872b9",
+        "bytes": 503,
+        "consumed_at": "2026-12-05T19:32:26.437434+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/27b7ee658d7cbffe6afc272e71f5ec8a9e4aac3c6d359a7905aec98ad14872b9"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/extension/src/content.rs",
+        "sha256": "8426132022c4dae46f8b53bb8edde656572475c68cdd2ceb79d320be8701f6fa",
+        "bytes": 11541,
+        "consumed_at": "2026-12-05T19:32:26.437794+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/8426132022c4dae46f8b53bb8edde656572475c68cdd2ceb79d320be8701f6fa"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/extension/src/core.rs",
+        "sha256": "7465bdc6d6c717b24000bff69e8246e33e9ff337647d223614a947689f7605c6",
+        "bytes": 11122,
+        "consumed_at": "2026-12-05T19:32:26.439119+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/7465bdc6d6c717b24000bff69e8246e33e9ff337647d223614a947689f7605c6"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/extension/src/icons.rs",
+        "sha256": "77c2f6fc819fdd9ccf4593cc4241d958e74737d359338463db6ccabe2307b838",
+        "bytes": 3009,
+        "consumed_at": "2026-12-05T19:32:26.441065+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/77c2f6fc819fdd9ccf4593cc4241d958e74737d359338463db6ccabe2307b838"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/extension/src/lib.rs",
+        "sha256": "0b71857f12daa9f6c7de2dd6afa62e903128e86456e726eb3e212c1991a0fbb3",
+        "bytes": 657,
+        "consumed_at": "2026-12-05T19:32:26.442094+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/0b71857f12daa9f6c7de2dd6afa62e903128e86456e726eb3e212c1991a0fbb3"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/extension/src/page_hook.rs",
+        "sha256": "30f37c65a04ec49a1d75202676cf239eb8f36931b44d6c3500e1270f3da6aadd",
+        "bytes": 524,
+        "consumed_at": "2026-12-05T19:32:26.442501+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/30f37c65a04ec49a1d75202676cf239eb8f36931b44d6c3500e1270f3da6aadd"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/extension/src/popup.rs",
+        "sha256": "d7e226666af2405f6e1fd7aaa4dc211b9035f49d3bd2c0f927f81e9199b03416",
+        "bytes": 5579,
+        "consumed_at": "2026-12-05T19:32:26.442920+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/d7e226666af2405f6e1fd7aaa4dc211b9035f49d3bd2c0f927f81e9199b03416"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/http-host/src/lib.rs",
+        "sha256": "b9daadca1472515d871913ef9f097fc31499c42dff70031ca6e02f045f050eae",
+        "bytes": 10905,
+        "consumed_at": "2026-12-05T19:32:26.444096+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/b9daadca1472515d871913ef9f097fc31499c42dff70031ca6e02f045f050eae"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/http-host/src/main.rs",
+        "sha256": "f0ab8b12a85252b17bb9d506561d9b41af757f06be39b31fe8e2abb4687b40b5",
+        "bytes": 256,
+        "consumed_at": "2026-12-05T19:32:26.445503+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/f0ab8b12a85252b17bb9d506561d9b41af757f06be39b31fe8e2abb4687b40b5"
+      },
+      "matches": [
+        {
+          "line": 6,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "std::process::exit(1);"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/http-host/src/preview.rs",
+        "sha256": "cab4f69420892bdf9388f863656b9111459ecb39039082f663d5122b81658967",
+        "bytes": 779,
+        "consumed_at": "2026-12-05T19:32:26.445833+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/cab4f69420892bdf9388f863656b9111459ecb39039082f663d5122b81658967"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/http-host/src/settings.rs",
+        "sha256": "05327bec35fda473f8cbf5743d3a63ed2683bcd86043ee6d858fd832cbb9096d",
+        "bytes": 6857,
+        "consumed_at": "2026-12-05T19:32:26.446184+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/05327bec35fda473f8cbf5743d3a63ed2683bcd86043ee6d858fd832cbb9096d"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/native-support/src/chrome.rs",
+        "sha256": "4cee555ffad549616666157050a03ee905764bf88abaa6bfbee16c001d8682d7",
+        "bytes": 27341,
+        "consumed_at": "2026-12-05T19:32:26.447080+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/4cee555ffad549616666157050a03ee905764bf88abaa6bfbee16c001d8682d7"
+      },
+      "matches": [
+        {
+          "line": 205,
+          "kinds": [
+            "dynamic-code-api"
+          ],
+          "text": "fn eval(&mut self, expression: &str) -> Result<Value, String> {"
+        },
+        {
+          "line": 321,
+          "kinds": [
+            "dynamic-code-api"
+          ],
+          "text": "let state = self.eval(&expression)?;"
+        },
+        {
+          "line": 372,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": ".join(\"scripts/verify-real-chrome.py\")"
+        },
+        {
+          "line": 486,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "let child = Command::new(&options.executable)"
+        },
+        {
+          "line": 581,
+          "kinds": [
+            "dynamic-code-api"
+          ],
+          "text": "let mut results = json!({\"backdrop_present_before_sample\":cdp.eval(\"document.querySelectorAll('.krds-inline-lint-backdrop').length > 0\")?});"
+        },
+        {
+          "line": 585,
+          "kinds": [
+            "dynamic-code-api"
+          ],
+          "text": "let marks = cdp.eval(\"document.querySelectorAll('mark.krds-inline-lint-mark').length\")?;"
+        },
+        {
+          "line": 593,
+          "kinds": [
+            "dynamic-code-api"
+          ],
+          "text": "let popover=cdp.eval(\"(() => {const es=document.querySelectorAll('.krds-inline-lint-popover');if(es.length>1) throw new Error('popover strict locator expected one element');const e=es[0];if(!e)return {visible:false,text:null};const r=e.getBoundingClientRect(),s=getComputedStyle(e);const visible=r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none';return {visible,text:visible?e.innerText:null};})()\")?;"
+        },
+        {
+          "line": 600,
+          "kinds": [
+            "dynamic-code-api"
+          ],
+          "text": "let context = cdp.eval(\"({language:navigator.language,languages:Array.from(navigator.languages),locale:new Intl.DateTimeFormat().resolvedOptions().locale,light:matchMedia('(prefers-color-scheme: light)').matches,dark:matchMedia('(prefers-color-scheme: dark)').matches,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,forcedColors:matchMedia('(forced-colors: active)').matches,contrast:matchMedia('(prefers-contrast: more)').matches,viewport:{width:innerWidth,height:innerHeight},screen:{width:screen.width,height:screen.height},focused:document.hasFocus()})\")?;"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/native-support/src/json_syntax.rs",
+        "sha256": "a296bcc595e8e34d24e560086ccd12fa25848ee6046584e3d14420d9537af457",
+        "bytes": 7169,
+        "consumed_at": "2026-12-05T19:32:26.449413+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/a296bcc595e8e34d24e560086ccd12fa25848ee6046584e3d14420d9537af457"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/native-support/src/lib.rs",
+        "sha256": "6043948c39ef12df5cefa433db00b52ed579767b1840754596af92bd1c250dd9",
+        "bytes": 85,
+        "consumed_at": "2026-12-05T19:32:26.450426+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/6043948c39ef12df5cefa433db00b52ed579767b1840754596af92bd1c250dd9"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/native-support/src/main.rs",
+        "sha256": "5fdabaaa64e43966f2781ca4ef4a8a31fa8f0d5a2c9e767aa2b37e61c18f5391",
+        "bytes": 1340,
+        "consumed_at": "2026-12-05T19:32:26.450862+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/5fdabaaa64e43966f2781ca4ef4a8a31fa8f0d5a2c9e767aa2b37e61c18f5391"
+      },
+      "matches": [
+        {
+          "line": 22,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "std::process::exit(1);"
+        },
+        {
+          "line": 29,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "std::process::exit(status);"
+        },
+        {
+          "line": 33,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "std::process::exit(1);"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/native-support/src/owl.rs",
+        "sha256": "48d08f8c6a9b5e854d9504c014b227b8f8d6e642bd249e5b520cd5aacbc90015",
+        "bytes": 20653,
+        "consumed_at": "2026-12-05T19:32:26.451409+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/48d08f8c6a9b5e854d9504c014b227b8f8d6e642bd249e5b520cd5aacbc90015"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/native-support/src/platform.rs",
+        "sha256": "bfb53c4ad53be172c591a6651d98b36ac621500728d69cb8a7e1e9735ac61574",
+        "bytes": 1839,
+        "consumed_at": "2026-12-05T19:32:26.453416+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/bfb53c4ad53be172c591a6651d98b36ac621500728d69cb8a7e1e9735ac61574"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/native-support/src/port.rs",
+        "sha256": "79a8ac6a6d65824ff5c1641f5fcc174f6afaba812d943645d08c7b5bd0fe3086",
+        "bytes": 5969,
+        "consumed_at": "2026-12-05T19:32:26.454106+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/79a8ac6a6d65824ff5c1641f5fcc174f6afaba812d943645d08c7b5bd0fe3086"
+      },
+      "matches": [
+        {
+          "line": 31,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"export-owl\" | \"export-owl.py\" => run_owl(root),"
+        },
+        {
+          "line": 32,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"switch-ai-mode\" | \"switch-ai-mode.sh\" => switch::run_switch_at("
+        },
+        {
+          "line": 35,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "&root.join(\"scripts/switch-ai-mode.sh\").to_string_lossy(),"
+        },
+        {
+          "line": 37,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"verify-real-chrome\" | \"verify-real-chrome.py\" => chrome::run_chrome(args, root),"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/native-support/src/pycompat.rs",
+        "sha256": "8839df8b0fff213ab4465dca71e98135979d0f1a3ca33e3191b2f114e09367bc",
+        "bytes": 6298,
+        "consumed_at": "2026-12-05T19:32:26.455066+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/8839df8b0fff213ab4465dca71e98135979d0f1a3ca33e3191b2f114e09367bc"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/native-support/src/pydata.rs",
+        "sha256": "2b76a734641d70eb71ecc63e47e67f608c6589e9231f76be14460ec5aed229da",
+        "bytes": 30671,
+        "consumed_at": "2026-12-05T19:32:26.456417+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/2b76a734641d70eb71ecc63e47e67f608c6589e9231f76be14460ec5aed229da"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/native-support/src/switch.rs",
+        "sha256": "7db0a2e111bac8d0760c9ef21214a7d0bb1cca7f597592399f06d91d62134741",
+        "bytes": 16563,
+        "consumed_at": "2026-12-05T19:32:26.459104+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/7db0a2e111bac8d0760c9ef21214a7d0bb1cca7f597592399f06d91d62134741"
+      },
+      "matches": [
+        {
+          "line": 436,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": ".join(\"scripts/switch-ai-mode.sh\")"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/native-support/src/trace.rs",
+        "sha256": "ec1e5ec1a80d8af8d91d7061e67ed8b66a9e2a8a5c3a03e678c9b52dd367e782",
+        "bytes": 6293,
+        "consumed_at": "2026-12-05T19:32:26.460738+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/ec1e5ec1a80d8af8d91d7061e67ed8b66a9e2a8a5c3a03e678c9b52dd367e782"
+      },
+      "matches": [
+        {
+          "line": 99,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "&root.join(\"scripts/export-owl.py\").to_string_lossy(),"
+        },
+        {
+          "line": 163,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "&root.join(\"scripts/export-owl.py\").to_string_lossy(),"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/package/src/lib.rs",
+        "sha256": "19e54c2ee08b8a5627921df888fc3d64fccf2a2d1057bb94161295a79acf009c",
+        "bytes": 10552,
+        "consumed_at": "2026-12-05T19:32:26.461561+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/19e54c2ee08b8a5627921df888fc3d64fccf2a2d1057bb94161295a79acf009c"
+      },
+      "matches": [
+        {
+          "line": 37,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "let loader = format!(\"{}wasm/boot.js\", \"../\".repeat(depth));"
+        },
+        {
+          "line": 230,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "generated_javascript: vec![\"wasm/krds_web.js\".into()],"
+        },
+        {
+          "line": 231,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "host_glue: vec![\"wasm/boot.js\".into()],"
+        },
+        {
+          "line": 259,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "for name in [\"krds_web.js\", \"krds_web_bg.wasm\"] {"
+        },
+        {
+          "line": 267,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "out.join(\"wasm/boot.js\"),"
+        },
+        {
+          "line": 268,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "include_bytes!(\"../../web/host/boot.js\"),"
+        },
+        {
+          "line": 271,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "manifest.assets.push(asset(out, Path::new(\"wasm/boot.js\"))?);"
+        },
+        {
+          "line": 289,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "assert!(output.contains(\"../../wasm/boot.js\"));"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/package/src/main.rs",
+        "sha256": "79d8cad315305092344412d7615a88267338b3fb53a6fec226335ddcd7fa7354",
+        "bytes": 1498,
+        "consumed_at": "2026-12-05T19:32:26.462995+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/79d8cad315305092344412d7615a88267338b3fb53a6fec226335ddcd7fa7354"
+      },
+      "matches": [
+        {
+          "line": 28,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "std::process::exit(2);"
+        },
+        {
+          "line": 41,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "std::process::exit(1);"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/pipeline/src/bytes.rs",
+        "sha256": "74991173f2e6196c75230dd94c99fb25b17d49897a0149c0980fb249a964576f",
+        "bytes": 5686,
+        "consumed_at": "2026-12-05T19:32:26.463531+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/74991173f2e6196c75230dd94c99fb25b17d49897a0149c0980fb249a964576f"
+      },
+      "matches": [
+        {
+          "line": 23,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "let script = workspace.join(\"rust/characterization/ci-byte-boundaries.py\");"
+        },
+        {
+          "line": 69,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "let operation_script = workspace.join(\"rust/characterization/ci-ops-byte-boundaries.py\");"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/pipeline/src/checks.rs",
+        "sha256": "453817732ac25631c79baad654faf9e736a1f5b3bfc7a742e698139771b37c2c",
+        "bytes": 10879,
+        "consumed_at": "2026-12-05T19:32:26.464595+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/453817732ac25631c79baad654faf9e736a1f5b3bfc7a742e698139771b37c2c"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/pipeline/src/cli.rs",
+        "sha256": "3302021b93c089e7671dd43189d3d38d69a8a9c6296f0c7101ef29fa9f489403",
+        "bytes": 8485,
+        "consumed_at": "2026-12-05T19:32:26.465844+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/3302021b93c089e7671dd43189d3d38d69a8a9c6296f0c7101ef29fa9f489403"
+      },
+      "matches": [
+        {
+          "line": 206,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": ".join(format!(\"{time}-{}-{sequence}\", std::process::id())))"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/pipeline/src/desktop.rs",
+        "sha256": "3d79277aa8319712c041e92701fc9fcfb02697d6cda21a851d40a91041b8dc22",
+        "bytes": 9980,
+        "consumed_at": "2026-12-05T19:32:26.466898+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/3d79277aa8319712c041e92701fc9fcfb02697d6cda21a851d40a91041b8dc22"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/pipeline/src/files.rs",
+        "sha256": "416da111d31feef30b40fdad578d84686dd8289ae1cadeaaadbb82171a3bacc8",
+        "bytes": 7560,
+        "consumed_at": "2026-12-05T19:32:26.468347+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/416da111d31feef30b40fdad578d84686dd8289ae1cadeaaadbb82171a3bacc8"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/pipeline/src/fixtures.rs",
+        "sha256": "241678366e613d97ae9e5baafc4d417562a8c1fd3153911cd6272a15897391f5",
+        "bytes": 4296,
+        "consumed_at": "2026-12-05T19:32:26.469341+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/241678366e613d97ae9e5baafc4d417562a8c1fd3153911cd6272a15897391f5"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/pipeline/src/lib.rs",
+        "sha256": "3e835604c8c0c680097418e805803457c7d6a7146448aee4b4b047c4277e17b2",
+        "bytes": 621,
+        "consumed_at": "2026-12-05T19:32:26.470065+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/3e835604c8c0c680097418e805803457c7d6a7146448aee4b4b047c4277e17b2"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/pipeline/src/main.rs",
+        "sha256": "40d7142874f825bbc3f57923a03c9d3c624eb8cf3ab55816ca0e3d91017fc4dd",
+        "bytes": 482,
+        "consumed_at": "2026-12-05T19:32:26.470506+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/40d7142874f825bbc3f57923a03c9d3c624eb8cf3ab55816ca0e3d91017fc4dd"
+      },
+      "matches": [
+        {
+          "line": 15,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "std::process::exit(2);"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/pipeline/src/platform.rs",
+        "sha256": "bc032cb6ccca3032aadb53a2875002b4a010bcd37a69c5692a1fb15a18b44bcb",
+        "bytes": 9768,
+        "consumed_at": "2026-12-05T19:32:26.470972+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/bc032cb6ccca3032aadb53a2875002b4a010bcd37a69c5692a1fb15a18b44bcb"
+      },
+      "matches": [
+        {
+          "line": 118,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "files::p(&tooling.join(\"build-vercel.mjs\"))?,"
+        },
+        {
+          "line": 133,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "files::p(&tooling.join(\"verify-vercel.mjs\"))?,"
+        },
+        {
+          "line": 166,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "files::p(&tooling.join(\"node_modules/wrangler/bin/wrangler.js\"))?,"
+        },
+        {
+          "line": 183,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "files::p(&tooling.join(\"verify-cloudflare.mjs\"))?,"
+        },
+        {
+          "line": 226,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "&[files::p(&tooling.join(\"audit-artifacts.mjs\"))?],"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/pipeline/src/products.rs",
+        "sha256": "a355f54a5eff941a861604e930acbb1eec0e5f05da8d77adfaa2b56e43b87a0d",
+        "bytes": 19332,
+        "consumed_at": "2026-12-05T19:32:26.472258+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/a355f54a5eff941a861604e930acbb1eec0e5f05da8d77adfaa2b56e43b87a0d"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/pipeline/src/reference.rs",
+        "sha256": "c820c82a355fd1834411d4033c412e69a2d403ba3752a4f00d56b8a0d7c541a9",
+        "bytes": 8765,
+        "consumed_at": "2026-12-05T19:32:26.474027+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/c820c82a355fd1834411d4033c412e69a2d403ba3752a4f00d56b8a0d7c541a9"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/pipeline/src/runner.rs",
+        "sha256": "f6bb571f1700d082a1f83055522ce55f8b4962a1759bfced6522374e74c4042a",
+        "bytes": 7967,
+        "consumed_at": "2026-12-05T19:32:26.476347+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/f6bb571f1700d082a1f83055522ce55f8b4962a1759bfced6522374e74c4042a"
+      },
+      "matches": [
+        {
+          "line": 7,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "use std::process::Command;"
+        },
+        {
+          "line": 38,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "let mut command = Command::new(program);"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/pipeline/src/stage.rs",
+        "sha256": "04123280cc66f23bc1f3beaf36c550a7b55325a6789ec2bc844d46b9ac9bee69",
+        "bytes": 26558,
+        "consumed_at": "2026-12-05T19:32:26.477616+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/04123280cc66f23bc1f3beaf36c550a7b55325a6789ec2bc844d46b9ac9bee69"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/quality-core/src/lib.rs",
+        "sha256": "2e3b35d9a624cbe48b1402b91277f67d7d67b3a9d25627af99b02c2cd393d706",
+        "bytes": 11210,
+        "consumed_at": "2026-12-05T19:32:26.480237+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/2e3b35d9a624cbe48b1402b91277f67d7d67b3a9d25627af99b02c2cd393d706"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/quality-rs/src/js.rs",
+        "sha256": "8f794d8b2a512f4e3dbc8c3f1c563d719fc1e9c3fe02695c5544e020a4f9ad2c",
+        "bytes": 9011,
+        "consumed_at": "2026-12-05T19:32:26.481419+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/8f794d8b2a512f4e3dbc8c3f1c563d719fc1e9c3fe02695c5544e020a4f9ad2c"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/quality-rs/src/lib.rs",
+        "sha256": "cb30b4a89c818f0ef66f4dd90ee4ba0ce7b88886445d6dc89aae77ff0b3ca146",
+        "bytes": 5250,
+        "consumed_at": "2026-12-05T19:32:26.482462+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/cb30b4a89c818f0ef66f4dd90ee4ba0ce7b88886445d6dc89aae77ff0b3ca146"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/quality-rs/src/port.rs",
+        "sha256": "23e4ead24362cfaeb143e5f51ef02752253ab50a0299f8d538eec05e779ba2c6",
+        "bytes": 612,
+        "consumed_at": "2026-12-05T19:32:26.483225+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/23e4ead24362cfaeb143e5f51ef02752253ab50a0299f8d538eec05e779ba2c6"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/quality-rs/src/wire.rs",
+        "sha256": "99df4f9b25562e760b88b1916b33a4e7de126006e258c10f9dba78b3544caf80",
+        "bytes": 19630,
+        "consumed_at": "2026-12-05T19:32:26.483608+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/99df4f9b25562e760b88b1916b33a4e7de126006e258c10f9dba78b3544caf80"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/release/src/audit.rs",
+        "sha256": "a6ae458718de2d98bc1b15cef4b103ff36045ff958c56acfffdb3843af086c37",
+        "bytes": 30087,
+        "consumed_at": "2026-12-05T19:32:26.485491+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/a6ae458718de2d98bc1b15cef4b103ff36045ff958c56acfffdb3843af086c37"
+      },
+      "matches": [
+        {
+          "line": 65,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"site/wasm/boot.js\","
+        },
+        {
+          "line": 66,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "include_bytes!(\"../../web/host/boot.js\"),"
+        },
+        {
+          "line": 69,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"offline/dist/offline-loader.js\","
+        },
+        {
+          "line": 70,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "include_bytes!(\"../../web-product/host/offline-loader.js\"),"
+        },
+        {
+          "line": 73,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"extension/page-hook.js\","
+        },
+        {
+          "line": 74,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "include_bytes!(\"../../extension/host/page-hook.js\"),"
+        },
+        {
+          "line": 77,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"extension/content-loader.js\","
+        },
+        {
+          "line": 78,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "include_bytes!(\"../../extension/host/content-loader.js\"),"
+        },
+        {
+          "line": 81,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"extension/popup-loader.js\","
+        },
+        {
+          "line": 82,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "include_bytes!(\"../../extension/host/popup-loader.js\"),"
+        },
+        {
+          "line": 281,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "|| emitted_files != vec![format!(\"{stem}.js\"), format!(\"{stem}_bg.wasm\")]"
+        },
+        {
+          "line": 287,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "let javascript = format!(\"{package}/{stem}.js\");"
+        },
+        {
+          "line": 289,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "let js_bytes = manifest::read(&temporary.path().join(format!(\"{stem}.js\")))?;"
+        },
+        {
+          "line": 641,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "let bytes = manifest::read(&root.join(\"offline/dist/offline-wasm-bytes.js\"))?;"
+        },
+        {
+          "line": 696,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "format!(\"{}wasm/boot.js\", \"../\".repeat(depth)),"
+        },
+        {
+          "line": 704,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "(\"dist/krds_web_product.js\".into(), String::new()),"
+        },
+        {
+          "line": 705,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "(\"dist/offline-wasm-bytes.js\".into(), String::new()),"
+        },
+        {
+          "line": 706,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "(\"dist/offline-loader.js\".into(), String::new()),"
+        },
+        {
+          "line": 709,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "vec![(\"popup-loader.js\".into(), \"module\".into())]"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/release/src/build.rs",
+        "sha256": "1f7a57de17d3cfcb41e2c1096b73c4d9c35184bafa876d874f7f7d9713475feb",
+        "bytes": 23204,
+        "consumed_at": "2026-12-05T19:32:26.488005+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/1f7a57de17d3cfcb41e2c1096b73c4d9c35184bafa876d874f7f7d9713475feb"
+      },
+      "matches": [
+        {
+          "line": 467,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "for name in [\"krds_extension.js\", \"krds_extension_bg.wasm\"] {"
+        },
+        {
+          "line": 477,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "for name in [\"page-hook.js\", \"content-loader.js\", \"popup-loader.js\"] {"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/release/src/cli.rs",
+        "sha256": "70a787e5ca8b9f17f896b0b15a26361657a30d6721d6cbe9f786392e22dcd469",
+        "bytes": 5873,
+        "consumed_at": "2026-12-05T19:32:26.490091+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/70a787e5ca8b9f17f896b0b15a26361657a30d6721d6cbe9f786392e22dcd469"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/release/src/lib.rs",
+        "sha256": "216cdcbfb868b120c64027728ce865c0c1f7acd3b0c3efd08cadf5437470a1fb",
+        "bytes": 409,
+        "consumed_at": "2026-12-05T19:32:26.491623+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/216cdcbfb868b120c64027728ce865c0c1f7acd3b0c3efd08cadf5437470a1fb"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/release/src/main.rs",
+        "sha256": "42f9154237e911f3efa27b67ff8b46b6da5c145d95b5f8ca6b476646bd21ed72",
+        "bytes": 455,
+        "consumed_at": "2026-12-05T19:32:26.492242+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/42f9154237e911f3efa27b67ff8b46b6da5c145d95b5f8ca6b476646bd21ed72"
+      },
+      "matches": [
+        {
+          "line": 11,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "std::process::exit(code);"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/release/src/manifest.rs",
+        "sha256": "5434c2c18f9fff6f820815543a04718ddfd5a9c1efc44090557a3924df83f194",
+        "bytes": 10246,
+        "consumed_at": "2026-12-05T19:32:26.492734+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/5434c2c18f9fff6f820815543a04718ddfd5a9c1efc44090557a3924df83f194"
+      },
+      "matches": [
+        {
+          "line": 220,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"site/wasm/krds_web.js\""
+        },
+        {
+          "line": 221,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "| \"offline/dist/krds_web_product.js\""
+        },
+        {
+          "line": 222,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "| \"extension/pkg/krds_extension.js\" => ("
+        },
+        {
+          "line": 226,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"site/wasm/boot.js\""
+        },
+        {
+          "line": 227,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "| \"offline/dist/offline-loader.js\""
+        },
+        {
+          "line": 228,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "| \"extension/page-hook.js\""
+        },
+        {
+          "line": 229,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "| \"extension/content-loader.js\""
+        },
+        {
+          "line": 230,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "| \"extension/popup-loader.js\" => ("
+        },
+        {
+          "line": 234,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"offline/dist/offline-wasm-bytes.js\" => ("
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/release/src/process.rs",
+        "sha256": "6bd8a91c2d5ca97a1b0f4367fa4f450be15c82e88b6f0f96379d10b5901a149e",
+        "bytes": 6225,
+        "consumed_at": "2026-12-05T19:32:26.493888+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/6bd8a91c2d5ca97a1b0f4367fa4f450be15c82e88b6f0f96379d10b5901a149e"
+      },
+      "matches": [
+        {
+          "line": 167,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "let mut command = Command::new(executable);"
+        },
+        {
+          "line": 186,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "let mut command = Command::new(program);"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/release/src/verify/http.rs",
+        "sha256": "c605582446e7e1e64aedd04c15122488a5ea47e5e184bc663bae5993219a3396",
+        "bytes": 20944,
+        "consumed_at": "2026-12-05T19:32:26.494744+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/c605582446e7e1e64aedd04c15122488a5ea47e5e184bc663bae5993219a3396"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/release/src/verify/lint.rs",
+        "sha256": "e932e4f46b327297d0364dfc357280427dabb14fe952a2c04c608f6dec9874c5",
+        "bytes": 12413,
+        "consumed_at": "2026-12-05T19:32:26.496641+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/e932e4f46b327297d0364dfc357280427dabb14fe952a2c04c608f6dec9874c5"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/release/src/verify.rs",
+        "sha256": "b6c3f53e7e21df8c73c4ffcdc5295eb3f7e7fc874ce2bd1101bb9dc9ac24743b",
+        "bytes": 22448,
+        "consumed_at": "2026-12-05T19:32:26.498427+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/b6c3f53e7e21df8c73c4ffcdc5295eb3f7e7fc874ce2bd1101bb9dc9ac24743b"
+      },
+      "matches": [
+        {
+          "line": 118,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "let mut command = Command::new(release.join(if preview {"
+        },
+        {
+          "line": 515,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"/wasm/krds_web.js\","
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/tools/src/main.rs",
+        "sha256": "0b4358d57279ef6f43759364cade975bff581af08f8ea78376ed7aae701a44c2",
+        "bytes": 3008,
+        "consumed_at": "2026-12-05T19:32:26.500347+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/0b4358d57279ef6f43759364cade975bff581af08f8ea78376ed7aae701a44c2"
+      },
+      "matches": [
+        {
+          "line": 26,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "std::process::exit(2);"
+        },
+        {
+          "line": 44,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "std::process::exit(code);"
+        },
+        {
+          "line": 72,
+          "kinds": [
+            "process-construction"
+          ],
+          "text": "std::process::exit(code);"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/vercel/src/lib.rs",
+        "sha256": "f80ba038ce704f9b39a02c0a47a686e47a199887776828679e497f021cfd2345",
+        "bytes": 5102,
+        "consumed_at": "2026-12-05T19:32:26.500886+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/f80ba038ce704f9b39a02c0a47a686e47a199887776828679e497f021cfd2345"
+      },
+      "matches": [
+        {
+          "line": 139,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "\"/server.js\","
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/web/host/boot.js",
+        "sha256": "dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2",
+        "bytes": 125,
+        "consumed_at": "2026-12-05T19:32:26.501634+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/dc10ffcb413bda21dde69702277a9f7fc8804527ff70fcfac14ad26dac5396b2"
+      },
+      "matches": [
+        {
+          "line": 2,
+          "kinds": [
+            "literal-host-or-reference-path",
+            "javascript-runtime-import"
+          ],
+          "text": "import initialize from './krds_web.js';"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/web/src/lib.rs",
+        "sha256": "8dce16652f497ee1d2d40e423d916542b3d0e108460b0215a69cc8444d55bb50",
+        "bytes": 1456,
+        "consumed_at": "2026-12-05T19:32:26.502321+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/8dce16652f497ee1d2d40e423d916542b3d0e108460b0215a69cc8444d55bb50"
+      },
+      "matches": [
+        {
+          "line": 16,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "if let Some(prefix) = url.pathname().strip_suffix(\"/wasm/boot.js\") {"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/web-common/src/archive.rs",
+        "sha256": "db645bf82d3d2f071a8e94a8dab086782c9649f646c7641f631433b11eac1201",
+        "bytes": 9955,
+        "consumed_at": "2026-12-05T19:32:26.502758+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/db645bf82d3d2f071a8e94a8dab086782c9649f646c7641f631433b11eac1201"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-common/src/before_after.rs",
+        "sha256": "8b37a1cc61754f01298009089c40bcf6960b574315d5ca52c2b5d9c875c9d3a7",
+        "bytes": 18412,
+        "consumed_at": "2026-12-05T19:32:26.503838+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/8b37a1cc61754f01298009089c40bcf6960b574315d5ca52c2b5d9c875c9d3a7"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-common/src/dictionary.rs",
+        "sha256": "053abc840958ad338e177a350a20ed44c206f4fb7a942ee8a6841e3b233014e6",
+        "bytes": 7883,
+        "consumed_at": "2026-12-05T19:32:26.505482+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/053abc840958ad338e177a350a20ed44c206f4fb7a942ee8a6841e3b233014e6"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-common/src/dom.rs",
+        "sha256": "684c06aaa037154ceb46b66fac690c4edcafd5c19f33e8d3f133ffee19b39b9e",
+        "bytes": 11048,
+        "consumed_at": "2026-12-05T19:32:26.506572+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/684c06aaa037154ceb46b66fac690c4edcafd5c19f33e8d3f133ffee19b39b9e"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-common/src/functional.rs",
+        "sha256": "7567d691b825c1e2733ac1aab9ce130ff9eb283b12c6fbb3dfa9ccefe85aed7b",
+        "bytes": 35824,
+        "consumed_at": "2026-12-05T19:32:26.507979+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/7567d691b825c1e2733ac1aab9ce130ff9eb283b12c6fbb3dfa9ccefe85aed7b"
+      },
+      "matches": [
+        {
+          "line": 280,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": ".rfind(\"/shared/base-path.js\")"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/web-common/src/graph.rs",
+        "sha256": "0e9b92ef8bf01b3d6c711aee26fbe47429e7918017f55d137ab3e4227a9fa740",
+        "bytes": 65850,
+        "consumed_at": "2026-12-05T19:32:26.511044+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/0e9b92ef8bf01b3d6c711aee26fbe47429e7918017f55d137ab3e4227a9fa740"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-common/src/graph_physics.rs",
+        "sha256": "873cfbb642c4e4b33b3257baede3f8c4f12b16c744d048944bcb392564a7878d",
+        "bytes": 10780,
+        "consumed_at": "2026-12-05T19:32:26.516215+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/873cfbb642c4e4b33b3257baede3f8c4f12b16c744d048944bcb392564a7878d"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-common/src/graph_radar.rs",
+        "sha256": "fa7d90a531173c4ec61a2ab7694ef59070d5a6c1c37d6a7a6de0e2a54430e0c3",
+        "bytes": 38394,
+        "consumed_at": "2026-12-05T19:32:26.517380+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/fa7d90a531173c4ec61a2ab7694ef59070d5a6c1c37d6a7a6de0e2a54430e0c3"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-common/src/home.rs",
+        "sha256": "9256559228e3dfc22053e73f2c5c6743221bec7488cc790896d47f97832ad6a2",
+        "bytes": 12461,
+        "consumed_at": "2026-12-05T19:32:26.520492+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/9256559228e3dfc22053e73f2c5c6743221bec7488cc790896d47f97832ad6a2"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-common/src/lib.rs",
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088",
+        "bytes": 2827,
+        "consumed_at": "2026-12-05T19:32:26.522081+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-common/src/ontology.rs",
+        "sha256": "f30f0dc180ae7fdc1d745c2a83adbbf0d524ab244eba22bf463563bdf370db6e",
+        "bytes": 10579,
+        "consumed_at": "2026-12-05T19:32:26.522783+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/f30f0dc180ae7fdc1d745c2a83adbbf0d524ab244eba22bf463563bdf370db6e"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-common/src/presentations.rs",
+        "sha256": "ae7f47e9152c2b028ab09bb93b6a30cf4480b69757ebe55a40190b38ad8fd35d",
+        "bytes": 23394,
+        "consumed_at": "2026-12-05T19:32:26.524078+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/ae7f47e9152c2b028ab09bb93b6a30cf4480b69757ebe55a40190b38ad8fd35d"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-common/src/shared.rs",
+        "sha256": "e51da7762a3b5f710de4a5bdbfeb84273a3fe9b8c4036c59a049dab459105158",
+        "bytes": 36490,
+        "consumed_at": "2026-12-05T19:32:26.526156+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/e51da7762a3b5f710de4a5bdbfeb84273a3fe9b8c4036c59a049dab459105158"
+      },
+      "matches": [
+        {
+          "line": 31,
+          "kinds": [
+            "literal-host-or-reference-path"
+          ],
+          "text": "if src.contains(\"shared/base-path.js\") {"
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "rust/web-product/host/offline-loader.js",
+        "sha256": "4ffd261cc033b8afd62047981fa904becc81a00cfd96ce433eb154c9b4d367b5",
+        "bytes": 345,
+        "consumed_at": "2026-12-05T19:32:26.529166+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/4ffd261cc033b8afd62047981fa904becc81a00cfd96ce433eb154c9b4d367b5"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-product/src/core.rs",
+        "sha256": "37075954dbddc0f5120b23e1bdcb4de08273e0462e78a30df06090497c0f42c9",
+        "bytes": 36872,
+        "consumed_at": "2026-12-05T19:32:26.529516+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/37075954dbddc0f5120b23e1bdcb4de08273e0462e78a30df06090497c0f42c9"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-product/src/dom.rs",
+        "sha256": "8ec968ed52fe9c2c9e2fbd0f473d6c9025322a3d5f18e246f797c62a95baa146",
+        "bytes": 21857,
+        "consumed_at": "2026-12-05T19:32:26.532532+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/8ec968ed52fe9c2c9e2fbd0f473d6c9025322a3d5f18e246f797c62a95baa146"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-product/src/engine.rs",
+        "sha256": "de0ddc9f7a2cceebed85734d8793b109c3adf2aa7c268486ecfc5ee93ee6dc36",
+        "bytes": 699,
+        "consumed_at": "2026-12-05T19:32:26.534499+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/de0ddc9f7a2cceebed85734d8793b109c3adf2aa7c268486ecfc5ee93ee6dc36"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-product/src/generator.rs",
+        "sha256": "75fdc901cbfa23f7830950e4838f849507eed5b8781efb50772214fdf8661ceb",
+        "bytes": 26113,
+        "consumed_at": "2026-12-05T19:32:26.534849+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/75fdc901cbfa23f7830950e4838f849507eed5b8781efb50772214fdf8661ceb"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-product/src/lib.rs",
+        "sha256": "3772208cf769c25b8cf072bbc782042ab8ab4fb8737a019fc2a91924a941c669",
+        "bytes": 754,
+        "consumed_at": "2026-12-05T19:32:26.537181+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/3772208cf769c25b8cf072bbc782042ab8ab4fb8737a019fc2a91924a941c669"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-product/src/lint.rs",
+        "sha256": "5ab32cceaa01070edc1b57f720d33699d97dc7f037fc34c27285e9e1cabbbde3",
+        "bytes": 36473,
+        "consumed_at": "2026-12-05T19:32:26.537645+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/5ab32cceaa01070edc1b57f720d33699d97dc7f037fc34c27285e9e1cabbbde3"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-product/src/offline.rs",
+        "sha256": "5d252af0b886c9743457a0a3f8c8ea9f3d48f0a44200eaa5bd876af4257937d6",
+        "bytes": 3106,
+        "consumed_at": "2026-12-05T19:32:26.540635+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/5d252af0b886c9743457a0a3f8c8ea9f3d48f0a44200eaa5bd876af4257937d6"
+      },
+      "matches": []
+    },
+    {
+      "input": {
+        "path": "rust/web-product/src/text.rs",
+        "sha256": "4071ff28409dc1504b905a6ec926a5232d5259122350e03b56eebb70a712108c",
+        "bytes": 13678,
+        "consumed_at": "2026-12-05T19:32:26.542089+00:00",
+        "role": "literal-operational-import-scan",
+        "snapshot": "rust/final-integration-audit/inputs/4071ff28409dc1504b905a6ec926a5232d5259122350e03b56eebb70a712108c"
+      },
+      "matches": []
+    }
+  ],
+  "classification": {
+    "operational-native": [
+      "rust/tools/src/main.rs",
+      "rust/ci-core/src/native.rs",
+      "rust/ci-core/src/ops_bytes.rs",
+      "rust/native-support/src/chrome.rs"
+    ],
+    "official-build-or-reference-infrastructure": [
+      "rust/pipeline/src/runner.rs",
+      "rust/pipeline/src/reference.rs",
+      "rust/pipeline/src/platform.rs",
+      "rust/pipeline/src/bytes.rs"
+    ],
+    "generated-binding-and-host-adapters": [
+      "rust/dist/browser-final-initial/wasm/krds_web.js",
+      "rust/web/host/boot.js",
+      "rust/web-product/host/offline-loader.js",
+      "rust/extension/host/popup-loader.js",
+      "rust/extension/host/content-loader.js",
+      "rust/extension/host/page-hook.js"
+    ],
+    "preserved-reference-runtime-entry": [
+      "offline-app/electron/package.json"
+    ],
+    "known-unlifted-app-reference-bridge": [
+      "rust/app/src/main.rs",
+      "rust/app/src/original.rs"
+    ],
+    "original-script-name-in-error-presentation": [
+      "rust/native-support/src/chrome.rs:372",
+      "rust/native-support/src/port.rs:35",
+      "rust/native-support/src/trace.rs:99"
+    ]
+  },
+  "limitations": [
+    "Literal scanner is not a call graph or a universal dynamic import proof.",
+    "Matches include strings used to rewrite/remove original HTML and test reference drivers.",
+    "Generated krds_web_bg.js keys name WebAssembly imports, not JavaScript module imports.",
+    "No fresh final product, browser, extension, desktop, or hosted execution was performed."
+  ]
+}

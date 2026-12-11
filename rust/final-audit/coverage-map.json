@@ -1,0 +1,2396 @@
+{
+  "created_at": "2026-12-05T17:16:14.080014+00:00",
+  "base": "ba286e065f7cb1f27019db3e1518466ac60fe2b0",
+  "scope": "review snapshot only; existence is not universal equivalence or final delivery",
+  "programs": [
+    {
+      "original": "api/generate.js",
+      "original_sha256": "69ac095ab7348bd6267b5c896debde69c04c172e581bc7b91c8c985688309ca4",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/vercel/src/lib.rs",
+          "line": 13,
+          "symbol": "router",
+          "symbol_found": true,
+          "sha256": "f80ba038ce704f9b39a02c0a47a686e47a199887776828679e497f021cfd2345"
+        },
+        {
+          "path": "rust/generation-core/src/lib.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "0704b420e382b179b4904d4c57a3c00bd840cd538dc5ec7216807c1a9ed98ed5"
+        }
+      ]
+    },
+    {
+      "original": "api/shared/anthropic-edge.js",
+      "original_sha256": "987a2b137bf926fd3d52430435f7c39589b8e3e6ff2113826c992bf18b6ab4ce",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/server-rs/src/port.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "e47a9123544f1cb55c88b4be34555b933136907fae01ab0b34b468d9559383c0"
+        },
+        {
+          "path": "rust/cloudflare/src/lib.rs",
+          "line": 122,
+          "symbol": "pump",
+          "symbol_found": true,
+          "sha256": "09d4590b1a7e69faf561acc2516bf310a36fccc7040e57d5ab8d91fcdc983d74"
+        }
+      ]
+    },
+    {
+      "original": "api/shared/generate-shared.js",
+      "original_sha256": "2d003a395be536be3a084988572a62fa6f6c04dcb501e4699accaf9916783079",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/api-shared-rs/src/port.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "7eb08c2c849af3640a46f59eece59ee84787602b142fbe42bc435530acac5bd5"
+        }
+      ]
+    },
+    {
+      "original": "archive.js",
+      "original_sha256": "a869c31ac6d910b9c595584195f5bfecda98a95e991d16fff80cd8fa72ad6f76",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-common/src/archive.rs",
+          "line": 157,
+          "symbol": "init",
+          "symbol_found": true,
+          "sha256": "db645bf82d3d2f071a8e94a8dab086782c9649f646c7641f631433b11eac1201"
+        }
+      ]
+    },
+    {
+      "original": "bin/krds-lint",
+      "original_sha256": "af6064b4b212ce8b02961d2596e4d5b5554a12b4d665ca71340cbb766e1fc6c0",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/cli/src/port.rs",
+          "line": 25,
+          "symbol": "run",
+          "symbol_found": true,
+          "sha256": "c20fa7cfa091fc73d1b8941eff45b398983e40e9e82666cdf45275c3ac6091cb"
+        },
+        {
+          "path": "rust/cli/src/main.rs",
+          "line": 3,
+          "symbol": "main",
+          "symbol_found": true,
+          "sha256": "0729966286c86ea965d69990d17c1e9791c3b963cf424a54f8a1f3b312086ad8"
+        }
+      ]
+    },
+    {
+      "original": "dictionary/dict.js",
+      "original_sha256": "ee2423bd7e094571e01525f48c3464d62559ee40c5de6c3b5d19c6e4fb4ab4e0",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-common/src/dictionary.rs",
+          "line": 97,
+          "symbol": "init",
+          "symbol_found": true,
+          "sha256": "053abc840958ad338e177a350a20ed44c206f4fb7a942ee8a6841e3b233014e6"
+        }
+      ]
+    },
+    {
+      "original": "dictionary/full.js",
+      "original_sha256": "dc94da57de499d374368da9f3e0a4ec07bb345eefdfce1c2b310170d65235d6a",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-common/src/dictionary.rs",
+          "line": 97,
+          "symbol": "init",
+          "symbol_found": true,
+          "sha256": "053abc840958ad338e177a350a20ed44c206f4fb7a942ee8a6841e3b233014e6"
+        }
+      ]
+    },
+    {
+      "original": "functions/api/generate.js",
+      "original_sha256": "07d94c790dc7eebc57a26577016ca575f91312009d408d1c050ea3bdc2388e5e",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/cloudflare/src/lib.rs",
+          "line": 59,
+          "symbol": "fetch",
+          "symbol_found": true,
+          "sha256": "09d4590b1a7e69faf561acc2516bf310a36fccc7040e57d5ab8d91fcdc983d74"
+        }
+      ]
+    },
+    {
+      "original": "generator/app.js",
+      "original_sha256": "159bf66e0c8334ba0e62cffc4e46428a43b0b19d16f86325a188065ccb53e489",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-product/src/generator.rs",
+          "line": 565,
+          "symbol": "init",
+          "symbol_found": true,
+          "sha256": "75fdc901cbfa23f7830950e4838f849507eed5b8781efb50772214fdf8661ceb"
+        }
+      ]
+    },
+    {
+      "original": "generator/theme-toggle.js",
+      "original_sha256": "8752b37a5d622ef46d65b4a9cac7a25d444be0957c6b3367fadd59d374b245fe",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-product/src/dom.rs",
+          "line": 608,
+          "symbol": "theme",
+          "symbol_found": true,
+          "sha256": "8ec968ed52fe9c2c9e2fbd0f473d6c9025322a3d5f18e246f797c62a95baa146"
+        }
+      ]
+    },
+    {
+      "original": "jargon-dictionary.js",
+      "original_sha256": "54d0ce99e6ab7163bfffc02e7f7f7f6c6427cfad6d4085fc94d42a0e4920f0d6",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/domain-core/src/port.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+        }
+      ]
+    },
+    {
+      "original": "krds-extension/content.js",
+      "original_sha256": "eb35841142a22f4c22327215ea10045cf19351d7f990c86941a85c94db0812ce",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/extension/src/content.rs",
+          "line": 334,
+          "symbol": "init",
+          "symbol_found": true,
+          "sha256": "8426132022c4dae46f8b53bb8edde656572475c68cdd2ceb79d320be8701f6fa"
+        }
+      ]
+    },
+    {
+      "original": "krds-extension/generate-icons.js",
+      "original_sha256": "d6312bba2cd15c1ce6043d110e2e506cb3f1c49f4d2ee0d7b930422906fda9ac",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/extension/src/bin/generate-icons.rs",
+          "line": 1,
+          "symbol": "main",
+          "symbol_found": true,
+          "sha256": "27b7ee658d7cbffe6afc272e71f5ec8a9e4aac3c6d359a7905aec98ad14872b9"
+        },
+        {
+          "path": "rust/extension/src/icons.rs",
+          "line": 15,
+          "symbol": "create_png",
+          "symbol_found": true,
+          "sha256": "77c2f6fc819fdd9ccf4593cc4241d958e74737d359338463db6ccabe2307b838"
+        }
+      ]
+    },
+    {
+      "original": "krds-extension/lib/jargon-dictionary.js",
+      "original_sha256": "54d0ce99e6ab7163bfffc02e7f7f7f6c6427cfad6d4085fc94d42a0e4920f0d6",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/domain-core/src/port.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+        }
+      ]
+    },
+    {
+      "original": "krds-extension/lib/krds-lint.js",
+      "original_sha256": "34b9046bd69cdfb7c7340c74f2900fd6c5842583ffb47e27422985edd48cef78",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/domain-core/src/port.rs",
+          "line": 547,
+          "symbol": "lint",
+          "symbol_found": true,
+          "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+        }
+      ]
+    },
+    {
+      "original": "krds-extension/page-hook.js",
+      "original_sha256": "406cab1c796619cd0b0d38f834d4b576f565a3a49a24da35349f176c6abcd84b",
+      "role": "Rust event decisions plus explicitly permitted MAIN-world native textarea setter adapter",
+      "targets": [
+        {
+          "path": "rust/extension/src/page_hook.rs",
+          "line": 6,
+          "symbol": "init",
+          "symbol_found": true,
+          "sha256": "30f37c65a04ec49a1d75202676cf239eb8f36931b44d6c3500e1270f3da6aadd"
+        },
+        {
+          "path": "rust/extension/host/page-hook.js",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "9a201acfbe2daacd7e9d067c27c755c91a42d7411b4932ec7e30316514e1dd94"
+        }
+      ]
+    },
+    {
+      "original": "krds-extension/popup.js",
+      "original_sha256": "b7095025cad13e649b254e6af8546bf12ea35032893cf65f7cf6a8e420b1e142",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/extension/src/popup.rs",
+          "line": 74,
+          "symbol": "init",
+          "symbol_found": true,
+          "sha256": "d7e226666af2405f6e1fd7aaa4dc211b9035f49d3bd2c0f927f81e9199b03416"
+        }
+      ]
+    },
+    {
+      "original": "krds-extension/scripts/verify-real-chrome.py",
+      "original_sha256": "82e5e3ce38ceab47bf4ac2cf28ac8fcd0f31c0c6a52a4d7151877f81b4ef77ac",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/native-support/src/chrome.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "4cee555ffad549616666157050a03ee905764bf88abaa6bfbee16c001d8682d7"
+        },
+        {
+          "path": "rust/native-support/src/port.rs",
+          "line": 29,
+          "symbol": "run_tool",
+          "symbol_found": true,
+          "sha256": "79a8ac6a6d65824ff5c1641f5fcc174f6afaba812d943645d08c7b5bd0fe3086"
+        }
+      ]
+    },
+    {
+      "original": "krds-lint.js",
+      "original_sha256": "34b9046bd69cdfb7c7340c74f2900fd6c5842583ffb47e27422985edd48cef78",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/domain-core/src/port.rs",
+          "line": 547,
+          "symbol": "lint",
+          "symbol_found": true,
+          "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+        }
+      ]
+    },
+    {
+      "original": "lint-ui.js",
+      "original_sha256": "804728920c40e2d87f052ff4975b3198afd55c34025a6e8a7f3998035c0455c1",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-product/src/lint.rs",
+          "line": 704,
+          "symbol": "init",
+          "symbol_found": true,
+          "sha256": "5ab32cceaa01070edc1b57f720d33699d97dc7f037fc34c27285e9e1cabbbde3"
+        }
+      ]
+    },
+    {
+      "original": "offline-app/app.js",
+      "original_sha256": "c9e403059c226ee9a58e8b5a4ae8efa05548bd3183d9b7c5c3dbd6aca88dd8cb",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-product/src/offline.rs",
+          "line": 32,
+          "symbol": "init",
+          "symbol_found": true,
+          "sha256": "5d252af0b886c9743457a0a3f8c8ea9f3d48f0a44200eaa5bd876af4257937d6"
+        }
+      ]
+    },
+    {
+      "original": "offline-app/dist/jargon-dictionary.js",
+      "original_sha256": "54d0ce99e6ab7163bfffc02e7f7f7f6c6427cfad6d4085fc94d42a0e4920f0d6",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/domain-core/src/port.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+        }
+      ]
+    },
+    {
+      "original": "offline-app/dist/krds-lint.js",
+      "original_sha256": "34b9046bd69cdfb7c7340c74f2900fd6c5842583ffb47e27422985edd48cef78",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/domain-core/src/port.rs",
+          "line": 547,
+          "symbol": "lint",
+          "symbol_found": true,
+          "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+        }
+      ]
+    },
+    {
+      "original": "offline-app/dist/rulepack-schema.js",
+      "original_sha256": "f61e0ab3ec1aa1afe897a398074525a2cc1fa32b494085408124f6f735c58242",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/domain-core/assets/rulepack-schema.json",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "8dd922655cc262ec07d7ccc39c9665e044d841ab632800a21ce76031589f0380"
+        }
+      ]
+    },
+    {
+      "original": "offline-app/dist/rulepack-validator.js",
+      "original_sha256": "eab9cf31d5c34f528b19b322c0708e5837e554cd1fcaaeedb5335382cb0c3cf9",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/domain-core/src/port.rs",
+          "line": 569,
+          "symbol": "validate_rule_pack",
+          "symbol_found": true,
+          "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+        }
+      ]
+    },
+    {
+      "original": "offline-app/electron/main.js",
+      "original_sha256": "f61df132d1afaba869dc60e52bcaad161b167925081e3f7c8523463a95fb2c99",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/desktop/src/main.rs",
+          "line": 3,
+          "symbol": "main",
+          "symbol_found": true,
+          "sha256": "24f3e96225cece4bddbc0210ae67feeba407eb76d36964de253d0afd35e37154"
+        },
+        {
+          "path": "rust/desktop/src/shell.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "248480b74ad82ad3d57035db62b35f1b48beeec679e84e1ac9dd36aaa943c8c9"
+        }
+      ]
+    },
+    {
+      "original": "offline-app/electron/preload.js",
+      "original_sha256": "7877957e07800d19abb9ce84f5d8a7323fb81dfef29c55c0443dd79db140d479",
+      "role": "original preload exposed no API; native shell supplies no IPC/preload business runtime",
+      "targets": [
+        {
+          "path": "rust/desktop/src/shell.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "248480b74ad82ad3d57035db62b35f1b48beeec679e84e1ac9dd36aaa943c8c9"
+        }
+      ]
+    },
+    {
+      "original": "rulepack-schema.js",
+      "original_sha256": "f61e0ab3ec1aa1afe897a398074525a2cc1fa32b494085408124f6f735c58242",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/domain-core/assets/rulepack-schema.json",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "8dd922655cc262ec07d7ccc39c9665e044d841ab632800a21ce76031589f0380"
+        }
+      ]
+    },
+    {
+      "original": "rulepack-validator.js",
+      "original_sha256": "eab9cf31d5c34f528b19b322c0708e5837e554cd1fcaaeedb5335382cb0c3cf9",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/domain-core/src/port.rs",
+          "line": 569,
+          "symbol": "validate_rule_pack",
+          "symbol_found": true,
+          "sha256": "e427108fc256283a7288f8fa45916aedfc573b63be056f8e79f4754a39d70c31"
+        }
+      ]
+    },
+    {
+      "original": "script.js",
+      "original_sha256": "1dbf984c32e192dbb83debbd31232b42ecd4f4389e666d9af24fe5e01e15e821",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-common/src/home.rs",
+          "line": 6,
+          "symbol": "init",
+          "symbol_found": true,
+          "sha256": "9256559228e3dfc22053e73f2c5c6743221bec7488cc790896d47f97832ad6a2"
+        }
+      ]
+    },
+    {
+      "original": "scripts/apply-mcst-approved.js",
+      "original_sha256": "b78f858596289b242a07849bbee59db6b498a7635fcbbc2a0bab1c335f09bec6",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/tools-core/src/mcst.rs",
+          "line": 513,
+          "symbol": "apply",
+          "symbol_found": true,
+          "sha256": "77df8dd84c1411e24f3f8101c63c95ec05c220804614daca24b690c82bfc5774"
+        }
+      ]
+    },
+    {
+      "original": "scripts/build-offline-app.js",
+      "original_sha256": "8d5b96f9493c34bd4700b5d252f893f0bc0223d6163d684fdb10d60254786bef",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-product/tooling/src/runtime.rs",
+          "line": 355,
+          "symbol": "run_tool",
+          "symbol_found": true,
+          "sha256": "34eff0ca62a7f41a83ec48bc5d45c744bc0a0cf1785864490c1673699f1de18e"
+        }
+      ]
+    },
+    {
+      "original": "scripts/export-owl.py",
+      "original_sha256": "01dfedf355b7d22c02452247aea776c9bc10effbe7aa8d1487b3c077a7372148",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/native-support/src/owl.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "48d08f8c6a9b5e854d9504c014b227b8f8d6e642bd249e5b520cd5aacbc90015"
+        },
+        {
+          "path": "rust/native-support/src/port.rs",
+          "line": 29,
+          "symbol": "run_tool",
+          "symbol_found": true,
+          "sha256": "79a8ac6a6d65824ff5c1641f5fcc174f6afaba812d943645d08c7b5bd0fe3086"
+        }
+      ]
+    },
+    {
+      "original": "scripts/extract-jargon.js",
+      "original_sha256": "4ba6a2e1707294a183c33d99a631d33ce354eb3965c56cecdcba651728037a9d",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/domain/src/tool/native.rs",
+          "line": 172,
+          "symbol": "run_tool",
+          "symbol_found": true,
+          "sha256": "488640189493c606d3759c4882c12028d04824018ee76ebd0bd77fe5b38c328f"
+        }
+      ]
+    },
+    {
+      "original": "scripts/fetch-mcst-terms.js",
+      "original_sha256": "92826dd818fe397f55d07174518c2cd75fc71d6f8d2f74c972609831e2e10c10",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/tools-core/src/mcst.rs",
+          "line": 214,
+          "symbol": "fetch",
+          "symbol_found": true,
+          "sha256": "77df8dd84c1411e24f3f8101c63c95ec05c220804614daca24b690c82bfc5774"
+        },
+        {
+          "path": "rust/tools-core/src/mcst.rs",
+          "line": 610,
+          "symbol": "download",
+          "symbol_found": true,
+          "sha256": "77df8dd84c1411e24f3f8101c63c95ec05c220804614daca24b690c82bfc5774"
+        }
+      ]
+    },
+    {
+      "original": "scripts/lint-delta-run.sh",
+      "original_sha256": "d9d0747c109ab05cecddd210ffbed84f0862c3dc649283aef7c9b72e40c47425",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/ci-core/src/native.rs",
+          "line": 217,
+          "symbol": "run_tool_with_env",
+          "symbol_found": true,
+          "sha256": "417379069c5f65ff7af8fe6b178e3cbb3d8d6bb47a9a94d5de67122f731e839f"
+        }
+      ]
+    },
+    {
+      "original": "scripts/lint-delta.js",
+      "original_sha256": "75a3e69dbbe99d0a38d85b40ae8670f6746b7c9f1e82a1c925ef327d1814442c",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/tools-core/src/lint_delta.rs",
+          "line": 202,
+          "symbol": "run",
+          "symbol_found": true,
+          "sha256": "3cc582509f91e13762cc25e27896457c7a3eacea5165d71b7b6af69bfcc1f100"
+        }
+      ]
+    },
+    {
+      "original": "scripts/score-mcst-candidates.js",
+      "original_sha256": "f74f46fdcbeba9728e1d332e14f306b06b15ea8a013468acaf4bc85e64a43c02",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/tools-core/src/mcst.rs",
+          "line": 355,
+          "symbol": "score",
+          "symbol_found": true,
+          "sha256": "77df8dd84c1411e24f3f8101c63c95ec05c220804614daca24b690c82bfc5774"
+        }
+      ]
+    },
+    {
+      "original": "scripts/switch-ai-mode.sh",
+      "original_sha256": "082ab26d53159ccd4d9976fdb8db6602cb0ad4db22531df050ea76b315ea3f74",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/native-support/src/switch.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "7db0a2e111bac8d0760c9ef21214a7d0bb1cca7f597592399f06d91d62134741"
+        },
+        {
+          "path": "rust/native-support/src/port.rs",
+          "line": 29,
+          "symbol": "run_tool",
+          "symbol_found": true,
+          "sha256": "79a8ac6a6d65824ff5c1641f5fcc174f6afaba812d943645d08c7b5bd0fe3086"
+        }
+      ]
+    },
+    {
+      "original": "scripts/sync-prompts.js",
+      "original_sha256": "580baf50284344e9798997364714b896e38250243bb8df4c07c4f246e53c6dcb",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-common/tooling/native/src/prompts.rs",
+          "line": 161,
+          "symbol": "run",
+          "symbol_found": true,
+          "sha256": "a1e4091b09ee30ada2261e170126d2864df0a00e793d5eff63157494a2fd8d06"
+        }
+      ]
+    },
+    {
+      "original": "scripts/sync-site-nav.js",
+      "original_sha256": "abc33c567d8d6af5fda4eb0bc7cc1b0ef830f0d2fdd2e49d1374fef04a056a6e",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-common/tooling/native/src/nav.rs",
+          "line": 1059,
+          "symbol": "run",
+          "symbol_found": true,
+          "sha256": "c66341fe6c060aebe5148b8a030989f42c77f2af9bcdd709fe9d1fe07122c460"
+        }
+      ]
+    },
+    {
+      "original": "scripts/verify-offline-app-bundle.js",
+      "original_sha256": "69f43541341c142dd5871fe7e706a56a23dc0a8e3a18e6eb0498c7f72dc9f97c",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-product/tooling/src/runtime.rs",
+          "line": 355,
+          "symbol": "run_tool",
+          "symbol_found": true,
+          "sha256": "34eff0ca62a7f41a83ec48bc5d45c744bc0a0cf1785864490c1673699f1de18e"
+        }
+      ]
+    },
+    {
+      "original": "scripts/verify-release-manifest.js",
+      "original_sha256": "8be280a1bc41df427eb0c810191ebc3dfda7c27f61512ebcb065c829ba4ff3b3",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-product/tooling/src/runtime.rs",
+          "line": 355,
+          "symbol": "run_tool",
+          "symbol_found": true,
+          "sha256": "34eff0ca62a7f41a83ec48bc5d45c744bc0a0cf1785864490c1673699f1de18e"
+        }
+      ]
+    },
+    {
+      "original": "server.js",
+      "original_sha256": "4faa48c9d273e24b25f31627d4948dde366d3404a688d26288629d1878dd57b8",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/http-host/src/lib.rs",
+          "line": 77,
+          "symbol": "handle",
+          "symbol_found": true,
+          "sha256": "bd4a579735884a8a0c60d3b7f2f50f77b90744c9e6c2a89d91df338fd2366ed9"
+        },
+        {
+          "path": "rust/generation-core/src/lib.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "0704b420e382b179b4904d4c57a3c00bd840cd538dc5ec7216807c1a9ed98ed5"
+        }
+      ]
+    },
+    {
+      "original": "shared/base-path.js",
+      "original_sha256": "a1395e4aa4444349917a8744fac7c7d418c5191731e060529973f0f064d8f366",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-common/src/shared.rs",
+          "line": 15,
+          "symbol": "init_base",
+          "symbol_found": true,
+          "sha256": "e51da7762a3b5f710de4a5bdbfeb84273a3fe9b8c4036c59a049dab459105158"
+        }
+      ]
+    },
+    {
+      "original": "shared/drawer.js",
+      "original_sha256": "a3e15dd1cbbe6b99121b90dc1a78c30e7da8aa3f2739e2f9417f653ee8b15b49",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-common/src/shared.rs",
+          "line": 426,
+          "symbol": "init_drawer",
+          "symbol_found": true,
+          "sha256": "e51da7762a3b5f710de4a5bdbfeb84273a3fe9b8c4036c59a049dab459105158"
+        }
+      ]
+    },
+    {
+      "original": "shared/nav-definition.js",
+      "original_sha256": "a61d4aa5d8e8b79f3a10e802e5223cf03bd3dd083f925ba5af0d9121ef765d34",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-common/src/shared.rs",
+          "line": 15,
+          "symbol": "init_base",
+          "symbol_found": true,
+          "sha256": "e51da7762a3b5f710de4a5bdbfeb84273a3fe9b8c4036c59a049dab459105158"
+        },
+        {
+          "path": "rust/web-common/src/functional.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "7567d691b825c1e2733ac1aab9ce130ff9eb283b12c6fbb3dfa9ccefe85aed7b"
+        }
+      ]
+    },
+    {
+      "original": "shared/nav.js",
+      "original_sha256": "05d2de1cbd24f39db7f43568251b79757d124ec3345c4bb17c8ea6aead6feb27",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-common/src/shared.rs",
+          "line": 542,
+          "symbol": "init_navigation",
+          "symbol_found": true,
+          "sha256": "e51da7762a3b5f710de4a5bdbfeb84273a3fe9b8c4036c59a049dab459105158"
+        }
+      ]
+    },
+    {
+      "original": "shared/prompt-copy.js",
+      "original_sha256": "c91ae0c8ba50caeeb534ed4116ee3f48179d03d26de0ba87b3fb3e2825e5ffb5",
+      "role": "source implementation present; final operational cutover must be qualified",
+      "targets": [
+        {
+          "path": "rust/web-common/src/shared.rs",
+          "line": 997,
+          "symbol": "init_prompt_copy",
+          "symbol_found": true,
+          "sha256": "e51da7762a3b5f710de4a5bdbfeb84273a3fe9b8c4036c59a049dab459105158"
+        }
+      ]
+    },
+    {
+      "original": "vitest.config.js",
+      "original_sha256": "5e8e22525924952bb5f4fc923325817891afd7c84345160812cb501c6a7a0310",
+      "role": "test configuration retained for original verification",
+      "targets": [
+        {
+          "path": "vitest.config.js",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "5e8e22525924952bb5f4fc923325817891afd7c84345160812cb501c6a7a0310"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "original": "archive.html",
+      "original_sha256": "e1ed4a1ebc0c65923d934bd7aebc8939633cb1d38652b6a574d933f861822381",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 11,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 617,
+          "src": "shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 618,
+          "src": "archive.js?v=2",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 619,
+          "src": "shared/drawer.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "before-after.html",
+      "original_sha256": "4c8be8fd035500468312e3ad2832b866e1f1dca176735b60444d850d8e965dab",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 10,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 906,
+          "src": "shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 907,
+          "src": "jargon-dictionary.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 908,
+          "src": "krds-lint.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 909,
+          "src": "shared/drawer.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 910,
+          "src": null,
+          "type": "",
+          "inline_lines": 360,
+          "body_sha256": "6c2868bc2729f5375b902b3540379a2edd2df52939571f6cc25f54913f5cbdf4"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "case-studies/index.html",
+      "original_sha256": "462bd2fd47ba980f9bd4007454a020c540a13f044e882256d6fe535b9fce042d",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 10,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 6956,
+          "src": "../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 6957,
+          "src": "../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "corpus/index.html",
+      "original_sha256": "1f557f1584b022917d9e79b36e4c0bba59251d0c254a10a09a0f1b12089d2935",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 10,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 756,
+          "src": "../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 757,
+          "src": "../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "demo-slides.html",
+      "original_sha256": "678897c8915d830567b47151d2a84e2a48cd3f0962981421232cb03a76a73ddb",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 499,
+          "src": null,
+          "type": "",
+          "inline_lines": 194,
+          "body_sha256": "cfbcae744fd56c3bc0d5b1b89e39c042aa471f0b2314462dfca626f0c705afeb"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "dictionary/full.html",
+      "original_sha256": "4e030a6ad2814b806c9f24ef89e08bbc3da2108e009fb9e9c07fbcc699cd36ad",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 10,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 478,
+          "src": "../jargon-dictionary.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 479,
+          "src": "full.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 480,
+          "src": "../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 481,
+          "src": "../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "dictionary/index.html",
+      "original_sha256": "a487fc05352c7b9f802fc5d33500262798a3ba02452e18495d5228fa2d1e1388",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 10,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 1490,
+          "src": "dict.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 1491,
+          "src": "../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 1492,
+          "src": "../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "generator/index.html",
+      "original_sha256": "162008a844ba37333acb735921dbeed4b61e652419d909e438304e1bac4f4732",
+      "entry": {
+        "path": "rust/web-product/src/lib.rs",
+        "line": 17,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "3772208cf769c25b8cf072bbc782042ab8ab4fb8737a019fc2a91924a941c669"
+      },
+      "inline_scripts": [
+        {
+          "line": 6,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "9d58ff3673db24be5ee7027eecb0be72a84bbe3411c8221044291adc42d955a9"
+        },
+        {
+          "line": 16,
+          "src": "https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 21,
+          "src": "https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 1263,
+          "src": "../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 1264,
+          "src": "../jargon-dictionary.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 1265,
+          "src": "../krds-lint.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 1266,
+          "src": "app.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 1267,
+          "src": "theme-toggle.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 1268,
+          "src": "../shared/drawer.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh combined common/product WASM and packaged-browser integration pending"
+    },
+    {
+      "original": "index.html",
+      "original_sha256": "8a74feb390efbd4c2a80466dce752fcb37985025f2e8c5d37c0653d85d85f41b",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 17,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 2452,
+          "src": "shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 2453,
+          "src": null,
+          "type": "",
+          "inline_lines": 95,
+          "body_sha256": "fd619c1716876946a87a504335f180f105925788fc2724324ea66109ad0ac7c9"
+        },
+        {
+          "line": 2550,
+          "src": "script.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 2551,
+          "src": "shared/drawer.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "krds-extension/popup.html",
+      "original_sha256": "8e15bf3b58011173b14ed19b5e379ce77f49f4938e2ef59dce0588f0a27b6e47",
+      "entry": {
+        "path": "rust/extension/src/popup.rs",
+        "line": 74,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "d7e226666af2405f6e1fd7aaa4dc211b9035f49d3bd2c0f927f81e9199b03416"
+      },
+      "inline_scripts": [
+        {
+          "line": 128,
+          "src": "popup.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "separate MV3 artifact"
+    },
+    {
+      "original": "krds-guide-intro.html",
+      "original_sha256": "b57de5a83889300f8c5dfd365f970bb3b81fd5db9ac2fe9bed1f721dc75f7b57",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 546,
+          "src": null,
+          "type": "",
+          "inline_lines": 147,
+          "body_sha256": "864d73af36c485de8e3c428e0f5014e13773816fb9c8e88e84f827c8cb2eea6e"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "lint.html",
+      "original_sha256": "783d2d8f4a7b6a09ab4c3b2084ea3369f3d201345d855498dee9c95acbc70161",
+      "entry": {
+        "path": "rust/web-product/src/lib.rs",
+        "line": 17,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "3772208cf769c25b8cf072bbc782042ab8ab4fb8737a019fc2a91924a941c669"
+      },
+      "inline_scripts": [
+        {
+          "line": 6,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "9d58ff3673db24be5ee7027eecb0be72a84bbe3411c8221044291adc42d955a9"
+        },
+        {
+          "line": 692,
+          "src": "shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 693,
+          "src": "./jargon-dictionary.js?v=2",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 694,
+          "src": "./krds-lint.js?v=2",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 695,
+          "src": "./rulepack-schema.js?v=1",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 696,
+          "src": "./rulepack-validator.js?v=1",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 697,
+          "src": "./lint-ui.js?v=3",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 698,
+          "src": "shared/drawer.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh combined common/product WASM and packaged-browser integration pending"
+    },
+    {
+      "original": "offline-app/index.html",
+      "original_sha256": "2f07382055f2c35bf9b43f58570de59a8577b2f16911da275e183942c45afd80",
+      "entry": {
+        "path": "rust/web-product/src/offline.rs",
+        "line": 32,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "5d252af0b886c9743457a0a3f8c8ea9f3d48f0a44200eaa5bd876af4257937d6"
+      },
+      "inline_scripts": [
+        {
+          "line": 274,
+          "src": "./dist/jargon-dictionary.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 275,
+          "src": "./dist/krds-lint.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 276,
+          "src": "./dist/rulepack-schema.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 277,
+          "src": "./dist/rulepack-validator.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 278,
+          "src": "./app.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "separate offline and desktop artifact"
+    },
+    {
+      "original": "ontology-query.html",
+      "original_sha256": "03fad894f7e8d88920584cf5968af56ae329798e7238a8fe20401414c3674613",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 8,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "e17c1d5672559a346a2b8a45c84c91aeeb381e48392a743a2c1cee8b046b4799"
+        },
+        {
+          "line": 125,
+          "src": null,
+          "type": "",
+          "inline_lines": 165,
+          "body_sha256": "15e4a803f368f3e3fbd29d976c447fd3c1de6e8bf6c115c1d8d777b01cfa2c30"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "intentionally private in original _config.yml; separate include-internal artifact unqualified"
+    },
+    {
+      "original": "principles/components/index.html",
+      "original_sha256": "e8a8bf85b24483bcacc1f52e9a20283092339fdf543da8efafbe7c22314c81c9",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 15,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 2231,
+          "src": "../../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 2232,
+          "src": "../../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "principles/core-info/index.html",
+      "original_sha256": "91760a28019295636494f3f94ce9f2e2c3c7dbef43d7f1e92cf0b8062f6a21b8",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 15,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 908,
+          "src": "../../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 909,
+          "src": "../../shared/prompt-copy.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 910,
+          "src": "../../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "principles/derivative/index.html",
+      "original_sha256": "3688b92a891efd5d780877035f755b4a6b27ce8cbe009a6ba7b67950ecef2eb9",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 15,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 730,
+          "src": "../../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 731,
+          "src": "../../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "principles/foundation/index.html",
+      "original_sha256": "b15a565f158c6800242769829bc37a7f46e9aacee8dd96ef12c33afeacec1323",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 15,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 648,
+          "src": "../../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 649,
+          "src": "../../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "principles/governance/index.html",
+      "original_sha256": "ebf8d527bb9f05249c11449cabe71fb5f88ac44247d7314ffb352aaeada2143c",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 15,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 1110,
+          "src": "../../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 1111,
+          "src": "../../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "principles/index.html",
+      "original_sha256": "7939b1e67235d06c54a01e20da6b8275d620fafa5549b8d08ce3d7e710579f3e",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 10,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 634,
+          "src": "../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 635,
+          "src": "../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "principles/no-translation/index.html",
+      "original_sha256": "10c1de07fd1475a8c8bbe13350492beb423376b23dd580a1cbb1c211bca03549",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 15,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 1365,
+          "src": "../../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 1366,
+          "src": "../../shared/prompt-copy.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 1367,
+          "src": "../../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "principles/notation/index.html",
+      "original_sha256": "4cf900aa3af9b1707892e88c115cfcb4eaad524d77820b9551d6bc2a191dbca0",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 14,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 644,
+          "src": "../../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 645,
+          "src": "../../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "principles/safety-net/index.html",
+      "original_sha256": "0663ecb0d09f4e6ec3cbb21513c7c46884548a9a44742e3d1c2bdf959d9e47b9",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 15,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 989,
+          "src": "../../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 990,
+          "src": "../../shared/prompt-copy.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 991,
+          "src": "../../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "principles/structure/index.html",
+      "original_sha256": "161dbc6965139cc3000222105ea1e968d76310167ff5473eeb2f262fe07e9ce3",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 15,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 573,
+          "src": "../../shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 574,
+          "src": "../../shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "prompt-library.html",
+      "original_sha256": "0c33368440b78cff91dd37132f29455ea75c4963b651d538c40b1e2bc82b98b7",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 15,
+          "src": null,
+          "type": "",
+          "inline_lines": 1,
+          "body_sha256": "39eb1e87157fd2d75f347a43e935aadd822d4a0a1e60a5263c9198e8f078751f"
+        },
+        {
+          "line": 955,
+          "src": "shared/base-path.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 956,
+          "src": "shared/nav.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 957,
+          "src": "shared/prompt-copy.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 958,
+          "src": null,
+          "type": "",
+          "inline_lines": 25,
+          "body_sha256": "9cf17c3ce4faf99a4030cf5654f4e0ad6e5d71a86ca0523487530c61190e7efa"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "sema_p1.html",
+      "original_sha256": "83b21dfb5b0f5d0c00bda133703e51ad6ec597fec17dcd4ab56a6f4a5e5b2919",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 637,
+          "src": null,
+          "type": "",
+          "inline_lines": 62,
+          "body_sha256": "b9d15329201684bcd399978b1e5e0118586c335d5d195e0c8da02a7a4b83a967"
+        }
+      ],
+      "inline_event_handlers": [
+        {
+          "line": 628,
+          "tag": "button",
+          "attribute": "onclick",
+          "value": "go(-1)"
+        },
+        {
+          "line": 633,
+          "tag": "button",
+          "attribute": "onclick",
+          "value": "go(1)"
+        }
+      ],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "sema_p2.html",
+      "original_sha256": "91dc19e910e7d2ef759eb6dba49c755b550fdcb66057917ade9c36c850618025",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 694,
+          "src": null,
+          "type": "",
+          "inline_lines": 56,
+          "body_sha256": "5397791b56fd80db65dd905a20673bae08332d43b15c235472bfd42caacf7ab3"
+        }
+      ],
+      "inline_event_handlers": [
+        {
+          "line": 685,
+          "tag": "button",
+          "attribute": "onclick",
+          "value": "go(-1)"
+        },
+        {
+          "line": 690,
+          "tag": "button",
+          "attribute": "onclick",
+          "value": "go(1)"
+        }
+      ],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "sema_p3.html",
+      "original_sha256": "dcf81dfb046718663359d7e2c384ca00bd715cd9f467a2c18bb0011018aeace4",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 868,
+          "src": null,
+          "type": "",
+          "inline_lines": 56,
+          "body_sha256": "5397791b56fd80db65dd905a20673bae08332d43b15c235472bfd42caacf7ab3"
+        }
+      ],
+      "inline_event_handlers": [
+        {
+          "line": 859,
+          "tag": "button",
+          "attribute": "onclick",
+          "value": "go(-1)"
+        },
+        {
+          "line": 864,
+          "tag": "button",
+          "attribute": "onclick",
+          "value": "go(1)"
+        }
+      ],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "sema_p4.html",
+      "original_sha256": "4d75fa014f447e7c3e90c9408649a944f51ec62178b92c33487315d1aedda182",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 630,
+          "src": null,
+          "type": "",
+          "inline_lines": 56,
+          "body_sha256": "5397791b56fd80db65dd905a20673bae08332d43b15c235472bfd42caacf7ab3"
+        }
+      ],
+      "inline_event_handlers": [
+        {
+          "line": 621,
+          "tag": "button",
+          "attribute": "onclick",
+          "value": "go(-1)"
+        },
+        {
+          "line": 626,
+          "tag": "button",
+          "attribute": "onclick",
+          "value": "go(1)"
+        }
+      ],
+      "qualification": "fresh common WASM, exact direct browser and inline-controller qualification pending"
+    },
+    {
+      "original": "term-graph.html",
+      "original_sha256": "fa86ea2eb09a5f29b7af4ea312840280654ff3e7b6077b100aee4f4e73fecd5a",
+      "entry": {
+        "path": "rust/web-common/src/lib.rs",
+        "line": 20,
+        "symbol": "init",
+        "symbol_found": true,
+        "sha256": "632d96e77d4136501c066803f8d3012e8bb5babb513e479284f576bb2da0f088"
+      },
+      "inline_scripts": [
+        {
+          "line": 8,
+          "src": "https://cdn.jsdelivr.net/npm/vis-network@9.1.9/dist/vis-network.min.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 10,
+          "src": "https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js",
+          "type": "",
+          "inline_lines": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 176,
+          "src": null,
+          "type": "",
+          "inline_lines": 306,
+          "body_sha256": "f15e5d25787d0a4d31fb664fc582ad4eebb9b10a6fba43105e6b8938ad2225de"
+        }
+      ],
+      "inline_event_handlers": [],
+      "qualification": "intentionally private in original _config.yml; separate include-internal artifact unqualified"
+    }
+  ],
+  "workflows": [
+    {
+      "original": ".github/workflows/deploy-vercel.yml",
+      "sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
+      "reference_sha256": "eb28a19f07621be80f145a337c39edba4e8bed6d2a10a16688211f66e2b3493c",
+      "reference_equal": true,
+      "operations": [
+        {
+          "line": 6,
+          "text": "#   VERCEL_ORG_ID      — Vercel org/account ID (vercel.json 또는 .vercel/project.json에서 확인)"
+        },
+        {
+          "line": 26,
+          "text": "        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2"
+        },
+        {
+          "line": 29,
+          "text": "        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0"
+        },
+        {
+          "line": 31,
+          "text": "          node-version: '20'"
+        },
+        {
+          "line": 38,
+          "text": "        run: npm install --global vercel@59.3.0"
+        },
+        {
+          "line": 41,
+          "text": "        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}"
+        },
+        {
+          "line": 47,
+          "text": "        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}"
+        },
+        {
+          "line": 54,
+          "text": "        run: |"
+        },
+        {
+          "line": 55,
+          "text": "          DEPLOY_URL=$(vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }})"
+        },
+        {
+          "line": 64,
+          "text": "        run: |"
+        },
+        {
+          "line": 70,
+          "text": "            echo \"| 브랜치 | \\`${{ github.ref_name }}\\` |\""
+        },
+        {
+          "line": 71,
+          "text": "            echo \"| 커밋 | \\`${{ github.sha }}\\` |\""
+        }
+      ],
+      "targets": [
+        {
+          "path": "rust/ci-core/src/ops.rs",
+          "line": 196,
+          "symbol": "run_tool_with_env",
+          "symbol_found": true,
+          "sha256": "98d264aafd0d5fa46503f23c7ef9db3c07e0267055e378540cea98dd3ec6ceb2"
+        },
+        {
+          "path": "rust/vercel/src/lib.rs",
+          "line": 13,
+          "symbol": "router",
+          "symbol_found": true,
+          "sha256": "f80ba038ce704f9b39a02c0a47a686e47a199887776828679e497f021cfd2345"
+        }
+      ],
+      "qualification": "primary owns final YAML wiring and actual CI; checkout/cache, Git, official deployment tools and original-test runners remain infrastructure/reference"
+    },
+    {
+      "original": ".github/workflows/krds-lint.yml",
+      "sha256": "0f74df5d9fe4d3cbcdc30014e40ee1b77c7c2338fb99273fc5ba46734a430762",
+      "reference_sha256": "0f74df5d9fe4d3cbcdc30014e40ee1b77c7c2338fb99273fc5ba46734a430762",
+      "reference_equal": true,
+      "operations": [
+        {
+          "line": 14,
+          "text": "# 판정 로직: scripts/lint-delta.js (단위 테스트: tests/lint-delta.test.js)"
+        },
+        {
+          "line": 15,
+          "text": "# 파일별 루프: scripts/lint-delta-run.sh"
+        },
+        {
+          "line": 45,
+          "text": "        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2"
+        },
+        {
+          "line": 50,
+          "text": "        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0"
+        },
+        {
+          "line": 52,
+          "text": "          node-version: '20'"
+        },
+        {
+          "line": 53,
+          "text": "          cache: 'npm'"
+        },
+        {
+          "line": 56,
+          "text": "        run: |"
+        },
+        {
+          "line": 58,
+          "text": "            npm ci --prefer-offline"
+        },
+        {
+          "line": 60,
+          "text": "            npm install"
+        },
+        {
+          "line": 64,
+          "text": "        run: npm test"
+        },
+        {
+          "line": 67,
+          "text": "        run: chmod +x bin/krds-lint scripts/lint-delta-run.sh"
+        },
+        {
+          "line": 71,
+          "text": "        run: |"
+        },
+        {
+          "line": 72,
+          "text": "          if [ \"${{ github.event_name }}\" = \"pull_request\" ]; then"
+        },
+        {
+          "line": 74,
+          "text": "            git diff --name-only origin/${{ github.base_ref }}...HEAD \\"
+        },
+        {
+          "line": 76,
+          "text": "              | grep -v 'node_modules' \\"
+        },
+        {
+          "line": 84,
+          "text": "                | grep -v 'node_modules' | grep -v '\\.git' \\"
+        },
+        {
+          "line": 107,
+          "text": "          LINT_BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}"
+        },
+        {
+          "line": 108,
+          "text": "        run: bash scripts/lint-delta-run.sh"
+        },
+        {
+          "line": 111,
+          "text": "        if: github.event_name == 'pull_request' && always()"
+        },
+        {
+          "line": 112,
+          "text": "        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1"
+        },
+        {
+          "line": 122,
+          "text": "          script: |"
+        },
+        {
+          "line": 165,
+          "text": "              `> 📖 [KRDS UX 라이팅 가이드](https://thenisaid.github.io/krds-ux-writing/) · [린터 도구](https://thenisaid.github.io/krds-ux-writing/lint.html)`,"
+        },
+        {
+          "line": 173,
+          "text": "            const { data: comments } = await github.rest.issues.listComments({"
+        },
+        {
+          "line": 184,
+          "text": "              await github.rest.issues.updateComment({"
+        },
+        {
+          "line": 192,
+          "text": "              await github.rest.issues.createComment({"
+        },
+        {
+          "line": 206,
+          "text": "        run: |"
+        },
+        {
+          "line": 223,
+          "text": "            echo \"📖 [KRDS UX 라이팅 린터](https://thenisaid.github.io/krds-ux-writing/lint.html)\""
+        }
+      ],
+      "targets": [
+        {
+          "path": "rust/ci-core/src/workflow.rs",
+          "line": 193,
+          "symbol": "run_tool",
+          "symbol_found": true,
+          "sha256": "ea3cd1248a735d294ef165977e8d862fd43a7efc3e5a89aa97d04dc94c3f6744"
+        },
+        {
+          "path": "rust/ci-core/src/native.rs",
+          "line": 217,
+          "symbol": "run_tool_with_env",
+          "symbol_found": true,
+          "sha256": "417379069c5f65ff7af8fe6b178e3cbb3d8d6bb47a9a94d5de67122f731e839f"
+        },
+        {
+          "path": "rust/ci-core/src/comment.rs",
+          "line": 109,
+          "symbol": "scenario",
+          "symbol_found": true,
+          "sha256": "15bef90094ff229b92a595197b5626b6431f3803f0cc7ecbd54e8573fb0fe5a8"
+        }
+      ],
+      "qualification": "primary owns final YAML wiring and actual CI; checkout/cache, Git, official deployment tools and original-test runners remain infrastructure/reference"
+    },
+    {
+      "original": ".github/workflows/sync-prompts.yml",
+      "sha256": "075f59b703ddfacd8ae3db5911816a0a433688e3a5f0b019ab8fcbd78fa9c4b7",
+      "reference_sha256": "075f59b703ddfacd8ae3db5911816a0a433688e3a5f0b019ab8fcbd78fa9c4b7",
+      "reference_equal": true,
+      "operations": [
+        {
+          "line": 8,
+          "text": "      - 'scripts/sync-prompts.js'"
+        },
+        {
+          "line": 20,
+          "text": "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4"
+        },
+        {
+          "line": 23,
+          "text": "        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4"
+        },
+        {
+          "line": 25,
+          "text": "          node-version: '20'"
+        },
+        {
+          "line": 28,
+          "text": "        run: node scripts/sync-prompts.js"
+        },
+        {
+          "line": 31,
+          "text": "        run: |"
+        },
+        {
+          "line": 32,
+          "text": "          git config user.name  \"github-actions[bot]\""
+        },
+        {
+          "line": 33,
+          "text": "          git config user.email \"github-actions[bot]@users.noreply.github.com\""
+        },
+        {
+          "line": 34,
+          "text": "          git diff --quiet || ("
+        },
+        {
+          "line": 35,
+          "text": "            git add principles/no-translation/index.html \\"
+        },
+        {
+          "line": 38,
+          "text": "            git commit -m \"chore: sync prompt snippets from prompt-library.html [skip ci]\""
+        },
+        {
+          "line": 39,
+          "text": "            git push"
+        }
+      ],
+      "targets": [
+        {
+          "path": "rust/web-common/tooling/native/src/prompts.rs",
+          "line": 161,
+          "symbol": "run",
+          "symbol_found": true,
+          "sha256": "a1e4091b09ee30ada2261e170126d2864df0a00e793d5eff63157494a2fd8d06"
+        },
+        {
+          "path": "rust/ci-core/src/ops.rs",
+          "line": 196,
+          "symbol": "run_tool_with_env",
+          "symbol_found": true,
+          "sha256": "98d264aafd0d5fa46503f23c7ef9db3c07e0267055e378540cea98dd3ec6ceb2"
+        }
+      ],
+      "qualification": "primary owns final YAML wiring and actual CI; checkout/cache, Git, official deployment tools and original-test runners remain infrastructure/reference"
+    },
+    {
+      "original": ".github/workflows/test.yml",
+      "sha256": "5e614921596f311d7ea1db0911dc446d2d85a5d7d15282dae8e7a4ff4a41e936",
+      "reference_sha256": "5e614921596f311d7ea1db0911dc446d2d85a5d7d15282dae8e7a4ff4a41e936",
+      "reference_equal": true,
+      "operations": [
+        {
+          "line": 17,
+          "text": "      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4"
+        },
+        {
+          "line": 20,
+          "text": "        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4"
+        },
+        {
+          "line": 22,
+          "text": "          node-version: '20'"
+        },
+        {
+          "line": 23,
+          "text": "          cache: 'npm'"
+        },
+        {
+          "line": 26,
+          "text": "        run: npm ci"
+        },
+        {
+          "line": 29,
+          "text": "        run: npm test"
+        }
+      ],
+      "targets": [
+        {
+          "path": "rust/release/src/cli.rs",
+          "line": 1,
+          "symbol": null,
+          "symbol_found": null,
+          "sha256": "70a787e5ca8b9f17f896b0b15a26361657a30d6721d6cbe9f786392e22dcd469"
+        }
+      ],
+      "qualification": "primary owns final YAML wiring and actual CI; checkout/cache, Git, official deployment tools and original-test runners remain infrastructure/reference"
+    },
+    {
+      "original": ".github/workflows/ux-lint.yml",
+      "sha256": "366f00e48ccc00f3f0651af47902978c063d07dd53dd9bc2f833b445a6af6d92",
+      "reference_sha256": "366f00e48ccc00f3f0651af47902978c063d07dd53dd9bc2f833b445a6af6d92",
+      "reference_equal": true,
+      "operations": [
+        {
+          "line": 21,
+          "text": "        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2"
+        },
+        {
+          "line": 24,
+          "text": "        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0"
+        },
+        {
+          "line": 26,
+          "text": "          node-version: '20'"
+        },
+        {
+          "line": 32,
+          "text": "        run: |"
+        },
+        {
+          "line": 33,
+          "text": "          node << 'JSEOF'"
+        },
+        {
+          "line": 41,
+          "text": "          const ignore = ['node_modules', '.git', 'lint.html'];"
+        },
+        {
+          "line": 115,
+          "text": "        run: |"
+        },
+        {
+          "line": 124,
+          "text": "          echo \"📖 [KRDS UX 라이팅 린터](https://thenisaid.github.io/krds-ux-writing/lint.html)\" >> $GITHUB_STEP_SUMMARY"
+        }
+      ],
+      "targets": [
+        {
+          "path": "rust/ci-core/src/manual.rs",
+          "line": 79,
+          "symbol": "scenario",
+          "symbol_found": true,
+          "sha256": "d6c6ca0dfc1be725d3b8e66d86d2768114cb8dd448760f90cd7cc66eb221fbf3"
+        },
+        {
+          "path": "rust/ci-core/src/workflow.rs",
+          "line": 193,
+          "symbol": "run_tool",
+          "symbol_found": true,
+          "sha256": "ea3cd1248a735d294ef165977e8d862fd43a7efc3e5a89aa97d04dc94c3f6744"
+        }
+      ],
+      "qualification": "primary owns final YAML wiring and actual CI; checkout/cache, Git, official deployment tools and original-test runners remain infrastructure/reference"
+    }
+  ]
+}

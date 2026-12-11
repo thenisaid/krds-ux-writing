@@ -1,0 +1,663 @@
+{
+  "schema": "krds/exact-deployed-source-vercel-build-diagnosis@1",
+  "deployment": {
+    "github_id": 8359466858,
+    "vercel_id": "dpl_7RFosU1759VA3h31nf5qDAJ7xk45",
+    "sha": "7cc7c954c446cde6e444a82fa2c477a723870826",
+    "preview": "https://krds-ux-writing-pwt6wjeco-naeboms-projects.vercel.app"
+  },
+  "actual_github_run": "https://github.com/thenisaid/krds-ux-writing/actions/runs/47910547115",
+  "archive": {
+    "path": "/tmp/krds-ci-failures-6bx2ds5h/official-platforms.zip",
+    "bytes": 7418550,
+    "sha256": "bef85254cf44ef88239dfebe99a5676716c4071152f092e47c6b6c7e35e1107b",
+    "mode": 420,
+    "entries": 174
+  },
+  "confirmed_defect": "The exact deployed platform assembler omits two required sibling runtime files from its generated source closure.",
+  "same_head_actual_failures": [
+    {
+      "command_member": "platform/commands.json",
+      "stderr_member": "platform/018.stderr",
+      "event": {
+        "name": "actual official Vercel executable builder",
+        "program": "node",
+        "args": [
+          "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/research/platform-runner/build-vercel.mjs",
+          "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/vercel/dist/project-final",
+          "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/workspace/rust/vercel/dist/build-output-final"
+        ],
+        "cargo_target_dir": {
+          "Unix": [
+            47,
+            104,
+            111,
+            109,
+            101,
+            47,
+            114,
+            117,
+            110,
+            110,
+            101,
+            114,
+            47,
+            119,
+            111,
+            114,
+            107,
+            47,
+            107,
+            114,
+            100,
+            115,
+            45,
+            117,
+            120,
+            45,
+            119,
+            114,
+            105,
+            116,
+            105,
+            110,
+            103,
+            47,
+            107,
+            114,
+            100,
+            115,
+            45,
+            117,
+            120,
+            45,
+            119,
+            114,
+            105,
+            116,
+            105,
+            110,
+            103,
+            47,
+            114,
+            117,
+            115,
+            116,
+            47,
+            112,
+            105,
+            112,
+            101,
+            108,
+            105,
+            110,
+            101,
+            47,
+            116,
+            97,
+            114,
+            103,
+            101,
+            116,
+            47,
+            99,
+            105,
+            47,
+            112,
+            108,
+            97,
+            116,
+            102,
+            111,
+            114,
+            109,
+            47,
+            99,
+            97,
+            114,
+            103,
+            111,
+            45,
+            116,
+            97,
+            114,
+            103,
+            101,
+            116
+          ]
+        },
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "stdout": {
+          "path": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/018.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/platform/018.stderr",
+          "bytes": 3537,
+          "sha256": "04668f1f4c8731e719737ad4be900a3e6c994b355af818c9991c41836e8d087f"
+        }
+      },
+      "first_failed_internal_command": "cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release",
+      "exact_first_error_lines": [
+        "Error: Command failed with exit code 101: cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release",
+        "error: couldn't find file `rust/generation-core/src/../../server-rs/src/shared.rs`",
+        "   --> rust/generation-core/src/../../server-rs/src/port.rs:865:1",
+        "    |",
+        "865 | pub mod shared;",
+        "    | ^^^^^^^^^^^^^^^",
+        "",
+        "error: could not compile `krds-generation-core` (lib) due to 1 previous error"
+      ],
+      "retained_stderr": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/03-official-builder.stderr",
+        "bytes": 3537,
+        "sha256": "04668f1f4c8731e719737ad4be900a3e6c994b355af818c9991c41836e8d087f",
+        "mode": 420
+      }
+    },
+    {
+      "command_member": "default-platforms/commands.json",
+      "stderr_member": "default-platforms/011.stderr",
+      "event": {
+        "name": "actual pinned outer Vercel default entry and production Rust build",
+        "program": "node",
+        "args": [
+          "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/workspace/rust/pipeline/default-tools/build-outer-vercel.mjs",
+          "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/workspace",
+          "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/default-vercel-source",
+          "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/default-vercel-outer.json"
+        ],
+        "cargo_target_dir": {
+          "Unix": [
+            47,
+            104,
+            111,
+            109,
+            101,
+            47,
+            114,
+            117,
+            110,
+            110,
+            101,
+            114,
+            47,
+            119,
+            111,
+            114,
+            107,
+            47,
+            107,
+            114,
+            100,
+            115,
+            45,
+            117,
+            120,
+            45,
+            119,
+            114,
+            105,
+            116,
+            105,
+            110,
+            103,
+            47,
+            107,
+            114,
+            100,
+            115,
+            45,
+            117,
+            120,
+            45,
+            119,
+            114,
+            105,
+            116,
+            105,
+            110,
+            103,
+            47,
+            114,
+            117,
+            115,
+            116,
+            47,
+            112,
+            105,
+            112,
+            101,
+            108,
+            105,
+            110,
+            101,
+            47,
+            116,
+            97,
+            114,
+            103,
+            101,
+            116,
+            47,
+            99,
+            105,
+            47,
+            100,
+            101,
+            102,
+            97,
+            117,
+            108,
+            116,
+            45,
+            112,
+            108,
+            97,
+            116,
+            102,
+            111,
+            114,
+            109,
+            115,
+            47,
+            99,
+            97,
+            114,
+            103,
+            111,
+            45,
+            116,
+            97,
+            114,
+            103,
+            101,
+            116
+          ]
+        },
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "stdout": {
+          "path": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/011.stdout",
+          "bytes": 234,
+          "sha256": "c64b3a8d896c9d6f333cf8a5a12db656d0d3b234b22584686b7cfc05204b4871"
+        },
+        "stderr": {
+          "path": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-platforms/011.stderr",
+          "bytes": 10397,
+          "sha256": "8d08a29dabaa0ef199a0b390fb2d479423532551d18fa126c433450f7d5a99d4"
+        }
+      },
+      "first_failed_internal_command": "cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release",
+      "exact_first_error_lines": [
+        "Error: Command failed with exit code 101: cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release",
+        "error: couldn't find file `rust/generation-core/src/../../server-rs/src/shared.rs`",
+        "   --> rust/generation-core/src/../../server-rs/src/port.rs:865:1",
+        "    |",
+        "865 | pub mod shared;",
+        "    | ^^^^^^^^^^^^^^^",
+        "",
+        "error: could not compile `krds-generation-core` (lib) due to 1 previous error"
+      ],
+      "retained_stderr": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/04-outer-builder.stderr",
+        "bytes": 10397,
+        "sha256": "8d08a29dabaa0ef199a0b390fb2d479423532551d18fa126c433450f7d5a99d4",
+        "mode": 420
+      }
+    },
+    {
+      "command_member": "default-bootstrap/bootstrap-tools-evidence/commands.json",
+      "stderr_member": "default-bootstrap/bootstrap-tools-evidence/010.stderr",
+      "event": {
+        "label": "existing production Rust Vercel producer",
+        "program": "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/cargo/bin/cargo",
+        "argv": [
+          "+1.99.1",
+          "run",
+          "--locked",
+          "--release",
+          "--manifest-path",
+          "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/default-build/Cargo.toml",
+          "--bin",
+          "krds-default-build",
+          "--",
+          "build",
+          "vercel",
+          "--source",
+          "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace",
+          "--node",
+          "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/node-v22.23.5-linux-x64/bin/node",
+          "--zig",
+          "/home/runner/work/krds-ux-writing/krds-ux-writing/rust/pipeline/target/ci/default-bootstrap/workspace/rust/build/default-vercel-bootstrap/ci-isolated-1/zig-x86_64-linux-0.15.2/zig"
+        ],
+        "exit": 1,
+        "launch_error": null,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "2bd2f61620b4d321f1cb90785e4c39c63f58097bbeb297b6b9837dffea0b114e"
+      },
+      "first_failed_internal_command": "cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release",
+      "exact_first_error_lines": [
+        "Error: Command failed with exit code 101: cargo zigbuild --target x86_64-unknown-linux-gnu --bin generate --quiet --release",
+        "error: couldn't find file `rust/generation-core/src/../../server-rs/src/shared.rs`",
+        "   --> rust/generation-core/src/../../server-rs/src/port.rs:865:1",
+        "    |",
+        "865 | pub mod shared;",
+        "    | ^^^^^^^^^^^^^^^",
+        "",
+        "error: could not compile `krds-generation-core` (lib) due to 1 previous error"
+      ],
+      "retained_stderr": {
+        "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/05-bootstrap-producer.stderr",
+        "bytes": 12166,
+        "sha256": "2bd2f61620b4d321f1cb90785e4c39c63f58097bbeb297b6b9837dffea0b114e",
+        "mode": 420
+      }
+    }
+  ],
+  "bootstrap_installs_and_verifications": [
+    {
+      "label": "rustup-init",
+      "exit": 0,
+      "launch_error": null
+    },
+    {
+      "label": "private pinned Rust toolchain",
+      "exit": 0,
+      "launch_error": null
+    },
+    {
+      "label": "actual WASM and Linux Rust targets",
+      "exit": 0,
+      "launch_error": null
+    },
+    {
+      "label": "wasm-bindgen-cli",
+      "exit": 0,
+      "launch_error": null
+    },
+    {
+      "label": "cargo-zigbuild",
+      "exit": 0,
+      "launch_error": null
+    },
+    {
+      "label": "node.tar.xz",
+      "exit": 0,
+      "launch_error": null
+    },
+    {
+      "label": "unpack checksum-verified supplier archive",
+      "exit": 0,
+      "launch_error": null
+    },
+    {
+      "label": "zig.tar.xz",
+      "exit": 0,
+      "launch_error": null
+    },
+    {
+      "label": "unpack checksum-verified supplier archive",
+      "exit": 0,
+      "launch_error": null
+    },
+    {
+      "label": "verify every installed pinned tool",
+      "exit": 0,
+      "launch_error": null
+    },
+    {
+      "label": "existing production Rust Vercel producer",
+      "exit": 1,
+      "launch_error": null
+    }
+  ],
+  "source_rows": [
+    {
+      "path": "package.json",
+      "bytes": 1761,
+      "sha256": "89116aa46a949624f248ead507d342533bd2ba063c88e700a58d57d6da18d9da",
+      "git_tree_row": "100644 blob 3c34bec9bd425f0f42b78ed249b2e5552a12ce62\tpackage.json"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 327,
+      "sha256": "38531a84249e653db4d3bb6d22c90af845685995015e9f10ee666b00ee4bcec3",
+      "git_tree_row": "100644 blob 81ebdea482219cf905e3c6a4e3784994d6147561\tvercel.json"
+    },
+    {
+      "path": "rust/default-build/package.json",
+      "bytes": 249,
+      "sha256": "a9bca9c8eeb799587c2ede9234b0411d31413c6246cf01d1e3048734cca3c134",
+      "git_tree_row": "100644 blob 9da0e0ae7b1fca5580173edc0075a6004478b075\trust/default-build/package.json"
+    },
+    {
+      "path": "rust/default-build/bootstrap-loader.mjs",
+      "bytes": 832,
+      "sha256": "463395d10db2933ad836bc2bb8c1b89b0c9c96d17bba4b2167b713268bd3da50",
+      "git_tree_row": "100644 blob cf963f8a5a044578a81c62ed709490a13896b93a\trust/default-build/bootstrap-loader.mjs"
+    },
+    {
+      "path": "rust/default-build/bootstrap/bootstrap-manifest.json",
+      "bytes": 1990,
+      "sha256": "3576ab8655195462caa6ae1a3655e59a113e551e7a966e1b1521985637a93841",
+      "git_tree_row": "100644 blob 7fab63ef736e025261edbf6ff311991d0626f803\trust/default-build/bootstrap/bootstrap-manifest.json"
+    },
+    {
+      "path": "rust/research/platform-runner/src/lib.rs",
+      "bytes": 25681,
+      "sha256": "c86c91f32c327722bac4c56013d9efed7543704712cb41a09658eaa5fdd3e5f3",
+      "git_tree_row": "100644 blob 22aab11316e3d2b9cc824a25b92dc16a825151d2\trust/research/platform-runner/src/lib.rs"
+    },
+    {
+      "path": "rust/generation-core/src/lib.rs",
+      "bytes": 207,
+      "sha256": "0704b420e382b179b4904d4c57a3c00bd840cd538dc5ec7216807c1a9ed98ed5",
+      "git_tree_row": "100644 blob 1855ce68544b3c89ad63a7e8bc0d19775271d424\trust/generation-core/src/lib.rs"
+    },
+    {
+      "path": "rust/server-rs/src/port.rs",
+      "bytes": 62969,
+      "sha256": "29d54fc647a8df375756753d7a360553f9cf75f0e24d680b3f8a4373218c8d72",
+      "git_tree_row": "100644 blob 14d00b3eb21dc3b5116502f9d03ae3f300fe7657\trust/server-rs/src/port.rs"
+    },
+    {
+      "path": "rust/server-rs/src/shared.rs",
+      "bytes": 12457,
+      "sha256": "7eb08c2c849af3640a46f59eece59ee84787602b142fbe42bc435530acac5bd5",
+      "git_tree_row": "100644 blob 687e577ea6ff32228ba097fb248ae5ef4ebd5cf2\trust/server-rs/src/shared.rs"
+    },
+    {
+      "path": "rust/server-rs/src/generation-data.json",
+      "bytes": 6830,
+      "sha256": "27319cea5984f0061616043692e8929bc075453cf84723137c131b4bf91b1e5a",
+      "git_tree_row": "100644 blob dd21e55c184045622893bfb76f48b477c16d05e7\trust/server-rs/src/generation-data.json"
+    }
+  ],
+  "root_script_aliases_equal": true,
+  "root_script": "node rust/default-build/bootstrap-loader.mjs .",
+  "nested_script_aliases_equal": true,
+  "nested_script": "node bootstrap-loader.mjs ../..",
+  "all_eleven_deployed_bootstrap_inputs_match_seals": [
+    {
+      "path": "package.json",
+      "bytes": 1761,
+      "sha256": "89116aa46a949624f248ead507d342533bd2ba063c88e700a58d57d6da18d9da",
+      "matches_deployed_manifest": true
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 327,
+      "sha256": "38531a84249e653db4d3bb6d22c90af845685995015e9f10ee666b00ee4bcec3",
+      "matches_deployed_manifest": true
+    },
+    {
+      "path": "rust/default-build/package.json",
+      "bytes": 249,
+      "sha256": "a9bca9c8eeb799587c2ede9234b0411d31413c6246cf01d1e3048734cca3c134",
+      "matches_deployed_manifest": true
+    },
+    {
+      "path": "rust/default-build/bootstrap-loader.mjs",
+      "bytes": 832,
+      "sha256": "463395d10db2933ad836bc2bb8c1b89b0c9c96d17bba4b2167b713268bd3da50",
+      "matches_deployed_manifest": true
+    },
+    {
+      "path": "rust/default-build/Cargo.toml",
+      "bytes": 540,
+      "sha256": "fb410169a7a43e4a5c6e1f31daaf9956eb0088145c74d313007631eb73d6de1f",
+      "matches_deployed_manifest": true
+    },
+    {
+      "path": "rust/default-build/Cargo.lock",
+      "bytes": 14378,
+      "sha256": "c6e15649b64ade20c4d0e129ad6e7f73e838c3bb5cd9a3f28828ede77d8072ea",
+      "matches_deployed_manifest": true
+    },
+    {
+      "path": "rust/default-build/src/lib.rs",
+      "bytes": 15661,
+      "sha256": "d631e70af82a5a455c5cb180277a0fc739d6148e00080833d0a9bc1208ec7d9c",
+      "matches_deployed_manifest": true
+    },
+    {
+      "path": "rust/default-build/src/storage.rs",
+      "bytes": 15732,
+      "sha256": "d6ba8e1e18044c2ec369ba847bc9eb7fdc2c5626f5cac1c1110e9868751ba325",
+      "matches_deployed_manifest": true
+    },
+    {
+      "path": "rust/default-build/src/tools.rs",
+      "bytes": 7070,
+      "sha256": "ad6769e23f7b8bc0c4b2bf62f23a7e1cede178ef96aa9cc60174da67771675b3",
+      "matches_deployed_manifest": true
+    },
+    {
+      "path": "rust/default-build/src/bootstrap.rs",
+      "bytes": 26307,
+      "sha256": "f62e19c008c12b26cebfed7f4f48ea1d4a37753bea3c5c8f9fdb184c7fcd0c24",
+      "matches_deployed_manifest": true
+    },
+    {
+      "path": "rust/default-build/src/bootstrap_main.rs",
+      "bytes": 311,
+      "sha256": "37a27f1c26c76d9b8a07596b6826d835cefabd21baa14832a30c1f417bc45628",
+      "matches_deployed_manifest": true
+    }
+  ],
+  "deployed_bootstrap_binary_matches_seal_and_executable_tree_mode": true,
+  "existing_reviewed_fix": {
+    "prior_delivery": {
+      "path": "rust/pipeline/evidence/hosted-7cc7c95-platform-shared-20261208/17-final-source-delivery.json",
+      "bytes": 39412,
+      "sha256": "3842a9cfea762f52e565ea5fcff2feece14a5943e19fb883ecb66b69b51af2ad",
+      "mode": 420
+    },
+    "current_source": {
+      "path": "rust/research/platform-runner/src/lib.rs",
+      "bytes": 25780,
+      "sha256": "22a2c7860193962aef041306319d48583cbd0040b55e8cc8a1c03d8e31d9c875",
+      "mode": 420
+    },
+    "source_qualification_complete": true,
+    "fresh_actual_host_runtime_qualification_complete": false,
+    "required_files": [
+      "rust/server-rs/src/shared.rs",
+      "rust/server-rs/src/generation-data.json"
+    ]
+  },
+  "external_preview_first_internal_error_observed": false,
+  "external_access_block": {
+    "page_id": "7d3f34d7-9616-46d6-bdd9-cb49853605bd",
+    "url": "http://secinfo.hmg-corp.io/webfilter_block.html"
+  },
+  "inference_boundary": "The same-SHA official builder, outer default builder and shipped bootstrap all encounter this compiler error. Vercel's private first error cannot be asserted without its build logs.",
+  "shared_index_before": {
+    "path": "/Users/7457948/KRDS/.git/worktrees/rust-service-migration/index",
+    "bytes": 1866873,
+    "sha256": "fe25bd1132a2f2d46703fcaceabd8bef299f6a708c2f3fb33a6b22e6ac744694",
+    "mode": 420
+  },
+  "shared_index_after": {
+    "path": "/Users/7457948/KRDS/.git/worktrees/rust-service-migration/index",
+    "bytes": 1866873,
+    "sha256": "fe25bd1132a2f2d46703fcaceabd8bef299f6a708c2f3fb33a6b22e6ac744694",
+    "mode": 420
+  },
+  "all_mutations_are_new_owned_diagnostic_evidence_files": true,
+  "implementation_or_canonical_inputs_modified": false,
+  "publication_performed": false,
+  "retained_sources_and_command_members": [
+    {
+      "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/03-official-builder-commands.json",
+      "bytes": 41941,
+      "sha256": "31593a5ded8f7d50db08028f355db69eeb9edfb729b879b8c3845e80ec7166d9",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/04-outer-builder-commands.json",
+      "bytes": 28112,
+      "sha256": "f66cb4827a3cbce674aaf40416f165b8ddae22f4926330cd4f982182741e88f1",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/05-bootstrap-producer-commands.json",
+      "bytes": 9179,
+      "sha256": "1b53641c15704e485a7a1c05097f7331d968588265266ed7d1e032304fff4caa",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/source/package.json.asset",
+      "bytes": 1761,
+      "sha256": "89116aa46a949624f248ead507d342533bd2ba063c88e700a58d57d6da18d9da",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/source/vercel.json.asset",
+      "bytes": 327,
+      "sha256": "38531a84249e653db4d3bb6d22c90af845685995015e9f10ee666b00ee4bcec3",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/source/rust__default-build__package.json.asset",
+      "bytes": 249,
+      "sha256": "a9bca9c8eeb799587c2ede9234b0411d31413c6246cf01d1e3048734cca3c134",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/source/rust__default-build__bootstrap-loader.mjs.asset",
+      "bytes": 832,
+      "sha256": "463395d10db2933ad836bc2bb8c1b89b0c9c96d17bba4b2167b713268bd3da50",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/source/rust__research__platform-runner__src__lib.rs.asset",
+      "bytes": 25681,
+      "sha256": "c86c91f32c327722bac4c56013d9efed7543704712cb41a09658eaa5fdd3e5f3",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/source/rust__generation-core__src__lib.rs.asset",
+      "bytes": 207,
+      "sha256": "0704b420e382b179b4904d4c57a3c00bd840cd538dc5ec7216807c1a9ed98ed5",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/07-exact-deployed-module-declarations.txt",
+      "bytes": 250,
+      "sha256": "0747accde8f779e576894a755e6f57e051b74355ea965c188654876e1a7542eb",
+      "mode": 420
+    },
+    {
+      "path": "rust/pipeline/evidence/hosted-7cc7c95-vercel-preview-diagnosis-20261208/06-existing-reviewed-assembly-fix.patch",
+      "bytes": 674,
+      "sha256": "4ae5729a30852d383cfee96472cdc73906f3dc2a2c3dfa62c1c8e6a915db7a3f",
+      "mode": 420
+    }
+  ]
+}

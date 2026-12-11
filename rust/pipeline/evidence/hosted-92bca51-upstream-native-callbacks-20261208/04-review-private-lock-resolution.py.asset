@@ -1,0 +1,58 @@
+import pathlib
+import sys
+import tomllib
+
+HERE = pathlib.Path(__file__).resolve().parent
+exec(compile((HERE / "audit_helpers.py.asset").read_bytes(), str(HERE / "audit_helpers.py.asset"), "exec"), globals())
+retained_raw, retained_seal = read(EVIDENCE / "04-private-native-build-binding-3.json")
+retained = parse(retained_raw)
+expected_refusal = "only private qualifier root edges changed while resolving"
+check("retained first full cache/lock audit remains failed for its exact authored assumption", not retained["passed"] and
+      len([c for c in retained["checks"] if not c["passed"]]) == 15 and
+      all(c["check"] == expected_refusal for c in retained["checks"] if not c["passed"]))
+check("every other retained build/cache/source/identity check passed", all(c["passed"] for c in retained["checks"] if c["check"] != expected_refusal))
+old = tomllib.loads(read(ROOT / retained["initial_private_lock"]["path"])[0].decode())["package"]
+new = tomllib.loads(read(ROOT / retained["final_private_lock"]["path"])[0].decode())["package"]
+metadata = parse(read(ROOT / retained["complete_resolved_metadata"]["path"])[0])
+key = lambda row: (row["name"], row["version"], row.get("source"))
+old_map, new_map = {key(row): row for row in old}, {key(row): row for row in new}
+
+
+def edge(value, packages):
+    parts = value.split(" ")
+    name = parts[0]
+    version = parts[1] if len(parts) > 1 and not parts[1].startswith("(") else None
+    source = " ".join(parts[2:]).removeprefix("(").removesuffix(")") if len(parts) > 2 else None
+    choices = [package_key for package_key in packages if package_key[0] == name and
+               (version is None or package_key[1] == version) and (source is None or package_key[2] == source)]
+    if len(choices) != 1:
+        raise ValueError("ambiguous private resolved dependency: " + value)
+    return choices[0]
+
+
+resolved = {package["id"]: key(package) for package in metadata["packages"]}
+nodes = {resolved[node["id"]]: node for node in metadata["resolve"]["nodes"]}
+graph = []
+for package_key, after in new_map.items():
+    before = old_map[package_key]
+    before_fields = {k: v for k, v in before.items() if k != "dependencies"}
+    after_fields = {k: v for k, v in after.items() if k != "dependencies"}
+    check("isolated resolution preserves complete package identity fields: " + str(package_key), before_fields == after_fields)
+    before_edges = {edge(value, old_map) for value in before.get("dependencies", [])}
+    after_edges = {edge(value, new_map) for value in after.get("dependencies", [])}
+    observed_edges = {resolved[value] for value in nodes[package_key]["dependencies"]}
+    check("private lock edges exactly match actual complete resolved graph: " + str(package_key), after_edges == observed_edges)
+    check("isolating unused qualifier targets introduces no package edge: " + str(package_key), after_edges <= before_edges)
+    if package_key[0] == "krds-upstream-qualification":
+        check("private root removes only the excluded unrelated pipeline dependency", before_edges - after_edges == {("krds-pipeline", "0.1.0", None)})
+    graph.append({"identity": list(package_key), "before_edges": [list(v) for v in sorted(before_edges)],
+                  "after_edges": [list(v) for v in sorted(after_edges)], "removed_edges": [list(v) for v in sorted(before_edges-after_edges)],
+                  "actual_resolved_features": nodes[package_key]["features"]})
+for row in retained["file_seals"]:
+    check("already verified private consumed source remains exact: " + row["path"], same(file_seal(ROOT / row["path"]), row))
+check("actual copied native binary remains exact", same(file_seal(ROOT / retained["native_binary"]["path"]), retained["native_binary"]))
+result = {k: v for k, v in retained.items() if k not in ["checks", "passed", "input_seals", "finished_utc"]}
+result.update({"prior_failed_audit_preserved": retained_seal, "isolated_lock_graph_review": graph,
+               "dependency_pruning_scope": "private excluded pipeline target features and lockfile disambiguation only; no canonical lock change",
+               "cache_verification_reused": "all 8390 other retained checks succeeded, including exact locked archive digests and extracted bytes"})
+sys.exit(0 if write_report("04-private-native-build-binding-4.json", result) else 1)

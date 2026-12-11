@@ -1,0 +1,54 @@
+from pathlib import Path
+import hashlib
+import json
+import os
+import stat
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[3]
+BUILD = Path(__file__).resolve().parent
+OUT = ROOT / "rust/pipeline/evidence/hosted-7cc7c95-linux-checks-source-20261208"
+HEAD = "7cc7c954c446cde6e444a82fa2c477a723870826"
+INDEX = BUILD / "linux-checks-source-review-index-1"
+PATHS = ["rust/pipeline/src/native_lock_sync/qualification.rs",
+         "rust/pipeline/fixtures/native-lock-sync/app-original.Cargo.lock.asset",
+         "rust/pipeline/fixtures/native-lock-sync/app-original.Cargo.toml.asset"]
+
+
+def seal(path):
+    info = path.lstat()
+    assert stat.S_ISREG(info.st_mode) and info.st_nlink == 1, path
+    raw = path.read_bytes()
+    return {"path": str(path), "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "mode": stat.S_IMODE(info.st_mode)}
+
+
+assert not INDEX.exists()
+assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip() == HEAD
+shared = Path(subprocess.check_output(["git", "rev-parse", "--git-path", "index"], cwd=ROOT).decode().strip())
+before = seal(shared)
+assert before["sha256"] == "f9de3e251ef18262c65470f8b66560a17a1e9dcad80b6d9eace4de66e0f8e45e"
+env = {**os.environ, "GIT_INDEX_FILE": str(INDEX), "GIT_OPTIONAL_LOCKS": "0"}
+subprocess.run(["git", "read-tree", HEAD], cwd=ROOT, env=env, check=True)
+subprocess.run(["git", "--literal-pathspecs", "add", "-f", "--", *PATHS], cwd=ROOT, env=env, check=True)
+changed = subprocess.check_output(["git", "diff", "--cached", "--name-only", "-z", HEAD], cwd=ROOT, env=env)
+assert sorted(p.decode() for p in changed.split(b"\0") if p) == sorted(PATHS)
+patch = subprocess.check_output(["git", "diff", "--cached", "--binary", HEAD, "--", *PATHS], cwd=ROOT, env=env)
+with (OUT / "source.patch").open("xb") as stream:
+    stream.write(patch)
+reverse = subprocess.run(["git", "apply", "--reverse", "--check", str(OUT / "source.patch")], cwd=ROOT, capture_output=True)
+whitespace = subprocess.run(["git", "diff", "--cached", "--check", HEAD, "--", PATHS[0]], cwd=ROOT, env=env, capture_output=True)
+for label, process in [("reverse-check", reverse), ("authored-whitespace", whitespace)]:
+    for suffix, raw in [("stdout", process.stdout), ("stderr", process.stderr)]:
+        with (OUT / ("09-" + label + "." + suffix + ".asset")).open("xb") as stream:
+            stream.write(raw)
+assert seal(shared) == before
+record = {"schema": "krds/private-test-source-review-patch@1", "head": HEAD, "source_patch": seal(OUT / "source.patch"),
+          "changed_paths": PATHS, "private_index": seal(INDEX), "reverse_check_exit": reverse.returncode,
+          "authored_whitespace_exit": whitespace.returncode, "canonical_snapshot_bytes_not_reformatted": True,
+          "shared_index_before": before, "shared_index_after": seal(shared), "shared_index_unchanged": True,
+          "staging_in_shared_index_commit_or_push_performed": False, "patch_recorder": seal(Path(__file__))}
+with (OUT / "09-source-patch-review.json").open("x") as stream:
+    json.dump(record, stream, indent=2)
+    stream.write("\n")
+print(json.dumps(record, indent=2))
+assert reverse.returncode == whitespace.returncode == 0

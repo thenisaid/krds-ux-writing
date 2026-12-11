@@ -1,0 +1,351 @@
+{
+  "schema": "krds/reviewed-bootstrap-diagnostic-and-native-header-deadline-change@1",
+  "recorded_utc": "2026-12-08T16:59:58.224664+00:00",
+  "published_parent": "4adbd99dada0d052ebd3e61919f197ff9800f878",
+  "published_parent_run": "https://github.com/thenisaid/krds-ux-writing/actions/runs/48055097531",
+  "published_parent_five_complete_jobs_passed": true,
+  "actual_external_first_error": {
+    "source_head_prefix": "6b8daaf",
+    "deployment": "dpl_FTtjs3Gt7MhNseYFjgpDWpbQE7gy",
+    "source": "owner-supplied actual Vercel Build Logs",
+    "preceding_command": [
+      "Running \"npm run vercel-build\"",
+      "> krds-rust-vercel-build@0.1.0 vercel-build",
+      "> node bootstrap-loader.mjs ../.."
+    ],
+    "first_internal_error": "Vercel build bootstrap: Bootstrap byte seal changed: /vercel/path0/vercel.json",
+    "outer_error": "Error: [BUILD_UTILS_SPAWN_1] Command \"npm run vercel-build\" exited with 1",
+    "failure_boundary": "native input-byte verification before bootstrap tool preparation or Rust compilation",
+    "actual_host_config_payload_or_manifest_bytes_obtained": false,
+    "which_actual_host_input_changed_or_why_confirmed": false
+  },
+  "reviewed_change": {
+    "loader": "Print one bounded public-input diagnostic before the original producer. Retain config byte count/SHA256 and reviewed public raw bytes, actual manifest identity and declared config seal, and the separate expected-manifest source anchor. Withhold private, invalid, non-UTF8, oversized and duplicate-key config bytes. Do not read process.env or change native argv, exit propagation or guards.",
+    "manifest": "Version only the loader seal in the eleven-input manifest and update the independent pipeline manifest anchor. Preserve all other ten input bytes/seals and the existing ELF.",
+    "workflow": "Run disclosure/argv controls plus actual shipped Linux ELF config-mutation refusal and upload its retained execution proof.",
+    "native_deadline": "Add the distinct actual Cloudflare pending-header 30000ms control to the existing production-path test, preserving all previous controls, assertions and deadlines."
+  },
+  "source_files": {
+    ".github/workflows/rust-validation.yml": {
+      "bytes": 30107,
+      "sha256": "14bc8f71a0eb91e761e722e8a303a67b86562b133219b782647139c26661ac14",
+      "mode": 420
+    },
+    "rust/default-build/bootstrap-loader.mjs": {
+      "bytes": 6393,
+      "sha256": "af510303d53f03608b0feaf2fe2e01baf8926aa257a737480e28055edda73b60",
+      "mode": 420
+    },
+    "rust/default-build/bootstrap/bootstrap-manifest.json": {
+      "bytes": 1991,
+      "sha256": "7e727f17249d73fd018ef4e790844951816f0e751ef371d76813f0dc6297dec0",
+      "mode": 420
+    },
+    "rust/pipeline/src/bootstrap.rs": {
+      "bytes": 37870,
+      "sha256": "69066f863e365bd528916a0417f4a2a13920663e7bd73193e9f57eabe2cf930f",
+      "mode": 420
+    },
+    "rust/upstream-qualification/tests/production_deadline.rs": {
+      "bytes": 6741,
+      "sha256": "7ef61d4bdafe04735f892a35f6ebc65fad15e9f7d909fdc10331dc79730cc507",
+      "mode": 420
+    },
+    "rust/default-build/tests/bootstrap-loader-diagnostics.mjs": {
+      "bytes": 10244,
+      "sha256": "c4c1bc453a81db213a10201afb4f8e28da187f48718e114ca3af19da72101afe",
+      "mode": 420
+    }
+  },
+  "source_binary_manifest_and_preservation_checkpoint": {
+    "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/24-corrected-source-binary-manifest-and-preservation-checkpoint.json",
+    "bytes": 156604,
+    "sha256": "9f0c492678c4e11976374fd79947f191e5e4b47eb7ba8e95ec6fefae57df854b",
+    "mode": 420
+  },
+  "new_fixed_manifest_sha256": "7e727f17249d73fd018ef4e790844951816f0e751ef371d76813f0dc6297dec0",
+  "only_changed_manifest_input_seal": "rust/default-build/bootstrap-loader.mjs",
+  "other_ten_manifest_input_seals_and_native_ELF_unchanged": true,
+  "native_ELF": {
+    "path": "rust/default-build/bootstrap/krds-build-bootstrap-linux-x64",
+    "bytes": 735904,
+    "sha256": "89281187c21705c928cfd4ae9dcc17a8ed9a4ea2941f91105808cc4cf3c1d1c0",
+    "mode": 493
+  },
+  "passing_candidate_commands": {
+    "16-corrected-complete-disclosure-and-invocation-controls-2.json": {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/16-corrected-complete-disclosure-and-invocation-controls-2.json",
+        "bytes": 191257,
+        "sha256": "f8d3bb4d84dea7d94b05784cfedd8f62de9c31202224207ecb884a09342e9a02",
+        "mode": 420
+      },
+      "command": [
+        "node",
+        "--experimental-vm-modules",
+        "--test",
+        "rust/default-build/tests/bootstrap-loader-diagnostics.mjs"
+      ],
+      "passed": true,
+      "source_and_stream_custody_passed": true
+    },
+    "17-corrected-manifest-bootstrap-boundary-controls-3.json": {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/17-corrected-manifest-bootstrap-boundary-controls-3.json",
+        "bytes": 191430,
+        "sha256": "358eece67b4ccc0abb51456a864342a483e3e35e43ca8bf163155cfccb611cbc",
+        "mode": 420
+      },
+      "command": [
+        "cargo",
+        "+1.99.1",
+        "test",
+        "--locked",
+        "--release",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "rust/pipeline/Cargo.toml",
+        "--target-dir",
+        "rust/build/hosted-a7623c0-1/bootstrap-diagnostic-test-target-1",
+        "--test",
+        "bootstrap_boundary",
+        "--",
+        "--nocapture"
+      ],
+      "passed": true,
+      "source_and_stream_custody_passed": true
+    },
+    "18-corrected-workflow-pinned-actionlint-1.json": {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/18-corrected-workflow-pinned-actionlint-1.json",
+        "bytes": 191251,
+        "sha256": "5a1a7952f8b2ef83ce9202bb71bd2106a5ef2c38cbbd380a64427b0b56b3963d",
+        "mode": 420
+      },
+      "command": [
+        "rust/build/hosted-a7623c0-1/pinned-actionlint-macos-1/actionlint",
+        "-shellcheck=",
+        "-pyflakes=",
+        ".github/workflows/rust-validation.yml"
+      ],
+      "passed": true,
+      "source_and_stream_custody_passed": true
+    },
+    "19-corrected-pipeline-strict-clippy-1.json": {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/19-corrected-pipeline-strict-clippy-1.json",
+        "bytes": 191391,
+        "sha256": "353b8d4d46e0b710de707569d8f964a9d2763eb062df2e57959ce7d4e03f699c",
+        "mode": 420
+      },
+      "command": [
+        "cargo",
+        "+1.99.1",
+        "clippy",
+        "--locked",
+        "--release",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "rust/pipeline/Cargo.toml",
+        "--target-dir",
+        "rust/build/hosted-a7623c0-1/bootstrap-diagnostic-test-target-1",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "passed": true,
+      "source_and_stream_custody_passed": true
+    },
+    "20-corrected-upstream-strict-clippy-1.json": {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/20-corrected-upstream-strict-clippy-1.json",
+        "bytes": 191405,
+        "sha256": "6ddaf3706c06b57af5aa831548055247d6bb16089e7099f01f2d678af9ba8fa8",
+        "mode": 420
+      },
+      "command": [
+        "cargo",
+        "+1.99.1",
+        "clippy",
+        "--locked",
+        "--release",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "rust/upstream-qualification/Cargo.toml",
+        "--target-dir",
+        "rust/build/hosted-a7623c0-1/bootstrap-diagnostic-test-target-1",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "passed": true,
+      "source_and_stream_custody_passed": true
+    },
+    "21-corrected-pipeline-release-cli-build-1.json": {
+      "receipt": {
+        "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/21-corrected-pipeline-release-cli-build-1.json",
+        "bytes": 191373,
+        "sha256": "a2eb6139c20600d09739d581d027bcb16846105ba124da64ff31ce03c106c7e7",
+        "mode": 420
+      },
+      "command": [
+        "cargo",
+        "+1.99.1",
+        "build",
+        "--locked",
+        "--release",
+        "--jobs",
+        "2",
+        "--manifest-path",
+        "rust/pipeline/Cargo.toml",
+        "--target-dir",
+        "rust/build/hosted-a7623c0-1/bootstrap-diagnostic-test-target-1",
+        "--bin",
+        "krds-pipeline"
+      ],
+      "passed": true,
+      "source_and_stream_custody_passed": true
+    }
+  },
+  "local_Node_controls": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 1,
+    "skip": "Shipped Linux x64 ELF execution is unavailable on this actual Mac host; the unchanged control is mandatory in the Linux workflow."
+  },
+  "normal_input_and_tamper_bootstrap_boundary_tests": {
+    "passed": 7,
+    "failed": 0,
+    "ignored": 0
+  },
+  "actual_native_four_deadline_controls": {
+    "receipt": {
+      "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/07-four-native-production-deadline-controls-and-executable-custody.json",
+      "bytes": 525931,
+      "sha256": "2b60df14f81bbef9ca3aca8ef96ee33fa0b81a46078a6dbfcca322eaaf81b932",
+      "mode": 420
+    },
+    "controls": [
+      {
+        "platform": "Vercel",
+        "configured_deadline_ms": 30000,
+        "headers_received": false,
+        "elapsed_milliseconds": 30010
+      },
+      {
+        "platform": "Vercel",
+        "configured_deadline_ms": 30000,
+        "headers_received": true,
+        "elapsed_milliseconds": 30020
+      },
+      {
+        "platform": "Cloudflare",
+        "configured_deadline_ms": 30000,
+        "headers_received": false,
+        "elapsed_milliseconds": 30026
+      },
+      {
+        "platform": "Cloudflare",
+        "configured_deadline_ms": 30000,
+        "headers_received": true,
+        "elapsed_milliseconds": 30031
+      }
+    ],
+    "unchanged_production_source_and_test_bytes_bound_since_actual_execution": true,
+    "actual_workerd_header_expiry_qualified_by_these_native_controls": false,
+    "fresh_published_head_or_all_current_host_input_equivalence_claimed": false
+  },
+  "existing_exact_parent_provider_skip_mapping": {
+    "receipt": {
+      "path": "rust/pipeline/evidence/hosted-4adbd99-provider-skip-coverage-review-20261209/05-all-24-original-provider-skips-and-exact-counterpart-mapping.json",
+      "bytes": 1900171,
+      "sha256": "691cdaf8345a67d3fc2f32ed42864e7023c08931d9a8839d948f19552ea0eeb1",
+      "mode": 420
+    },
+    "distinct_original_skips_per_report": 24,
+    "actual_fixture_count_per_provider": 253,
+    "actual_original_fixture_count": 233,
+    "actual_supplement_count": 20,
+    "category_counts": {
+      "non-object-facade-rejection": 7,
+      "native-Web-Request-construction-rejection": 13,
+      "custom-base-application-path": 3,
+      "client-wire-rejection-of-original-callback-success": 1
+    },
+    "all_24_original_native_facade_rows_in_each_host_full_unit_gate": true,
+    "all_skipped_original_provider_wire_counterparts_qualified": false,
+    "unexecuted_vendor_fixtures_or_host_construction_controls_not_reclassified_as_passed": true,
+    "direct_callback_Node_two_BOM_workerd_one_BOM_and_vendor_dispatch_scopes_distinct": true
+  },
+  "previous_exact_parent_fallback_evidence": {
+    "lifted_binary_replay": {
+      "passed": 41,
+      "total": 41,
+      "skipped": 0,
+      "original_runtime_fallbacks": 0
+    },
+    "official_default_isolated_provider_artifact_originalRuntimeFallbacks": 0,
+    "app_original_protected_inputs_unchanged": false,
+    "app_qualified_native_protected_inputs_unchanged": true,
+    "new_head_full_runtime_fallback_qualification": "pending"
+  },
+  "preserved_input_and_failure_boundaries": {
+    "other_prior_selected_protected_files_unchanged": 398,
+    "frozen_upstream_original_blobs_and_modes": 232,
+    "original_proof_files": 99,
+    "original_record_count": 6239,
+    "canonical_locks": 67,
+    "shared_index": {
+      "path": "/Users/7457948/KRDS/.git/worktrees/rust-service-migration/index",
+      "bytes": 1866873,
+      "sha256": "fe25bd1132a2f2d46703fcaceabd8bef299f6a708c2f3fb33a6b22e6ac744694",
+      "mode": 420
+    },
+    "previous_private_publication_index": {
+      "path": "rust/build/hosted-a7623c0-1/publication-index-cache-identity-9",
+      "bytes": 5294895,
+      "sha256": "a215654912de99cfb945fb4783124042f3c191b5da818c9dc756b3068dc8c9b8",
+      "mode": 420
+    },
+    "both_indices_preserved_byte_for_byte": true,
+    "historical_index_refusals_remain_failed_with_unknown_cause": true,
+    "first_compile_and_missing_receipt_failure": {
+      "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/10-recovered-first-09-compile-and-receipt-failure.json",
+      "bytes": 96531,
+      "sha256": "464debacdd577a9533039d54da910b2ccc89120f815276f35a8a5db68536201f",
+      "mode": 420
+    },
+    "first_source_and_actual_shadowed_numeric_disclosure_refusals": {
+      "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/14-first-source-and-actual-disclosure-refusals.json",
+      "bytes": 1883,
+      "sha256": "36cde29aea70b311bafdbf44f922b4a2fe66f3daef8fbc3a5d94e6538444f129",
+      "mode": 420
+    },
+    "first_owned_checkpoint_count_and_syntax_refusals": [
+      {
+        "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/22-first-expected-input-count-refusal-1.json",
+        "bytes": 191265,
+        "sha256": "f1af070cc7015ab27e48f7fef376273d2ffca18d4103d96068f74512e46bb174",
+        "mode": 420
+      },
+      {
+        "path": "rust/pipeline/evidence/hosted-4adbd99-bootstrap-diagnostic-implementation-20261209/23-corrected-preservation-checkpoint-command-2.json",
+        "bytes": 191279,
+        "sha256": "015babfc2c833e16048c00a33772274b3aa4ce582a43edcba18d4d04b3afe690",
+        "mode": 420
+      }
+    ],
+    "nineteen_prior_archival_limits_and_124_whole_KV_wire_differences_per_host_preserved": true,
+    "absent_historical_execution_snapshots_reconstructed_or_retroactively_qualified": false
+  },
+  "actual_preview_diagnostic_line_requested_from_owner_yet": false,
+  "actual_preview_diagnostic_line_or_provider_input_difference": "pending publication and host evidence",
+  "provider_config_account_network_DNS_production_cutover_main_merge_or_original_removal": false,
+  "PR_32_remains_draft": true,
+  "whole_migration_complete_or_merge_ready": false
+}

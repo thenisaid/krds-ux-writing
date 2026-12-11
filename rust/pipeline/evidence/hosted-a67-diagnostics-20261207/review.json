@@ -1,0 +1,266 @@
+{
+  "schema": "krds/a67-owned-job-diagnostics-review@1",
+  "published_parent": "a67e1874d29d5ae8fbf019418b5d7af5426e779e",
+  "prior_settled_dispatch": "ctx_6a374ea1e35e",
+  "current_dispatch": "ctx_df18e9b074e9",
+  "owned_edited_paths": [
+    "rust/pipeline/src/checks.rs",
+    "rust/pipeline/src/app.rs",
+    "rust/pipeline/src/coverage.rs",
+    "rust/pipeline/src/lib.rs",
+    "rust/pipeline/src/diagnostics.rs",
+    "rust/pipeline/tests/job_diagnostics.rs"
+  ],
+  "prior_delivery_preserved": {
+    "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/before-delivery.json",
+    "bytes": 6049,
+    "sha256": "139df33a8580707c2885d47d199c7eb228faba90cb4851ac652cf8b08760d813",
+    "mode": 420
+  },
+  "prior_implementation_unchanged": {
+    "path": "rust/pipeline/src/bootstrap.rs",
+    "bytes": 36460,
+    "sha256": "5d377b3fca1a57795897dd71e862d679bb296ccaacc8e0eb3ec500f707c14dd7",
+    "mode": 420
+  },
+  "report_unchanged": {
+    "path": "rust/pipeline-report.md",
+    "bytes": 92458,
+    "sha256": "94698ab517d5bf729861d81157ff4bd6c1582278fdab3f289ef6acf9a274f581",
+    "mode": 420
+  },
+  "source_consumption": {
+    "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/consumed-source-1.json",
+    "bytes": 76986,
+    "sha256": "af15bd5922f98b7315bbd92d18c96e1cae0874cec251e366232f0db71f1c4384",
+    "mode": 420
+  },
+  "sources_sha256": "325a914b502ae68e22882082e3d083eb44572571936df7cc394bbb6f8cd68a39",
+  "source_count": 108,
+  "new_diagnostic_test_definitions": 8,
+  "all_55_migration_original_80_published_and_6_prior_controls_unchanged": true,
+  "all_99_original_proof_files_and_3_linux_seals_unchanged": true,
+  "report_construction_control": {
+    "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/report-construction.json",
+    "bytes": 24474,
+    "sha256": "30bb0c96073a20c96b6457a407626fc649225a0695b18d5d197332e43e5f24cc",
+    "mode": 420
+  },
+  "report_bytes_and_qualification_decisions_unchanged": true,
+  "implementation": {
+    "source": {
+      "path": "rust/pipeline/src/diagnostics.rs",
+      "bytes": 7813,
+      "sha256": "e9a11e7db86bb71acdaff89553968967acf88000af737d3ac7e901dec44525b1",
+      "mode": 420
+    },
+    "actual_report_consumption": "Read and parse only the already saved report file; bind every ordinary diagnostic to its exact raw SHA256 and path.",
+    "per_slot": "Print original/selected slot identity, expected corpus count, actual raw behavior check detail, failed and missing checks, process/guard errors, and exact changed-input path/mode/byte/hash observations.",
+    "coverage": "Print each already executed capture report error and process/stream seals, then the original capture-summary and wrapper errors, without executing another capture or accepting failed coverage.",
+    "lift": "Print the retained actual same-view Linux prerequisite report and any pinned tool blockers/units/errors when that tool report exists, without overriding the prerequisite or qualification.",
+    "bound": "One escaped JSON line at most32768bytes; explicit truncation includes the full diagnostic byte count/SHA256 and a Unicode-safe prefix; the full report remains untouched.",
+    "streams": "Raw stdout/stderr payloads are retained only in their existing files; log output selects stream paths, byte counts and hashes.",
+    "failures": "Diagnostic read/parse/output errors cannot change the existing gate result; no skip, fallback acceptance or upload success was added."
+  },
+  "retained_actual_host_observations": {
+    "run": 47747673441,
+    "macos": {
+      "job": 146393134867,
+      "job_log": {
+        "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/macos-first-job.log",
+        "bytes": 79956,
+        "sha256": "ba99b83b1de5c1086a4562f889d73dc0103d02ceade368a8a3a94ca196b21fe6",
+        "mode": 420
+      },
+      "executed_slots": 33,
+      "qualified_cases": 5224,
+      "required_cases": 6239,
+      "artifact_creation_error": "ENOTFOUND",
+      "reported_upload_file_count": 179,
+      "detailed_zip_available": false,
+      "limitation": "No detailed Mac proof ZIP is present per primary artifact custody; failed case identities, failed checks and causes cannot be inferred from aggregate totals."
+    },
+    "linux": {
+      "job": 146393134617,
+      "job_log": {
+        "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/linux-first-job.log",
+        "bytes": 160307,
+        "sha256": "11a1c2750994dd5f7780bbaa49eb907d42be54bbb18bdab45b12342b0d8568cb",
+        "mode": 420
+      },
+      "executed_slots": 33,
+      "qualified_cases": 5190,
+      "required_cases": 6239,
+      "original_runs": "Both independent unchanged-original run labels precede each coverage qualification refusal in the public log.",
+      "expected_artifact": {
+        "id": 16031512507,
+        "bytes": 126545768,
+        "sha256": "498e13897774b53ecf6c0173c24225780f9feeec4017c9491fb6a2f4b317edc7"
+      },
+      "artifact_custody_ready": false,
+      "limitation": "Primary retains the timed-out first download and active streaming download; no duplicate download, detailed-case diagnosis or new product mismatch is claimed before verified custody."
+    }
+  },
+  "local_validation": {
+    "final_unique_focused_tests_passed": 8,
+    "whole_host_suite_rerun": false,
+    "pinned_rust": "1.99.1",
+    "explicit_target": "rust/pipeline/target",
+    "fmt_check": true,
+    "strict_all_target_locked_release_clippy": true,
+    "locked_release_cli": true,
+    "older_seven_control_revision_and_all_streams_retained": true,
+    "check_repeat_reason": "The final reader revision consumes saved report bytes directly and adds malformed-report rejection; only checks affected by that changed source were repeated.",
+    "historical_fixtures": [
+      "9d7d9ab-macos-ci-gate.asset",
+      "9d7d9ab-linux-ci-gate.asset",
+      "9d7d9ab-linux-lift-profile-gate.asset"
+    ],
+    "fixture_limitation": "These older exact hosted reports validate output fidelity and rejection controls; they do not diagnose the current a67 failed slots."
+  },
+  "commands": {
+    "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/commands.json",
+    "bytes": 365337,
+    "sha256": "c71196309884c63c183102796bb1145b6c32aa5c272bdd9798b3abe14013ca2f",
+    "mode": 420
+  },
+  "validation_archive": {
+    "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/local-validation.tar.gz",
+    "bytes": 24879,
+    "sha256": "8d6b67cf89b68b7caf5f92788fbe01e3e6314d6d8200ca49a5b7f0c66bc9cce8",
+    "mode": 420
+  },
+  "diagnostic_renderer": {
+    "source": {
+      "path": "rust/pipeline/target/a67-diagnostics-local-1/render.rs",
+      "bytes": 799,
+      "sha256": "d8ca0715fdc267a04c369d9d499832c3d5dd37340af176f7459903b2cf4fd4a7",
+      "mode": 420
+    },
+    "binary": {
+      "path": "rust/pipeline/target/a67-diagnostics-local-1/render",
+      "bytes": 723128,
+      "sha256": "ca7139300efe02501405657b476e2df198dfff24367bfa6ae231fc0ffbbc92a9",
+      "mode": 493
+    },
+    "linked_native_library": {
+      "path": "rust/pipeline/target/release/libkrds_pipeline.rlib",
+      "bytes": 3415920,
+      "sha256": "ad970465de703f3d195d225dd834dfcd8c7684e77e1057fed3dcba1f267b1161",
+      "mode": 420
+    },
+    "purpose": "Render retained reports with the same production logger; no gate, fixture replay or original recording runs."
+  },
+  "ready_bootstrap_preserved": {
+    "manifest": {
+      "path": "rust/default-build/bootstrap/bootstrap-manifest.json",
+      "bytes": 1990,
+      "sha256": "3576ab8655195462caa6ae1a3655e59a113e551e7a966e1b1521985637a93841",
+      "mode": 420
+    },
+    "shipped_elf": {
+      "path": "rust/default-build/bootstrap/krds-build-bootstrap-linux-x64",
+      "bytes": 735904,
+      "sha256": "50bd538dcdc023e61a13e4dd921590bfeb6fbd7758c342bd377dd1d868b964f6",
+      "mode": 493
+    }
+  },
+  "source_patch": {
+    "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/source.patch",
+    "bytes": 25359,
+    "sha256": "2e6fc4a0a020bd98f7f3b666902c02ed94c6d08e8e5b83b1651fbd2197f965ed",
+    "mode": 420
+  },
+  "patch_checks": [
+    {
+      "command": {
+        "argv": [
+          "git",
+          "apply",
+          "--reverse",
+          "--check",
+          "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/evidence/hosted-a67-diagnostics-20261207/source.patch"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0"
+        }
+      },
+      "command_sha256": "0f8c799b67a7584749e2b094d3c0c973c782df8bbab8e784c18742d7ca460635",
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/source-patch-reverse-check.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/source-patch-reverse-check.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    },
+    {
+      "command": {
+        "argv": [
+          "git",
+          "diff",
+          "--check",
+          "--no-ext-diff",
+          "--",
+          "rust/pipeline/src/checks.rs",
+          "rust/pipeline/src/app.rs",
+          "rust/pipeline/src/coverage.rs",
+          "rust/pipeline/src/lib.rs",
+          "rust/pipeline/src/diagnostics.rs",
+          "rust/pipeline/tests/job_diagnostics.rs"
+        ],
+        "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+        "environment_overrides": {
+          "GIT_OPTIONAL_LOCKS": "0"
+        }
+      },
+      "command_sha256": "b5d11dcd40a0446a49473679bd985dedefb4de2bffd4c6441a893283df6a8cd8",
+      "exit_code": 0,
+      "stdout": {
+        "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/scoped-diff-check.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      },
+      "stderr": {
+        "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/scoped-diff-check.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    }
+  ],
+  "native_cli": {
+    "path": "rust/pipeline/target/release/krds-pipeline",
+    "bytes": 4934752,
+    "sha256": "59866490b9021f32b9ffcc727acb8c7e1cfcde4970cc708c4f58eb2114b36304",
+    "mode": 493
+  },
+  "native_cli_snapshot": {
+    "path": "rust/pipeline/evidence/hosted-a67-diagnostics-20261207/native-cli.asset",
+    "bytes": 4934752,
+    "sha256": "59866490b9021f32b9ffcc727acb8c7e1cfcde4970cc708c4f58eb2114b36304",
+    "mode": 493
+  },
+  "shared_index_observation": {
+    "bytes": 1823279,
+    "sha256": "5ecffdbc4ff230ff1ef3ce2c753e0f4eb8be591d8b316dcffe9d85796ec33e79"
+  },
+  "shared_index_unchanged": true,
+  "source_ready_for_review": true,
+  "actual_new_head_qualification": false,
+  "remaining": [
+    "Primary supplies verified Linux artifact extraction and exact failed-report identities before detailed cause diagnosis; Mac detailed custody remains absent.",
+    "Primary reviews and publishes the owned patch together with its already reviewed source changes; this helper does not stage, commit, push or restore the index.",
+    "Fresh actual Mac/Linux full33-slot/6239-case matrices and original Git suites, same-run original Linux coverage and strict sidecar consumption, pinned Linux app lift/ELF/all41 HTTP cases remain required.",
+    "Fresh actual Windows infrastructure and GUI, both outer Vercel checks, isolated shipped-bootstrap initial tool-absence/install streams and unchanged full253-fixture/344-request/27-route runtime with timeout cases remain required.",
+    "Raw byte/interpreter-free container replay and every official/default platform job and original20-second GUI deadline remain required; no upload failure is accepted as success."
+  ]
+}

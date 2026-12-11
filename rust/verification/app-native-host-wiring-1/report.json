@@ -1,0 +1,326 @@
+{
+  "schema": "krds/app-native-host-wiring@1",
+  "source_head_before": "9d7d9ab48b10c37ecf6d039942c8cdbcab5c35ac",
+  "transport_function_body_bytes_unchanged": true,
+  "prior_host_lib_sha256": "eae216a21d365310bc89b6db9a141bcb6a2d88ec3f83db9b156cc90b1c404919",
+  "transport_body_sha256": "0d8906983c7c678e9a8a9d597b3263e41efd11647bad1f3fe78caed339d3a8ff",
+  "sources": {
+    "rust/http-host/src/lib.rs": {
+      "bytes": 145,
+      "sha256": "9040d2e97186d3108e6f67c205033266e73013aa2c15caec1f675eaf944ffb74"
+    },
+    "rust/http-host/src/port.rs": {
+      "bytes": 11093,
+      "sha256": "dda5fc89cb771dd26520db839d0c4b4c24cf9a7647c629b22429d8bb63fdfb85"
+    },
+    "rust/http-host/src/settings.rs": {
+      "bytes": 6857,
+      "sha256": "05327bec35fda473f8cbf5743d3a63ed2683bcd86043ee6d858fd832cbb9096d"
+    },
+    "rust/app/rust-anything.json": {
+      "bytes": 1035,
+      "sha256": "36eb5eae6638e713562e396a896ea3ecd6c8d03ce79b7b4d121ca0b56adf2bf3"
+    },
+    "rust/app/src/main.rs": {
+      "bytes": 443,
+      "sha256": "ef1dbc5575255e9dc82cdfbceefece2f526d8d4025a3efab32561423ceebb832"
+    },
+    "rust/app/src/units/native_host.rs": {
+      "bytes": 204,
+      "sha256": "ce09ec03fba5fe28f496d1f11b54d562cddfcf33d8ec9df1e055c77a285e27f8"
+    },
+    "rust/app/src/replay_accounting.rs": {
+      "bytes": 2012,
+      "sha256": "d617fd5596561aaee9f06fc3845dab5f3b5e203e89ce6e000dd08ec654651ba1"
+    }
+  },
+  "wired_units": [
+    "rust/server-rs",
+    "rust/http-host"
+  ],
+  "pinned_staged_path_dependencies": [
+    "rust/domain-core",
+    "rust/generation-core",
+    "rust/package"
+  ],
+  "native_tests": {
+    "http_host": 14,
+    "app": 3
+  },
+  "strict_clippy_passed": true,
+  "locked_app_build_passed": true,
+  "actual_linux_lift_executed": false,
+  "commands": [
+    {
+      "schema": "krds/native-host-integration-command@1",
+      "argv": [
+        "cargo",
+        "+1.99.1",
+        "fmt",
+        "--manifest-path",
+        "rust/http-host/Cargo.toml"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "started_utc": "2026-12-07T03:19:59.957892+00:00",
+      "elapsed_seconds": 0.6255079580005258,
+      "exit": 0,
+      "environment_overrides": {
+        "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/build/native-host-wiring-1/target",
+        "RUSTUP_TOOLCHAIN": "1.99.1",
+        "GIT_OPTIONAL_LOCKS": "0"
+      },
+      "streams": {
+        "stdout": {
+          "path": "rust/build/native-host-wiring-1/01-host-format.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/build/native-host-wiring-1/01-host-format.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "schema": "krds/native-host-integration-command@1",
+      "argv": [
+        "cargo",
+        "+1.99.1",
+        "fmt",
+        "--manifest-path",
+        "rust/app/Cargo.toml"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "started_utc": "2026-12-07T03:20:00.687178+00:00",
+      "elapsed_seconds": 0.15355258295312524,
+      "exit": 0,
+      "environment_overrides": {
+        "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/build/native-host-wiring-1/target",
+        "RUSTUP_TOOLCHAIN": "1.99.1",
+        "GIT_OPTIONAL_LOCKS": "0"
+      },
+      "streams": {
+        "stdout": {
+          "path": "rust/build/native-host-wiring-1/02-app-format.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/build/native-host-wiring-1/02-app-format.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "schema": "krds/native-host-integration-command@1",
+      "argv": [
+        "cargo",
+        "+1.99.1",
+        "test",
+        "--locked",
+        "--release",
+        "--all-targets",
+        "--manifest-path",
+        "rust/http-host/Cargo.toml"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "started_utc": "2026-12-07T03:20:00.950831+00:00",
+      "elapsed_seconds": 34.44890316599049,
+      "exit": 0,
+      "environment_overrides": {
+        "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/build/native-host-wiring-1/target",
+        "RUSTUP_TOOLCHAIN": "1.99.1",
+        "GIT_OPTIONAL_LOCKS": "0"
+      },
+      "streams": {
+        "stdout": {
+          "path": "rust/build/native-host-wiring-1/03-host-tests.stdout",
+          "bytes": 1846,
+          "sha256": "af681cffa87105a853dde0193f8837f5714cf0042ff072286e5663597c5140fb"
+        },
+        "stderr": {
+          "path": "rust/build/native-host-wiring-1/03-host-tests.stderr",
+          "bytes": 6226,
+          "sha256": "7dd933d1259a6be34b9a80862f9311785a86db1e0fdf2b7ab8b63121abf920a1"
+        }
+      }
+    },
+    {
+      "schema": "krds/native-host-integration-command@1",
+      "argv": [
+        "cargo",
+        "+1.99.1",
+        "clippy",
+        "--locked",
+        "--release",
+        "--all-targets",
+        "--manifest-path",
+        "rust/http-host/Cargo.toml",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "started_utc": "2026-12-07T03:21:10.934559+00:00",
+      "elapsed_seconds": 7.5002047079615295,
+      "exit": 0,
+      "environment_overrides": {
+        "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/build/native-host-wiring-1/target",
+        "RUSTUP_TOOLCHAIN": "1.99.1",
+        "GIT_OPTIONAL_LOCKS": "0"
+      },
+      "streams": {
+        "stdout": {
+          "path": "rust/build/native-host-wiring-1/04-host-clippy.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/build/native-host-wiring-1/04-host-clippy.stderr",
+          "bytes": 4473,
+          "sha256": "a1ed067d8689a74842255e2b608b45f8709df01d2dd8717dda65a9f4270b5cce"
+        }
+      }
+    },
+    {
+      "schema": "krds/native-host-integration-command@1",
+      "argv": [
+        "cargo",
+        "+1.99.1",
+        "test",
+        "--locked",
+        "--release",
+        "--all-targets",
+        "--manifest-path",
+        "rust/app/Cargo.toml"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "started_utc": "2026-12-07T03:22:17.775817+00:00",
+      "elapsed_seconds": 9.66152475005947,
+      "exit": 0,
+      "environment_overrides": {
+        "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/build/native-host-wiring-1/target",
+        "RUSTUP_TOOLCHAIN": "1.99.1",
+        "GIT_OPTIONAL_LOCKS": "0"
+      },
+      "streams": {
+        "stdout": {
+          "path": "rust/build/native-host-wiring-1/05-app-tests.stdout",
+          "bytes": 362,
+          "sha256": "181966e1737aa96b131053441ff32d20a5928e2889c4bc594ac691a647bd78c7"
+        },
+        "stderr": {
+          "path": "rust/build/native-host-wiring-1/05-app-tests.stderr",
+          "bytes": 850,
+          "sha256": "f93a39b6b464d9a0c222f6e168450aa8d13a5ffb5498000b75ad5a745516c743"
+        }
+      }
+    },
+    {
+      "schema": "krds/native-host-integration-command@1",
+      "argv": [
+        "cargo",
+        "+1.99.1",
+        "clippy",
+        "--locked",
+        "--release",
+        "--all-targets",
+        "--manifest-path",
+        "rust/app/Cargo.toml",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "started_utc": "2026-12-07T03:23:04.616925+00:00",
+      "elapsed_seconds": 5.071281915996224,
+      "exit": 0,
+      "environment_overrides": {
+        "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/build/native-host-wiring-1/target",
+        "RUSTUP_TOOLCHAIN": "1.99.1",
+        "GIT_OPTIONAL_LOCKS": "0"
+      },
+      "streams": {
+        "stdout": {
+          "path": "rust/build/native-host-wiring-1/06-app-clippy.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/build/native-host-wiring-1/06-app-clippy.stderr",
+          "bytes": 732,
+          "sha256": "7e35cd1f9480ca89c55e21fc62f6ffe4f6e0eaf8b7e8aed904a45ca21ce5a408"
+        }
+      }
+    },
+    {
+      "schema": "krds/native-host-integration-command@1",
+      "argv": [
+        "cargo",
+        "+1.99.1",
+        "build",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "rust/app/Cargo.toml"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "started_utc": "2026-12-07T03:24:29.607913+00:00",
+      "elapsed_seconds": 2.796498917043209,
+      "exit": 0,
+      "environment_overrides": {
+        "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/build/native-host-wiring-1/target",
+        "RUSTUP_TOOLCHAIN": "1.99.1",
+        "GIT_OPTIONAL_LOCKS": "0"
+      },
+      "streams": {
+        "stdout": {
+          "path": "rust/build/native-host-wiring-1/07-app-build.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "rust/build/native-host-wiring-1/07-app-build.stderr",
+          "bytes": 164,
+          "sha256": "28f05b793de55af111cc1d79510d57f19abba85d38816b2bc554ed0b0e7a53dd"
+        }
+      }
+    },
+    {
+      "schema": "krds/native-host-integration-command@1",
+      "argv": [
+        "cargo",
+        "+1.99.1",
+        "metadata",
+        "--locked",
+        "--format-version",
+        "1",
+        "--manifest-path",
+        "rust/tools-rs/Cargo.toml"
+      ],
+      "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+      "started_utc": "2026-12-07T03:24:30.741294+00:00",
+      "elapsed_seconds": 0.26322795799933374,
+      "exit": 0,
+      "environment_overrides": {
+        "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/build/native-host-wiring-1/target",
+        "RUSTUP_TOOLCHAIN": "1.99.1",
+        "GIT_OPTIONAL_LOCKS": "0"
+      },
+      "streams": {
+        "stdout": {
+          "path": "rust/build/native-host-wiring-1/08-tools-lock-metadata.stdout",
+          "bytes": 876144,
+          "sha256": "f85a3ef77dfcc0b1db29841b98910cbe3bccf869f03da06ac7497bb50427e754"
+        },
+        "stderr": {
+          "path": "rust/build/native-host-wiring-1/08-tools-lock-metadata.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ]
+}

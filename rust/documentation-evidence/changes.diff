@@ -1,0 +1,212 @@
+--- before/CLAUDE.md
++++ after/CLAUDE.md
+@@ -3,8 +3,8 @@
+ ## 프로젝트 개요
+ 
+ - **서비스**: KRDS UX Writing 가이드 (공공기관 UX 라이팅 원칙 문서)
+-- **제품 실행**: `rust/http-host`, `rust/cli`, 공유 Rust 라이브러리와 `rust/web` WASM. 루트 HTML/CSS/JSON은 콘텐츠 자산이고 원본 JS/Python/셸은 비교 자료다.
+-- **빌드·검증**: [rust/README.md](rust/README.md), [MAP](rust/MAP.md), [HANDOFF](rust/HANDOFF.md). 고정 Rust 1.99.1·잠금파일·불변 기록을 사용한다.
++- **제품 실행**: `rust/http-host`, `rust/cli`, 공유 Rust 라이브러리와 `rust/web` `WASM`. 루트 HTML/CSS/JSON은 콘텐츠 자산이고 원본 JS/Python/셸은 비교 자료다.
++- **빌드·검증**: [`rust/README.md`](rust/%52%45%41%44%4D%45.md), [MAP](rust/MAP.md), [`HANDOFF`](rust/%48%41%4E%44%4F%46%46.md). 고정 Rust 1.99.1·잠금파일·불변 기록을 사용한다.
+ - **배포**: 검증된 Rust 산출물을 Pages/Vercel/Cloudflare에 전달한다. main 병합·운영 배포·Pages source 변경은 운영 담당자의 마지막 단계다.
+ - **URL**: https://thenisaid.github.io/krds-ux-writing/
+ 
+@@ -34,7 +34,7 @@
+ 
+ ### pre-commit hook (principles-lint)
+ `.git/hooks/pre-commit` — principles.md 마크다운 테이블 lint 자동 실행
+-- **macOS 주의**: `grep -P` (PCRE) 미지원 → `grep -E` 또는 Python으로 대체
++- **macOS 주의**: `grep -P` (`PCRE`) 미지원 → `grep -E` 또는 Python으로 대체
+ - **빈 셀 컬럼 카운팅**: `c.strip()` 필터링 방식은 빈 셀을 제거해 카운트 오류 → `len(parts)-2` (양끝 파이프 제거) 방식 사용
+ - chmod +x 필수: `chmod +x .git/hooks/pre-commit`
+ 
+@@ -68,8 +68,8 @@
+ 
+ ### 타이포그래피
+ - 폰트: `Pretendard GOV Variable` (공공기관 전용)
+-- line-height: **1.5** 고정 (KRDS 표준, WCAG 1.4.12)
+-- 최소 폰트: **13px** (WCAG 접근성 기준)
++- line-height: **1.5** 고정 (KRDS 표준, `WCAG` 1.4.12)
++- 최소 폰트: **13px** (`WCAG` 접근성 기준)
+ 
+ ### 컴포넌트 스펙
+ | 컴포넌트 | border-radius | padding |
+@@ -88,7 +88,7 @@
+ 
+ ---
+ 
+-## 접근성 (WCAG 2.1)
++## 접근성 (`WCAG` 2.1)
+ 
+ - 체크리스트: `role="checkbox"`, `aria-checked`, `tabindex="0"`, Enter/Space 키 지원
+ - 모달: trapFocus/releaseFocus 패턴 (Tab 순환 가두기)
+@@ -123,7 +123,7 @@
+ | `/browse` | 헤드리스 브라우저 |
+ | `/document-release` | 문서 자동 업데이트 |
+ | `/retro` | 주간 회고 분석 |
+-| `/cso` | 보안 감사 (OWASP + STRIDE) |
++| `/cso` | 보안 감사 (`OWASP` + `STRIDE`) |
+ | `/autoplan` | CEO+Design+Eng 자동 리뷰 |
+ | `/careful` | 파괴적 명령어 경고 |
+ | `/freeze` | 편집 범위 제한 |
+@@ -155,9 +155,9 @@
+ - US-001~010 구현
+ - Phase 2 완료 (전체 이슈)
+ - P1 KRDS 통일화 (GNB sticky, Hero 색상 토큰, 다크모드 HC)
+-- P1 접근성 (체크리스트 ARIA, 포커스 트랩, reduced-motion, clipboard fallback)
++- P1 접근성 (체크리스트 `ARIA`, 포커스 트랩, reduced-motion, clipboard fallback)
+ - P1 폰트 (Pretendard GOV Variable CDN, line-height 1.5, 13px 미만 수정)
+-- P2 GNB 키보드 내비게이션 (ArrowDown/Up/Esc/Tab, ARIA menu role)
++- P2 GNB 키보드 내비게이션 (ArrowDown/Up/Esc/Tab, `ARIA` menu role)
+ - P2 검색 미리보기 강화 (preview 텍스트, 키보드 내비게이션)
+ - P2 border-light 토큰화 (--color-border-gray-lightest)
+ - P3 CSS 중복 제거 (393줄 감소), 변수명 KRDS 전환
+--- before/TESTING.md
++++ after/TESTING.md
+@@ -29,9 +29,9 @@
+ can run `npm run test:watch`; running Vitest directly in the mixed migration root
+ would include generated verification HTML and caches in original site walkers.
+ Original test filenames and assertions below describe the preserved source view.
+-The root product runtime is native Rust plus browser WASM. Full build, byte audit,
++The root product runtime is native Rust plus browser `WASM`. Full build, byte audit,
+ interpreter-free process replay, desktop and platform commands are in
+-[rust/README.md](rust/README.md) and [release/README.md](rust/release/README.md).
++[`rust/README.md`](rust/%52%45%41%44%4D%45.md) and [`release/README.md`](rust/release/%52%45%41%44%4D%45.md).
+ 
+ ## Test Directory
+ 
+@@ -69,7 +69,7 @@
+ 
+ ### Integration Tests
+ - `tests/cli.test.js`: `bin/krds-lint` directory recursion, exit codes, single-file JSON compatibility, aggregate JSON schema
+-- `tests/generate-api.test.js`: `api/generate.js` + `functions/api/generate.js` validation, allowed agency types, CORS headers, streaming happy path with mocked `fetch`
++- `tests/generate-api.test.js`: `api/generate.js` + `functions/api/generate.js` validation, allowed agency types, `CORS` headers, streaming happy path with mocked `fetch`
+ - `tests/server-config.test.js`: static path normalization and preview/deploy route handling in `server.js`
+ - `tests/content-counts.test.js`: hand-maintained archive/dictionary counters stay aligned with source content
+ - `tests/css-token-contracts.test.js`: 모든 HTML이 fallback 없는 CSS 커스텀 속성을 실제 정의 토큰에만 연결하는지 검증
+@@ -96,7 +96,7 @@
+ | `index.html` | ✅ Yes (token contract) | 홈 페이지 토큰 누락이 CI에서 바로 걸리도록 HTML+로컬 CSS 계약 테스트가 돈다 |
+ | `scripts/switch-ai-mode.sh` | ✅ Yes (spawned shell) | 로컬/클라우드 전환이 임시 `.env` fixture에서 회귀 테스트된다 |
+ | `scripts/lint-delta.js` | ✅ Yes | 순수 판정 함수 + CLI. PR 린트 게이트의 신규 오류 계산을 단위·child process 테스트로 검증 |
+-| `archive.js` | ✅ Yes (VM DOM harness) | Browser-DOM IIFE, verified with mocked tabs/search/fetch via `vm.runInNewContext` |
++| `archive.js` | ✅ Yes (VM DOM harness) | Browser-DOM `IIFE`, verified with mocked tabs/search/fetch via `vm.runInNewContext` |
+ | `dictionary/dict.js` | ✅ Yes (VM DOM harness) | Browser-DOM filter/search logic covered with mocked DOM state |
+ | `shared/nav.js` | ✅ Yes (VM DOM harness) | Path rewriting, Ctrl+K behavior, and shared theme logic are exercised directly |
+ | `script.js` | ✅ Yes (VM DOM harness) | Live index page behavior (theme, mobile menu, skip link) is tested with a lightweight DOM harness |
+@@ -137,5 +137,5 @@
+ - When writing new functions in `krds-lint.js`, write a corresponding test
+ - When fixing a bug, write a regression test first, then fix
+ - When adding error handling, write a test that triggers the error
+-- When adding a conditional (if/else), write tests for BOTH paths
++- When adding a conditional (if/else), write tests for **both** paths
+ - Never commit code that makes existing tests fail
+--- before/offline-app/electron/README.md
++++ after/offline-app/electron/README.md
+@@ -1,19 +1,19 @@
+ # KRDS 오프라인 데스크톱
+ 
+ 이 디렉터리의 Electron main/preload와 원본 npm 메타데이터는 참조 자료로 보존합니다.
+-현재 제품은 [Rust 데스크톱](../../rust/desktop/)의 Wry/Tao 셸과 동일한 Rust WASM 검사기를 사용합니다.
++현재 제품은 [Rust 데스크톱](../../rust/desktop/)의 Wry/Tao 셸과 동일한 Rust `WASM` 검사기를 사용합니다.
+ 
+ ## 빌드와 실행
+ 
+-[제품 빌드 안내](../../rust/README.md)에 따라 오프라인 WASM 번들을 만듭니다.
+-Windows는 WebView2 Evergreen x64 Runtime과 MSVC 빌드 도구를 사용하고,
++[제품 빌드 안내](../../rust/%52%45%41%44%4D%45.md)에 따라 오프라인 `WASM` 번들을 만듭니다.
++Windows는 WebView2 Evergreen x64 Runtime과 `MSVC` 빌드 도구를 사용하고,
+ macOS ARM64는 시스템 WKWebView를 사용합니다. 제품 실행에는 Node, Python, Electron이 필요하지 않습니다.
+ 
+ ```sh
+ cargo +1.99.1 run --locked --release --manifest-path rust/pipeline/Cargo.toml -- desktop --platform macos --source . --out rust/build/macos-desktop
+ ```
+ 
+-Windows의 실제 EXE/ZIP 빌드와 GUI 명령은 [WINDOWS.md](../../rust/desktop/WINDOWS.md)에 있습니다.
++Windows의 실제 EXE/ZIP 빌드와 GUI 명령은 [`WINDOWS.md`](../../rust/desktop/%57%49%4E%44%4F%57%53.md)에 있습니다.
+ 운영체제별 실제 실행 결과와 남은 검증 범위는 [Windows 결과](../../rust/windows-report.md),
+ [제품 결과](../../rust/web-product-report.md)와 pipeline-report.md를 확인합니다.
+ 다른 운영체제의 교차 컴파일 성공을 GUI 실행 통과로 보고하지 않습니다.
+@@ -22,8 +22,8 @@
+ 
+ 기존 한국어 창 제목, 1000×760 초기 크기, 640×480 최소 크기, 외부 이동·새 창 차단과
+ 서버 없이 실행하는 방식을 유지합니다. 원본 preload는 공개 API가 없으므로 네이티브 IPC를 추가하지 않습니다.
+-오프라인 CSP의 connect-src 'none'을 유지하며 검사·규칙팩·포커스·결과 화면은 Rust WASM에서 실행합니다.
++오프라인 CSP의 connect-src 'none'을 유지하며 검사·규칙팩·포커스·결과 화면은 Rust `WASM`에서 실행합니다.
+ 서명·공증과 배포 채널 등록은 제품 검증 이후 운영 담당자가 수행합니다.
+ 
+ 원본 Electron 설치·실행 기록을 포함한 이 문서의 이전 버전은
+-[rust/reference-project](../../rust/reference-project/offline-app/electron/README.md)에 보존합니다.
++[rust/reference-project](../../rust/reference-project/offline-app/electron/%52%45%41%44%4D%45.md)에 보존합니다.
+--- before/rust/web-common-report.md
++++ after/rust/web-common-report.md
+@@ -17,7 +17,7 @@
+ | `demo-slides.html`, `krds-guide-intro.html` | `src/presentations.rs` | Slide/build sequence, transition guard and timers, help overlay, dots/progress, hash navigation, keyboard/touch controls, show-all/reveal and resizing; direct demo/guide states, guide deep-link pair and Rust transition tests. |
+ | `sema_p1.html` through `sema_p4.html` | `src/presentations.rs` | Existing slide DOM, scaling, dots/counters, `go`/`goTo`, keyboard and numeric coercion, including strings, NaN, fractional, null and undefined inputs; all four direct decks plus boundary cases. |
+ | `term-graph.html` | `src/graph.rs`, `src/graph_physics.rs`, `src/graph_radar.rs` | Canvas graph, ordered search/neighbors, agency/cross filters, selection/sidebar, dragging, keyboard navigation, wheel zoom, camera/physics and radar legend/tooltip interactions; constructor gates, malformed/live graph cases, exact physics traces and full screenshots. The renderer calls browser Canvas/Math/Intl APIs from Rust. |
+-| `ontology-query.html` | `src/ontology.rs`, `assets/ontology-context.txt` | Existing mode controls, UTF16 character count, button/focus flow, deployment-prefix/API selection, AbortController/timeout, SSE line order, Markdown output, offline and transport errors; direct stream/timeout/offline/prefix/UTF16 cases with local response fixtures. |
++| `ontology-query.html` | `src/ontology.rs`, `assets/ontology-context.asset` | Existing mode controls, UTF16 character count, button/focus flow, deployment-prefix/API selection, AbortController/timeout, SSE line order, Markdown output, offline and transport errors; direct stream/timeout/offline/prefix/UTF16 cases with local response fixtures. |
+ | `scripts/sync-site-nav.js`, `scripts/sync-prompts.js` | `tooling/native/src/nav.rs`, `tooling/native/src/prompts.rs` | Original APIs, CLI argument behavior, ordered reports, exact stdout/stderr/status, file writes, Markdown block synchronization and page diagnostics; 657 original/native records. |
+ 
+ The installed `rust-anything 5.0.2` analyzer reports **zero exports for each of the four original baseline units** (`archive.js`, `dictionary/`, `script.js`, `shared/`) despite their executable IIFEs/UMD/browser callbacks. It does not discover the inline HTML scripts as importable APIs. [analyze.json](web-common/characterization/analyze.json) preserves that output. The verification-only [reference.cjs](web-common/characterization/reference.cjs) extracts unchanged function spans into VM contexts; [wrapper-analyze.json](web-common/characterization/wrapper-analyze.json) discovers 14 bridgeable functional wrappers and correctly flags the VM reference as dynamic code. The VM, wrappers and test scripts are characterization infrastructure; the production Rust library contains no evaluator or legacy-script execution.
+--- before/rust/final-audit-report.md
++++ after/rust/final-audit-report.md
+@@ -1,6 +1,6 @@
+ # Independent migration audit
+ 
+-The review is complete; the whole-service migration remains incomplete. This is a review of working inputs on `thenisaid/rust-service-migration`, HEAD `938c4d7b94d88602a1f5808b93c889ec474f6534`, against base `ba286e065f7cb1f27019db3e1518466ac60fe2b0`. The primary and common/release workers were still active. Every consumed path and SHA-256 version is named in [consumed-inputs.json](final-audit/consumed-inputs.json); content-addressed text copies preserve the reviewed versions. Findings refer to those versions, not an assumed final artifact.
++The review is complete; the whole-service migration remains incomplete. This is a review of working inputs on `thenisaid/rust-service-migration`, `HEAD` `938c4d7b94d88602a1f5808b93c889ec474f6534`, against base `ba286e065f7cb1f27019db3e1518466ac60fe2b0`. The primary and common/release workers were still active. Every consumed path and SHA-256 version is named in [consumed-inputs.json](final-audit/consumed-inputs.json); content-addressed text copies preserve the reviewed versions. Findings refer to those versions, not an assumed final artifact.
+ 
+ ## Actionable findings
+ 
+@@ -9,7 +9,7 @@
+ | **P2: CI used environment path** | The unused-byte panic is fixed, but `ci-core/src/native.rs:205–210` converts all environment bytes with replacement before `ci-core/src/workflow.rs:185–191,247` opens the summary. With an owned `GITHUB_STEP_SUMMARY` path ending in raw FF, explicit `PATH=/usr/bin:/bin`, `LC_ALL=C` and zero count values, this Mac's original workflow Bash step exits **1 / Illegal byte sequence**, creating no file. Fresh release `krds-tools ci-summary` exits **0** and creates a **355-byte** summary under the different UTF-8 EF BF BD filename. [Actual runs and binary hash](final-audit/byte-fix-follow-up.json), [reproduction](final-audit/byte-fix-follow-up.py). Escalated as `msg_99971d213161`. | Preserve the original shell-facing path and error boundary while retaining the fix for ignored byte values. Qualify Linux separately: its original filesystem result can differ from macOS. |
+ | **P1 release boundary: operational callers and lift** | `app/src/main.rs:13` still starts `Original`; `app/src/original.rs:64` launches the original command, and `app/src/units/mod.rs:23` retains its kill switch. `package.json:5,7,18,21` still exposes original JS library/CLI/maintenance paths. Existing workflow operations still invoke original Node/Bash programs. Zero fallbacks in 41 replay requests does not prove that no original process is started or that these other callers have moved. The temporary app handler now correctly delegates to the shared host at `app/src/units/server.rs:17`. | Primary owns lift, final entry-point/manifest and CI wiring, and clean execution with original runtime programs unavailable. Keep reference tests separate from operational commands. |
+ | **P1 release boundary: common browser and assembly** | `web/src/lib.rs:34–35` joins common and product initialization. Latest `radar-interactions-diff.json` passes all **five states and 53,361-pixel comparisons**, superseding the stale radar failure in `web-common/HANDOFF.md:3–5`. The consumed `diff-index-direct.json:8–10` still differs at `#gnb` class (`gnb` / `gnb scrolled`); the direct sweep is **32/33**, while focused scroll-boundary cases pass. [Versioned browser evidence](final-audit/browser-evidence-follow-up.json). Public artifacts contain different compiled snapshots; no settled common report or final browser run on the combined release was consumed. `package/src/lib.rs:218` supports graph/ontology separately. | Primary owns final assembly and browser integration. Qualify the remaining index timing case, the exact public/internal artifacts, extension/MV3 and offline loaders, storage, focus, clipboard, stream cancellation and first paint. Keep graph/ontology private: original `_config.yml` excludes them and `server.js:185–219` does not allow their public native paths. |
+-| **P1 release boundary: platforms and hosting** | Earlier build failures are superseded by a passing macOS release build and audit. Independently checked **101 declared files plus the manifest**, bytes/modes, **127 immutable fixture hashes**, and **412 recorded build-source hashes**: no discrepancy or source drift at the recorded closing check. Saved validation passes **41 HTTP, 75 validation, 12 live, 42 lint and one maintenance** cases. [Actual release check](final-audit/release-evidence-follow-up.json). This active worker snapshot is `aarch64-apple-darwin`, `internal_site=false`. Existing Vercel/workerd proofs use other artifacts. Linux Vercel ELF and Windows EXE/ZIP exist, but no Linux execution or Windows GUI result was consumed here. | Primary owns Linux execution without Node/Python, official Vercel ELF and hosted routing/binding qualification, rebuilt workerd loaders after guard/parser changes, Windows graphical CI with WebView2, final artifact acceptance and the draft PR. The local release success does not complete those boundaries. |
++| **P1 release boundary: platforms and hosting** | Earlier build failures are superseded by a passing macOS release build and audit. Independently checked **101 declared files plus the manifest**, bytes/modes, **127 immutable fixture hashes**, and **412 recorded build-source hashes**: no discrepancy or source drift at the recorded closing check. Saved validation passes **41 `HTTP`, 75 validation, 12 live, 42 lint and one maintenance** cases. [Actual release check](final-audit/release-evidence-follow-up.json). This active worker snapshot is `aarch64-apple-darwin`, `internal_site=false`. Existing Vercel/workerd proofs use other artifacts. Linux Vercel ELF and Windows EXE/ZIP exist, but no Linux execution or Windows GUI result was consumed here. | Primary owns Linux execution without Node/Python, official Vercel ELF and hosted routing/binding qualification, rebuilt workerd loaders after guard/parser changes, Windows graphical CI with WebView2, final artifact acceptance and the draft PR. The local release success does not complete those boundaries. |
+ | **P2: fresh proof/test gates** | `deep-json-server-gate{,-sequential}.log:3,31`, `deep-json-api-gate.log:3,31` and `deep-json-functions-gate.log:3,31` record cargo-test compilation failures (E0308 / incompatible `Value` types), although their behavior diffs pass **308/257/257**. A fresh pinned-toolchain server **all-target check passes**; it does not replace those failed gates. [Gate versions](final-audit/deep-json-follow-up-gates.json), [independent check](final-audit/server-proof-follow-up-check.json). The consumed `raw-env-native-tests.log` also records two passes / one summary assertion failure; controlled original/Rust environment replays pass separately. | Obtain fresh passing required gates/tests with the pinned toolchain and unchanged original expectations. Resolve test input/transport differences without treating a passing production replay or an older gate as current gate success. |
+ 
+ **Closed during review: body subscription ordering.** The previous `http-host/src/lib.rs` buffered denied/static/preflight bodies before routing and authorization. Primary introduced `Runtime::begin/finish` with a private authorization capability; the host now guards before subscription. The unchanged six observations now reproduce original 204/403/404 answers with zero pending-body polls, and the actual host log has 13 passing tests, including incomplete Content-Length requests. [Before](final-audit/body-order-rust.json), [after](final-audit/body-order-rust-after.json). The app's earlier independent buffering was also replaced with shared-host delegation. Current Cloudflare `src/lib.rs:72,87` performs `prepare_head` before `text().await`; a fresh compiled workerd body-order check remains required. Native accepted body size remains unbounded, as in the original.
+@@ -27,7 +27,7 @@
+ | Native server, Vercel API, Cloudflare API, shared generation | Binding-free `generation-core` includes `server-rs/src/{port,js}.rs` and shared Rust prompt/endpoint rules; native host and official platform adapters | 308 + 257 + 257 + 577 + 80 |
+ | Lint, regex/masking, search, scores, rulepack/data copies | `domain-core/src/port.rs:547,569`, JSON assets, Rust regex/UTF-16 helpers; browser/extension/offline callers share them | 1,715 |
+ | CLI and extractor | `cli/src/port.rs:25`; `domain/src/tool/native.rs:172`. CLI implements `--json`, `--help`, `-h`, ignored unknown `--` flags, stdin/TTY, multiple files/directories, binary skip, deduplication and stable Korean ordering | 43 + 216 + 24 |
+-| MCST fetch/score/apply and lint-delta | `tools-core/src/mcst.rs:214,355,513,610`; `lint_delta.rs:202`; actual dispatcher `tools/src/main.rs:24` | 114 |
++| `MCST` fetch/score/apply and lint-delta | `tools-core/src/mcst.rs:214,355,513,610`; `lint_delta.rs:202`; actual dispatcher `tools/src/main.rs:24` | 114 |
+ | Navigation/prompt sync, common DOM and inline controllers | `web-common/src/lib.rs:20`, page modules, `tooling/native/src/nav.rs:1059` and `prompts.rs:161` | 322 + 33 + 657 + 46 |
+ | Generator/lint/offline DOM, extension popup/content/page hook/icons, desktop and three packaging/verifier operations | `web-product`, `extension`, native Wry/Tao shell, `web-product/tooling/src/runtime.rs:355` | Ten gates / 634 |
+ | OWL export, AI mode switch, actual Chromium verification | `native-support/src/port.rs:29`, Rust Python/Bash compatibility helpers and Rust CDP driver | Five gates / 467 |
+@@ -47,13 +47,13 @@
+ | `generation-core/src/lib.rs:3–6`, `server-rs/src/port.rs:509,1302`, `characterization/generation-data.json` | Operational **Rust and compile-time JSON data**, despite the characterization directory name |
+ | `domain-core/src/proof_bindings.rs`; native proof exports in `server-rs/src/lib.rs`, `api-rs/src/lib.rs`, `functions-rs/src/lib.rs`; `reference-native/source.mjs`, `reference-edge/source.mjs`, `reference-cloudflare/source.mjs`, `deep-json-rs/index.cjs` and shadow wrappers; `research/platform-runner/*.mjs` | Proof/reference/build tools. Production dependencies disable `domain-core`'s default proof bindings. Classification follows actual includes/callers, not directory names |
+ | `extension/tests/browser.rs:8`, `web-product/tests/browser.rs:9,31` | Literal wasm-bindgen JS module imports are test/reference helpers; no authored runtime `inline_js`/module import was found in the inspected Rust source |
+-| Site `wasm/boot.js`, generated `krds_web.js`; extension `content-loader.js`, `popup-loader.js`, native setter `page-hook.js`; offline binding/byte-data/decoder files | Generated ABI/Web API bindings, minimal host capabilities, or static WASM bytes; manually inspected apart from business logic |
+-| Cloudflare generated loader's `cloudflare:workers` / WASM imports | Official platform host/bindings, not original handler execution |
++| Site `wasm/boot.js`, generated `krds_web.js`; extension `content-loader.js`, `popup-loader.js`, native setter `page-hook.js`; offline binding/byte-data/decoder files | Generated ABI/Web API bindings, minimal host capabilities, or static `WASM` bytes; manually inspected apart from business logic |
++| Cloudflare generated loader's `cloudflare:workers` / `WASM` imports | Official platform host/bindings, not original handler execution |
+ | `ci-core/src/native.rs:11,32`, `ci-core/src/ops.rs:181`, `ci-core/src/workflow.rs:208`; `native-support/src/chrome.rs:486`; `release/src/process.rs` | Git, explicit custom `LINT_BIN`, official deployment/compiler infrastructure, or actual Chromium. Default CI lint is Rust. No hidden Python/Node/Bash business subprocess was found outside the explicit app/old caller paths |
+ 
+ The latest read-only bundle pass verifies all site manifest asset bytes; it does not certify a final release. The generic offline scanner reports two script tags because its whitelist is narrow: `krds_web_product.js` and `offline-wasm-bytes.js` are manually verified generated bindings/static bytes, not omitted legacy logic. [Complete artifact hashes](final-audit/artifact-state-final.json).
+ 
+-The macOS release's native binding audit reproduces JS/WASM from three raw Rust modules and allows only the two emitted binding files per module. `release/src/audit.rs:269–285` explains that six/four/five declared snippet **groups contain no emitted JS**; actual authored snippets/modules still fail its file check. This supersedes the early blanket binding-group rejection. The saved PATH-empty native runs use dummy credentials and local sinks; their recorder omits unselected original headers/process streams, and they are not a system-wide syscall trace. [Exact limitations and hashes](final-audit/release-evidence-follow-up.json).
++The macOS release's native binding audit reproduces JS/`WASM` from three raw Rust modules and allows only the two emitted binding files per module. `release/src/audit.rs:269–285` explains that six/four/five declared snippet **groups contain no emitted JS**; actual authored snippets/modules still fail its file check. This supersedes the early blanket binding-group rejection. The saved `PATH`-empty native runs use dummy credentials and local sinks; their recorder omits unselected original headers/process streams, and they are not a system-wide syscall trace. [Exact limitations and hashes](final-audit/release-evidence-follow-up.json).
+ 
+ | Consumed artifact | SHA-256 / qualification |
+ | --- | --- |
+@@ -61,8 +61,8 @@
+ | Integration site manifest / generated JS | `e900c351574c623fb9195108735bd90493e7ced5a8abb20357b8fcf878aa94cc` / `9ace9de3a0a0b520599b7f66482bbc90981b058183d2cfc46473b2807191096d` |
+ | Tested shared port / native host / corrected Cloudflare source | `e47a9123544f1cb55c88b4be34555b933136907fae01ab0b34b468d9559383c0` / `bd4a579735884a8a0c60d3b7f2f50f77b90744c9e6c2a89d91df338fd2366ed9` / `09d4590b1a7e69faf561acc2516bf310a36fccc7040e57d5ab8d91fcdc983d74` |
+ | Corrected JSON parser / tested release probe | `196b0cf25d64c462d077512d341f57352d430b39b9c7e652711459b52ac21110` / `bee194e39b9e4cc9f7b371cd79fc28c42aabc317f211af46c3cb10e09cd47ce1` |
+-| Active macOS release manifest / site JS / site WASM | `eb939582302dafff3d1ea2bb67c4a41cdd3594396d530ece3100622e12b6a16b` / `b6c99228cbd2d8b678bcb88afacab28d0c72af1dd36520ebfb244a9e9f660475` / `bc93da1a274450f72f95e841063d256f3f4d36cba9fbb8f160c07b42f140539a`; active worker input, not final browser acceptance |
+-| Historical workerd WASM / Wrangler loader | `d03bb2a1d27357e612f83a6bff93656d7c795b2498e53e12529a706578ce5cfe` / `c1ded07bacd359931f45f8fcc504f9b68bdbea8af89e82b023b8f5430cea3e48`; precede later source guards |
++| Active macOS release manifest / site JS / site `WASM` | `eb939582302dafff3d1ea2bb67c4a41cdd3594396d530ece3100622e12b6a16b` / `b6c99228cbd2d8b678bcb88afacab28d0c72af1dd36520ebfb244a9e9f660475` / `bc93da1a274450f72f95e841063d256f3f4d36cba9fbb8f160c07b42f140539a`; active worker input, not final browser acceptance |
++| Historical workerd `WASM` / Wrangler loader | `d03bb2a1d27357e612f83a6bff93656d7c795b2498e53e12529a706578ce5cfe` / `c1ded07bacd359931f45f8fcc504f9b68bdbea8af89e82b023b8f5430cea3e48`; precede later source guards |
+ | Vercel production ELF | `33fe92976866813753f0ce5eca6df5dbf3255a2add603cb9303ad0ea487f8d66`; 5,916,248 bytes, read/inspected, not executed |
+ | Windows EXE / ZIP | `b294d168139371bc3f5a5c48843ce43449bea31a9043e9354a800313c739beb4` / `acba91a1b569d37846b2e3148bee4b0a1c2125bf19fb1018bdf2bac5ed06518e`; prebuilt input hashes do not independently prove embedded bytes or GUI behavior |
+ 
+@@ -74,4 +74,4 @@
+ 
+ Retain targeted qualification of UTF-16/lone-surrogate strings and property order, Korean ICU filename ties and OS byte paths, Python-version/hash-seed/error text, persisted `krds-theme`/`krds-lint-history` and session drawer state, storage denial/quota and asynchronous focus/clipboard/stream races. `web-product/src/dom.rs:370–382` catches storage failures; Markdown at `:254–315` retains the original whitelist/attribute policy; desktop `shell.rs:162–163` restricts navigation/new windows. Those controls were inspected, not proven for every browser/OS. Native LAN/TLS opt-ins, per-platform rate/IP rules, unbounded accepted bodies and error timing must remain the original contract. Fresh fingerprints and platform checks must accompany their fixes.
+ 
+-Content and both verifier facades have measured slowdowns (0.33×, 0.36×, 0.58× original/Rust); wrapper VM/JSON timings do not measure browser frame time or startup. Qualify startup/first paint with the final multi-megabyte WASM assets. Primary still owns the used-byte-path fix and fresh gates, settled common/release acceptance, final assembly/browser integration, lift/caller/CI wiring, Linux and Windows qualifications, and draft PR with explicit hosting limits.
++Content and both verifier facades have measured slowdowns (0.33×, 0.36×, 0.58× original/Rust); wrapper VM/JSON timings do not measure browser frame time or startup. Qualify startup/first paint with the final multi-megabyte `WASM` assets. Primary still owns the used-byte-path fix and fresh gates, settled common/release acceptance, final assembly/browser integration, lift/caller/CI wiring, Linux and Windows qualifications, and draft PR with explicit hosting limits.

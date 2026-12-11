@@ -1,0 +1,677 @@
+{
+  "checked_at": "2026-12-05T17:04:20.443911+00:00",
+  "sources": [
+    {
+      "path": "server.js",
+      "sha256": "4faa48c9d273e24b25f31627d4948dde366d3404a688d26288629d1878dd57b8",
+      "bytes": 34940,
+      "consumed_at": "2026-12-05T17:04:18.492929+00:00",
+      "role": "json-fix-follow-up-source",
+      "snapshot": "rust/final-audit/inputs/4faa48c9d273e24b25f31627d4948dde366d3404a688d26288629d1878dd57b8"
+    },
+    {
+      "path": "api/shared/generate-shared.js",
+      "sha256": "2d003a395be536be3a084988572a62fa6f6c04dcb501e4699accaf9916783079",
+      "bytes": 9582,
+      "consumed_at": "2026-12-05T17:04:18.493683+00:00",
+      "role": "json-fix-follow-up-source",
+      "snapshot": "rust/final-audit/inputs/2d003a395be536be3a084988572a62fa6f6c04dcb501e4699accaf9916783079"
+    },
+    {
+      "path": "rust/domain-core/src/port/values.rs",
+      "sha256": "196b0cf25d64c462d077512d341f57352d430b39b9c7e652711459b52ac21110",
+      "bytes": 17799,
+      "consumed_at": "2026-12-05T17:04:18.494043+00:00",
+      "role": "json-fix-follow-up-source",
+      "snapshot": "rust/final-audit/inputs/196b0cf25d64c462d077512d341f57352d430b39b9c7e652711459b52ac21110"
+    },
+    {
+      "path": "rust/server-rs/src/port.rs",
+      "sha256": "e47a9123544f1cb55c88b4be34555b933136907fae01ab0b34b468d9559383c0",
+      "bytes": 63063,
+      "consumed_at": "2026-12-05T17:04:18.494389+00:00",
+      "role": "json-fix-follow-up-source",
+      "snapshot": "rust/final-audit/inputs/e47a9123544f1cb55c88b4be34555b933136907fae01ab0b34b468d9559383c0"
+    },
+    {
+      "path": "rust/http-host/src/lib.rs",
+      "sha256": "bd4a579735884a8a0c60d3b7f2f50f77b90744c9e6c2a89d91df338fd2366ed9",
+      "bytes": 10881,
+      "consumed_at": "2026-12-05T17:04:18.494691+00:00",
+      "role": "json-fix-follow-up-source",
+      "snapshot": "rust/final-audit/inputs/bd4a579735884a8a0c60d3b7f2f50f77b90744c9e6c2a89d91df338fd2366ed9"
+    },
+    {
+      "path": "rust/final-audit/body-json-original.cjs",
+      "sha256": "a59de337f884a1593949fd0c231c3814e31c96aab496f2767b910a3f373e9a4e",
+      "bytes": 2041,
+      "consumed_at": "2026-12-05T17:04:18.494992+00:00",
+      "role": "json-fix-follow-up-source",
+      "snapshot": "rust/final-audit/inputs/a59de337f884a1593949fd0c231c3814e31c96aab496f2767b910a3f373e9a4e"
+    }
+  ],
+  "release_binary": {
+    "path": "rust/final-audit/target/release/json-input",
+    "sha256": "bee194e39b9e4cc9f7b371cd79fc28c42aabc317f211af46c3cb10e09cd47ce1",
+    "bytes": 5211568,
+    "consumed_at": "2026-12-05T17:04:18.499079+00:00",
+    "role": "json-fix-follow-up-release-binary"
+  },
+  "qualification": "Fresh optimized native host on a 2 MiB worker stack; actual original handler and controlled early branches; no listener, credentials or outbound request. This does not qualify workerd or all other parser consumers.",
+  "cases": 18,
+  "matched": 18,
+  "rows": [
+    {
+      "label": "nested ignored array 64",
+      "body_bytes": 144,
+      "body_sha256": "310d92c6c9bd6e7a1badae4168655569ced9b185cd5474cc0b7ea0883ff971f9",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "nested ignored array 512",
+      "body_bytes": 1040,
+      "body_sha256": "bd66901df4567e2ec6c83d78dc971e12d76a20e6e14e7efd5903bf70f88beaf1",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "nested ignored array 2048",
+      "body_bytes": 4112,
+      "body_sha256": "d6892bd12229c56f18d9e99fc21447ea7f559c4f335f7895dcd4259bc78bd7af",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "nested ignored array 8192",
+      "body_bytes": 16400,
+      "body_sha256": "25bb96ed0d117d87553b799b7620073cf357cc39a0fc22e98bde1ffc490be008",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "nested ignored array 16384",
+      "body_bytes": 32784,
+      "body_sha256": "de056f4c6f3fed514a35e3a0ddbe7aaeeac26e67721a9c5109d3b6d38242cd25",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "nested ignored array 32768",
+      "body_bytes": 65552,
+      "body_sha256": "8b7cdb555aa7df993f43bcbde3aa7dc546d12987263024160337cbafcb6e8298",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "literal reserved-marker agency object",
+      "body_bytes": 30,
+      "body_sha256": "d7a8b05f10338d54b35e6460f05c837de24df70bf095a10cd29487e98af982f2",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "literal object16 agency object",
+      "body_bytes": 43,
+      "body_sha256": "a0b1093b967f31c338f6bb18a78e326aca374b4f0b165d04055d4f7ac1cbfa55",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "deep recognized field agencyName",
+      "body_bytes": 16403,
+      "body_sha256": "9bf3540b5db8554ea87df3ca001ad3b0bae27e396ff47715250a6d73fc2e6d7f",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "deep recognized field agencyType",
+      "body_bytes": 16403,
+      "body_sha256": "5ed764803a70090715028a85f9ec03d2c9a514a598c8f24f9262610bef2678c2",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "deep recognized field mode",
+      "body_bytes": 16397,
+      "body_sha256": "da6777344ecd68415d2fb21af0e534ab2d113e59adced4d763a5ed2cf3cc25ab",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "deep recognized field samples",
+      "body_bytes": 16400,
+      "body_sha256": "3ee15bc473be433aa4f8bfe9d825b3f7fc8f642fda3a60258548e0a284f5d57a",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "deep recognized field screenType",
+      "body_bytes": 16403,
+      "body_sha256": "4735e4d9778508833653d3d351108b2f6a922c10926d5af811659fe8195c58b3",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "deep recognized field toneTarget",
+      "body_bytes": 16403,
+      "body_sha256": "738e902183a64828982d853ad3dc9f523f0e442b377596b76aee777e3e81c93f",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "deep recognized field taskBrief",
+      "body_bytes": 16402,
+      "body_sha256": "dce285f021c83429805091528b8465b6697d329b24018ad375b6f413963aa770",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "deep ignored object",
+      "body_bytes": 49168,
+      "body_sha256": "744578fa39c3e6b214a0ce8e701468ecebfcd433c3365095aaa11a4a7a084e8a",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "deep duplicate replacement",
+      "body_bytes": 16415,
+      "body_sha256": "e442dbfc8b1ca91ed1d2fa964f961631c1bf9d77499c287af22f8eedb5da3318",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"기관명은 1~50자 사이여야 합니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    },
+    {
+      "label": "deep malformed unfinished array",
+      "body_bytes": 8207,
+      "body_sha256": "ede479b16bde7d70e831cf29f51dff3cf4005fd59967e23fd03a48c251415b74",
+      "runs": [
+        {
+          "platform": "original",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"요청 형식이 올바르지 않습니다.\"}",
+            "headers": {
+              "Access-Control-Allow-Origin": "http://localhost:8300",
+              "Vary": "Origin",
+              "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+              "Access-Control-Allow-Headers": "Content-Type",
+              "Content-Type": "application/json"
+            }
+          },
+          "stderr": ""
+        },
+        {
+          "platform": "rust-release",
+          "exit": 0,
+          "response": {
+            "status": 400,
+            "body": "{\"error\":\"요청 형식이 올바르지 않습니다.\"}"
+          },
+          "stderr": ""
+        }
+      ],
+      "matched": true,
+      "prior_original_baseline_unchanged": true
+    }
+  ]
+}

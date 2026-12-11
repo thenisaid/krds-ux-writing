@@ -1,0 +1,529 @@
+{
+  "schema": "krds/independent-actual-linux-native-lock-transitions@1",
+  "recorded_utc": "2026-12-07T19:38:39.104175+00:00",
+  "published_source_head": "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+  "github_run": 47880214277,
+  "artifact_id": 16093458467,
+  "source_archive_review": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-source-archive-review.json",
+    "bytes": 991048,
+    "sha256": "6b3c703e1b45106247e58de294db931b9f56aaecee4f215ba84238ddddcca8c6",
+    "mode": 420
+  },
+  "actual_observation": {
+    "path": "rust/build/hosted-a7623c0-1/linux-complete-artifact-1/app-lift/lift-native-lock-observations.json",
+    "bytes": 578885,
+    "sha256": "ac56b4dc77266491c4376e6fe90a83fb0ec9413843fe6c0676834a58b7573c45",
+    "mode": 420
+  },
+  "locks": {
+    "rust/app/Cargo.lock": {
+      "before": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/before-app-Cargo.lock.asset",
+        "bytes": 47095,
+        "sha256": "9212cd0bf6022da622b0660057f26a519a6ed593359f9ab3c62f93eccd3595a1",
+        "mode": 420
+      },
+      "after": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-native-source-0016.asset",
+        "bytes": 47078,
+        "sha256": "5b8f40e2a39a9a9dd192c3b3559e83b66588d0762109ca1a64175502482de140",
+        "mode": 420
+      },
+      "before_packages": 195,
+      "after_packages": 195,
+      "removed_packages": [],
+      "removed_dependency_edges": [
+        {
+          "package": [
+            "domain-core",
+            "0.1.0",
+            null
+          ],
+          "removed": [
+            "wasm-bindgen"
+          ],
+          "before": [
+            "aho-corasick",
+            "regress",
+            "serde",
+            "serde_json",
+            "wasm-bindgen"
+          ],
+          "after": [
+            "aho-corasick",
+            "regress",
+            "serde",
+            "serde_json"
+          ]
+        }
+      ],
+      "no_added_package_or_identity_version_source_checksum_change": true,
+      "all_other_fields_edges_order_and_raw_bytes_unchanged": true,
+      "exact_raw_block_and_declared_edge_deletion_matches_actual_output": true,
+      "unchanged_original_bytes": false,
+      "raw_diff": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/04-app-lock-transition.diff.asset",
+        "bytes": 180,
+        "sha256": "d2a9ea8ad19e2adfc9e9518bf8b162ec8dabd6e86343197de287a09fee5f05db",
+        "mode": 420
+      }
+    },
+    "rust/server-rs/Cargo.lock": {
+      "before": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/before-server-rs-Cargo.lock.asset",
+        "bytes": 38982,
+        "sha256": "3d2256d528eb256be61559191dcdd53a44537e888be9eb5605ded71c365cb7eb",
+        "mode": 420
+      },
+      "after": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-native-source-0410.asset",
+        "bytes": 36095,
+        "sha256": "b35893550e4ed94f35ecce77ee54e017db15c3a94a7816429ea5329959cdbdb3",
+        "mode": 420
+      },
+      "before_packages": 162,
+      "after_packages": 150,
+      "removed_packages": [
+        {
+          "name": "convert_case",
+          "version": "0.12.0",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "1af709f1f33454bf52eadfc8c78b3b9ef9cb26fb54d16dc9cd9a7299f899fd1b",
+          "dependencies": [
+            "unicode-segmentation"
+          ]
+        },
+        {
+          "name": "ctor",
+          "version": "1.0.14",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "ea691ed9f36489d087419b8b2ba3ef27d89621380b4178c73e2445a379e4e0f4",
+          "dependencies": [
+            "link-section"
+          ]
+        },
+        {
+          "name": "libloading",
+          "version": "0.9.1",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "a1832accd5a4ca2795ace4d05d15c4039be15b62d3b950eff99746a990e3cc10",
+          "dependencies": [
+            "cfg-if",
+            "windows-link"
+          ]
+        },
+        {
+          "name": "link-section",
+          "version": "0.19.4",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "4d9aae57673c1a235149777a74d152f3210ebd3e3b13346d2cdb6809e566bd3c"
+        },
+        {
+          "name": "napi",
+          "version": "3.16.3",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "3638796ff28754eaeca96cda32e0c4e2e30b83d0e53f32a4537d6a8bcf15f532",
+          "dependencies": [
+            "bitflags",
+            "ctor",
+            "futures",
+            "libc",
+            "napi-build",
+            "napi-sys",
+            "nohash-hasher",
+            "rustc-hash",
+            "tokio"
+          ]
+        },
+        {
+          "name": "napi-build",
+          "version": "2.7.0",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "adb4c45ca811160461dba7eccc68b66702ddb5c9f30afb16007caac3c0eb6e2a"
+        },
+        {
+          "name": "napi-derive",
+          "version": "3.7.2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "d3f284288c8a2a4a66519e24dcc0cbfa1b7e0abc37bdd073185c68276f08f3d3",
+          "dependencies": [
+            "convert_case",
+            "napi-derive-backend",
+            "proc-macro2",
+            "quote",
+            "syn",
+            "unicode-ident"
+          ]
+        },
+        {
+          "name": "napi-derive-backend",
+          "version": "8.0.0",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "32477ed34450779386e6aaa3b33bcf3916035b7de0fee68b73716f65a3894003",
+          "dependencies": [
+            "convert_case",
+            "proc-macro2",
+            "quote",
+            "semver",
+            "syn"
+          ]
+        },
+        {
+          "name": "napi-sys",
+          "version": "3.4.1",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "d153beb7d5c973f4b9395be8a83054a28968b61188f1dd1a2cc2321af22daea2",
+          "dependencies": [
+            "libloading"
+          ]
+        },
+        {
+          "name": "nohash-hasher",
+          "version": "0.2.0",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "2bf50223579dc7cdcfb3bfcacf7069ff68243f8c363f62ffa99cf000a6b9c451"
+        },
+        {
+          "name": "semver",
+          "version": "1.0.28",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
+        },
+        {
+          "name": "unicode-segmentation",
+          "version": "1.13.3",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+        }
+      ],
+      "removed_dependency_edges": [
+        {
+          "package": [
+            "domain-core",
+            "0.1.0",
+            null
+          ],
+          "removed": [
+            "wasm-bindgen"
+          ],
+          "before": [
+            "aho-corasick",
+            "regress",
+            "serde",
+            "serde_json",
+            "wasm-bindgen"
+          ],
+          "after": [
+            "aho-corasick",
+            "regress",
+            "serde",
+            "serde_json"
+          ]
+        },
+        {
+          "package": [
+            "server-rs",
+            "0.1.0",
+            null
+          ],
+          "removed": [
+            "napi",
+            "napi-build",
+            "napi-derive"
+          ],
+          "before": [
+            "domain-core",
+            "encoding_rs",
+            "futures",
+            "futures-util",
+            "indexmap",
+            "napi",
+            "napi-build",
+            "napi-derive",
+            "reqwest",
+            "serde",
+            "serde_json",
+            "tokio",
+            "url"
+          ],
+          "after": [
+            "domain-core",
+            "encoding_rs",
+            "futures",
+            "futures-util",
+            "indexmap",
+            "reqwest",
+            "serde",
+            "serde_json",
+            "tokio",
+            "url"
+          ]
+        }
+      ],
+      "no_added_package_or_identity_version_source_checksum_change": true,
+      "all_other_fields_edges_order_and_raw_bytes_unchanged": true,
+      "exact_raw_block_and_declared_edge_deletion_matches_actual_output": true,
+      "unchanged_original_bytes": false,
+      "raw_diff": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/04-server-rs-lock-transition.diff.asset",
+        "bytes": 4448,
+        "sha256": "c90cff400df52f5b8086d104d1b9bad604fdf3db0215b2683715d964dcf77c53",
+        "mode": 420
+      }
+    },
+    "rust/domain-core/Cargo.lock": {
+      "before": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/before-domain-core-Cargo.lock.asset",
+        "bytes": 5669,
+        "sha256": "675e15bee074d77a56209489f8e646dace25502c6e094242b0d3d2d699c6fb73",
+        "mode": 420
+      },
+      "after": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-native-source-0137.asset",
+        "bytes": 3976,
+        "sha256": "2a1473a776fa6ae473329f57a2593d71cec124d65419858289d21c1447f97eef",
+        "mode": 420
+      },
+      "before_packages": 25,
+      "after_packages": 18,
+      "removed_packages": [
+        {
+          "name": "bumpalo",
+          "version": "3.20.4",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+        },
+        {
+          "name": "cfg-if",
+          "version": "1.0.5",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+        },
+        {
+          "name": "rustversion",
+          "version": "1.0.23",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+        },
+        {
+          "name": "wasm-bindgen",
+          "version": "0.2.130",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+          "dependencies": [
+            "cfg-if",
+            "rustversion",
+            "wasm-bindgen-macro",
+            "wasm-bindgen-shared"
+          ]
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "version": "0.2.130",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+          "dependencies": [
+            "quote",
+            "wasm-bindgen-macro-support"
+          ]
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "version": "0.2.130",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+          "dependencies": [
+            "bumpalo",
+            "proc-macro2",
+            "quote",
+            "syn",
+            "wasm-bindgen-shared"
+          ]
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "version": "0.2.130",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+          "dependencies": [
+            "unicode-ident"
+          ]
+        }
+      ],
+      "removed_dependency_edges": [
+        {
+          "package": [
+            "domain-core",
+            "0.1.0",
+            null
+          ],
+          "removed": [
+            "wasm-bindgen"
+          ],
+          "before": [
+            "aho-corasick",
+            "regress",
+            "serde",
+            "serde_json",
+            "wasm-bindgen"
+          ],
+          "after": [
+            "aho-corasick",
+            "regress",
+            "serde",
+            "serde_json"
+          ]
+        }
+      ],
+      "no_added_package_or_identity_version_source_checksum_change": true,
+      "all_other_fields_edges_order_and_raw_bytes_unchanged": true,
+      "exact_raw_block_and_declared_edge_deletion_matches_actual_output": true,
+      "unchanged_original_bytes": false,
+      "raw_diff": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/04-domain-core-lock-transition.diff.asset",
+        "bytes": 2385,
+        "sha256": "1290644dec888edaa6f6f44cc231e6cf8f79442fc51ef90031797131006f330c",
+        "mode": 420
+      }
+    },
+    "rust/generation-core/Cargo.lock": {
+      "before": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/before-generation-core-Cargo.lock.asset",
+        "bytes": 35734,
+        "sha256": "4a94e4e15042896f3b44781c005cf6e1cb8746e16e8b6e45c5b4dd9de5b82821",
+        "mode": 420
+      },
+      "after": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-native-source-0212.asset",
+        "bytes": 35717,
+        "sha256": "319ba3e72c840439202932648cac60efd709abff9d6ce84b166c53e2f3a4c3e5",
+        "mode": 420
+      },
+      "before_packages": 149,
+      "after_packages": 149,
+      "removed_packages": [],
+      "removed_dependency_edges": [
+        {
+          "package": [
+            "domain-core",
+            "0.1.0",
+            null
+          ],
+          "removed": [
+            "wasm-bindgen"
+          ],
+          "before": [
+            "aho-corasick",
+            "regress",
+            "serde",
+            "serde_json",
+            "wasm-bindgen"
+          ],
+          "after": [
+            "aho-corasick",
+            "regress",
+            "serde",
+            "serde_json"
+          ]
+        }
+      ],
+      "no_added_package_or_identity_version_source_checksum_change": true,
+      "all_other_fields_edges_order_and_raw_bytes_unchanged": true,
+      "exact_raw_block_and_declared_edge_deletion_matches_actual_output": true,
+      "unchanged_original_bytes": false,
+      "raw_diff": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/04-generation-core-lock-transition.diff.asset",
+        "bytes": 204,
+        "sha256": "9e066cbef2fce04b3c28f5e272564a17c3410e4e42c2c77851d062dfc0d2692c",
+        "mode": 420
+      }
+    },
+    "rust/http-host/Cargo.lock": {
+      "before": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/before-http-host-Cargo.lock.asset",
+        "bytes": 46995,
+        "sha256": "0693d27f802a82fb33e7cd5d83466acf08124cd598bb5f7be97ba27f994b238b",
+        "mode": 420
+      },
+      "after": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-native-source-0226.asset",
+        "bytes": 46978,
+        "sha256": "07dcb31e026b069d2e6382d5dd4d53fb14578246c2b18adc36b1083dd8b9639e",
+        "mode": 420
+      },
+      "before_packages": 194,
+      "after_packages": 194,
+      "removed_packages": [],
+      "removed_dependency_edges": [
+        {
+          "package": [
+            "domain-core",
+            "0.1.0",
+            null
+          ],
+          "removed": [
+            "wasm-bindgen"
+          ],
+          "before": [
+            "aho-corasick",
+            "regress",
+            "serde",
+            "serde_json",
+            "wasm-bindgen"
+          ],
+          "after": [
+            "aho-corasick",
+            "regress",
+            "serde",
+            "serde_json"
+          ]
+        }
+      ],
+      "no_added_package_or_identity_version_source_checksum_change": true,
+      "all_other_fields_edges_order_and_raw_bytes_unchanged": true,
+      "exact_raw_block_and_declared_edge_deletion_matches_actual_output": true,
+      "unchanged_original_bytes": false,
+      "raw_diff": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/04-http-host-lock-transition.diff.asset",
+        "bytes": 192,
+        "sha256": "5b7ac679bf4f238f40f2900db5bceee397de130b5af1914b8bda6cd209f2e35c",
+        "mode": 420
+      }
+    },
+    "rust/package/Cargo.lock": {
+      "before": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/before-package-Cargo.lock.asset",
+        "bytes": 13832,
+        "sha256": "5fdadf82db9c20fb08f09f359d10879b74e9abbe0fc0e3095c14e3414002f83a",
+        "mode": 420
+      },
+      "after": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/03-native-source-0321.asset",
+        "bytes": 13832,
+        "sha256": "5fdadf82db9c20fb08f09f359d10879b74e9abbe0fc0e3095c14e3414002f83a",
+        "mode": 420
+      },
+      "before_packages": 61,
+      "after_packages": 61,
+      "removed_packages": [],
+      "removed_dependency_edges": [],
+      "no_added_package_or_identity_version_source_checksum_change": true,
+      "all_other_fields_edges_order_and_raw_bytes_unchanged": true,
+      "exact_raw_block_and_declared_edge_deletion_matches_actual_output": true,
+      "unchanged_original_bytes": true,
+      "raw_diff": {
+        "path": "rust/pipeline/evidence/hosted-a7623c0-linux-native-lock-review-20261208/04-package-lock-transition.diff.asset",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420
+      }
+    }
+  },
+  "before_payload_custody": "Exact published bytes retained at review baseline and matched to the actual producer's before seals.",
+  "after_payload_custody": "Payloads read from the independently verified actual Linux source archive and matched to its inventory and after seals.",
+  "only_exact_two_original_fixture_transitions_observed": true,
+  "actual_server_and_domain_output_differs_from_17_byte_source_only_candidates": true,
+  "actual_app_lift_qualification_passed": false,
+  "earlier_refusals_or_canonical_locks_rewritten": false
+}

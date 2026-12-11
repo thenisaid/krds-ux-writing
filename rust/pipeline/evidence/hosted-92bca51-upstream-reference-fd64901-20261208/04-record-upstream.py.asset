@@ -1,0 +1,238 @@
+import concurrent.futures
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+exec(compile((HERE / "audit_helpers.py.asset").read_bytes(), str(HERE / "audit_helpers.py.asset"), "exec"), globals())
+
+contract_path = VERSION / "oracle-contract.json"
+contract_raw, contract_seal = read(contract_path)
+contract = parse(contract_raw)
+recorder_path = VERSION / "recorder/record-callback.mjs"
+recorder_seal = file_seal(recorder_path)
+check("exact frozen recorder source", same(recorder_seal, contract["recorder"]))
+source_manifest_raw, source_manifest_seal = read(VERSION / "source-manifest.json")
+source_manifest = parse(source_manifest_raw)
+runtime_manifest = parse(read(VERSION / "runtime-manifest.json")[0])
+node = runtime_manifest["actual_Node"]
+check("frozen contract binds actual immutable fd649013 source", contract["upstream"] == UPSTREAM and
+      same(source_manifest_seal, contract["source_manifest"]))
+
+
+def source_observation(phase):
+    for relative, expected in source_manifest["all_upstream_tracked_files"].items():
+        for base in [VERSION / "source", VERSION / "execution"]:
+            check(phase + " complete original upstream input: " + rel(base / relative),
+                  same(file_seal(base / relative), expected))
+    return file_seal(pathlib.Path(node["resolved_binary"]["path"]))
+
+
+before_node = source_observation("before callback recordings")
+check("exact actual Node binary before all recordings", same(before_node, node["resolved_binary"]))
+stream_root = EVIDENCE / "callback-command-streams"
+stream_root.mkdir(exist_ok=False)
+env = {"PATH": "/opt/homebrew/opt/node@22/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+       "LANG": "C.UTF-8", "TZ": "UTC", "GIT_OPTIONAL_LOCKS": "0"}
+cases = {scenario["id"]: scenario for scenario in contract["scenarios"]}
+jobs = [(scenario["id"], handler, trial) for scenario in contract["scenarios"]
+        for handler in ["vercel", "cloudflare"] for trial in [1, 2]]
+
+
+def run_job(job):
+    case_id, handler, trial = job
+    command = [node["invocation_path"], str(recorder_path), str(contract_path), case_id, handler]
+    started = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    before_recorder = file_seal(recorder_path)
+    before_contract = file_seal(contract_path)
+    timed_out = False
+    try:
+        process = subprocess.run(command, cwd=VERSION / "source", env=env,
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15)
+        stdout, stderr, code = process.stdout, process.stderr, process.returncode
+    except subprocess.TimeoutExpired as failure:
+        stdout, stderr, code, timed_out = failure.stdout or b"", failure.stderr or b"", None, True
+    finished = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    stem = case_id + "-" + handler + "-trial-" + str(trial)
+    streams = {kind: save(stream_root / (stem + "." + kind + ".asset"), data)
+               for kind, data in [("stdout", stdout), ("stderr", stderr)]}
+    observed = None
+    parse_error = None
+    try:
+        observed = parse(stdout)
+    except Exception as failure:
+        parse_error = {"type": type(failure).__name__, "message": str(failure)}
+    value = {"case_id": case_id, "handler": handler, "trial": trial,
+             "command": command, "cwd": rel(VERSION / "source"), "complete_child_environment": env,
+             "started_utc": started, "finished_utc": finished, "exit_code": code, "timed_out": timed_out,
+             "recorder_before": before_recorder, "recorder_after": file_seal(recorder_path),
+             "contract_before": before_contract, "contract_after": file_seal(contract_path),
+             "stdout": streams["stdout"], "stderr": streams["stderr"], "parse_error": parse_error,
+             "actual_callback_observation": observed}
+    structural_pass = code == 0 and not timed_out and observed is not None and parse_error is None
+    return job, value, structural_pass
+
+
+results = {}
+first_refusal = None
+iterator = iter(jobs)
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    pending = {}
+    for _ in range(4):
+        job = next(iterator, None)
+        if job:
+            pending[pool.submit(run_job, job)] = job
+    while pending:
+        completed, _ = concurrent.futures.wait(pending, return_when=concurrent.futures.FIRST_COMPLETED)
+        for future in completed:
+            job = pending.pop(future)
+            returned_job, value, structural_pass = future.result()
+            if returned_job != job:
+                raise ValueError("callback command identity mismatch")
+            results[job] = value
+            if not structural_pass and first_refusal is None:
+                first_refusal = {"job": list(job), "result": value}
+                save_json(EVIDENCE / "04-first-callback-recorder-refusal.json", first_refusal)
+            if len(results) % 100 == 0:
+                save_json(EVIDENCE / ("callback-progress-" + str(len(results)) + ".json"), {
+                    "schema": "krds/upstream-local-callback-recording-progress@1", "completed": len(results),
+                    "planned": len(jobs), "first_refusal": first_refusal is not None})
+            if first_refusal is None:
+                next_job = next(iterator, None)
+                if next_job:
+                    pending[pool.submit(run_job, next_job)] = next_job
+
+ordered = [results[job] for job in jobs if job in results]
+corpus_raw = b"".join((json.dumps(value, ensure_ascii=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
+                      for value in ordered)
+corpus_name = "oracle-corpus.jsonl" if len(results) == len(jobs) and first_refusal is None else "oracle-corpus-first-refusal.jsonl"
+corpus_seal = save(VERSION / corpus_name, corpus_raw)
+check("all planned actual independent Node callback executions retained", len(results) == len(jobs),
+      {"planned": len(jobs), "actual": len(results), "first_refusal": first_refusal})
+comparison_rows = []
+counts = {handler: {"scenario_trials": 0, "response_observations": 0, "status_counts": {},
+                    "mock_api_fetches": 0, "mock_kv_fetches": 0, "native_timeout_requests": 0}
+          for handler in ["vercel", "cloudflare"]}
+for scenario in contract["scenarios"]:
+    for handler in ["vercel", "cloudflare"]:
+        pair = [results.get((scenario["id"], handler, trial)) for trial in [1, 2]]
+        identical = pair[0] is not None and pair[1] is not None and (
+            pair[0]["actual_callback_observation"] == pair[1]["actual_callback_observation"] and
+            pair[0]["stdout"]["bytes"] == pair[1]["stdout"]["bytes"] and
+            pair[0]["stdout"]["sha256"] == pair[1]["stdout"]["sha256"])
+        check("two exact callback observations and raw stdout match: " + scenario["id"] + "/" + handler, identical)
+        comparison_rows.append({"case_id": scenario["id"], "handler": handler, "identical": identical,
+                                "stdout_trial_1": pair[0]["stdout"] if pair[0] else None,
+                                "stdout_trial_2": pair[1]["stdout"] if pair[1] else None,
+                                "stderr_trial_1": pair[0]["stderr"] if pair[0] else None,
+                                "stderr_trial_2": pair[1]["stderr"] if pair[1] else None,
+                                "raw_stderr_identity_claimed": False})
+        for trial, result in enumerate(pair, start=1):
+            label = scenario["id"] + "/" + handler + "/trial-" + str(trial)
+            if result is None:
+                continue
+            observation = result["actual_callback_observation"]
+            check("actual callback command exits zero without timeout: " + label,
+                  result["exit_code"] == 0 and not result["timed_out"] and result["parse_error"] is None)
+            check("exact recorder and contract byte/mode custody: " + label,
+                  same(result["recorder_before"], recorder_seal) and same(result["recorder_after"], recorder_seal) and
+                  same(result["contract_before"], contract_seal) and same(result["contract_after"], contract_seal))
+            if not observation:
+                continue
+            counts[handler]["scenario_trials"] += 1
+            check("actual immutable upstream and handler identity: " + label,
+                  observation["upstream"] == UPSTREAM and observation["scenario_id"] == scenario["id"] and
+                  observation["handler"] == handler and same(observation["contract"], contract_seal) and
+                  same(observation["recorder"], recorder_seal))
+            check("no network performed or native network attempted: " + label,
+                  observation["real_network_performed"] is False and not observation["network_entrypoint_refusals"] and
+                  observation["provider_dispatch_simulated"] is False)
+            expected_exports = ["config", "default"] if handler == "vercel" else ["onRequestOptions", "onRequestPost"]
+            check("actual callback exports and original edge config: " + label,
+                  observation["actual_module_exports"] == expected_exports and
+                  observation["actual_exported_config"] == ({"runtime": "edge"} if handler == "vercel" else None))
+            check("actual Node binary bound: " + label,
+                  same(observation["native_Node_executable"], node["resolved_binary"]) and
+                  observation["native_Node_version"] == "v22.23.5")
+            check("all consumed original source bytes and modes unchanged: " + label,
+                  observation["source_before"] == observation["source_after"] and
+                  set(observation["source_before"]) == set(contract["explicit_execution_closure"]) and
+                  all(same(actual, contract["explicit_execution_closure"][relative])
+                      for relative, actual in observation["source_before"].items()))
+            actual_steps = observation["observations"]
+            check("every planned response step observed: " + label, len(actual_steps) == len(scenario["steps"]))
+            expected_statuses = scenario.get("expected_statuses", {}).get(handler)
+            statuses = [item["response"]["status"] if item["response"] else None for item in actual_steps]
+            if expected_statuses is not None:
+                check("observed source status sequence: " + label, statuses == expected_statuses, statuses)
+            for item in actual_steps:
+                counts[handler]["response_observations"] += 1
+                response = item["response"]
+                step_label = label + "/step-" + str(item["step"])
+                check("response drained with no handler/body-read exception: " + step_label,
+                      response is not None and item["handler_error"] is None and item["body_read_error"] is None)
+                if not response:
+                    continue
+                status = str(response["status"])
+                counts[handler]["status_counts"][status] = counts[handler]["status_counts"].get(status, 0) + 1
+                request_headers = dict(item["request"]["headers"]["fields"])
+                effective_origin = request_headers.get("origin", "")
+                headers = dict(response["headers"]["fields"])
+                check("exact source CORS origin and Vary header: " + step_label,
+                      headers.get("access-control-allow-origin") == (effective_origin if effective_origin in
+                          contract["actual_literal_allowed_origins"] else None) and headers.get("vary") == "Origin")
+                effects = item["ordered_local_mock_effects"]
+                api_fetches = [event for event in effects if event["kind"] == "mock-api-fetch"]
+                kv_fetches = [event for event in effects if event["kind"] in ["mock-kv-incr-fetch", "mock-kv-expire-fetch"]]
+                counts[handler]["mock_api_fetches"] += len(api_fetches)
+                counts[handler]["mock_kv_fetches"] += len(kv_fetches)
+                counts[handler]["native_timeout_requests"] += len(item["native_timeout_requests"])
+                check("every API fetch retains exact original 30-second native deadline: " + step_label,
+                      len(item["native_timeout_requests"]) == len(api_fetches) and
+                      all(timeout == {"milliseconds": 30000, "native_signal": True, "aborted_at_creation": False}
+                          for timeout in item["native_timeout_requests"]) and
+                      all(event["request"]["signal"] == {"native_abort_signal": True, "timeout_ms": 30000, "aborted": False}
+                          for event in api_fetches))
+                check("all service headers use only recording or loopback keys: " + step_label,
+                      all(dict(event["request"]["original_header_fields"]).get("x-api-key") in
+                          ["recording-only-not-a-service-key", "local-llm"] for event in api_fetches))
+                if response["status"] != 200:
+                    check("refused requests do not invoke the mocked charged API: " + step_label, not api_fetches)
+                else:
+                    check("successful streaming callback invokes exactly one local API mock: " + step_label,
+                          len(api_fetches) == 1 and headers.get("content-type") == "text/event-stream" and
+                          headers.get("cache-control") == "no-cache")
+                if item["request"]["method"] == "OPTIONS":
+                    check("preflight exact original headers and empty body: " + step_label,
+                          response["status"] == 204 and response["body"]["bytes"] == 0 and
+                          headers.get("access-control-allow-methods") == "POST, OPTIONS" and
+                          headers.get("access-control-allow-headers") == "Content-Type" and
+                          not api_fetches and not kv_fetches and not item["request_body_used_after"])
+                if effective_origin not in contract["actual_literal_allowed_origins"]:
+                    check("denied/missing Origin bypasses API, KV and request body processing: " + step_label,
+                          not api_fetches and not kv_fetches and not item["request_body_used_after"])
+                if handler == "cloudflare":
+                    check("Cloudflare callback does not use Vercel KV bindings: " + step_label, not kv_fetches)
+
+comparison_seal = save_json(VERSION / "oracle-repeat-comparison.json", {
+    "schema": "krds/immutable-upstream-callback-double-recording-comparison@1", "upstream": UPSTREAM,
+    "contract": contract_seal, "corpus": corpus_seal, "pairs": comparison_rows,
+    "callback_observations_and_raw_stdout_exactly_equal": all(row["identical"] for row in comparison_rows),
+    "raw_process_stderr_retained_without_PID_equality_claim": True,
+})
+after_node = source_observation("after callback recordings")
+check("actual Node binary unchanged after all recordings", same(after_node, before_node))
+baseline = parse(read(EVIDENCE / "00-baseline.json")[0])
+check("current fe25 shared index bytes/mode unchanged",
+      same(file_seal(pathlib.Path(baseline["current_shared_index"]["path"])), baseline["current_shared_index"]))
+passed = write_report("04-actual-upstream-callback-recordings-review.json", {
+    "schema": "krds/fd64901-actual-callback-mock-double-recording-qualification@1", "upstream": UPSTREAM,
+    "source_manifest": source_manifest_seal, "contract": contract_seal, "recorder": recorder_seal,
+    "corpus": corpus_seal, "repeat_comparison": comparison_seal,
+    "scenario_count": len(contract["scenarios"]), "planned_commands": len(jobs), "actual_commands": len(results),
+    "first_recorder_refusal": first_refusal, "per_handler_counts": counts,
+    "mock_transport_only": True, "provider_dispatch_or_production_service_claimed": False,
+    "new_reference_is_distinct_from_original_6239_cases": True,
+    "whole_current_root_package_byte_preservation_claimed": False,
+    "raw_warning_PID_and_command_timing_stderr_retained_separately": True,
+})
+sys.exit(0 if passed else 1)

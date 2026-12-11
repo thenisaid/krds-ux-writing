@@ -1,0 +1,21 @@
+export default async function researchParent(phase, collect, events) {
+  events.push('parent-enter');
+  if (phase === 'callee-before-await' || phase === 'callee-after-await') {
+    await researchCallee(phase, collect, events);
+    return;
+  }
+  await Promise.resolve();
+  events.push('parent-resumed');
+  (async () => {
+    if (phase === 'background-after-await') await Promise.resolve();
+    events.push('background-error-create');
+    collect(new Error('새 source phase 🦭\nnext'));
+  })();
+  events.push('parent-return');
+}
+async function researchCallee(phase, collect, events) {
+  events.push('callee-enter');
+  if (phase === 'callee-after-await') await Promise.resolve();
+  events.push('callee-error-create');
+  collect(new Error('새 callee phase 🦭\nnext'));
+}

@@ -1,0 +1,88 @@
+from pathlib import Path
+import datetime
+import hashlib
+import json
+import os
+import stat
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[4]
+OUT = Path(__file__).resolve().parent
+PARENT = "a7623c083f70c942c5574b1f55a88e2fff6357ff"
+PRIOR = ROOT / "rust/pipeline/evidence/hosted-a7623c0-windows-fixture-path-20261208"
+ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0")
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def seal(path):
+    assert path.is_file() and not path.is_symlink(), path
+    raw = path.read_bytes()
+    return {"path": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+            "bytes": len(raw), "sha256": digest(raw), "mode": stat.S_IMODE(path.stat().st_mode)}
+
+
+def save(name, raw, mode=0o644):
+    path = OUT / name
+    with path.open("xb") as stream:
+        stream.write(raw)
+    path.chmod(mode)
+    return seal(path)
+
+
+def copy(path, name):
+    original = seal(path)
+    return {"original": original, "snapshot": save(name, path.read_bytes(), original["mode"])}
+
+
+assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, env=ENV, text=True).strip() == PARENT
+historical = json.loads((PRIOR / "12-final-delivery.json").read_bytes())
+originals = historical["original_proof_inputs"] + historical["linux_profile_inputs"]
+locks = historical["canonical_locks"]
+assert len(originals) == 102 and len(locks) == 67
+assert all(seal(ROOT / row["path"]) == row for row in originals + locks)
+native_locks = []
+for directory in ("app", "server-rs", "domain-core", "generation-core", "http-host", "package"):
+    relative = "rust/" + directory + "/Cargo.lock"
+    path = ROOT / relative
+    published = subprocess.check_output(["git", "show", PARENT + ":" + relative], cwd=ROOT, env=ENV)
+    assert path.read_bytes() == published
+    native_locks.append(copy(path, "before-" + directory + "-Cargo.lock.asset"))
+implementations = []
+for name in ("app.rs", "native_lock_sync.rs", "lift_fixture_custody.rs", "lib.rs"):
+    implementations.append(copy(ROOT / "rust/pipeline/src" / name, "before-" + name + ".asset"))
+index_path = Path(subprocess.check_output(["git", "rev-parse", "--git-path", "index"], cwd=ROOT, env=ENV, text=True).strip())
+if not index_path.is_absolute():
+    index_path = ROOT / index_path
+indices = [seal(index_path)]
+candidate = ROOT / "rust/build/hosted-a7623c0-1/publication-index-candidate-1"
+if candidate.is_file():
+    indices.append(seal(candidate))
+archive = ROOT / "rust/build/hosted-a7623c0-1/77-linux-complete-artifact-zip.stdout"
+custody = ROOT / "rust/build/hosted-a7623c0-1/linux-complete-artifact-1-custody.json"
+record = {"schema": "krds/actual-linux-native-lock-review-baseline@1", "parent": PARENT,
+          "recorded_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          "expected_artifact": {"id": 16093458467, "bytes": 130296558,
+                                "sha256": "94f6b78beb4ca8639b72efc8f22fcff1c1704cd089cea377f91c1f08b31bd901"},
+          "archive_observation": {"path": str(archive.relative_to(ROOT)), "exists": archive.exists(),
+                                  "bytes": archive.stat().st_size if archive.exists() else None},
+          "custody_observation": {"path": str(custody.relative_to(ROOT)), "exists": custody.exists()},
+          "archive_opened": False, "custody_review_completed": False,
+          "canonical_native_locks": native_locks, "implementation_snapshots": implementations,
+          "original_proof_and_linux_profile_inputs": originals, "canonical_locks": locks,
+          "all_99_original_proofs_6239_cases_and_27_linux_profile_cases_unchanged": True,
+          "historical_deliveries": [seal(PRIOR / name) for name in
+                                    ("12-final-delivery.json", "13-report-rest-code-span-delivery.json")],
+          "historical_delivery_files": [seal(path) for path in sorted(PRIOR.iterdir()) if path.is_file()],
+          "current_source_table": [seal(ROOT / row["path"]) for row in historical["source_table"]],
+          "indices": indices, "implementation_modified": False,
+          "original_capture_or_path_dependent_producer_invoked": False,
+          "final_affected_tests_fmt_clippy_or_build_started": False,
+          "source_only_extra_lock_candidates_accepted": False}
+identity = save("01-review-baseline.json", (json.dumps(record, ensure_ascii=False, indent=2) + "\n").encode())
+print(json.dumps({"receipt": identity, "artifact": record["archive_observation"],
+                  "custody": record["custody_observation"],
+                  "canonical_native_locks": [row["original"] for row in native_locks],
+                  "indices": indices}, indent=2))

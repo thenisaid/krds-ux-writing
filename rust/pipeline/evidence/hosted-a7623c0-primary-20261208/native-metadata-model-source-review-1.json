@@ -1,0 +1,41 @@
+{
+  "schema": "krds/host-native-metadata-model-correction@1",
+  "parent": "a7623c083f70c942c5574b1f55a88e2fff6357ff",
+  "run": 47880214277,
+  "windows_job": 146842602510,
+  "windows_first_failure": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-primary-20261208/windows-first-complete-job.log.asset",
+    "bytes": 88343,
+    "sha256": "9b075a8ee6beefcb67733513acc9bd5c1a6289a1f771863216e450a9a159c2a3",
+    "mode": 420
+  },
+  "historical_source": {
+    "path": "rust/pipeline/evidence/hosted-a7623c0-primary-20261208/native-lock-sync-published-a762.rs.asset",
+    "bytes": 16569,
+    "sha256": "d24a4092d210a94b0e30ea14292b459d92338c497821393f4de52447076a30bf",
+    "mode": 420
+  },
+  "current_source": {
+    "path": "rust/pipeline/src/native_lock_sync.rs",
+    "bytes": 16593,
+    "sha256": "3e9e484c01d1d96c1d25d9bbef706bae048807915e573a699a56e8f71c979c36",
+    "mode": 420
+  },
+  "changes": [
+    {
+      "before": "source.join(\"rust/app/Cargo.toml\")",
+      "after": "source.join(\"rust\").join(\"app\").join(\"Cargo.toml\")"
+    },
+    {
+      "before": "source.join(\"rust/app\")",
+      "after": "source.join(\"rust\").join(\"app\")"
+    }
+  ],
+  "production_prefix_unchanged": true,
+  "all_test_bodies_and_assertions_unchanged": true,
+  "test_body_suffix_sha256": "ed74801454ba982f5ef3fcd02cee32ec12275f6f3a00e6fee7e8d3d6a63e8d15",
+  "scope": "Construct the valid private Cargo metadata fixture with native component joins, matching the unchanged strict production manifest and workspace comparison on Windows.",
+  "actual_windows_qualification": false,
+  "additional_native_transitions_accepted": false,
+  "passing_identical_unix_control_not_repeated": true
+}

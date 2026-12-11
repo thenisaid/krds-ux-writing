@@ -1,0 +1,1483 @@
+{
+  "schema": "krds/owned-delivery-command-inventory@1",
+  "commands": [
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/01-rust-pin.json",
+        "bytes": 1150,
+        "sha256": "6b5744584c307da56f2a2075b4af50aea5add443996edd63680b2a50092b7d68",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "--version"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "2b4026238824f9c6983ded7a88c064972931555dec1470b452d2c722952a2423",
+        "started_utc": "2026-12-07T02:47:47.746800+00:00",
+        "elapsed_seconds": 0.07269399985671043,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/01-rust-pin.stdout",
+            "bytes": 36,
+            "sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/01-rust-pin.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/02-format.json",
+        "bytes": 1197,
+        "sha256": "536eada81b7d5e8d2b6eeea95d8c1bead55d76104fb710153531368ae37b89ed",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "fmt",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "9db9d6ca3a17b3e059f06d26e1a4231f88630e7be3186a3f31be8e1fe8ad99c7",
+        "started_utc": "2026-12-07T02:47:47.926380+00:00",
+        "elapsed_seconds": 0.2928991250228137,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/02-format.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/02-format.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/03-strict-clippy.json",
+        "bytes": 1317,
+        "sha256": "b9c3ce887902ee8860b10c5054eea16d5de4255e7adab3deab3b2f1846686c91",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "clippy",
+            "--locked",
+            "--release",
+            "--all-targets",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "0f055d43a0c19d7b18a5b66e30e2646579b6f9f1b0b01c3e6507781c8b6a7ebd",
+        "started_utc": "2026-12-07T02:48:00.891409+00:00",
+        "elapsed_seconds": 2.440805916907266,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/03-strict-clippy.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/03-strict-clippy.stderr",
+            "bytes": 171,
+            "sha256": "92b91eb946e9fdec7fb8da276351b96bb3e882c9ac570fc160c3a1063768da19"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/04-focused-regressions.json",
+        "bytes": 1353,
+        "sha256": "fcd26b2ad7b9e30265428b07461a0f5cda0aac7a2a9990a6710f2e7497576cc4",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "test",
+            "--locked",
+            "--release",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--test",
+            "hosted_9d7_boundaries",
+            "--test",
+            "staged_profiles"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "ae386ef9ddb507aaf2d32e801dbfe66a75c6f97044575a2cf70d337a2878c8a2",
+        "started_utc": "2026-12-07T02:49:01.525378+00:00",
+        "elapsed_seconds": 7.263177124783397,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/04-focused-regressions.stdout",
+            "bytes": 1091,
+            "sha256": "cd2a8f0281f2bb2277cab5654eca0067faddb8abac7e71021cb04eb95eb289f5"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/04-focused-regressions.stderr",
+            "bytes": 397,
+            "sha256": "03551f9e486931f883a371e303bad1e29d7fc34a42eaf953d8b41303d3f1faff"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/05-format-integrated.json",
+        "bytes": 1220,
+        "sha256": "df544930f0b743f3e9436e374560cc337e8bacd234b36044a1aa55d9fba3bcbc",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "fmt",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "9db9d6ca3a17b3e059f06d26e1a4231f88630e7be3186a3f31be8e1fe8ad99c7",
+        "started_utc": "2026-12-07T02:58:42.892445+00:00",
+        "elapsed_seconds": 0.37656887504272163,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/05-format-integrated.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/05-format-integrated.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/06-format-check.json",
+        "bytes": 1239,
+        "sha256": "faf78827422c3a178157b2e6293c80719292fcf0bdb164bf4291cc039147f7db",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "fmt",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--",
+            "--check"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "c4b65154b9bd96c952024973fb67ea64008f5e2370a4e98841e1a020be7cc935",
+        "started_utc": "2026-12-07T02:58:43.383331+00:00",
+        "elapsed_seconds": 0.24135304079391062,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/06-format-check.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/06-format-check.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/07-strict-integrated.json",
+        "bytes": 1325,
+        "sha256": "ad323b3325ea3331fbc412040f507ff8a996441a16fd2f7eb25527f98bed3146",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "clippy",
+            "--locked",
+            "--release",
+            "--all-targets",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "0f055d43a0c19d7b18a5b66e30e2646579b6f9f1b0b01c3e6507781c8b6a7ebd",
+        "started_utc": "2026-12-07T02:58:43.756980+00:00",
+        "elapsed_seconds": 2.369304792024195,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/07-strict-integrated.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/07-strict-integrated.stderr",
+            "bytes": 171,
+            "sha256": "a64cf4db0f9458d01022ae53f432244e6e3df6917edd9b0b14b5627a2086214a"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/08-all-native-tests.json",
+        "bytes": 1285,
+        "sha256": "36c66d23f083702b1558eb59aa566541e6c5059024402d8578311efb2189fbe6",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "test",
+            "--locked",
+            "--release",
+            "--all-targets",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "08ab8ab564179a61ad4c1966fba0668648df78e606bac52d021de81cbbbe901b",
+        "started_utc": "2026-12-07T02:59:35.773269+00:00",
+        "elapsed_seconds": 11.635781791992486,
+        "exit_code": 101,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/08-all-native-tests.stdout",
+            "bytes": 2959,
+            "sha256": "b7e31377ff7f7bc8799ddc36a4df1a2906392f4354d66be38cecff2b5579f238"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/08-all-native-tests.stderr",
+            "bytes": 642,
+            "sha256": "74c0f95590de4d4998e80f6307a9d6e26e109bc351ccb04178dfff931c210117"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/09-actionlint-version.json",
+        "bytes": 1179,
+        "sha256": "e6ede5d922bff774d87fc01e87cf5510bb16e5aadf8dfe059bc35ae6ab0aabe4",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "rust/pipeline/target/actionlint",
+            "-version"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "rust/pipeline/target/actionlint"
+        },
+        "command_sha256": "29016d21679a9be836eee0329b134c56c220d79b6a01e935a54048189de4b75a",
+        "started_utc": "2026-12-07T02:59:37.592389+00:00",
+        "elapsed_seconds": 0.023822291987016797,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/09-actionlint-version.stdout",
+            "bytes": 95,
+            "sha256": "02062dd5cb479a3d9803ffebd4c2f50f7efc277e685e10225d80bfebd5393a6d"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/09-actionlint-version.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/10-actionlint.json",
+        "bytes": 1233,
+        "sha256": "3879f32a0025c0ab84cdedae874a6e8f37e5e189b70b9aced60d60454d5b7818",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "rust/pipeline/target/actionlint",
+            "-shellcheck=",
+            "-pyflakes=",
+            ".github/workflows/rust-validation.yml"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "rust/pipeline/target/actionlint"
+        },
+        "command_sha256": "8351fe07634994376f0a7639c566194d9cae162c49c7e6640a682b5639a39cce",
+        "started_utc": "2026-12-07T02:59:37.760175+00:00",
+        "elapsed_seconds": 0.043338167015463114,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/10-actionlint.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/10-actionlint.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/11-locked-release.json",
+        "bytes": 1291,
+        "sha256": "8b3bc9cbe980499bdfdd32527ce5d1c8c23a7a61f809cf10e681803e372dba4a",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "build",
+            "--locked",
+            "--release",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--bin",
+            "krds-pipeline"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "1b00e3ada854c158b934b021228fffc9ee1f1f4618e578ef64b087bfd7bba45d",
+        "started_utc": "2026-12-07T03:00:27.059278+00:00",
+        "elapsed_seconds": 0.6478064998518676,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/11-locked-release.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/11-locked-release.stderr",
+            "bytes": 62,
+            "sha256": "47af090283e9cdd7a72a3cae20b0380262f91f336d1f5ccfc781e950f1b1e52c"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/12-format-new-regression.json",
+        "bytes": 1227,
+        "sha256": "ce8e402fd824eb90683a158e4c7bb9ef79bedffa648efe438a114a576644de0f",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "fmt",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "9db9d6ca3a17b3e059f06d26e1a4231f88630e7be3186a3f31be8e1fe8ad99c7",
+        "started_utc": "2026-12-07T03:01:01.759334+00:00",
+        "elapsed_seconds": 0.5741433328948915,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/12-format-new-regression.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/12-format-new-regression.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/13-strict-new-regression.json",
+        "bytes": 1333,
+        "sha256": "fdd8c1802a98ab7f3ce5c086076a6b2c526b8d002364dd2903ef795600a43e54",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "clippy",
+            "--locked",
+            "--release",
+            "--all-targets",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "0f055d43a0c19d7b18a5b66e30e2646579b6f9f1b0b01c3e6507781c8b6a7ebd",
+        "started_utc": "2026-12-07T03:01:02.489861+00:00",
+        "elapsed_seconds": 1.764761374797672,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/13-strict-new-regression.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/13-strict-new-regression.stderr",
+            "bytes": 171,
+            "sha256": "2e3cd8c833bb4a6ecd12a2e82e6c50e77991627a26ab4e6424706c9ae7753b93"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/14-all-native-tests.json",
+        "bytes": 1285,
+        "sha256": "968440e5965d804c9a9898b93cbbf813a1ca330fa96294384d8908132fb61e97",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "test",
+            "--locked",
+            "--release",
+            "--all-targets",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "08ab8ab564179a61ad4c1966fba0668648df78e606bac52d021de81cbbbe901b",
+        "started_utc": "2026-12-07T03:01:38.914169+00:00",
+        "elapsed_seconds": 7.536866582930088,
+        "exit_code": 101,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/14-all-native-tests.stdout",
+            "bytes": 5981,
+            "sha256": "f8c45d97c65da53fb333cd14ea8b2fc88b7ba9bcd14f07b732cc2b4d56edfa72"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/14-all-native-tests.stderr",
+            "bytes": 1295,
+            "sha256": "77f6412646bc836db17a335e2c81f2660902209d46cd57bc0163ac062eeb4b4f"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/15-format-new-coverage.json",
+        "bytes": 1224,
+        "sha256": "a407f9d75428f607f361b838aab1f1ac2e5880fcef24a589796b9a987e6beeee",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "fmt",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "9db9d6ca3a17b3e059f06d26e1a4231f88630e7be3186a3f31be8e1fe8ad99c7",
+        "started_utc": "2026-12-07T03:31:07.493400+00:00",
+        "elapsed_seconds": 0.37343099992722273,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/15-format-new-coverage.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/15-format-new-coverage.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/15-local-recorder-version.json",
+        "bytes": 1169,
+        "sha256": "0ffbc0bb1c774018dcb4a890e907ed9629c4a72398bf0a3c5f1e1b3d4d8fad3c",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "rust-anything",
+            "--version"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/opt/homebrew/bin/rust-anything"
+        },
+        "command_sha256": "8cbc4b5da3b247475080f712cbaebdce6502f23656cbf07b100ecd1d3abce8e8",
+        "started_utc": "2026-12-07T03:05:31.263085+00:00",
+        "elapsed_seconds": 0.15942204208113253,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/15-local-recorder-version.stdout",
+            "bytes": 20,
+            "sha256": "0a8293b377eea91d701ba1b9e445339ac18c0f383f20951dbfe7c0f19d94a274"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/15-local-recorder-version.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/16-strict-coverage-compile.json",
+        "bytes": 1336,
+        "sha256": "dd0bad7f2751622521e16b53ccd10e14da3cd26a9443b4b370c1b33e47d6f6d7",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "clippy",
+            "--locked",
+            "--release",
+            "--all-targets",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "0f055d43a0c19d7b18a5b66e30e2646579b6f9f1b0b01c3e6507781c8b6a7ebd",
+        "started_utc": "2026-12-07T03:31:13.526462+00:00",
+        "elapsed_seconds": 2.57559591694735,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/16-strict-coverage-compile.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/16-strict-coverage-compile.stderr",
+            "bytes": 171,
+            "sha256": "12281fd5e528d141f1d05b5c871c78a6a4906bacf84e23b9d9284b7dc7d3711d"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/17-focused-coverage-and-test-custody.json",
+        "bytes": 1376,
+        "sha256": "bf4f4c629aa518d1e922ca2a145a968046aa7dca6c0ab50a307afa423e4be5e1",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "test",
+            "--locked",
+            "--release",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--test",
+            "coverage_policy",
+            "--test",
+            "proof_test_inputs"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "d5c1095464083dde58702c39ae11e91af3ae3cb3198dbb4718c6e0ce62c11a10",
+        "started_utc": "2026-12-07T03:31:40.387079+00:00",
+        "elapsed_seconds": 8.052585333120078,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/17-focused-coverage-and-test-custody.stdout",
+            "bytes": 966,
+            "sha256": "e96788acca19d67adcedc82718bfc8825fd83dc0f03197c0cbd44382d38eae4e"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/17-focused-coverage-and-test-custody.stderr",
+            "bytes": 389,
+            "sha256": "6690e443b68e389124a4f478492a108550926f0be5bf7d5826891ea86268db27"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/18-final-format.json",
+        "bytes": 1210,
+        "sha256": "df0e68cd78e5cd566f4cc96f29d31ba6b719e99d7c0e627beb67ac161bb7f358",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "fmt",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "9db9d6ca3a17b3e059f06d26e1a4231f88630e7be3186a3f31be8e1fe8ad99c7",
+        "started_utc": "2026-12-07T03:41:01.481212+00:00",
+        "elapsed_seconds": 0.41229633311741054,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/18-final-format.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/18-final-format.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/19-final-strict-native.json",
+        "bytes": 1332,
+        "sha256": "57b509b86685942c694fc55854e2c5cabce8dae889dfdd7960865f23314961f6",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "clippy",
+            "--locked",
+            "--release",
+            "--all-targets",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "0f055d43a0c19d7b18a5b66e30e2646579b6f9f1b0b01c3e6507781c8b6a7ebd",
+        "started_utc": "2026-12-07T03:41:07.513783+00:00",
+        "elapsed_seconds": 2.5747952500823885,
+        "exit_code": 101,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/19-final-strict-native.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/19-final-strict-native.stderr",
+            "bytes": 602,
+            "sha256": "576777a73a607e44bfe3a2ec3daa24900a678973c637c463b020761f452428f0"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/20-format-custody-controls.json",
+        "bytes": 1231,
+        "sha256": "ef5c213d47e25519ed9bdd65f8213d886372bda72a53c67606b008aa02a7e2cc",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "fmt",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "9db9d6ca3a17b3e059f06d26e1a4231f88630e7be3186a3f31be8e1fe8ad99c7",
+        "started_utc": "2026-12-07T03:43:31.945081+00:00",
+        "elapsed_seconds": 0.4178130419459194,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/20-format-custody-controls.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/20-format-custody-controls.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/21-strict-custody-controls.json",
+        "bytes": 1337,
+        "sha256": "6e4ec86c04222bcd9cb547773c54b44f98c397c4d0a56e4ccb5cd5f76c7f4237",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "clippy",
+            "--locked",
+            "--release",
+            "--all-targets",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "0f055d43a0c19d7b18a5b66e30e2646579b6f9f1b0b01c3e6507781c8b6a7ebd",
+        "started_utc": "2026-12-07T03:43:40.389454+00:00",
+        "elapsed_seconds": 1.175509124994278,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/21-strict-custody-controls.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/21-strict-custody-controls.stderr",
+            "bytes": 171,
+            "sha256": "99cdbec75107b21972c970eeb6757a780203a9b15485f4c5d3aa7fdbcf50bc1b"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/22-final-actionlint.json",
+        "bytes": 1244,
+        "sha256": "2d5a621a5ace48a17c62a41c0dbc040b1856e0b82c3f04de21e4e9ab7a4c66fb",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "rust/pipeline/target/actionlint",
+            "-shellcheck=",
+            "-pyflakes=",
+            ".github/workflows/rust-validation.yml"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "rust/pipeline/target/actionlint"
+        },
+        "command_sha256": "8351fe07634994376f0a7639c566194d9cae162c49c7e6640a682b5639a39cce",
+        "started_utc": "2026-12-07T03:43:40.402898+00:00",
+        "elapsed_seconds": 0.16657891613431275,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/22-final-actionlint.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/22-final-actionlint.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/23-final-format-check.json",
+        "bytes": 1251,
+        "sha256": "9d198a9abe0b5052d3347d7cc91f8fb32f3e0c6ae5df7ff0ef114b54db79c2b1",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "fmt",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--",
+            "--check"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "c4b65154b9bd96c952024973fb67ea64008f5e2370a4e98841e1a020be7cc935",
+        "started_utc": "2026-12-07T03:43:40.414620+00:00",
+        "elapsed_seconds": 0.24680466717109084,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/23-final-format-check.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/23-final-format-check.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/24-integrated-native-tests.json",
+        "bytes": 1274,
+        "sha256": "dd28c919652bbb62301a8e97c3523e6848dcde9c6ffda2b17be024228d4db66b",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "test",
+            "--locked",
+            "--release",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "c825ef7e4bebf5828b46ba47509432c5cc223de54d9aa1be8398627bad555bcc",
+        "started_utc": "2026-12-07T03:44:01.516616+00:00",
+        "elapsed_seconds": 21.40641220798716,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/24-integrated-native-tests.stdout",
+            "bytes": 8525,
+            "sha256": "b8525d0a0e03bc65b719ade44041c7b75f4ccbe98b19522ca43c7f363aae97b2"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/24-integrated-native-tests.stderr",
+            "bytes": 1686,
+            "sha256": "b29c8a2578a13a87022c4dc43b55899560016101bd60e6abc56bdd76c3ebbf7d"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/25-format-selected-test-fixtures.json",
+        "bytes": 1244,
+        "sha256": "d3271c2ad2b17594234805db05b19477b06e38331d7aa9977d0c1afc7866e7b8",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "fmt",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "9db9d6ca3a17b3e059f06d26e1a4231f88630e7be3186a3f31be8e1fe8ad99c7",
+        "started_utc": "2026-12-07T03:47:24.980719+00:00",
+        "elapsed_seconds": 0.48244108399376273,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/25-format-selected-test-fixtures.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/25-format-selected-test-fixtures.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/26-final-strict-selected-inputs.json",
+        "bytes": 1348,
+        "sha256": "050d4f42583e7eb55eda57f68a9c622ffa183db363218b20609b2d308681925f",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "clippy",
+            "--locked",
+            "--release",
+            "--all-targets",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "0f055d43a0c19d7b18a5b66e30e2646579b6f9f1b0b01c3e6507781c8b6a7ebd",
+        "started_utc": "2026-12-07T03:49:10.691777+00:00",
+        "elapsed_seconds": 1.3264462919905782,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/26-final-strict-selected-inputs.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/26-final-strict-selected-inputs.stderr",
+            "bytes": 171,
+            "sha256": "9276658dce545ff106a4845323e10a08e504d1b597db6b077fe7b74e98763af9"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/27-final-selected-format-check.json",
+        "bytes": 1268,
+        "sha256": "bb3b137b913214e0aa302d1293456682f563e246c6a664fe518f3db73d8c367a",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "fmt",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--",
+            "--check"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "c4b65154b9bd96c952024973fb67ea64008f5e2370a4e98841e1a020be7cc935",
+        "started_utc": "2026-12-07T03:49:10.692204+00:00",
+        "elapsed_seconds": 0.3931956251617521,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/27-final-selected-format-check.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/27-final-selected-format-check.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/28-final-native-app-custody.json",
+        "bytes": 1319,
+        "sha256": "1b0efae07b995ddf534a0b75f059a9b227a910ed69537d6986e1aeb7dffdf255",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "cargo",
+            "+1.99.1",
+            "test",
+            "--locked",
+            "--release",
+            "--manifest-path",
+            "rust/pipeline/Cargo.toml",
+            "--test",
+            "native_app_custody"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/Users/7457948/.cargo/bin/cargo"
+        },
+        "command_sha256": "0660cab1de2cf3da093b4a6827c7df176e6d8be779a015c8f2e26d5b1386085a",
+        "started_utc": "2026-12-07T03:50:18.691378+00:00",
+        "elapsed_seconds": 3.0665773330256343,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/28-final-native-app-custody.stdout",
+            "bytes": 376,
+            "sha256": "ecb81adf7804294a6cf81b98bc8bd2b8b6b2a4942cdcf9e52a594b359d28162d"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/28-final-native-app-custody.stderr",
+            "bytes": 284,
+            "sha256": "917eaac53fc39306c554e9637b449fcc4ec17d77d8148e8f0474f9ed4db8ecf7"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/29-source-before-final-build.json",
+        "bytes": 1323,
+        "sha256": "fb6ffa07863e4861b7e4660077c75900458890537b665bd271484354eaf52b21",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "python3",
+            "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/seal-source.py",
+            "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/consumed-source-3.json"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/opt/homebrew/bin/python3"
+        },
+        "command_sha256": "38f9f45d837fa2863df83bf5f8bed8bd85cdf241cacbaf90a764bb8ddfff579c",
+        "started_utc": "2026-12-07T03:53:46.214398+00:00",
+        "elapsed_seconds": 1.904902207897976,
+        "exit_code": 1,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/29-source-before-final-build.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/29-source-before-final-build.stderr",
+            "bytes": 396,
+            "sha256": "9691275361b1f97a25540c3bdba9a359c9f25a1763880eeda25ae66efb42f915"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/30-source-before-final-build.json",
+        "bytes": 1324,
+        "sha256": "39b36cf64775b955c0d068b1adf663080cc2b8d54082a8ea26df913c33edc0c5",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "python3",
+            "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/seal-source.py",
+            "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/consumed-source-3.json"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/opt/homebrew/bin/python3"
+        },
+        "command_sha256": "38f9f45d837fa2863df83bf5f8bed8bd85cdf241cacbaf90a764bb8ddfff579c",
+        "started_utc": "2026-12-07T03:57:06.263457+00:00",
+        "elapsed_seconds": 1.5056055828463286,
+        "exit_code": 1,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/30-source-before-final-build.stdout",
+            "bytes": 308,
+            "sha256": "2b13a57d273bc4f6ba4250adf87c94214e9f2de0c83d404aac3dd2a85a18d5a6"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/30-source-before-final-build.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/31-source-before-final-build.json",
+        "bytes": 1324,
+        "sha256": "d8e3e11874d93f467a70a458c17555e0e562524c68275caf4d2f222e8f7a9435",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "python3",
+            "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/seal-source.py",
+            "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/consumed-source-4.json"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/opt/homebrew/bin/python3"
+        },
+        "command_sha256": "95cad01aa00428e2397e8ec040aeb8f7c91bb3bd4b1ac0dc500dc3f88a8be5cd",
+        "started_utc": "2026-12-07T04:05:40.304100+00:00",
+        "elapsed_seconds": 1.5949992910027504,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/31-source-before-final-build.stdout",
+            "bytes": 255,
+            "sha256": "32d309c5dbb7719e0928b81efe155d0da8fc1ca3300088c2c9702e5a61b1f549"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/31-source-before-final-build.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "receipt": {
+        "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/32-final-source-custody.json",
+        "bytes": 1408,
+        "sha256": "520f15cec4661fbc8ba902646425a74790cf4f599fdf3577588bc55e5ab26f80",
+        "mode": 420
+      },
+      "result": {
+        "schema": "krds/owned-pipeline-command@1",
+        "command": {
+          "argv": [
+            "python3",
+            "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/seal-source.py",
+            "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/consumed-source-5.json",
+            "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/consumed-source-4.json"
+          ],
+          "cwd": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration",
+          "environment_overrides": {
+            "CARGO_TARGET_DIR": "/Users/7457948/orca/workspaces/KRDS/rust-service-migration/rust/pipeline/target",
+            "GIT_OPTIONAL_LOCKS": "0",
+            "RUSTUP_TOOLCHAIN": "1.99.1"
+          },
+          "resolved_program": "/opt/homebrew/bin/python3"
+        },
+        "command_sha256": "a5e96e2e85b140fed32d1735b2539202b6126dffbfbb6fd034342783895223cf",
+        "started_utc": "2026-12-07T04:08:55.099202+00:00",
+        "elapsed_seconds": 1.6227113341446966,
+        "exit_code": 0,
+        "streams": {
+          "stdout": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/32-final-source-custody.stdout",
+            "bytes": 255,
+            "sha256": "9ce78d6597933ca14b9b3c69095da64f3e7333cf04b15df0bca46b95b2f2e516"
+          },
+          "stderr": {
+            "path": "rust/pipeline/target/hosted-9d7d9ab-20261207-1/pipeline-fix-1/32-final-source-custody.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    }
+  ]
+}

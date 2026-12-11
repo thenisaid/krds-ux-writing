@@ -1,0 +1,285 @@
+import base64
+import collections
+import datetime
+import hashlib
+import json
+import pathlib
+import stat
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+CHECKS = []
+SEALS = {}
+CACHE = {}
+
+
+def check(name, condition, observed=None):
+    CHECKS.append({'check': name, 'passed': bool(condition), 'observed': observed})
+    return bool(condition)
+
+
+def same(actual, expected):
+    return all(actual[key] == expected[key] for key in ['bytes', 'sha256', 'mode'])
+
+
+def stamp(info):
+    return tuple(getattr(info, key) for key in ['st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_mode', 'st_nlink'])
+
+
+def seal(path):
+    path = pathlib.Path(path)
+    before = path.lstat()
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+        raise ValueError('nonordinary custody file: ' + str(path))
+    if str(path) in CACHE and CACHE[str(path)][0] == stamp(before):
+        return CACHE[str(path)][1]
+    digest = hashlib.sha256()
+    count = 0
+    with path.open('rb') as stream:
+        for part in iter(lambda: stream.read(1024 * 1024), b''):
+            count += len(part)
+            digest.update(part)
+    after = path.lstat()
+    if stamp(before) != stamp(after) or count != before.st_size:
+        raise ValueError('custody input changed during hashing: ' + str(path))
+    name = str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+    value = {'path': name, 'bytes': count, 'sha256': digest.hexdigest(), 'mode': stat.S_IMODE(after.st_mode)}
+    CACHE[str(path)] = (stamp(after), value)
+    SEALS[name] = value
+    return value
+
+
+def verify(expected, path=None, description='bound file'):
+    actual = seal(path if path is not None else ROOT / expected['path'])
+    check(description + ': ' + actual['path'], same(actual, expected), {'expected': expected, 'actual': actual})
+    return actual
+
+
+def load(path, expected=None):
+    actual = seal(path)
+    if expected is not None:
+        check('consumed JSON identity: ' + actual['path'], same(actual, expected))
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != actual['sha256']:
+        raise ValueError('JSON input changed after hashing')
+    return json.loads(data)
+
+
+def save(name, value, raw=False):
+    path = HERE / name
+    data = value if raw else (json.dumps(value, ensure_ascii=True, indent=2, allow_nan=False) + '\n').encode()
+    with path.open('xb') as stream:
+        stream.write(data)
+    path.chmod(0o644)
+    return seal(path)
+
+
+baseline = load(HERE / '00-research-inputs-ready.json')
+assessment = load(HERE / '10-source-bound-counterpart-assessment.json')
+check('initial baseline independent checks remain passed', baseline['passed'] and len(baseline['checks']) == 489)
+verify(baseline['original_failed_delivery'], description='original failed private delivery unchanged')
+for expected in baseline['immutable_inputs'].values():
+    verify(expected, description='immutable oracle/reference bytes and modes unchanged')
+for group, rows in baseline['original_protected_inputs'].items():
+    for expected in rows.values():
+        verify(expected, description='original ' + group + ' unchanged')
+for path, expected in baseline['earlier_private_implementation_guards'].items():
+    verify(expected, description='earlier private implementation input unchanged')
+for path, row in baseline['source_snapshots'].items():
+    verify(row['snapshot'], description='consumed frozen source snapshot unchanged')
+for path, expected in baseline['input_seals'].items():
+    if path.startswith('rust/default-build/bootstrap/'):
+        verify(expected, description='baseline bootstrap manifest/binary unchanged')
+
+manifest = load(ROOT / baseline['immutable_inputs']['source-manifest.json']['path'])
+source_rows = manifest['all_upstream_tracked_files']
+check('actual immutable upstream source inventory has 232 rows', len(source_rows) == 232 and manifest['files'] == 232)
+source_root = ROOT / manifest['source_root']
+for relative, expected in source_rows.items():
+    path = source_root / relative
+    verify(expected, path, 'actual immutable upstream Git source unchanged')
+    data = path.read_bytes()
+    git_digest = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+    check('immutable Git blob and mode: ' + relative,
+          git_digest == expected['git_blob'] and expected['git_mode'] & 0o7777 == expected['mode'])
+
+reference = load(ROOT / baseline['immutable_inputs']['reference.json']['path'])
+runtime_manifest = load(ROOT / reference['runtime_manifest']['path'], reference['runtime_manifest'])
+verify(runtime_manifest['actual_Node']['resolved_binary'], description='actual host Node executable identity')
+runtime_counts = {}
+for label, map_key, root_key in [('frozen_runtime', 'source_cache_files', 'frozen_runtime'),
+                                ('execution_runtime', 'copied_execution_package_inputs', 'execution_runtime')]:
+    rows = runtime_manifest[map_key]
+    runtime_root = ROOT / runtime_manifest[root_key]
+    for relative, expected in rows.items():
+        path = runtime_root / relative
+        if expected['kind'] == 'symlink':
+            info = path.lstat()
+            target = str(path.readlink()) if stat.S_ISLNK(info.st_mode) else None
+            target_path = path.parent / target if target is not None else path
+            check(label + ' recorded symlink unchanged: ' + relative,
+                  target == expected['target'] and stat.S_IMODE(info.st_mode) == expected['mode']
+                  and target_path.resolve().is_relative_to(runtime_root.resolve()))
+        else:
+            verify(expected, path, label + ' recorded runtime package entry unchanged')
+    runtime_counts[label] = len(rows)
+
+case_counts = {}
+for name in baseline['original_protected_inputs']['original_case_records']:
+    data = (ROOT / name).read_bytes()
+    case_counts[name] = sum(bool(line.strip()) for line in data.splitlines())
+check('all 38 original case files preserved', len(case_counts) == 38)
+
+integrated = load(ROOT / baseline['integrated_comparison']['path'], baseline['integrated_comparison'])
+verify(baseline['integrated_binding'], description='integrated immutable source/build binding unchanged')
+verify(baseline['integrated_binary_not_executed'], description='integrated sealed executable unchanged, not executed by research')
+for key, row in baseline['retained_integrated_command'].items():
+    verify(row['original'], description='integrated parent command receipt/stream/source custody unchanged')
+    verify(row['snapshot'], description='retained integrated parent command exact copy unchanged')
+missing = collections.Counter()
+unclassified = []
+record_checks = []
+for item in integrated['records']:
+    comparison = load(ROOT / item['comparison']['path'], item['comparison'])
+    command = load(ROOT / comparison['native_command']['path'], comparison['native_command'])
+    for key in ['stdin', 'stdout', 'stderr', 'native_binary', 'build_binding']:
+        verify(command[key], description='historical native command ' + key + ' unchanged')
+    old_verifier = baseline['source_snapshots']['rust/upstream-qualification/verify-native-callbacks.mjs']['snapshot']
+    check('historical command verifier bound to retained source: ' + item['case_id'] + '/' + item['handler'] + '/' + str(item['trial']),
+          same(old_verifier, command['verifier']))
+    for key in ['immutable_stdout', 'immutable_stderr']:
+        verify(comparison[key], description='referenced original command ' + key + ' unchanged')
+    check('historical invocation exact immutable executable/source/deadline: ' + item['case_id'] + '/' + item['handler'] + '/' + str(item['trial']),
+          command['exit_code'] == 0 and command['signal'] is None and not command['timed_out']
+          and command['process_error'] is None and command['comparator_process_deadline_ms'] == 20000
+          and same(command['native_binary'], baseline['integrated_binary_not_executed'])
+          and same(command['build_binding'], baseline['integrated_binding']))
+    check('historical missing/difference classifications preserved: ' + item['case_id'] + '/' + item['handler'] + '/' + str(item['trial']),
+          comparison['passed'] == item['passed']
+          and comparison['exact_recorded_observation_equal'] == item['exact_recorded_observation_equal']
+          and len(comparison['missing_counterparts']) == item['missing_counterpart_count'])
+    # Only gap channel/reason metadata is examined. No expected stack value is
+    # used by the grammar, controls or this gap classifier.
+    for gap in comparison['missing_counterparts']:
+        channel, reason = gap['channel'], gap['reason']
+        if channel.endswith('.error.stack'):
+            missing['error_stack'] += 1
+        elif 'actual_native_KV_loopback_wire' in channel:
+            missing['physical_transport'] += 1
+        elif '.mock_response_final_states[' in channel:
+            missing['KV_lifecycle'] += 1
+        elif channel.endswith('.signal') and 'timer' in reason:
+            missing['actual_timer'] += 1
+        else:
+            unclassified.append(gap)
+    record_checks.append({'case_id': item['case_id'], 'handler': item['handler'], 'trial': item['trial'],
+                          'comparison': item['comparison'], 'native_command': comparison['native_command'],
+                          'original_stdout': comparison['immutable_stdout'], 'original_stderr': comparison['immutable_stderr'],
+                          'passed': item['passed'], 'exact_observation_equal': item['exact_recorded_observation_equal'],
+                          'missing_checks': item['missing_counterpart_count']})
+expected_missing = {'error_stack': 104, 'KV_lifecycle': 76, 'physical_transport': 96, 'actual_timer': 1048}
+check('all 1376 historical invocations reviewed without rerunning', len(record_checks) == 1376)
+check('all 1324 missing checks remain exactly classified', dict(missing) == expected_missing and not unclassified, dict(missing))
+check('historical complete qualification remains false with no first production mismatch',
+      integrated['exact_complete_callback_qualification_passed'] is False
+      and integrated['first_production_mismatch'] is None and integrated['missing_counterparts'] == 1324
+      and integrated['native_observations_equal_to_original'] == 1304
+      and integrated['native_records_fully_passed'] == 668)
+
+commands = []
+for path in sorted(HERE.glob('*.json')):
+    value = load(path)
+    if 'exit_code' not in value or not isinstance(value.get('stdout'), dict) or not isinstance(value.get('stderr'), dict):
+        continue
+    for key in ['stdout', 'stderr', 'spec', 'runner']:
+        if isinstance(value.get(key), dict):
+            verify(value[key], description='owned research command ' + key + ' identity')
+    before = value.get('input_before')
+    after = value.get('input_after')
+    if before is not None and after is not None:
+        check('owned command consumed input identities preserved: ' + path.name, before == after)
+        values = after.values() if isinstance(after, dict) else after
+        for expected in values:
+            if isinstance(expected, dict) and all(field in expected for field in ['path', 'bytes', 'sha256', 'mode']):
+                verify(expected, description='owned command retained source/metadata/control input unchanged')
+    commands.append({'receipt': seal(path), 'command': value.get('command'), 'exit_code': value['exit_code'],
+                     'timed_out': value['timed_out'], 'stdout': value['stdout'], 'stderr': value['stderr']})
+control_review = load(HERE / '08-source-grammar-unrecorded-control-review-2.json')
+check('source-ready grammar controls remain 192 passed and 37 exact host stacks',
+      control_review['passed'] is True and len(control_review['checks']) == 192
+      and control_review['reconstructed_unrecorded_host_stacks'] == 37)
+body_review = load(HERE / '05d-unrecorded-body-lifecycle-controls.json')
+check('first body lifecycle hypothesis refusal remains failed, unchanged',
+      body_review['passed'] is False and len([value for value in body_review['checks'] if not value['passed']]) == 2)
+ast_refusal = load(HERE / '06-retained-ast-call-parenthesis-refusal.json')
+check('AST coordinate first refusal remains failed', ast_refusal['passed'] is False and not ast_refusal['normalized_into_success'])
+first_grammar = load(HERE / '08-source-grammar-unrecorded-control-review.json')
+check('first generic symbol-prefix grammar refusal remains failed', first_grammar['passed'] is False)
+for path, expected in baseline['input_seals'].items():
+    if path.startswith(str(HERE.relative_to(ROOT)) + '/'):
+        verify(expected, description='earlier authored research source/receipt unchanged')
+
+index_path = pathlib.Path(baseline['current_shared_index']['path'])
+final_index = verify(baseline['current_shared_index'], description='current shared index exact bytes and mode preserved')
+index_raw = index_path.read_bytes()
+if hashlib.sha256(index_raw).hexdigest() != final_index['sha256']:
+    raise ValueError('shared index changed between custody observation and raw retention')
+index_snapshot = save('11-current-shared-index-after.asset', index_raw, raw=True)
+before_snapshot = baseline['before_index_raw_snapshot']
+verify(before_snapshot, description='initial current shared index raw snapshot unchanged')
+check('raw current index snapshots are byte-identical',
+      (ROOT / before_snapshot['path']).read_bytes() == index_raw and same(index_snapshot, final_index))
+
+owned = []
+for path in sorted(HERE.rglob('*')):
+    if path.is_dir():
+        continue
+    value = seal(path)
+    owned.append(value)
+check('every new owned evidence file is below the publication file limit', all(row['bytes'] < 100 * 1024 * 1024 for row in owned))
+check('no raw service artifact archive copied into owned research', not any(row['path'].endswith('.zip') for row in owned))
+# Recheck every deduplicated consumed ordinary file after the read-only audit.
+end_seals = []
+for name, expected in list(SEALS.items()):
+    path = pathlib.Path(name) if name.startswith('/') else ROOT / name
+    CACHE.pop(str(path), None)
+    actual = seal(path)
+    check('all consumed bytes/modes stable through final audit: ' + name, same(actual, expected))
+    end_seals.append(actual)
+result = {'schema': 'krds/read-only-counterpart-research-final-custody@1',
+          'task_id': 'task_ccaa335a31f9', 'dispatch_id': 'ctx_6faf94b1f416', 'upstream': baseline['upstream'],
+          'assessment': seal(HERE / '10-source-bound-counterpart-assessment.json'),
+          'source_ready_grammar': seal(HERE / '07-source-derived-stack-grammar-v2.mjs'),
+          'sole_grammar_metadata': seal(HERE / '06-source-derived-stack-sites-host-flags-v2.json'),
+          'stack_control_review': seal(HERE / '08-source-grammar-unrecorded-control-review-2.json'),
+          'original_failed_delivery': baseline['original_failed_delivery'],
+          'immutable_inputs': baseline['immutable_inputs'],
+          'original_guard_counts': {key: len(value) for key, value in baseline['original_protected_inputs'].items()},
+          'original_literal_case_record_counts': case_counts, 'original_literal_case_record_total': sum(case_counts.values()),
+          'case_record_coverage_note': 'All 38 guarded original corpus files are preserved; their 7168 literal records include the unchanged 6239 records consumed by the historical 33-slot proof, which is not rerun or newly qualified here.',
+          'upstream_original_source_entries': len(source_rows), 'runtime_recorded_entry_counts': runtime_counts,
+          'earlier_private_implementation_guard_count': len(baseline['earlier_private_implementation_guards']),
+          'integrated_report': baseline['integrated_comparison'], 'integrated_binary_not_executed': baseline['integrated_binary_not_executed'],
+          'integrated_binding': baseline['integrated_binding'], 'historical_invocations': record_checks,
+          'historical_missing_checks': dict(missing), 'complete_native_callback_qualification': False,
+          'owned_research_commands': commands, 'all_first_refusals_retained': True,
+          'initial_current_shared_index': baseline['current_shared_index'], 'final_current_shared_index': final_index,
+          'initial_raw_index_snapshot': before_snapshot, 'final_raw_index_snapshot': index_snapshot,
+          'historical_f9de_to_fe25_index_preservation_failure_remains_failed_cause_unknown': True,
+          'only_new_owned_evidence_written': True, 'indices_restored_refreshed_staged_or_modified_by_worker': False,
+          'canonical_or_private_implementation_cache_or_corpus_modified_by_worker': False,
+          'original_or_native_callbacks_capture_replay_producer_build_or_30_second_timer_tests_executed_by_worker': False,
+          'current_primary_source_and_runtime_edits_not_consumed_or_qualified': True,
+          'expected_oracle_stack_values_used_in_grammar_or_controls': False,
+          'owned_evidence_files_before_final_custody_receipt': owned,
+          'owned_total_bytes': sum(row['bytes'] for row in owned), 'owned_largest_file_bytes': max(row['bytes'] for row in owned),
+          'final_consumed_input_seals': end_seals, 'checks': CHECKS,
+          'passed': bool(CHECKS) and all(row['passed'] for row in CHECKS),
+          'finished_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()}
+saved = save('11-final-read-only-custody.json', result)
+print(json.dumps({'report': saved, 'passed': result['passed'], 'checks': len(CHECKS),
+                  'historical_invocations': len(record_checks), 'missing_checks': dict(missing),
+                  'original_literal_case_record_total': result['original_literal_case_record_total'],
+                  'shared_index': final_index, 'owned_files': len(owned),
+                  'failures': [row for row in CHECKS if not row['passed']][:20]}))
+raise SystemExit(0 if result['passed'] else 1)

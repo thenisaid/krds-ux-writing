@@ -1,0 +1,52 @@
+--- a/rust/pipeline/src/app.rs
++++ b/rust/pipeline/src/app.rs
+@@ -553,13 +553,26 @@
+         &observation_path,
+         &runner.out,
+     );
+-    verify_protected(workspace, &protected)?;
+     if output.exit_code != Some(0) || output.timed_out {
++        verify_protected(workspace, &protected)?;
+         return Err(format!(
+             "app lift failed with exit {:?}, timeout {}; authored diagnostics retained",
+             output.exit_code, output.timed_out
+         ));
+     }
++    let fixture_custody_after_lift =
++        crate::lift_fixture_custody::after_lift(workspace, &fixture_custody, runner)?;
++    let qualified_native_protected =
++        fixture_custody_after_lift.expected_protected_inputs(&protected)?;
++    files::json(
++        &runner
++            .out
++            .join("lift-qualified-native-fixture-protected-inputs.json"),
++        &json!({"original_protected_inputs":protected,"qualified_fixture_native_inputs":qualified_native_protected,
++            "qualification_scope":"only the two sealed fixture lock transitions; every other row is preserved",
++            "original_protected_inputs_unchanged":false,"native_lock_transitions":fixture_custody_after_lift.report()["native_lock_transitions"]}),
++    )?;
++    verify_protected(workspace, &qualified_native_protected)?;
+     let report = parsed?;
+     qualify(&report, http_cases)?;
+     let native_after = native_lift_inputs(workspace);
+@@ -598,10 +611,8 @@
+     if magic != *b"\x7fELF" {
+         return Err("actual Linux app-lift binary is not ELF".into());
+     }
+-    let fixture_custody_after_lift =
+-        crate::lift_fixture_custody::after_lift(workspace, &fixture_custody, runner)?;
+     app_checks(workspace, &site, "after-lift", runner)?;
+-    verify_protected(workspace, &protected)?;
++    verify_protected(workspace, &qualified_native_protected)?;
+     krds_package::verify_site(&site)?;
+     if json!(files::tree(&site)?) != site_report["files"]
+         || files::anchor(&anchor)? != manifest_sha256
+@@ -617,7 +628,8 @@
+         "native_lift_inputs_before":native_before,"native_lift_inputs_after":native_after?,
+         "lift_fixture_custody":fixture_custody.report(),
+         "lift_fixture_custody_after_lift":fixture_custody_after_lift.report(),
+-        "site_manifest_sha256":manifest_sha256,"protected_inputs_unchanged":true,
++        "site_manifest_sha256":manifest_sha256,"original_protected_inputs_unchanged":false,
++        "qualified_native_protected_inputs_unchanged":true,
+         "bridge_record_files":cases.len(),"bridge_records":count,"http_cases":http_cases,
+         "copied_native_fixture_records":copied_fixture_records,
+         "other_guarded_case_files":other_guarded_case_files,

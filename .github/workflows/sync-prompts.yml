@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - 'prompt-library.html'
-      - 'scripts/sync-prompts.js'
+      - 'rust/web-common/tooling/native/src/prompts.rs'
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -15,26 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4
-        with:
-          node-version: '20'
-
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Prepare pinned Rust toolchain
+        run: rustup toolchain install 1.99.1 --profile minimal
+      - name: Build native maintenance tools
+        run: cargo +1.99.1 build --locked --release --bins --manifest-path rust/tools/Cargo.toml
       - name: Run sync
-        run: node scripts/sync-prompts.js
-
+        run: rust/tools/target/release/krds-tools sync-prompts
       - name: Commit if changed
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git diff --quiet || (
-            git add principles/no-translation/index.html \
-                    principles/core-info/index.html \
-                    principles/safety-net/index.html
-            git commit -m "chore: sync prompt snippets from prompt-library.html [skip ci]"
-            git push
-          )
+        run: rust/tools/target/release/krds-tools ci-sync-commit

@@ -1,0 +1,29 @@
+[package]
+name = "krds-web"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "KRDS browser behavior implemented in Rust and compiled to WebAssembly"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "=0.2.130"
+js-sys = "0.3"
+serde_json = { version = "1", features = ["preserve_order"] }
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlScriptElement", "Url"] }
+domain = { path = "../domain" }
+krds-web-common = { path = "../web-common" }
+krds-web-product = { path = "../web-product" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
+
+[workspace]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
