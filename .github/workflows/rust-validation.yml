@@ -227,12 +227,26 @@ jobs:
       - name: Platform assembler and real Rust target checks
         run: rust/pipeline/target/release/krds-pipeline checks --source . --profile platform --tool-bin rust/pipeline/.tools/bin --out rust/pipeline/target/ci/platform-checks
       - name: Final assembled sources, official builds, routing and complete local wire comparisons
+        id: official_platform_runtime
         # npm ci consumes platform-runner/package-lock.json. All authored
         # reference drivers and local sink servers are build/test infrastructure.
         # The Vercel handler is the production ELF; Worker behavior is Rust WASM.
         # Only Wrangler deploy --dry-run is invoked, with a cleared environment.
         if: ${{ !cancelled() && steps.official_tooling.outcome == 'success' }}
         run: rust/pipeline/target/release/krds-pipeline platform --source . --tool-bin rust/pipeline/.tools/bin --zig rust/pipeline/.tools/zig-x86_64-linux-0.15.2/zig --out rust/pipeline/target/ci/platform
+      - name: KV response compatibility against the official Linux ELF
+        if: ${{ !cancelled() && steps.official_platform_runtime.outcome == 'success' }}
+        run: |
+          platform=rust/pipeline/target/ci/platform
+          inputs="$platform/kv-response-inputs"
+          executable=output/functions/api/generate.func/executable
+          mkdir -p "$inputs/original"
+          git archive fd6490132f27a103f29da14e9f5c610231de6669 -- package.json api | tar -xf - -C "$inputs/original"
+          tar -xzf "$platform/archives/vercel-build-output.tar.gz" -C "$inputs" "$executable"
+          jq -e '.artifact' "$platform/vercel-runtime.json" > "$inputs/build-info.json"
+          node rust/research/platform-runner/kv-response-qualification.mjs \
+            "$inputs/original" "$inputs/$executable" \
+            "$platform/kv-response-qualification.json" "$inputs/build-info.json"
       - name: Root Vercel outer builder and Wrangler default hook with complete native and workerd replay
         if: ${{ !cancelled() && steps.official_tooling.outcome == 'success' }}
         run: rust/pipeline/target/release/krds-pipeline default-platforms --source . --tool-bin rust/pipeline/.tools/bin --zig rust/pipeline/.tools/zig-x86_64-linux-0.15.2/zig --out rust/pipeline/target/ci/default-platforms
@@ -278,33 +292,36 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22.23.5
-          check-latest: false
-      - name: Retrieve exact successful CA platform artifact and Git tree receipts
+      - name: Verify the sealed prior Linux and vendor error comparisons
+        # This proof belongs to the retained product. The official-platform
+        # job exercises the current product, including the new KV cases.
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p rust/research/platform-runner/target/retained-CA
-          gh run download 48300719557 --repo thenisaid/krds-ux-writing --name krds-official-platforms-linux-x64-c292b0e8883828682fa347f9b7b900701920cd81 --dir rust/research/platform-runner/target/retained-CA
-          gh api repos/thenisaid/krds-ux-writing/actions/runs/48300719557 > rust/research/platform-runner/target/retained-CA/retained-run.json
-          gh api repos/thenisaid/krds-ux-writing/git/commits/c292b0e8883828682fa347f9b7b900701920cd81 > rust/research/platform-runner/target/retained-CA/retained-merge.json
-      - name: Install only locked original and workerd test infrastructure
-        run: npm ci --prefix rust/research/platform-runner --ignore-scripts --no-audit --no-fund
-      - name: Actual Linux IPv4 and IPv6 literals and bounded vendor error comparisons
-        run: node rust/research/platform-runner/additional-wire-qualification.mjs
-      - name: Preserve actual requests, streams, source identities and cleanup receipts
+          retained=rust/research/platform-runner/target/additional-wire
+          mkdir -p "$retained"
+          gh api repos/thenisaid/krds-ux-writing/actions/jobs/149652626676 > "$retained/job.json"
+          jq -e '.run_id == 48687081402 and .head_sha == "11ca0d40c6edaf3be3d51d971fae7138a63dead9" and .conclusion == "success"' "$retained/job.json"
+          gh api repos/thenisaid/krds-ux-writing/actions/artifacts/16473734111/zip > "$retained/retained-wire.zip"
+          printf '%s  %s\n' 4333b97fa1ce7567fc2aa010fc36c6d91a404e0a55fc8cba974410552278933d "$retained/retained-wire.zip" | sha256sum --check --status
+          unzip -p "$retained/retained-wire.zip" additional-wire/final-report.json > "$retained/final-report.json"
+          jq -e '
+            .current_head == "4fd88da6fff49c8cbb42014e221f53949bdfde4e"
+            and .passed and .failures == []
+            and .linux_pairs == 12 and .linux_passed == 12
+            and .external_pairs == 8 and .external_passed == 8
+            and (.provider_responses | map(.id)) == [70,237,238,239,240,241,244,253]
+            and all(.provider_responses[]; .original == 401 and .rust == 401)
+            and .normal_model_generation_qualified == false
+          ' "$retained/final-report.json"
+      - name: Preserve the exact original wire archive and verification receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: krds-additional-wire-linux-${{ github.sha }}
           if-no-files-found: error
           retention-days: 14
-          path: |
-            rust/research/platform-runner/target/additional-wire/
-            rust/research/platform-runner/target/retained-CA/retained-run.json
-            rust/research/platform-runner/target/retained-CA/retained-merge.json
+          path: rust/research/platform-runner/target/additional-wire/
 
   macos-proofs:
     name: macOS ARM64 complete original 33-unit and 6239-case proof suite

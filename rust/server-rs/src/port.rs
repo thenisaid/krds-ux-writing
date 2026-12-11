@@ -144,6 +144,7 @@ pub struct Runtime {
     pub config: Config,
     limiter: std::sync::Mutex<RateLimiter>,
     client: reqwest::Client,
+    kv_client: Option<reqwest::Client>,
     clock: std::sync::Arc<dyn Fn() -> f64 + Send + Sync>,
     observer: Option<RuntimeObserver>,
     next_transport_id: std::sync::atomic::AtomicU64,
@@ -151,20 +152,33 @@ pub struct Runtime {
 #[cfg(not(target_arch = "wasm32"))]
 impl Runtime {
     pub fn new(config: Config) -> Result<Self, String> {
-        let client = reqwest::Client::builder()
-            .no_proxy()
-            .redirect(if config.platform == Platform::Native {
-                reqwest::redirect::Policy::none()
-            } else {
-                reqwest::redirect::Policy::limited(20)
-            })
-            .danger_accept_invalid_certs(config.platform == Platform::Native && config.insecure_tls)
+        let client_builder = || {
+            reqwest::Client::builder()
+                .no_proxy()
+                .redirect(if config.platform == Platform::Native {
+                    reqwest::redirect::Policy::none()
+                } else {
+                    reqwest::redirect::Policy::limited(20)
+                })
+                .danger_accept_invalid_certs(
+                    config.platform == Platform::Native && config.insecure_tls,
+                )
+        };
+        // The Vercel build enables gzip for KV responses. Generation keeps its
+        // existing transport behavior even when both share the same binary.
+        let client = client_builder()
+            .no_gzip()
             .build()
+            .map_err(|e| e.to_string())?;
+        let kv_client = (config.platform == Platform::Vercel)
+            .then(|| client_builder().build())
+            .transpose()
             .map_err(|e| e.to_string())?;
         Ok(Self {
             config,
             limiter: std::sync::Mutex::new(RateLimiter::default()),
             client,
+            kv_client,
             clock: std::sync::Arc::new(clock_ms),
             observer: None,
             next_transport_id: std::sync::atomic::AtomicU64::new(1),
@@ -183,6 +197,7 @@ impl Runtime {
         self
     }
     async fn kv_limit(&self, description: &Value) -> Option<bool> {
+        let client = self.kv_client.as_ref()?;
         if self.config.platform != Platform::Vercel
             || self.config.kv_url.is_empty()
             || self.config.kv_token.is_empty()
@@ -205,8 +220,7 @@ impl Runtime {
                 "url":target,"method":"POST","body":null,
                 "header_fields":[["Authorization",format!("Bearer {}",self.config.kv_token)]]}),
         );
-        let response = self
-            .client
+        let response = client
             .post(target)
             .header(
                 "Authorization",
@@ -251,7 +265,10 @@ impl Runtime {
             json!({"kind":"kv-response-dropped","route":"kv-incr","status":status,"request_id":request_id,
                 "actual_native_response_ownership_released":true,"actual_body_read":true}),
         );
-        let result: Value = serde_json::from_slice(&bytes.ok()?).ok()?;
+        let bytes = bytes.ok()?;
+        // Fetch Response.json decodes UTF-8, consuming one leading BOM.
+        let (text, _) = encoding_rs::UTF_8.decode_with_bom_removal(&bytes);
+        let result: Value = serde_json::from_str(&text).ok()?;
         let count = result["result"].as_f64()?;
         if count == 1.0 {
             let request_id = self
@@ -264,8 +281,7 @@ impl Runtime {
                     "url":target,"method":"POST","body":null,
                     "header_fields":[["Authorization",format!("Bearer {}",self.config.kv_token)]]}),
             );
-            let response = self
-                .client
+            let response = client
                 .post(target)
                 .header(
                     "Authorization",
