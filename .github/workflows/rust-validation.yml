@@ -266,6 +266,46 @@ jobs:
             rust/default-build/target/bootstrap-diagnostics/
             rust/research/platform-runner/target/bootstrap-input-version/
 
+  additional-wire:
+    name: Retained Linux ELF literal upstream and external error comparisons
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.23.5
+          check-latest: false
+      - name: Retrieve exact successful CA platform artifact and Git tree receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p rust/research/platform-runner/target/retained-CA
+          gh run download 48300719557 --repo thenisaid/krds-ux-writing --name krds-official-platforms-linux-x64-c292b0e8883828682fa347f9b7b900701920cd81 --dir rust/research/platform-runner/target/retained-CA
+          gh api repos/thenisaid/krds-ux-writing/actions/runs/48300719557 > rust/research/platform-runner/target/retained-CA/retained-run.json
+          gh api repos/thenisaid/krds-ux-writing/git/commits/c292b0e8883828682fa347f9b7b900701920cd81 > rust/research/platform-runner/target/retained-CA/retained-merge.json
+      - name: Install only locked original and workerd test infrastructure
+        run: npm ci --prefix rust/research/platform-runner --ignore-scripts --no-audit --no-fund
+      - name: Actual Linux IPv4 and IPv6 literals and bounded vendor error comparisons
+        run: node rust/research/platform-runner/additional-wire-qualification.mjs
+      - name: Preserve actual requests, streams, source identities and cleanup receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: krds-additional-wire-linux-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            rust/research/platform-runner/target/additional-wire/
+            rust/research/platform-runner/target/retained-CA/retained-run.json
+            rust/research/platform-runner/target/retained-CA/retained-merge.json
+
   macos-proofs:
     name: macOS ARM64 complete original 33-unit and 6239-case proof suite
     runs-on: macos-15
