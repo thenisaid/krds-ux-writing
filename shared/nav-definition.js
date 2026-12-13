@@ -149,6 +149,7 @@
     'krds-guide-intro.html': '소개 페이지 — GNB 면제',
     'ontology-query.html': '내부 도구, 웹 게시 제외(오너 확정 2026-11-17), 저장소에는 유지 — 자체 header/nav',
     'term-graph.html': '내부 도구, 웹 게시 제외(오너 확정 2026-11-17), 저장소에는 유지 — 자체 header, 항상 다크',
+    'openui-demo.html': 'OpenUI × KRDS 실험 데모 — 자체 헤더, 가이드라인 본편과 독립 유지(2026-12-13)',
     'krds-extension/popup.html': '크롬 확장 팝업 — 사이트 페이지 아님',
     'offline-app/index.html': '오너 확정(2026-11-17): 공공기관 납품 오프라인 번들은 공개 사이트 GNB 대상이 아님 — scripts/build-offline-app.js 가 생성'
   };

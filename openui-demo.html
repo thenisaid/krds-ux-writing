@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://esm.sh;">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="OpenUI(thesysdev/openui)와 KRDS UX 라이팅 규칙을 연결한 실험 페이지 — 모델이 만든 OpenUI Lang 화면을 스트리밍으로 렌더링하고, 생성한 문안을 krds-lint로 다시 검사합니다.">
+<title>OpenUI × KRDS 데모 — KRDS UX Writing 가이드라인</title>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><clipPath id='c'><circle cx='100' cy='100' r='96'/></clipPath><g clip-path='url(%23c)'><circle cx='100' cy='100' r='96' fill='%23ed1a3b'/><path d='M100,4 A48,48 0 0,1 100,100 A48,48 0 0,0 100,196 A96,96 0 0,1 100,4' fill='%23003964'/></g></svg>">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://esm.sh" crossorigin>
+<link rel="stylesheet" as="style" crossorigin="anonymous"
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov.min.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.3.1",
+    "react/jsx-runtime": "https://esm.sh/react@19.3.1/jsx-runtime",
+    "react-dom/client": "https://esm.sh/react-dom@19.3.1/client",
+    "zod/v4": "https://esm.sh/zod@4.6.7/v4",
+    "@openuidev/react-lang": "https://esm.sh/@openuidev/react-lang@1.3.0?deps=react@19.3.1,react-dom@19.3.1",
+    "@openuidev/lang-core": "https://esm.sh/@openuidev/lang-core@1.3.0"
+  }
+}
+</script>
+
+<style>
+/* ═══ KRDS Design Tokens (index.html 과 같은 값) ═══ */
+:root {
+  --color-primary-5:  #ecf2fe;
+  --color-primary-10: #d8e5fd;
+  --color-primary-30: #86aff9;
+  --color-primary-50: #256ef4;
+  --color-primary-60: #0b50d0;
+  --color-primary-70: #083891;
+  --color-gray-0:   #ffffff;
+  --color-gray-5:   #f4f5f6;
+  --color-gray-10:  #e6e8ea;
+  --color-gray-20:  #cdd1d5;
+  --color-gray-30:  #aeb4bb;
+  --color-gray-40:  #8a949e;
+  --color-gray-50:  #6d7882;
+  --color-gray-60:  #58616a;
+  --color-gray-70:  #464c53;
+  --color-gray-80:  #33363d;
+  --color-gray-90:  #1e2124;
+  --color-danger-30: #f48771;
+  --color-danger-50: #b3261e;
+  --color-success-50: #228738;
+  --color-warning-50: #9a6700;
+
+  --bg: var(--color-gray-0);
+  --bg-subtle: var(--color-gray-5);
+  --border: var(--color-gray-10);
+  --border-mid: var(--color-gray-20);
+  --text: var(--color-gray-90);
+  --text-mid: var(--color-gray-70);
+  --text-muted: var(--color-gray-50);
+  --accent: var(--color-primary-50);
+  --accent-dark: var(--color-primary-70);
+  --accent-bg: var(--color-primary-5);
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --font-sans: 'Pretendard GOV Variable', 'Pretendard Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-subtle);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.skip-nav {
+  position: absolute; top: -100%; left: 0; z-index: 60;
+  background: var(--accent); color: #fff; font-size: 14px; font-weight: 600;
+  padding: 8px 16px; border-radius: 0 0 var(--radius-sm) 0;
+}
+.skip-nav:focus { top: 0; }
+
+/* ═══ 상단 바 ═══ */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 12px;
+  height: 60px; padding: 0 24px;
+  background: var(--bg); border-bottom: 1px solid var(--border-mid);
+}
+.topbar__logo { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; letter-spacing: .02em; }
+.topbar__logo svg { width: 22px; height: 22px; }
+.topbar__title { font-size: 15px; font-weight: 700; }
+.topbar__sep { color: var(--color-gray-30); }
+.topbar__sub { font-size: 13px; color: var(--text-muted); }
+.topbar__spacer { flex: 1; }
+.topbar__link { font-size: 13px; color: var(--text-mid); }
+
+/* ═══ 레이아웃 ═══ */
+.wrap { max-width: 1320px; margin: 0 auto; padding: 28px 24px 72px; }
+.intro { margin-bottom: 22px; }
+.intro__eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--accent-dark); background: var(--accent-bg);
+  padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+}
+.intro h1 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.35; letter-spacing: -.01em; }
+.intro p { margin-top: 10px; max-width: 76ch; color: var(--text-mid); font-size: 15px; }
+.intro__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.meta-chip {
+  font-size: 12px; color: var(--text-mid);
+  background: var(--bg); border: 1px solid var(--border-mid);
+  padding: 4px 10px; border-radius: 999px;
+}
+.meta-chip code { font-family: var(--font-mono); font-size: 11px; color: var(--text); }
+
+.grid { display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 980px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.card {
+  background: var(--bg); border: 1px solid var(--border-mid);
+  border-radius: var(--radius-md); padding: 20px;
+}
+.card + .card { margin-top: 20px; }
+.card__head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+.card__title { font-size: 15px; font-weight: 700; }
+.card__hint { font-size: 12px; color: var(--text-muted); }
+
+/* ═══ 입력 ═══ */
+.presets { display: grid; gap: 8px; margin-bottom: 16px; }
+.preset {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  background: var(--bg); border: 1px solid var(--border-mid); border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.preset:hover { border-color: var(--accent); background: var(--accent-bg); }
+.preset[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-bg); box-shadow: inset 3px 0 0 var(--accent); }
+.preset:disabled { opacity: .55; cursor: not-allowed; }
+.preset__title { display: block; font-size: 14px; font-weight: 600; }
+.preset__hint { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+label.field-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+#counter { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+#counter[data-over="true"] { color: var(--color-danger-50); font-weight: 600; }
+textarea {
+  width: 100%; min-height: 132px; resize: vertical;
+  font: inherit; font-size: 14px; line-height: 1.6; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border-mid); border-radius: var(--radius-sm);
+  padding: 12px;
+}
+textarea:focus-visible { border-color: var(--accent); }
+
+.actions { display: flex; gap: 8px; margin-top: 14px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 18px; border-radius: var(--radius-sm);
+  border: 1px solid transparent; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.btn--primary { background: var(--accent); color: #fff; flex: 1; }
+.btn--primary:hover { background: var(--accent-dark); }
+.btn--ghost { background: var(--bg); border-color: var(--border-mid); color: var(--text-mid); }
+.btn--ghost:hover { border-color: var(--color-gray-40); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.status { margin-top: 12px; font-size: 13px; color: var(--text-mid); min-height: 20px; }
+.status[data-tone="ok"] { color: var(--color-success-50); }
+.status[data-tone="warn"] { color: var(--color-warning-50); }
+.status[data-tone="busy"] { color: var(--accent-dark); }
+
+/* ═══ 검사 결과 ═══ */
+.lint-block { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.lint-block__title { font-size: 13px; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; }
+.lint-block__title span { font-weight: 400; color: var(--text-muted); font-size: 12px; }
+.lint-head { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
+.lint-score { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lint-unit { font-size: 13px; color: var(--text-muted); }
+.lint-counts { margin-left: auto; font-size: 12px; color: var(--text-mid); }
+.lint-head--good .lint-score { color: var(--color-success-50); }
+.lint-head--warn .lint-score { color: var(--color-warning-50); }
+.lint-head--bad .lint-score { color: var(--color-danger-50); }
+.lint-list { list-style: none; margin-top: 10px; display: grid; gap: 6px; }
+.lint-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 13px; color: var(--text-mid); }
+.lint-sev { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 3px; background: var(--bg-subtle); }
+.lint-sev--error { color: var(--color-danger-50); background: #fdecea; }
+.lint-sev--warning { color: var(--color-warning-50); background: #fff4d6; }
+.lint-sev--info { color: var(--text-mid); }
+.lint-list code { font-family: var(--font-mono); font-size: 12px; color: var(--text); background: var(--bg-subtle); padding: 1px 5px; border-radius: 3px; }
+.lint-hint { flex: 1 1 100%; font-size: 12px; color: var(--text-muted); }
+.lint-apply {
+  font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-bg);
+  border: 1px solid var(--color-primary-10); border-radius: 3px; padding: 2px 8px; cursor: pointer;
+}
+.lint-apply:hover { background: var(--color-primary-10); }
+.demo-hint { font-size: 13px; color: var(--text-muted); }
+
+/* ═══ 출력 ═══ */
+.output-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  background: var(--bg-subtle); color: var(--text-mid); border: 1px solid var(--border-mid);
+}
+.chip[data-mode="api"] { background: #e7f6ec; color: var(--color-success-50); border-color: #bfe3c9; }
+.chip[data-mode="checking"] { background: var(--accent-bg); color: var(--accent-dark); border-color: var(--color-primary-10); }
+.chip[data-mode="unavailable"], .chip[data-mode="sample"] { background: #fff4d6; color: var(--color-warning-50); border-color: #f2dfa8; }
+.output-head__note { font-size: 12px; color: var(--text-muted); flex: 1 1 100%; margin-top: -4px; }
+
+.render-host {
+  min-height: 420px; border: 1px solid var(--border); border-radius: var(--radius-md);
+  background:
+    linear-gradient(var(--bg-subtle) 1px, transparent 1px) 0 0 / 100% 32px,
+    var(--bg);
+  padding: 20px;
+}
+.empty-state { display: grid; place-items: center; min-height: 380px; text-align: center; color: var(--text-muted); font-size: 14px; gap: 8px; }
+.empty-state strong { display: block; color: var(--text-mid); font-size: 15px; }
+
+.lang-box { margin-top: 16px; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.lang-box__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--bg-subtle); border-bottom: 1px solid var(--border); }
+.lang-box__title { font-size: 13px; font-weight: 700; }
+.lang-box__meta { font-size: 12px; color: var(--text-muted); }
+.lang-box__head .btn { min-height: 30px; padding: 0 10px; font-size: 12px; margin-left: auto; }
+#langView {
+  margin: 0; padding: 14px; max-height: 300px; overflow: auto;
+  font-family: var(--font-mono); font-size: 12px; line-height: 1.65; color: var(--text-mid);
+  white-space: pre-wrap; word-break: break-word; background: var(--bg);
+}
+
+/* ═══ 시스템 프롬프트 ═══ */
+details.prompt-box { margin-top: 20px; background: var(--bg); border: 1px solid var(--border-mid); border-radius: var(--radius-md); }
+details.prompt-box summary {
+  cursor: pointer; padding: 16px 20px; font-size: 14px; font-weight: 700;
+  display: flex; align-items: center; gap: 8px;
+}
+details.prompt-box summary::-webkit-details-marker { display: none; }
+details.prompt-box summary::before { content: "＋"; color: var(--accent); font-weight: 700; }
+details.prompt-box[open] summary::before { content: "－"; }
+details.prompt-box .prompt-inner { padding: 0 20px 20px; }
+.prompt-actions { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.prompt-actions .btn { min-height: 34px; padding: 0 12px; font-size: 13px; }
+#promptView {
+  margin: 0; padding: 16px; max-height: 380px; overflow: auto;
+  font-family: var(--font-mono); font-size: 12px; line-height: 1.6;
+  color: var(--text-mid); white-space: pre-wrap; background: var(--bg-subtle);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+
+/* ═══ 설명 ═══ */
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+.notes h2 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.notes ul { list-style: none; display: grid; gap: 6px; }
+.notes li { position: relative; padding-left: 14px; font-size: 13px; color: var(--text-mid); }
+.notes li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--color-gray-30); }
+.notes code { font-family: var(--font-mono); font-size: 12px; background: var(--bg-subtle); padding: 1px 5px; border-radius: 3px; }
+
+#bootError {
+  margin: 20px auto 0; max-width: 780px; padding: 14px 16px;
+  border: 1px solid #f2c7c1; background: #fdecea; color: var(--color-danger-50);
+  border-radius: var(--radius-sm); font-size: 13px;
+}
+
+/* ═══ 토스트 ═══ */
+#toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+  background: var(--color-gray-90); color: #fff; font-size: 13px;
+  padding: 10px 16px; border-radius: var(--radius-sm); max-width: 90vw;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18); z-index: 50;
+}
+
+/* ═══════════════════════════════════════════════════
+   OpenUI 컴포넌트 (openui-krds-lib.js 가 그리는 DOM)
+   ═══════════════════════════════════════════════════ */
+.oui-page { display: grid; gap: 16px; }
+.oui-page__head { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.oui-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-dark); }
+.oui-page__title { font-size: 21px; line-height: 1.35; letter-spacing: -.01em; }
+.oui-page__lede { font-size: 14px; color: var(--text-mid); }
+.oui-page__body { display: grid; gap: 14px; }
+
+.oui-prose { font-size: 14px; color: var(--text-mid); padding-left: 12px; border-left: 3px solid var(--border-mid); }
+.oui-prose--caution { border-left-color: #e0b400; }
+.oui-prose--encourage { border-left-color: var(--accent); }
+
+.oui-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border: 1px solid var(--border-mid); border-radius: var(--radius-md); padding: 14px; }
+@media (max-width: 620px) { .oui-ba { grid-template-columns: 1fr; } }
+.oui-ba__col { display: grid; gap: 6px; align-content: start; }
+.oui-ba__col--before { padding-right: 12px; border-right: 1px dashed var(--border-mid); }
+@media (max-width: 620px) { .oui-ba__col--before { border-right: 0; border-bottom: 1px dashed var(--border-mid); padding: 0 0 12px; } }
+.oui-ba__label { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--text-muted); }
+.oui-ba__col--after .oui-ba__label { color: var(--accent-dark); }
+.oui-ba__text { font-size: 14px; line-height: 1.6; }
+.oui-ba__col--before .oui-ba__text { color: var(--text-muted); text-decoration-color: var(--color-gray-30); }
+.oui-ba__meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+.oui-tag { font-size: 11px; font-weight: 700; color: var(--accent-dark); background: var(--accent-bg); border-radius: 999px; padding: 2px 8px; }
+.oui-ba__reason { font-size: 13px; color: var(--text-mid); flex: 1 1 240px; }
+
+.oui-alert { border: 1px solid var(--border-mid); border-radius: var(--radius-md); overflow: hidden; }
+.oui-alert__head { padding: 8px 14px; font-size: 12px; font-weight: 700; border-bottom: 1px solid var(--border); }
+.oui-alert--info { border-color: var(--color-primary-30); }
+.oui-alert--info .oui-alert__head { background: var(--accent-bg); color: var(--accent-dark); }
+.oui-alert--success { border-color: #bfe3c9; }
+.oui-alert--success .oui-alert__head { background: #e7f6ec; color: var(--color-success-50); }
+.oui-alert--warning { border-color: #f2dfa8; }
+.oui-alert--warning .oui-alert__head { background: #fff4d6; color: var(--color-warning-50); }
+.oui-alert--error { border-color: #f2c7c1; }
+.oui-alert--error .oui-alert__head { background: #fdecea; color: var(--color-danger-50); }
+.oui-alert__rows { margin: 0; padding: 12px 14px; display: grid; gap: 8px; }
+.oui-alert__row { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: baseline; }
+.oui-alert__row dt { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.oui-alert__row dd { margin: 0; font-size: 14px; }
+.oui-alert__row--empty { color: var(--color-danger-50); font-size: 13px; }
+.oui-alert__warn { margin: 0; padding: 8px 14px 12px; font-size: 12px; color: var(--color-danger-50); background: #fdf6f5; border-top: 1px dashed #f2c7c1; }
+
+.oui-lint { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; border: 1px solid var(--border-mid); border-radius: var(--radius-md); padding: 12px 14px; background: var(--bg-subtle); }
+.oui-lint__label { font-size: 12px; font-weight: 700; color: var(--text-mid); margin-right: 4px; }
+.oui-lint__score { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.oui-lint__unit { font-size: 12px; color: var(--text-muted); }
+.oui-lint__state { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; background: var(--bg); border: 1px solid var(--border-mid); }
+.oui-lint__counts { margin-left: auto; font-size: 12px; color: var(--text-muted); }
+.oui-lint--good { border-color: #bfe3c9; background: #f3faf5; }
+.oui-lint--good .oui-lint__score, .oui-lint--good .oui-lint__state { color: var(--color-success-50); }
+.oui-lint--warn { border-color: #f2dfa8; background: #fffaf0; }
+.oui-lint--warn .oui-lint__score, .oui-lint--warn .oui-lint__state { color: var(--color-warning-50); }
+.oui-lint--bad { border-color: #f2c7c1; background: #fdf6f5; }
+.oui-lint--bad .oui-lint__score, .oui-lint--bad .oui-lint__state { color: var(--color-danger-50); }
+.oui-lint__issues { flex: 1 1 100%; list-style: none; display: grid; gap: 4px; margin-top: 6px; }
+.oui-lint__issues li { font-size: 12px; color: var(--text-mid); display: flex; gap: 6px; }
+.oui-lint__issues strong { font-family: var(--font-mono); font-weight: 600; color: var(--text); }
+.oui-lint__hint { color: var(--text-muted); }
+.oui-lint__fallback { font-size: 12px; color: var(--color-danger-50); }
+
+.oui-check { border: 1px solid var(--border-mid); border-radius: var(--radius-md); padding: 14px; }
+.oui-check__title { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.oui-check__list { list-style: none; display: grid; gap: 8px; }
+.oui-check__item { display: flex; gap: 10px; font-size: 14px; align-items: flex-start; }
+.oui-check__box { flex: none; width: 16px; height: 16px; margin-top: 3px; border: 1.5px solid var(--color-gray-30); border-radius: 3px; background: var(--bg); }
+
+.oui-btn { min-height: 40px; padding: 0 16px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid transparent; justify-self: start; }
+.oui-btn--primary { background: var(--accent); color: #fff; }
+.oui-btn--primary:hover { background: var(--accent-dark); }
+.oui-btn--secondary { background: var(--bg); border-color: var(--border-mid); color: var(--text-mid); }
+.oui-btn--secondary:hover { border-color: var(--color-gray-40); }
+</style>
+</head>
+<body>
+<a href="#content" class="skip-nav">본문 바로가기</a>
+
+<header class="topbar">
+  <a class="topbar__logo" href="./index.html" aria-label="KRDS UX Writing 가이드라인 홈">
+    <svg viewBox="0 0 200 200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <clipPath id="topLogoClip"><circle cx="100" cy="100" r="96"/></clipPath>
+      <g clip-path="url(#topLogoClip)">
+        <circle cx="100" cy="100" r="96" fill="#ed1a3b"/>
+        <path d="M100,4 A48,48 0 0,1 100,100 A48,48 0 0,0 100,196 A96,96 0 0,1 100,4" fill="#003964"/>
+      </g>
+    </svg>
+    <span>UXW</span>
+  </a>
+  <span class="topbar__sep" aria-hidden="true">/</span>
+  <span class="topbar__title">OpenUI × KRDS 데모</span>
+  <span class="topbar__spacer"></span>
+  <a class="topbar__link" href="./index.html">가이드라인으로</a>
+</header>
+
+<main class="wrap" id="content">
+  <section class="intro">
+    <p class="intro__eyebrow">Generative UI 실험</p>
+    <h1>모델이 만든 화면을 OpenUI Lang으로 받아,<br>KRDS 규칙으로 다시 검사합니다</h1>
+    <p>
+      OpenUI(<code>thesysdev/openui</code>)는 모델이 UI를 직접 쓰도록 만든 언어입니다.
+      이 페이지는 KRDS UX 라이팅 컴포넌트 7개를 OpenUI 라이브러리로 정의하고,
+      모델이 스트리밍하는 화면을 실시간으로 렌더링합니다.
+      화면 안의 문안은 <code>krds-lint.js</code>가 브라우저에서 실제로 검사합니다.
+    </p>
+    <div class="intro__meta">
+      <span class="meta-chip">컴포넌트 <code id="componentList">—</code></span>
+      <span class="meta-chip">라이브러리 <code id="libraryId">—</code></span>
+      <span class="meta-chip">엔진 OpenUI Lang 1.0 · react-lang 1.3.0</span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <!-- ═══ 왼쪽: 입력과 검사 ═══ -->
+    <div>
+      <section class="card" aria-labelledby="inputTitle">
+        <div class="card__head">
+          <h2 class="card__title" id="inputTitle">민원 문구</h2>
+          <span class="card__hint">프리셋을 누르면 바로 시작해요</span>
+        </div>
+
+        <div class="presets" id="presetList" role="group" aria-label="샘플 민원 문구 프리셋"></div>
+
+        <label class="field-label" for="copyInput">
+          <span>고칠 문구</span>
+          <span id="counter">0 / 500자</span>
+        </label>
+        <textarea id="copyInput" maxlength="500" spellcheck="false"
+          aria-describedby="statusLine"
+          placeholder="공공기관 화면에 있는 안내 문구를 붙여 넣어 주세요."></textarea>
+
+        <div class="actions">
+          <button class="btn btn--primary" id="generateBtn" type="button">화면 만들기</button>
+          <button class="btn btn--ghost" id="stopBtn" type="button" disabled>멈추기</button>
+        </div>
+        <p class="status" id="statusLine" role="status" aria-live="polite">준비 중이에요…</p>
+
+        <div class="lint-block">
+          <p class="lint-block__title">이 문구의 KRDS 검사 <span>krds-lint.js</span></p>
+          <div id="inputLint"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══ 오른쪽: 렌더링 결과 ═══ -->
+    <div>
+      <section class="card" aria-labelledby="outputTitle">
+        <div class="output-head">
+          <h2 class="card__title" id="outputTitle">생성된 화면</h2>
+          <span class="chip" id="modeChip" data-mode="checking" role="status">연결 확인 중</span>
+        </div>
+        <p class="output-head__note" id="modeNote"></p>
+
+        <div class="render-host">
+          <div class="empty-state" id="emptyState">
+            <div>
+              <strong>아직 화면이 없어요</strong>
+              왼쪽에서 프리셋을 누르거나 문구를 넣고 "화면 만들기"를 눌러 주세요.
+            </div>
+          </div>
+          <div id="renderHost"></div>
+        </div>
+
+        <div class="lint-block">
+          <p class="lint-block__title">생성된 문안 자체 검사 <span>after · situation · nextAction · body</span></p>
+          <div id="outputLint"><p class="demo-hint">화면이 만들어지면 모델이 쓴 문안을 다시 검사해요.</p></div>
+        </div>
+
+        <div class="lang-box">
+          <div class="lang-box__head">
+            <span class="lang-box__title">OpenUI Lang</span>
+            <span class="lang-box__meta" id="langMeta">아직 생성된 프로그램이 없어요.</span>
+            <button class="btn btn--ghost" id="copyLangBtn" type="button">복사</button>
+          </div>
+          <pre id="langView" tabindex="0" aria-label="생성된 OpenUI Lang 원문"></pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ═══ 시스템 프롬프트 ═══ -->
+  <details class="prompt-box">
+    <summary>모델에 보내는 시스템 프롬프트 보기</summary>
+    <div class="prompt-inner">
+      <div class="prompt-actions">
+        <button class="btn btn--ghost" id="copyPromptBtn" type="button">프롬프트 복사</button>
+        <span class="card__hint">컴포넌트 스펙(<code>openui-krds-spec.js</code>)에서 생성되므로, 화면 라이브러리와 같은 시그니처를 씁니다.</span>
+      </div>
+      <pre id="promptView" aria-label="시스템 프롬프트"></pre>
+    </div>
+  </details>
+
+  <!-- ═══ 설명 ═══ -->
+  <div class="notes">
+    <section class="card">
+      <h2>이 데모가 하는 일</h2>
+      <ul>
+        <li>KRDS 스펙 7개(KrdsPage·KrdsProse·KrdsBeforeAfter·KrdsAlertCard·KrdsLintBadge·KrdsChecklist·KrdsButton)를 OpenUI 라이브러리로 정의했어요.</li>
+        <li>스펙의 props 설명에 해요체·능동형·동사형 레이블·행정어 금지·심리적 안전망 3요소를 넣어, 모델이 규칙을 지키도록 유도해요.</li>
+        <li>서버(<code>api/openui-demo.js</code>)가 같은 스펙으로 시스템 프롬프트를 만들고, 문구를 먼저 krds-lint로 검사한 결과를 프롬프트에 붙여요.</li>
+        <li>화면 안 <code>KrdsLintBadge</code>와 오른쪽 "생성된 문안 자체 검사"는 브라우저에서 krds-lint를 실제로 돌려 점수를 계산해요.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>API 키가 설정된 배포에서만 실시간 생성이 켜져요. 키가 없으면 샘플 프리셋을 같은 방식으로 스트리밍해요.</li>
+        <li>샘플 모드에서도 파싱·렌더링·검사는 진짜 엔진이 돌아가요. 화면만 미리 만들어 둔 프로그램이에요.</li>
+        <li>모델 호출은 기존 생성기와 같은 방식(Anthropic API, 1시간 5회 제한)이고, 응답은 OpenUI Lang만 받아요.</li>
+        <li>OpenUI 번들은 CDN(esm.sh)에서 받아요. 네트워크가 막히면 화면이 뜨지 않으니 아래 안내를 확인해 주세요.</li>
+      </ul>
+    </section>
+  </div>
+
+  <p id="bootError" hidden></p>
+</main>
+
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script type="module">
+  // openui-demo.js 의 정적 import(esm.sh)가 실패하면 모듈이 실행되지 않으므로,
+  // 동적 import 로 감싸 실패 이유를 화면에 보여 준다.
+  import('./openui-demo.js').catch((error) => {
+    const box = document.getElementById('bootError');
+    box.hidden = false;
+    box.textContent = 'OpenUI 번들을 불러오지 못했어요. 네트워크와 CDN(esm.sh) 접근을 확인해 주세요. — '
+      + (error && error.message ? error.message : String(error));
+    const status = document.getElementById('statusLine');
+    if (status) status.textContent = '엔진을 불러오지 못해 화면을 그릴 수 없어요.';
+  });
+</script>
+</body>
+</html>
