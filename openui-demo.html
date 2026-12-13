@@ -506,6 +506,11 @@ details.prompt-box .prompt-inner { padding: 0 20px 20px; }
 
 <div id="toast" hidden role="status" aria-live="polite"></div>
 
+<!-- 검사 엔진은 먼저 로드한다 (window.KRDS_JARGON_DICT → window.KRDSLint).
+     lint.html / before-after.html 과 같은 방식이고, 모듈 스크립트보다 먼저 실행된다. -->
+<script src="jargon-dictionary.js"></script>
+<script src="krds-lint.js"></script>
+
 <script type="module">
   // openui-demo.js 의 정적 import(esm.sh)가 실패하면 모듈이 실행되지 않으므로,
   // 동적 import 로 감싸 실패 이유를 화면에 보여 준다.

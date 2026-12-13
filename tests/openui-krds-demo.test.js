@@ -370,6 +370,15 @@ describe('데모 페이지 결선', () => {
     expect(html).toContain("script-src 'self' 'unsafe-inline' https://esm.sh");
   });
 
+  it('검사 엔진(krds-lint.js)을 모듈 스크립트보다 먼저 로드한다', () => {
+    const dictIndex = html.indexOf('src="jargon-dictionary.js"');
+    const lintIndex = html.indexOf('src="krds-lint.js"');
+    const moduleIndex = html.indexOf('<script type="module">');
+    expect(dictIndex).toBeGreaterThan(-1);
+    expect(lintIndex).toBeGreaterThan(dictIndex);
+    expect(moduleIndex).toBeGreaterThan(lintIndex);
+  });
+
   it('기존 페이지(생성기)를 건드리지 않고 독립 페이지로 둔다', () => {
     expect(html).toContain('OpenUI × KRDS 데모');
     expect(html).not.toContain('id="app"');
