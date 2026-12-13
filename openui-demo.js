@@ -170,7 +170,7 @@ function renderLintReport(host, result, options) {
     hint.className = 'lint-hint';
     hint.textContent = String(issue.suggestion || '').replace(/^→\s*/, '');
 
-    item.append(badge, match, hint);
+    item.append(badge, match);
 
     if (options.apply && issue.applyable && issue.applyText) {
       const apply = document.createElement('button');
@@ -181,6 +181,8 @@ function renderLintReport(host, result, options) {
       apply.addEventListener('click', () => applySuggestion(issue));
       item.append(apply);
     }
+
+    item.append(hint);
     list.append(item);
   }
   host.append(list);
