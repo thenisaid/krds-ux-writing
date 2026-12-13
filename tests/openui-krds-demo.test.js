@@ -365,7 +365,7 @@ describe('데모 페이지 결선', () => {
   it('OpenUI·React·zod 를 CDN ESM 으로 고정해 불러온다', () => {
     expect(html).toContain('"@openuidev/react-lang": "https://esm.sh/@openuidev/react-lang@1.3.0');
     expect(html).toContain('"react": "https://esm.sh/react@19.3.1"');
-    expect(html).toContain('"zod/v4": "https://esm.sh/zod@4.6.7/v4"');
+    expect(html).toContain('"zod/v4": "https://esm.sh/zod@3.25.76/v4"');
     expect(html).toContain('<meta http-equiv="Content-Security-Policy"');
     expect(html).toContain("script-src 'self' 'unsafe-inline' https://esm.sh");
   });
