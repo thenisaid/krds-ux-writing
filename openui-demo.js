@@ -503,7 +503,9 @@ function updateModeChip() {
       ? '실시간 생성 대신 샘플 프리셋을 재생해요. (' + state.modeReason + ')'
       : '샘플 프리셋을 재생해요. 파싱과 렌더링, krds-lint 검사는 실제로 돌아가요.';
   } else {
-    ui.modeNote.textContent = '이 배포는 API 키가 없어 샘플 프리셋으로 체험해요.';
+    ui.modeNote.textContent = state.modeReason
+      ? '이 배포에서는 실시간 생성을 쓸 수 없어 샘플 프리셋으로 체험해요. (' + state.modeReason + ')'
+      : '이 배포에서는 실시간 생성을 쓸 수 없어 샘플 프리셋으로 체험해요.';
   }
 }
 
