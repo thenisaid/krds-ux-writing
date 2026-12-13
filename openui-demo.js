@@ -474,12 +474,17 @@ function stopStreaming() {
 function handleAction(event) {
   if (!event) return;
   const params = event.params || {};
-  if (event.type === 'continue_conversation' && params.message) {
-    showToast('모델에 보낸 요청: "' + params.message + '"');
+  // @ToAssistant 는 메시지를 humanFriendlyMessage 로 보낸다 (params 엔 context 만).
+  const message = event.humanFriendlyMessage || params.message;
+
+  if (event.type === 'continue_conversation') {
+    showToast(message
+      ? '@ToAssistant 액션: "' + message + '"'
+      : '@ToAssistant 액션을 받았어요.');
     return;
   }
   if (event.type === 'open_url' && params.url) {
-    showToast('열려는 주소: ' + params.url);
+    showToast('@OpenUrl 액션: ' + params.url);
     return;
   }
   showToast('액션: ' + (event.type || '알 수 없음'));
