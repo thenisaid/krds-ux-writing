@@ -646,6 +646,8 @@ def validate_ux_copy(text: str, context: str) -> dict:
 이유: {어떤 원칙 적용}
 ```
 
+> **에이전트 실행·선톡 확장**: 승인 카드·실행 영수증·선톡(푸시) 문구의 파라미터와 검증 기준은 `agent-ux-writing-guide.md` Part 6을 함께 적용합니다.
+
 ---
 
 ## 빠른 참조 — 1페이지 요약

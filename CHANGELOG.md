@@ -19,6 +19,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- **AI 에이전트 라이팅 가이드 추가** (`agent-ux-writing-guide.md`): 대화형 AI 에이전트가 실행을 준비하고 사용자가 승인하는 흐름의 Layer 2 레퍼런스. 기존 3대 원칙과 `voice-tone-guide.md`의 보이스·톤(V1~V4·T1~T4)을 위임 맥락으로 확장해 행동 등급(A0~A3), 실행 전 승인 카드 5요소, 실행 후 영수증 3요소, 부분 실패 보고, 사실·추정·미확인 상태 표기, 선톡 4조건과 선택지 설계, 상태별 문구 템플릿, 프롬프트 파라미터, 자가진단 24문항을 담았다. `principles.md` 2.3·4.1, `voice-tone-guide.md` Part 6, `CLAUDE.md` 참조 문서 표에 상호 참조 1줄씩 추가.
 - Logo accessible name now starts with the visible wordmark: `LOGO.ariaLabel` is `UXW KRDS UX Writing 가이드라인 홈` on all 20 pages (success criterion 2.5.3, Label in Name). `inspectPage` now requires the logo `aria-label` to equal the definition, and `tests/logo-label-in-name.test.js` pins the 11 pages whose visible `K` mark still leaves them unmet (`KNOWN_UNMET`, may only shrink).
 - `scripts/lint-delta.js` (decision logic, dependency-free) with `tests/lint-delta.test.js`, and `scripts/lint-delta-run.sh` (per-file loop called by the workflow).
 
