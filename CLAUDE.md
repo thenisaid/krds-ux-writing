@@ -141,6 +141,7 @@ lsof -ti:8300 | xargs kill -9 2>/dev/null
 | `/tmp/krds_unification_report.md` | KRDS 디자인 통일화 분석 |
 | `/tmp/krds_product_ux_review.md` | Product & UX/UI 종합 코드 리뷰 (P1~P3) |
 | `principles.md` | KRDS UX Writing 3대 원칙 (무번역·정보핵심화·심리적안전망) 가이드라인 본문 |
+| `agent-ux-writing-guide.md` | 대화형 AI 에이전트 라이팅 가이드 (Layer 2 — 행동 등급 A0~A3·승인 카드·실행 영수증·사실/추정/미확인·선톡·자가진단 24문항) |
 | `krds-site-analysis.md` | KRDS 공식 사이트 UX Writing 관점 분석 보고서 (2026-04-08) |
 | `response-strategy.md` | KRDS 대응 방안 전략 (Depth Extension 프레임, 10개 공백 매핑) |
 | `dry-run-protocol.md` | MVP 내부 검증(Dry-run) 진행 가이드 — 30분 세션 스크립트, Before/After 기록 양식 |
